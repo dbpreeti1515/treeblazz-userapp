@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:tree_blazz_01/res/comman/app_colors.dart';
+import 'package:tree_blazz_01/res/comman/my_appbar.dart';
+
+import '../../../res/comman/my_text.dart';
+import '../widgets/cart_bottom_sheet_widget.dart';
+import '../widgets/cart_product_card_widget.dart';
+
+class CartScreen extends StatelessWidget {
+  static const String routeName = '/checkout';
+  const CartScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    return Scaffold(
+      backgroundColor: AppColor.scaffoldBg,
+      appBar: const MyAppBar(text: "Shopping Cart"),
+      body: Column(
+        children: [
+          SizedBox(
+            //  width: width,
+            height: height * 0.4,
+            child: ListView.builder(
+              itemCount: 3,
+              itemBuilder: (context, index) {
+                return const CartItemsCard();
+              },
+            ),
+          ),
+          SizedBox(height: height * 0.025),
+          MyTextPoppines(
+            text: "Add more items",
+            fontSize: width * 0.04,
+            fontWeight: FontWeight.w500,
+            color: AppColor.redColor,
+          ),
+        ],
+      ),
+      bottomSheet: const CheckOutDetailsBottomCard(),
+    );
+  }
+}
