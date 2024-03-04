@@ -16,4 +16,5 @@ class AppColor {
   static const black = Colors.black;
   static const golden = Color(0xFFFF8C00);
   static const scaffoldBg = Color.fromARGB(255, 233, 235, 238);
+  static const green = Color(0xFF29AE61);
 }

@@ -5,11 +5,13 @@ class MyTextFeild extends StatelessWidget {
   final TextEditingController controller;
   final String headingText;
   final String hintText;
+  final Color? fillColor;
   const MyTextFeild(
       {super.key,
       required this.controller,
       required this.headingText,
-      required this.hintText});
+      required this.hintText,
+      this.fillColor});
 
   @override
   Widget build(BuildContext context) {
@@ -41,17 +43,19 @@ class MyTextFeild extends StatelessWidget {
               horizontal: width * 0.03,
               vertical: height * 0.022,
             ),
-            hintText: hintText,
             floatingLabelBehavior: FloatingLabelBehavior.never,
+            hintText: hintText,
             hintStyle: TextStyle(
               fontSize: width * 0.038,
               fontWeight: FontWeight.w600,
             ),
-            fillColor: Colors.white,
+            fillColor: fillColor ?? Colors.transparent,
+            filled: true,
             border: lineBorder,
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(width * 0.04),
-              borderSide: BorderSide(color: Colors.blue, width: width * 0.004),
+              borderRadius: BorderRadius.circular(width * 0.02),
+              borderSide:
+                  BorderSide(color: Colors.blue.shade200, width: width * 0.004),
             ),
             enabledBorder: lineBorder,
             errorBorder: const OutlineInputBorder(

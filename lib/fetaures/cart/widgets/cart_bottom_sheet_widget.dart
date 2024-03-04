@@ -2,11 +2,12 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/my_redbutton.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../../../res/comman/my_text.dart';
 
-class CheckOutDetailsBottomCard extends StatelessWidget {
-  const CheckOutDetailsBottomCard({super.key});
+class CartPaymentDetailsBottomCard extends StatelessWidget {
+  const CartPaymentDetailsBottomCard({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +79,7 @@ class CheckOutDetailsBottomCard extends StatelessWidget {
           SizedBox(height: height * 0.01),
           CustomButton(
             text: "Checkout",
-            onTap: () {},
+            onTap: () => context.pushNamedRoute("/checkout"),
             fontSize: width * 0.04,
             vspacing: height * 0.02,
           )

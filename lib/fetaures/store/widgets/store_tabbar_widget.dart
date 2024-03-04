@@ -11,6 +11,9 @@ class StoreTabBar extends StatefulWidget {
 }
 
 class _StoreTabBarState extends State<StoreTabBar> {
+  int current = 0;
+  PageController pageController = PageController();
+
   /// List of Tab Bar Item
   List<String> items = [
     "Home",
@@ -26,8 +29,7 @@ class _StoreTabBarState extends State<StoreTabBar> {
     Icons.search,
     Icons.feed,
   ];
-  int current = 0;
-  PageController pageController = PageController();
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -53,9 +55,7 @@ class _StoreTabBarState extends State<StoreTabBar> {
                   children: [
                     GestureDetector(
                       onTap: () {
-                        setState(() {
-                          current = index;
-                        });
+                        setState(() => current = index);
                         pageController.animateToPage(
                           current,
                           duration: const Duration(milliseconds: 200),

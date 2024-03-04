@@ -13,7 +13,7 @@ class CartItemsCard extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     return Container(
       margin: EdgeInsets.symmetric(
-        horizontal: width * 0.05,
+        // horizontal: width * 0.05,
         vertical: height * 0.006,
       ),
       padding: EdgeInsets.symmetric(vertical: height * 0.01),
@@ -27,7 +27,7 @@ class CartItemsCard extends StatelessWidget {
           SizedBox(
             width: width * 0.3,
             child: Image.asset(
-              AppImages.cbdImg,
+              AppImages.organicCBDFlower,
               fit: BoxFit.fitHeight,
             ),
           ),

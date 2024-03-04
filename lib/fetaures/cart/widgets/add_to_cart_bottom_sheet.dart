@@ -201,7 +201,7 @@ class AddToCartBottomSheet extends StatelessWidget {
               text: "Add to Cart",
               fontSize: width * 0.045,
               vspacing: height * 0.018,
-              onTap: () => context.pushNamedRoute("/checkout"),
+              onTap: () => context.pushNamedRoute("/cart"),
             ),
             SizedBox(height: height * 0.035),
           ],

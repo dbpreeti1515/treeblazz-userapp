@@ -7,7 +7,7 @@ import '../widgets/cart_bottom_sheet_widget.dart';
 import '../widgets/cart_product_card_widget.dart';
 
 class CartScreen extends StatelessWidget {
-  static const String routeName = '/checkout';
+  static const String routeName = '/cart';
   const CartScreen({super.key});
 
   @override
@@ -23,6 +23,7 @@ class CartScreen extends StatelessWidget {
             //  width: width,
             height: height * 0.4,
             child: ListView.builder(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.055),
               itemCount: 3,
               itemBuilder: (context, index) {
                 return const CartItemsCard();
@@ -38,7 +39,7 @@ class CartScreen extends StatelessWidget {
           ),
         ],
       ),
-      bottomSheet: const CheckOutDetailsBottomCard(),
+      bottomSheet: const CartPaymentDetailsBottomCard(),
     );
   }
 }

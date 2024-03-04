@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/res/comman/app_images.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 class HomeFeaturedDeals extends StatelessWidget {
   const HomeFeaturedDeals({super.key});
@@ -77,16 +78,16 @@ class FeaturedDealsContainer extends StatelessWidget {
           MyTextSansPro(
             text: "Flowers",
             fontSize: width * 0.038,
-            fontWeight: FontWeight.w400,
+            fontWeight: FontWeight.w500,
             color: AppColor.redColor,
           ),
           SizedBox(height: height * 0.008),
           SizedBox(
-            width: width,
+            width: width * 0.4,
             child: MyTextSansPro(
               text: "Organic CBD Flower Cured with Terpenes",
-              fontSize: width * 0.038,
-              fontWeight: FontWeight.w600,
+              fontSize: width * 0.042,
+              fontWeight: FontWeight.w500,
               maxLines: 2,
             ),
           ),
@@ -97,7 +98,7 @@ class FeaturedDealsContainer extends StatelessWidget {
               Row(
                 children: [
                   MyTextSansPro(
-                    text: "\$250.00",
+                    text: "250".formatPrice(),
                     fontSize: width * 0.05,
                     fontWeight: FontWeight.w600,
                   ),

@@ -11,6 +11,7 @@ class CustomButton extends StatelessWidget {
   final Color? fontColor;
   final VoidCallback onTap;
   final double? borderRadiuss;
+  final FontWeight? fontWeight;
   const CustomButton(
       {super.key,
       this.vspacing,
@@ -20,7 +21,8 @@ class CustomButton extends StatelessWidget {
       this.buttonColor,
       this.fontColor,
       required this.onTap,
-      this.borderRadiuss});
+      this.borderRadiuss,
+      this.fontWeight});
 
   @override
   Widget build(BuildContext context) {
@@ -38,10 +40,10 @@ class CustomButton extends StatelessWidget {
           color: buttonColor ?? AppColor.redColor,
         ),
         child: Center(
-          child: MyTextPoppines(
+          child: MyTextSansPro(
             text: text,
             fontSize: fontSize ?? width * 0.06,
-            fontWeight: FontWeight.w500,
+            fontWeight: fontWeight ?? FontWeight.w500,
             color: fontColor ?? Colors.white,
           ),
         ),

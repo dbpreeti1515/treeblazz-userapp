@@ -39,6 +39,7 @@ dependencies:
   carousel_slider: ^4.2.1
   flutter_rating_bar: ^4.0.1
   dotted_border: ^2.1.0
+  order_tracker: ^0.0.2
 
 dev_dependencies:
   flutter_test:
@@ -83,9 +84,10 @@ flutter:
     - family: SansPro
       fonts:
         - asset: assets/fonts/PFBagueSansPro-Reg.ttf
-          # weight: 500
         - asset: assets/fonts/PFBagueSansPro-Light.ttf
           weight: 400
+        - asset: assets/fonts/PFBagueSansPro-Medium.ttf
+          weight: 500
         - asset: assets/fonts/PFBagueSansPro-Bold.ttf
           weight: 600
         - asset: assets/fonts/PFBagueSansPro-Black.ttf

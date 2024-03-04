@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/app_images.dart';
 import 'package:tree_blazz_01/res/comman/my_appbar.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../../../res/comman/my_text.dart';
 import '../widgets/profile_card_widget.dart';
@@ -19,18 +20,27 @@ class ProfileScreen extends StatelessWidget {
       "Delivery Address",
       "Change Password",
       "Help",
-      "Change Password",
       "Terms and Conditions",
       "Privacy Polices",
       "FAQ",
       "Rate Our Application",
       "Sign Out"
     ];
+    List onTapOnList = [
+      () => context.pushNamedRoute("/myAddress"),
+      () => context.pushNamedRoute("/changePassword"),
+      () {},
+      () {},
+      () {},
+      () {},
+      () {},
+      () {},
+    ];
     return Scaffold(
       appBar: const MyAppBar(text: "Profile"),
       body: Padding(
         padding: EdgeInsets.symmetric(
-          vertical: height * 0.03,
+          vertical: height * 0.02,
           horizontal: width * 0.045,
         ),
         child: Column(
@@ -41,7 +51,7 @@ class ProfileScreen extends StatelessWidget {
               height: height * 0.13,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
-                color: const Color.fromARGB(255, 209, 209, 209),
+                color: AppColor.greyColor.withOpacity(0.2),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -52,21 +62,20 @@ class ProfileScreen extends StatelessWidget {
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: width * 0.03),
                         child: CircleAvatar(
-                          radius: width * 0.09,
-                          backgroundImage: AssetImage(AppImages.man),
+                          radius: width * 0.08,
+                          backgroundImage: const AssetImage(AppImages.man),
                         ),
                       ),
                       Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: height * 0.028),
-                          MyTextPoppines(
+                          SizedBox(height: height * 0.035),
+                          MyTextSansPro(
                             text: "Jhon Doe",
                             fontSize: width * 0.048,
                             fontWeight: FontWeight.w600,
                           ),
-                          SizedBox(height: height * 0.008),
-                          MyTextPoppines(
+                          SizedBox(height: height * 0.004),
+                          MyTextSansPro(
                             text: "+1252051511",
                             fontSize: width * 0.035,
                             fontWeight: FontWeight.w500,
@@ -78,12 +87,15 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   Padding(
                     padding: EdgeInsets.only(right: width * 0.03),
-                    child: CircleAvatar(
-                      radius: width * 0.065,
-                      backgroundColor: Colors.white,
-                      child: Icon(
-                        Icons.edit,
-                        size: width * 0.065,
+                    child: InkWell(
+                      onTap: () => context.pushNamedRoute('/editProfile'),
+                      child: CircleAvatar(
+                        radius: width * 0.055,
+                        backgroundColor: Colors.white,
+                        child: Icon(
+                          Icons.edit,
+                          size: width * 0.05,
+                        ),
                       ),
                     ),
                   ),
@@ -97,7 +109,7 @@ class ProfileScreen extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return BuildProfileCard(
                     heading: profileOptions[index],
-                    onTap: () {},
+                    onTap: onTapOnList[index],
                     headingColor: index == 8 ? AppColor.redColor : Colors.black,
                     isArrow: index == 8 ? false : true,
                   );

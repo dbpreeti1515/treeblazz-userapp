@@ -25,3 +25,15 @@ extension NavigationExtension on NavigatorState {
     );
   }
 }
+
+extension PriceFormatting on String {
+  String formatPrice() {
+    // Add dollar sign in front of the string
+    String formattedString = '\$$this';
+
+    // Add .00 at the end of the string
+    formattedString += '.00';
+
+    return formattedString;
+  }
+}
