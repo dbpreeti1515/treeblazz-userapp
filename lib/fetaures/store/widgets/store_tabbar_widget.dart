@@ -16,10 +16,10 @@ class _StoreTabBarState extends State<StoreTabBar> {
 
   /// List of Tab Bar Item
   List<String> items = [
-    "Home",
-    "Explore",
-    "Search",
-    "Feed",
+    "Featured",
+    "Pipes",
+    "Bong",
+    "Vap",
   ];
 
   /// List of body icon
@@ -35,10 +35,9 @@ class _StoreTabBarState extends State<StoreTabBar> {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Padding(
-      padding: EdgeInsets.only(
-        top: height * 0.01,
-        left: width * 0.04,
-        right: width * 0.04,
+      padding: EdgeInsets.symmetric(
+        vertical: height * 0.02,
+        horizontal: width * 0.02,
       ),
       child: Column(
         children: [
@@ -65,8 +64,8 @@ class _StoreTabBarState extends State<StoreTabBar> {
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 300),
                         margin: const EdgeInsets.all(5),
-                        width: width * 0.3,
-                        height: height * 0.05,
+                        padding: EdgeInsets.symmetric(
+                            vertical: height * 0.01, horizontal: width * 0.05),
                         decoration: BoxDecoration(
                           color: current == index
                               ? AppColor.redColor
@@ -77,6 +76,7 @@ class _StoreTabBarState extends State<StoreTabBar> {
                           child: Text(
                             items[index],
                             style: GoogleFonts.ubuntu(
+                              fontSize: width * 0.042,
                               fontWeight: FontWeight.w500,
                               color: current == index
                                   ? Colors.white
@@ -91,6 +91,7 @@ class _StoreTabBarState extends State<StoreTabBar> {
               },
             ),
           ),
+          SizedBox(height: height * 0.015),
 
           /// MAIN BODY
           Expanded(

@@ -18,13 +18,7 @@ class OrdersScreen extends StatelessWidget {
           vertical: height * 0.02,
           horizontal: width * 0.045,
         ),
-        child: const Column(
-          children: [
-            Expanded(
-              child: OrderTabBar(),
-            )
-          ],
-        ),
+        child: const OrderTabBar(),
       ),
     );
   }

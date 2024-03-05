@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../../../res/comman/app_images.dart';
 import '../../../res/comman/my_text.dart';
@@ -94,18 +95,18 @@ class PopularProductsCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: height * 0.01),
-                MyTextPoppines(
+                MyTextSansPro(
                   text: "Flowers",
                   fontSize: width * 0.035,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w500,
                   color: AppColor.redColor,
                 ),
-                SizedBox(height: height * 0.01),
+                SizedBox(height: height * 0.006),
                 SizedBox(
                   width: width * 0.5,
-                  child: MyTextPoppines(
+                  child: MyTextSansPro(
                     text: "Organic CBD Flower Cured with Terpenes",
-                    fontSize: width * 0.035,
+                    fontSize: width * 0.042,
                     fontWeight: FontWeight.w500,
                     maxLines: 2,
                   ),
@@ -117,11 +118,7 @@ class PopularProductsCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        MyTextPoppines(
-                          text: "\$250.00",
-                          fontSize: width * 0.05,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        "250".priceRow(width * 0.055),
                         SizedBox(width: width * 0.02),
                         MyTextPoppines(
                           text: "20g",

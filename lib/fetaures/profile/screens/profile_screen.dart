@@ -30,7 +30,7 @@ class ProfileScreen extends StatelessWidget {
       () => context.pushNamedRoute("/myAddress"),
       () => context.pushNamedRoute("/changePassword"),
       () {},
-      () {},
+      () => context.pushNamedRoute("/tandc"),
       () {},
       () {},
       () {},
@@ -51,7 +51,7 @@ class ProfileScreen extends StatelessWidget {
               height: height * 0.13,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
-                color: AppColor.greyColor.withOpacity(0.2),
+                color: const Color(0xFFEFEFEF),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,

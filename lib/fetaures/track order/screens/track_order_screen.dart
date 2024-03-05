@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:order_tracker/order_tracker.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/my_appbar.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
+
+import '../../../utils/order_tracker.dart';
+import '../../../res/comman/my_redbutton.dart';
 
 class TrackOrderScreen extends StatelessWidget {
-  static const String routeName = '/signin';
+  static const String routeName = '/track';
   const TrackOrderScreen({super.key});
 
   @override
@@ -15,58 +18,50 @@ class TrackOrderScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
 
     List<TextDto> orderList = [
-      TextDto(
-        "Your order has been placed",
-        "Fri, 25th Mar '22 - 10:47pm",
-      ),
-      // TextDto("Seller ha processed your order", "Sun, 27th Mar '22 - 10:19am"),
-      // TextDto("Your item has been picked up by courier partner.",
-      //     "Tue, 29th Mar '22 - 5:00pm"),
+      TextDto("Your order has been placed"),
     ];
 
     List<TextDto> shippedList = [
-      TextDto("Your order has been shipped", "Tue, 29th Mar '22 - 5:04pm"),
-      TextDto("Your item has been received in the nearest hub to you.", null),
+      TextDto("Your order has been shipped"),
     ];
 
     List<TextDto> outOfDeliveryList = [
-      TextDto("Your order is out for delivery", "Thu, 31th Mar '22 - 2:27pm"),
+      TextDto("Your order is out for delivery"),
     ];
 
     List<TextDto> deliveredList = [
-      TextDto("Your order has been delivered", "Thu, 31th Mar '22 - 3:58pm"),
+      TextDto("Your order has been delivered"),
     ];
 
     return Scaffold(
       appBar: const MyAppBar(text: "Track Order"),
       body: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: height * 0.02,
-          horizontal: width * 0.045,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: width * 0.05),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             MyTextSansPro(
               text: "Estimated",
-              fontSize: width * 0.045,
+              fontSize: width * 0.038,
               fontWeight: FontWeight.w600,
               color: AppColor.black.withOpacity(0.7),
             ),
-            SizedBox(height: height * 0.005),
+            SizedBox(height: height * 0.008),
             MyTextPoppines(
               text: "28 Mar, 2024 / 9.30 PM",
-              fontSize: width * 0.05,
+              fontSize: width * 0.045,
               fontWeight: FontWeight.w600,
               color: AppColor.black,
             ),
+            SizedBox(height: height * 0.035),
             Container(
               padding: EdgeInsets.symmetric(
                 vertical: height * 0.02,
               ),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(width * 0.03),
-                color: AppColor.greyColor.withOpacity(0.2),
+                border: Border.all(color: AppColor.greyColor.withOpacity(0.2)),
+                color: const Color(0xFFFBFBFB),
               ),
               child: Column(
                 children: [
@@ -97,7 +92,7 @@ class TrackOrderScreen extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                     child: OrderTracker(
-                      status: Status.order,
+                      status: Status.delivered,
                       activeColor: AppColor.redColor,
                       inActiveColor: AppColor.greyColor.withOpacity(0.6),
                       orderTitleAndDateList: orderList,
@@ -110,10 +105,26 @@ class TrackOrderScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  SizedBox(height: height * 0.02),
                 ],
               ),
             )
           ],
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: width * 0.062,
+          vertical: height * 0.02,
+        ),
+        child: SizedBox(
+          height: height * 0.07,
+          child: CustomButton(
+            text: "Orders",
+            onTap: () => context.pushNamedRoute("/orders"),
+            vspacing: height * 0.02,
+            fontSize: width * 0.05,
+          ),
         ),
       ),
     );

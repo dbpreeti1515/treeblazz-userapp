@@ -82,12 +82,7 @@ class OrderCard extends StatelessWidget {
                   ),
                 ],
               ),
-              // Order Price
-              MyTextPoppines(
-                text: "35".formatPrice(),
-                fontSize: width * 0.04,
-                fontWeight: FontWeight.w600,
-              ),
+              "35".priceRow(width * 0.045)
             ],
           ),
           // Buttons
@@ -110,7 +105,7 @@ class OrderCard extends StatelessWidget {
                 buttonColor: AppColor.greyColor.withOpacity(0.4),
                 fontColor: AppColor.black,
                 borderRadiuss: width * 0.015,
-                onTap: () {},
+                onTap: () => context.pushNamedRoute('/riderReview'),
               )
             ],
           )

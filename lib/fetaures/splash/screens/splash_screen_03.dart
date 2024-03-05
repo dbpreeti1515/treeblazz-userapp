@@ -18,22 +18,22 @@ class SplashScreen03 extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(height: height * 0.15),
+              SizedBox(height: height * 0.12),
               SizedBox(
                 width: width,
-                height: height * 0.4,
+                height: height * 0.5,
                 child: Image.asset(
                   "assets/img/splash02.png",
+                  fit: BoxFit.cover,
                 ),
               ),
-              SizedBox(height: height * 0.06),
-              MyTextPoppines(
+              MyTextSansPro(
                 text: "Welcome",
-                fontSize: width * 0.06,
+                fontSize: width * 0.09,
                 color: Colors.black,
                 fontWeight: FontWeight.w600,
               ),
-              SizedBox(height: height * 0.023),
+              SizedBox(height: height * 0.01),
               MyTextPoppines(
                 text:
                     "Cillum ullamco dolor Lorem laboris aliqua adipisicing duis qui anim adipisicing elit officia.",

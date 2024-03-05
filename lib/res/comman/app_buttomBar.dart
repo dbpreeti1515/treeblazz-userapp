@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/fetaures/cart/screens/cart_screen.dart';
 import 'package:tree_blazz_01/fetaures/home/screens/home_screen.dart';
+import 'package:tree_blazz_01/fetaures/orders/screens/orders_screen.dart';
 import 'package:tree_blazz_01/fetaures/profile/screens/profile_screen.dart';
 import 'package:tree_blazz_01/fetaures/store/screens/store_screen.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
@@ -21,7 +22,7 @@ class _AppBottomBarState extends State<AppBottomBar> {
   List<Widget> pages = [
     const HomeScreen(),
     const StoreScreen(),
-    const HomeScreen(),
+    const OrdersScreen(),
     const CartScreen(),
     const ProfileScreen(),
   ];

@@ -1,0 +1,123 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:tree_blazz_01/fetaures/home/widgets/home_categories.dart';
+import 'package:tree_blazz_01/fetaures/search/widget/search_textfeild.dart';
+import 'package:tree_blazz_01/fetaures/search/widget/near_by_product_card.dart';
+import 'package:tree_blazz_01/res/comman/app_colors.dart';
+import 'package:tree_blazz_01/res/comman/my_appbar.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
+
+import '../../../res/comman/app_images.dart';
+import '../../../res/comman/my_text.dart';
+import '../../products collection/screens/products_collection_screen.dart';
+
+class SearchScreen extends StatelessWidget {
+  static const String routeName = '/search';
+  const SearchScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    TextEditingController controller = TextEditingController();
+    List<String> categoriesName = [
+      "Flowers",
+      "Pre-rolls",
+      "Edibles",
+      "Cartridges",
+      "Smoking",
+      "Vaping",
+      "Hemp CBD",
+      "View All"
+    ];
+    List<String> images = [
+      AppImages.organicCBDFlower,
+      AppImages.preRolls,
+      AppImages.edibles,
+      AppImages.cartridges,
+      AppImages.bong,
+      AppImages.vap,
+      AppImages.hempCBD,
+      AppImages.preRolls,
+    ];
+    return Scaffold(
+      appBar: const MyAppBar(text: "Product Near You"),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: height * 0.03,
+            horizontal: width * 0.045,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SearchTextFeild(controller: controller),
+              SizedBox(height: height * 0.03),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  MyTextSansPro(
+                    text: "Categories",
+                    fontSize: width * 0.055,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  MyTextPoppines(
+                    text: "See All",
+                    fontSize: width * 0.04,
+                  ),
+                ],
+              ),
+              SizedBox(height: height * 0.025),
+              SizedBox(
+                width: width,
+                height: height * 0.15,
+                child: GridView.builder(
+                  padding: EdgeInsets.zero,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: 4,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 4,
+                    mainAxisSpacing: height * 0.01,
+                    childAspectRatio: 0.8,
+                  ),
+                  itemBuilder: (context, index) {
+                    return CategoriesContainer(
+                      categoriesName: categoriesName[index],
+                      image: images[index],
+                      onTap: () {
+                        Navigator.of(context).pushScreen(
+                          ProductsCollectionScreen(
+                            categorieName: categoriesName[index],
+                            categorieImg: images[index],
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+              SizedBox(height: height * 0.015),
+              MyTextSansPro(
+                text: "Near By",
+                fontSize: width * 0.065,
+                fontWeight: FontWeight.w600,
+                color: AppColor.darkBlue,
+              ),
+              SizedBox(height: height * 0.010),
+              SizedBox(
+                height: height * 0.435,
+                child: ListView.builder(
+                  itemCount: 4,
+                  scrollDirection: Axis.horizontal,
+                  itemBuilder: (context, index) {
+                    return const NearByProductCard();
+                  },
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

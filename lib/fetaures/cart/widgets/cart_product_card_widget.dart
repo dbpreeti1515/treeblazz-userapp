@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../../../res/comman/app_images.dart';
 import '../../../res/comman/my_text.dart';
@@ -81,12 +82,7 @@ class CartItemsCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        MyTextPoppines(
-                          text: "\$50.00",
-                          fontSize: width * 0.05,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.redColor,
-                        ),
+                        "50".priceRow(width * 0.05),
                         SizedBox(width: width * 0.015),
                         MyTextPoppines(
                           text: "g",

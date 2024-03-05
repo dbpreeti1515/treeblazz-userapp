@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/fetaures/home/widgets/home_search_textfeild.dart';
+import 'package:tree_blazz_01/fetaures/search/widget/search_textfeild.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/my_appbar.dart';
 
@@ -27,7 +27,7 @@ class AddNewAddresScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            HomeTextFeild(
+            SearchTextFeild(
               controller: searchController,
             ),
             SizedBox(height: height * 0.04),

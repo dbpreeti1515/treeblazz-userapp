@@ -7,7 +7,7 @@ import '../../../res/comman/my_text.dart';
 class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HomeAppBar({
     super.key,
-  }) : preferredSize = const Size.fromHeight(60);
+  }) : preferredSize = const Size.fromHeight(kToolbarHeight);
   @override
   final Size preferredSize;
   @override
@@ -19,12 +19,14 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
       child: Column(
         children: [
           AppBar(
+            toolbarHeight: preferredSize.height,
+            automaticallyImplyLeading: false,
             surfaceTintColor: Colors.transparent,
             backgroundColor: Colors.transparent,
             elevation: 0.0,
             leadingWidth: width / 6.5,
             leading: Padding(
-              padding: EdgeInsets.only(left: width / 20, top: height / 70),
+              padding: EdgeInsets.only(left: width / 20, top: height / 64),
               child: InkWell(
                 onTap: () {},
                 child: Container(

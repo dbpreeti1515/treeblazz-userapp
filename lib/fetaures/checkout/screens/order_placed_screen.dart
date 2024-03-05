@@ -59,7 +59,7 @@ class OrderPlacedScreen extends StatelessWidget {
                 SizedBox(height: height * 0.01),
                 CustomButton(
                   text: "Track Order",
-                  onTap: () {},
+                  onTap: () => context.pushNamedRoute("/track"),
                   vspacing: height * 0.02,
                   fontSize: width * 0.043,
                 ),

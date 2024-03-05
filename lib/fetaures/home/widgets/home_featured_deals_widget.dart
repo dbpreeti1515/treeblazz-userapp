@@ -31,7 +31,7 @@ class HomeFeaturedDeals extends StatelessWidget {
         SizedBox(height: height * 0.020),
         SizedBox(
           width: width * 0.9,
-          height: height * 0.32,
+          height: height * 0.33,
           child: ListView.builder(
             itemCount: 5,
             scrollDirection: Axis.horizontal,
@@ -97,19 +97,15 @@ class FeaturedDealsContainer extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  MyTextSansPro(
-                    text: "250".formatPrice(),
-                    fontSize: width * 0.05,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  "250".priceRow(width * 0.055),
                   SizedBox(width: width * 0.03),
-                  MyTextSansPro(
+                  MyTextPoppines(
                     text: "20g",
                     fontSize: width * 0.03,
                     fontWeight: FontWeight.w600,
                   ),
                   SizedBox(width: width * 0.01),
-                  MyTextSansPro(
+                  MyTextPoppines(
                     text: "300",
                     fontSize: width * 0.04,
                     fontWeight: FontWeight.w500,
@@ -123,13 +119,13 @@ class FeaturedDealsContainer extends StatelessWidget {
                   Icon(
                     CupertinoIcons.star_fill,
                     color: AppColor.golden,
-                    size: width * 0.04,
+                    size: width * 0.035,
                   ),
                   SizedBox(width: width * 0.01),
-                  MyTextSansPro(
+                  MyTextPoppines(
                     text: "5.0",
                     fontSize: width * 0.038,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w500,
                   ),
                 ],
               ),

@@ -66,7 +66,7 @@ class _SplashScreenState extends State<SplashScreen>
                 controller: _tabController,
                 selectedColor: Colors.black,
                 borderStyle: BorderStyle.solid,
-                indicatorSize: 19,
+                indicatorSize: index == 0 ? 0.1 : 19,
               ),
             ),
           ),

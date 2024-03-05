@@ -1,5 +1,6 @@
 import 'dart:developer' as dev show log;
 import 'package:flutter/material.dart';
+import 'package:tree_blazz_01/res/comman/my_text.dart';
 
 extension NavigationExtensions on BuildContext {
   void pushNamedRoute(String routeName) {
@@ -26,14 +27,27 @@ extension NavigationExtension on NavigatorState {
   }
 }
 
-extension PriceFormatting on String {
-  String formatPrice() {
-    // Add dollar sign in front of the string
-    String formattedString = '\$$this';
-
-    // Add .00 at the end of the string
-    formattedString += '.00';
-
-    return formattedString;
+extension PriceExtension on String {
+  Row priceRow(double size) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MyTextPoppines(
+          text: "\$",
+          fontSize: size / 2,
+          fontWeight: FontWeight.w600,
+        ),
+        MyTextPoppines(
+          text: this,
+          fontSize: size,
+          fontWeight: FontWeight.w600,
+        ),
+        MyTextPoppines(
+          text: ".00",
+          fontSize: size / 2,
+          fontWeight: FontWeight.w600,
+        ),
+      ],
+    );
   }
 }

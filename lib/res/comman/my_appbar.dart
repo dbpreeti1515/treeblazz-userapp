@@ -28,7 +28,7 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
             elevation: 0.0,
             leadingWidth: width / 6.5,
             leading: Padding(
-              padding: EdgeInsets.only(left: width / 18, top: height / 50),
+              padding: EdgeInsets.only(left: width / 18, top: height / 45),
               child: InkWell(
                 onTap: () => Navigator.pop(context),
                 child: Container(
