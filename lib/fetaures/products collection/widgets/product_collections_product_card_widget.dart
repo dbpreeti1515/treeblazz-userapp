@@ -20,7 +20,9 @@ class ProductsCollectionProductCard extends StatelessWidget {
         color: AppColor.white,
       ),
       padding: EdgeInsets.symmetric(
-          horizontal: width * 0.02, vertical: height * 0.01),
+        horizontal: width * 0.02,
+        vertical: height * 0.01,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

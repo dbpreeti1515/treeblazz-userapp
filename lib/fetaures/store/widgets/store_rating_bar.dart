@@ -4,6 +4,7 @@ import 'package:tree_blazz_01/res/comman/app_colors.dart';
 
 import '../../../res/comman/my_text.dart';
 
+// ignore: must_be_immutable
 class BuildRatingBar extends StatefulWidget {
   int ratingVal;
   final String title;

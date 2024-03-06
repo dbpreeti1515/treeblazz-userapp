@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/fetaures/auth/widgets/passwordTextFeild.dart';
 import 'package:tree_blazz_01/res/comman/my_appbar.dart';
-import 'package:tree_blazz_01/res/comman/my_text_feild.dart';
 
 import '../../../res/comman/my_redbutton.dart';
+import '../../../utils/utils.dart';
+import '../../../utils/validators/validators.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
   static const String routeName = '/changePassword';
@@ -11,11 +12,21 @@ class ChangePasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    // Key to validate form
+    final _passwordFormKey = GlobalKey<FormState>();
+
+    // Controllers
     TextEditingController oldPasswordController = TextEditingController();
     TextEditingController newPasswordController = TextEditingController();
     TextEditingController confirmPasswordController = TextEditingController();
-    final height = MediaQuery.sizeOf(context).height;
-    final width = MediaQuery.sizeOf(context).width;
+
+    // Nodes
+    FocusNode oldPasswordNode = FocusNode();
+    FocusNode passwordNode = FocusNode();
+    FocusNode confirmPasswordNode = FocusNode();
+
     return Scaffold(
       appBar: const MyAppBar(text: "Change Password"),
       body: Padding(
@@ -23,24 +34,47 @@ class ChangePasswordScreen extends StatelessWidget {
           vertical: height * 0.01,
           horizontal: width * 0.06,
         ),
-        child: Column(
-          children: [
-            PasswordTextFeild(
-              controller: oldPasswordController,
-              headingText: "Old Password",
-              hintText: "old password",
-            ),
-            PasswordTextFeild(
-              controller: newPasswordController,
-              headingText: "New Password",
-              hintText: "new password",
-            ),
-            PasswordTextFeild(
-              controller: confirmPasswordController,
-              headingText: "Confirm Password",
-              hintText: "confirm password",
-            ),
-          ],
+        child: Form(
+          key: _passwordFormKey,
+          autovalidateMode: AutovalidateMode.always,
+          child: Column(
+            children: [
+              PasswordTextFeild(
+                controller: oldPasswordController,
+                headingText: "Current Password",
+                hintText: "old password",
+                validator: Validator().validatePassword,
+                focusNode: oldPasswordNode,
+                onSubmit: (p0) {
+                  Utils.fieldFocusChange(
+                      context, oldPasswordNode, passwordNode);
+                },
+              ),
+              PasswordTextFeild(
+                controller: newPasswordController,
+                headingText: "New Password",
+                hintText: "new password",
+                focusNode: passwordNode,
+                validator: Validator().validatePassword,
+                onSubmit: (p0) {
+                  Utils.fieldFocusChange(
+                      context, passwordNode, confirmPasswordNode);
+                },
+              ),
+              PasswordTextFeild(
+                controller: confirmPasswordController,
+                headingText: "Confirm Password",
+                hintText: "confirm password",
+                focusNode: confirmPasswordNode,
+                validator: (value) {
+                  return Validator().validateConfirmPassword(
+                    value: value,
+                    valController: newPasswordController.text,
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: Padding(

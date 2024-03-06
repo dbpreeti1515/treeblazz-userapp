@@ -126,45 +126,7 @@ class AddToCartBottomSheet extends StatelessWidget {
                   fontSize: width * 0.04,
                   fontWeight: FontWeight.w500,
                 ),
-                Container(
-                  width: width * 0.35,
-                  height: height * 0.06,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(width * 0.016),
-                    color: AppColor.white,
-                    border: Border.all(
-                      width: 0.9,
-                      color: AppColor.greyColor,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Icon(
-                        Icons.remove,
-                        size: width * 0.05,
-                      ),
-                      Container(
-                        width: width * 0.1,
-                        height: height * 0.06,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            width: 0.9,
-                            color: AppColor.greyColor.withOpacity(0.4),
-                          ),
-                        ),
-                        child: Center(
-                          child: MyTextPoppines(
-                            text: "1",
-                            fontSize: width * 0.04,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                      Icon(Icons.add, size: width * 0.05),
-                    ],
-                  ),
-                )
+                CartIncDecButton(),
               ],
             ),
             SizedBox(height: height * 0.025),
@@ -206,6 +168,69 @@ class AddToCartBottomSheet extends StatelessWidget {
             SizedBox(height: height * 0.035),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class CartIncDecButton extends StatefulWidget {
+  const CartIncDecButton({super.key});
+
+  @override
+  State<CartIncDecButton> createState() => _CartIncDecButtonState();
+}
+
+class _CartIncDecButtonState extends State<CartIncDecButton> {
+  int initialVal = 1;
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    return Container(
+      width: width * 0.35,
+      height: height * 0.06,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(width * 0.016),
+        color: AppColor.white,
+        border: Border.all(
+          width: 0.9,
+          color: AppColor.greyColor,
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          InkWell(
+            onTap: () => initialVal > 1 ? setState(() => --initialVal) : null,
+            child: Icon(
+              Icons.remove,
+              size: width * 0.05,
+            ),
+          ),
+          Container(
+            width: width * 0.1,
+            height: height * 0.06,
+            decoration: BoxDecoration(
+              border: Border.all(
+                width: 0.9,
+                color: AppColor.greyColor.withOpacity(0.4),
+              ),
+            ),
+            child: Center(
+              child: MyTextPoppines(
+                text: initialVal.toString(),
+                fontSize: width * 0.04,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          InkWell(
+              onTap: () => setState(() => ++initialVal),
+              child: Icon(
+                Icons.add,
+                size: width * 0.05,
+              )),
+        ],
       ),
     );
   }

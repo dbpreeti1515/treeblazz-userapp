@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:tree_blazz_01/fetaures/splash/screens/splash_screen_01.dart';
 import 'package:tree_blazz_01/fetaures/splash/screens/splash_screen_02.dart';
 import 'package:tree_blazz_01/fetaures/splash/screens/splash_screen_03.dart';
+import 'package:tree_blazz_01/res/comman/app_colors.dart';
 
 import '../../../res/comman/my_text.dart';
 
@@ -55,48 +57,48 @@ class _SplashScreenState extends State<SplashScreen>
           ),
           Positioned(
             bottom: height * 0.05,
+            child: index == 0
+                ? const SizedBox()
+                : buildIndicator(
+                    (val) {
+                      setState(() {
+                        index = val;
+                        _tabController.animateTo(index);
+                      });
+                    },
+                  ),
+          ),
+          Positioned(
+            top: 50,
+            right: 10,
             child: InkWell(
-              onTap: () {
-                setState(() {
-                  index = 0;
-                  _tabController.animateTo(index);
-                });
-              },
-              child: TabPageSelector(
-                controller: _tabController,
-                selectedColor: Colors.black,
-                borderStyle: BorderStyle.solid,
-                indicatorSize: index == 0 ? 0.1 : 19,
+              onTap: () => Navigator.pushNamed(context, "/signin"),
+              child: MyTextPoppines(
+                text: index != 2 ? "Skip" : "Next",
+                color: Colors.black,
+                fontSize: 20,
               ),
             ),
-          ),
-          index != 2
-              ? Positioned(
-                  top: 50,
-                  right: 10,
-                  child: InkWell(
-                    onTap: () => Navigator.pushNamed(context, "/signin"),
-                    child: const MyTextPoppines(
-                      text: "Skip",
-                      color: Colors.black,
-                      fontSize: 20,
-                    ),
-                  ),
-                )
-              : Positioned(
-                  top: 50,
-                  right: 10,
-                  child: InkWell(
-                    onTap: () => Navigator.pushNamed(context, "/signin"),
-                    child: const MyTextPoppines(
-                      text: "Next",
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black,
-                      fontSize: 20,
-                    ),
-                  ),
-                ),
+          )
         ],
+      ),
+    );
+  }
+
+  //Dot indicator
+  Widget buildIndicator(Function(int)? onTap) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    return AnimatedSmoothIndicator(
+      activeIndex: index,
+      count: 3,
+      onDotClicked: onTap,
+      effect: ExpandingDotsEffect(
+        dotHeight: height * 0.012,
+        dotWidth: width * 0.05,
+        dotColor: Colors.grey.shade300,
+        activeDotColor: AppColor.redColor,
+        spacing: width * 0.02,
       ),
     );
   }

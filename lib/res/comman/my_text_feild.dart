@@ -6,12 +6,19 @@ class MyTextFeild extends StatelessWidget {
   final String headingText;
   final String hintText;
   final Color? fillColor;
+
+  final FocusNode? focusNode;
+  final Function(String)? onSubmit;
+  final String? Function(String?)? validator;
   const MyTextFeild(
       {super.key,
       required this.controller,
       required this.headingText,
       required this.hintText,
-      this.fillColor});
+      this.fillColor,
+      this.validator,
+      this.focusNode,
+      this.onSubmit});
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +43,7 @@ class MyTextFeild extends StatelessWidget {
         ),
         SizedBox(height: height * 0.01),
         TextFormField(
+          onTapOutside: (event) => FocusScope.of(context).unfocus(),
           controller: controller,
           cursorColor: Colors.black,
           decoration: InputDecoration(
@@ -63,6 +71,9 @@ class MyTextFeild extends StatelessWidget {
             ),
             focusColor: Colors.black,
           ),
+          validator: validator,
+          focusNode: focusNode,
+          onFieldSubmitted: onSubmit,
         ),
       ],
     );

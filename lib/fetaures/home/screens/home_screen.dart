@@ -10,7 +10,6 @@ import '../widgets/home_carousel_img_widget.dart';
 import '../widgets/home_categories.dart';
 import '../widgets/home_featured_deals_widget.dart';
 import '../widgets/home_popular_product_widget.dart';
-import '../../search/widget/search_textfeild.dart';
 
 class HomeScreen extends StatelessWidget {
   static const String routeName = '/home';
@@ -18,7 +17,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    TextEditingController controller = TextEditingController();
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final spacing = SizedBox(height: height * 0.035);

@@ -6,6 +6,8 @@ import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import '../../../res/comman/app_colors.dart';
 import '../../../res/comman/my_redbutton.dart';
 import '../../../res/comman/my_text.dart';
+import '../../../utils/utils.dart';
+import '../../../utils/validators/validators.dart';
 import '../widgets/custom_checkbox_widget.dart';
 import '../widgets/login_with_socail_widget.dart';
 import '../widgets/signinup_heading_widget.dart';
@@ -18,11 +20,28 @@ class SignUpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    // Key to validate form
+    final _signUpFormKey = GlobalKey<FormState>();
+    // Controllers
     TextEditingController nameController = TextEditingController();
     TextEditingController phoneController = TextEditingController();
     TextEditingController emailController = TextEditingController();
     TextEditingController passwordController = TextEditingController();
     TextEditingController confrimPasswordController = TextEditingController();
+
+    // Nodes
+    FocusNode nameNode = FocusNode();
+    FocusNode phoneNode = FocusNode();
+    FocusNode emailNode = FocusNode();
+    FocusNode passwordNode = FocusNode();
+    FocusNode confirmPasswordNode = FocusNode();
+
+    void onSignUp() {
+      // if (_signUpFormKey.currentState!.validate()) {
+      //   context.pushNamedRoute("/bottomBar");
+      // }
+      context.pushNamedRoute("/bottomBar");
+    }
 
     return Scaffold(
       body: Padding(
@@ -34,7 +53,7 @@ class SignUpScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: height * 0.02),
+              SizedBox(height: height * 0.04),
               // Signup + Signin Button + Create your free account
               InkWell(
                 onTap: () => Navigator.pop(context),
@@ -52,30 +71,71 @@ class SignUpScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              SizedBox(height: height * 0.02),
               const SignInUpHeading(isSignIn: false),
-              MyTextFeild(
-                  controller: nameController,
-                  headingText: "Full Name",
-                  hintText: "Jhon deo,"),
-              MyTextFeild(
-                controller: phoneController,
-                headingText: "Phone Number",
-                hintText: "79493**00",
-              ),
-              MyTextFeild(
-                controller: emailController,
-                headingText: "Email Address",
-                hintText: "****@gmail.com",
-              ),
-              PasswordTextFeild(
-                controller: passwordController,
-                headingText: "Password",
-                hintText: "**********",
-              ),
-              PasswordTextFeild(
-                controller: confrimPasswordController,
-                headingText: "Confrim Password",
-                hintText: "***********",
+              SizedBox(height: height * 0.03),
+              // Textfields
+              Form(
+                key: _signUpFormKey,
+                autovalidateMode: AutovalidateMode.always,
+                child: Column(
+                  children: [
+                    MyTextFeild(
+                      controller: nameController,
+                      headingText: "Full Name",
+                      hintText: "Jhon deo",
+                      focusNode: nameNode,
+                      validator: Validator().nullValidator,
+                      onSubmit: (p0) {
+                        Utils.fieldFocusChange(context, nameNode, phoneNode);
+                      },
+                    ),
+                    MyTextFeild(
+                      controller: phoneController,
+                      headingText: "Phone Number",
+                      hintText: "79493**00",
+                      focusNode: phoneNode,
+                      validator: Validator().validateContactNo,
+                      onSubmit: (p0) {
+                        Utils.fieldFocusChange(context, phoneNode, emailNode);
+                      },
+                    ),
+                    MyTextFeild(
+                      controller: emailController,
+                      headingText: "Email Address",
+                      hintText: "****@gmail.com",
+                      focusNode: emailNode,
+                      validator: Validator().validateEmail,
+                      onSubmit: (p0) {
+                        Utils.fieldFocusChange(
+                            context, emailNode, passwordNode);
+                      },
+                    ),
+                    PasswordTextFeild(
+                      controller: passwordController,
+                      headingText: "Password",
+                      hintText: "**********",
+                      focusNode: passwordNode,
+                      validator: Validator().validatePassword,
+                      onSubmit: (p0) {
+                        Utils.fieldFocusChange(
+                            context, passwordNode, confirmPasswordNode);
+                      },
+                    ),
+                    PasswordTextFeild(
+                      controller: confrimPasswordController,
+                      headingText: "Confrim Password",
+                      hintText: "***********",
+                      focusNode: confirmPasswordNode,
+                      validator: (value) {
+                        return Validator().validateConfirmPassword(
+                          value: value,
+                          valController: passwordController.text,
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
               // Check box + Text
               SizedBox(height: height * 0.04),
@@ -97,7 +157,7 @@ class SignUpScreen extends StatelessWidget {
               SizedBox(height: height * 0.04),
               CustomButton(
                 text: "Sign Up",
-                onTap: () => context.pushNamedRoute("/bottomBar"),
+                onTap: onSignUp,
               ),
               SizedBox(height: height * 0.01),
               const LoginWithSocialWidget()

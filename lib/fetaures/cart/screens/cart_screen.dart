@@ -19,9 +19,7 @@ class CartScreen extends StatelessWidget {
       appBar: const MyAppBar(text: "Shopping Cart"),
       body: Column(
         children: [
-          SizedBox(
-            //  width: width,
-            height: height * 0.4,
+          Expanded(
             child: ListView.builder(
               padding: EdgeInsets.symmetric(horizontal: width * 0.055),
               itemCount: 3,
@@ -30,16 +28,17 @@ class CartScreen extends StatelessWidget {
               },
             ),
           ),
-          SizedBox(height: height * 0.025),
+          SizedBox(height: height * 0.02),
           MyTextPoppines(
             text: "Add more items",
             fontSize: width * 0.04,
             fontWeight: FontWeight.w500,
             color: AppColor.redColor,
           ),
+          SizedBox(height: height * 0.02),
         ],
       ),
-      bottomSheet: const CartPaymentDetailsBottomCard(),
+      bottomNavigationBar: const CartPaymentDetailsBottomCard(),
     );
   }
 }

@@ -5,11 +5,18 @@ class PasswordTextFeild extends StatefulWidget {
   final TextEditingController controller;
   final String headingText;
   final String hintText;
+
+  final FocusNode? focusNode;
+  final Function(String)? onSubmit;
+  final String? Function(String?)? validator;
   const PasswordTextFeild(
       {super.key,
       required this.controller,
       required this.headingText,
-      required this.hintText});
+      required this.hintText,
+      this.validator,
+      this.focusNode,
+      this.onSubmit});
 
   @override
   State<PasswordTextFeild> createState() => _PasswordTextFeildState();
@@ -39,6 +46,7 @@ class _PasswordTextFeildState extends State<PasswordTextFeild> {
         ),
         SizedBox(height: height * 0.01),
         TextFormField(
+          onTapOutside: (event) => FocusScope.of(context).unfocus(),
           controller: widget.controller,
           cursorColor: Colors.black,
           autofocus: false,
@@ -77,6 +85,9 @@ class _PasswordTextFeildState extends State<PasswordTextFeild> {
               },
             ),
           ),
+          validator: widget.validator,
+          focusNode: widget.focusNode,
+          onFieldSubmitted: widget.onSubmit,
         ),
       ],
     );

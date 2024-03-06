@@ -5,6 +5,7 @@ import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../../../res/comman/my_redbutton.dart';
 import '../../../res/comman/my_text_feild.dart';
+import '../../../utils/validators/validators.dart';
 import '../widgets/login_with_socail_widget.dart';
 import '../widgets/passwordTextFeild.dart';
 import '../widgets/signinup_heading_widget.dart';
@@ -15,8 +16,20 @@ class SignInScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Key to validate form
+    final _signInFormKey = GlobalKey<FormState>();
     TextEditingController emailController = TextEditingController();
     TextEditingController passwordController = TextEditingController();
+
+    // Have to dispose this controllers
+    // emailController.dispose();
+    // passwordController.dispose();
+
+    void onGetStarted() {
+      if (_signInFormKey.currentState!.validate()) {
+        context.pushNamedRoute("/bottomBar");
+      }
+    }
 
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
@@ -31,7 +44,7 @@ class SignInScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: height * 0.02),
+              SizedBox(height: height * 0.04),
               InkWell(
                 onTap: () => Navigator.pop(context),
                 child: Container(
@@ -52,15 +65,25 @@ class SignInScreen extends StatelessWidget {
               const SignInUpHeading(isSignIn: true),
               SizedBox(height: height * 0.03),
               // Textfields
-              MyTextFeild(
-                controller: emailController,
-                headingText: "Email Address",
-                hintText: "Enter your email",
-              ),
-              PasswordTextFeild(
-                controller: passwordController,
-                headingText: "Password ",
-                hintText: "Enter your pass",
+              Form(
+                key: _signInFormKey,
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+                child: Column(
+                  children: [
+                    MyTextFeild(
+                      controller: emailController,
+                      headingText: "Email Address",
+                      hintText: "Enter your email",
+                      validator: Validator().validateEmail,
+                    ),
+                    PasswordTextFeild(
+                      controller: passwordController,
+                      headingText: "Password",
+                      hintText: "Enter your password",
+                      validator: Validator().validatePassword,
+                    ),
+                  ],
+                ),
               ),
               SizedBox(height: height * 0.02),
               // forget pass
@@ -77,7 +100,7 @@ class SignInScreen extends StatelessWidget {
               SizedBox(height: height * 0.08),
               CustomButton(
                 text: "Get Started",
-                onTap: () => context.pushNamedRoute("/bottomBar"),
+                onTap: onGetStarted,
               ),
               SizedBox(height: height * 0.02),
               // Login with social

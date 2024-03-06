@@ -7,8 +7,6 @@ class TermsAndConditionsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
-    final width = MediaQuery.sizeOf(context).width;
     return const Scaffold(
       appBar: MyAppBar(text: "Terms & Conditions"),
       body: SingleChildScrollView(

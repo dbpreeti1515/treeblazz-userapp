@@ -23,7 +23,7 @@ class SplashScreen03 extends StatelessWidget {
                 width: width,
                 height: height * 0.5,
                 child: Image.asset(
-                  "assets/img/splash02.png",
+                  "assets/img/splash01.png",
                   fit: BoxFit.cover,
                 ),
               ),

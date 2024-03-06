@@ -15,13 +15,13 @@ class CartPaymentDetailsBottomCard extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     return Container(
       width: width,
-      height: height * 0.4,
+      height: height * 0.34,
       color: const Color.fromARGB(255, 245, 245, 245),
-      padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+      padding: EdgeInsets.symmetric(
+          horizontal: width * 0.05, vertical: height * 0.01),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          SizedBox(height: height * 0.005),
           // Enter Coupon
           DottedBorder(
             borderType: BorderType.RRect,
@@ -53,7 +53,7 @@ class CartPaymentDetailsBottomCard extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: height * 0.01),
+          SizedBox(height: height * 0.005),
           // Amount Total Breakdown
           buildPriceDetails(
             context: context,
@@ -76,11 +76,11 @@ class CartPaymentDetailsBottomCard extends StatelessWidget {
             amount: "50",
             isTotal: true,
           ),
-          SizedBox(height: height * 0.01),
+          SizedBox(height: height * 0.005),
           CustomButton(
             text: "Checkout",
             onTap: () => context.pushNamedRoute("/checkout"),
-            fontSize: width * 0.04,
+            fontSize: width * 0.05,
             vspacing: height * 0.02,
           )
         ],
@@ -104,13 +104,13 @@ class CartPaymentDetailsBottomCard extends StatelessWidget {
       children: [
         MyTextPoppines(
           text: title,
-          fontSize: width * 0.035,
+          fontSize: width * 0.038,
           fontWeight: fontWeight,
           color: color,
         ),
         MyTextPoppines(
           text: "\$$amount.00",
-          fontSize: width * 0.035,
+          fontSize: width * 0.038,
           fontWeight: fontWeight,
           color: color,
         ),
