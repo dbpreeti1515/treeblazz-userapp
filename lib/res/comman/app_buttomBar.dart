@@ -113,6 +113,7 @@ class _AppBottomBarState extends State<AppBottomBar> {
           currentIndex: _selectedIndex,
           onTap: _onItemTapped,
           // Ensure labels are always displayed
+
           showSelectedLabels: true,
           showUnselectedLabels: true,
           selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600),

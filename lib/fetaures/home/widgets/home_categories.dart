@@ -44,10 +44,10 @@ class HomeCategories extends StatelessWidget {
               fontSize: width * 0.045,
               fontWeight: FontWeight.w600,
             ),
-            MyTextPoppines(
-              text: "See All",
-              fontSize: width * 0.04,
-            ),
+            // MyTextPoppines(
+            //   text: "See All",
+            //   fontSize: width * 0.04,
+            // ),
           ],
         ),
         SizedBox(height: height * 0.025),

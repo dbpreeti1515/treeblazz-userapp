@@ -8,8 +8,12 @@ import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import '../widgets/my_address_addres_card.dart';
 
 class MyAddressScreen extends StatefulWidget {
+  final bool? isFromCart;
   static const String routeName = '/myAddress';
-  const MyAddressScreen({super.key});
+  const MyAddressScreen({
+    super.key,
+    this.isFromCart,
+  });
 
   @override
   State<MyAddressScreen> createState() => _MyAddressScreenState();
@@ -27,7 +31,7 @@ class _MyAddressScreenState extends State<MyAddressScreen> {
       appBar: const MyAppBar(text: "My Address"),
       body: Padding(
         padding: EdgeInsets.symmetric(
-          vertical: height * 0.03,
+          vertical: height * 0.02,
           horizontal: width * 0.06,
         ),
         child: Column(
@@ -52,7 +56,7 @@ class _MyAddressScreenState extends State<MyAddressScreen> {
                 },
               ),
             ),
-            SizedBox(height: height * 0.04),
+            SizedBox(height: height * 0.02),
             CustomButton(
               text: "Add New Address",
               onTap: () => context.pushNamedRoute("/addAddress"),
@@ -60,13 +64,17 @@ class _MyAddressScreenState extends State<MyAddressScreen> {
               fontSize: width * 0.043,
               buttonColor: AppColor.black,
             ),
-            SizedBox(height: height * 0.01),
-            CustomButton(
-              text: "Continue",
-              onTap: () {},
-              vspacing: height * 0.02,
-              fontSize: width * 0.043,
-            ),
+            widget.isFromCart ?? false
+                ? SizedBox(height: height * 0.01)
+                : const SizedBox(),
+            widget.isFromCart ?? false
+                ? CustomButton(
+                    text: "Continue",
+                    onTap: () {},
+                    vspacing: height * 0.02,
+                    fontSize: width * 0.043,
+                  )
+                : const SizedBox(),
           ],
         ),
       ),

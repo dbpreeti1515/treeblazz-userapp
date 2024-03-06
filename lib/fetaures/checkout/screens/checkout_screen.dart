@@ -37,8 +37,8 @@ class CheckoutScreen extends StatelessWidget {
               SizedBox(height: height * 0.03),
               const CheckoutDeliveryDeliveryOptionsCard(),
               // Payment Mode
-              SizedBox(height: height * 0.03),
-              const CheckoutPaymentMethodCard(),
+              // SizedBox(height: height * 0.03),
+              // const CheckoutPaymentMethodCard(),
               SizedBox(height: height * 0.33),
             ],
           ),

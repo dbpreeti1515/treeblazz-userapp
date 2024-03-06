@@ -42,7 +42,7 @@ class ChangePasswordScreen extends StatelessWidget {
               PasswordTextFeild(
                 controller: oldPasswordController,
                 headingText: "Current Password",
-                hintText: "old password",
+                hintText: "Enter old password",
                 validator: Validator().validatePassword,
                 focusNode: oldPasswordNode,
                 onSubmit: (p0) {
@@ -53,7 +53,7 @@ class ChangePasswordScreen extends StatelessWidget {
               PasswordTextFeild(
                 controller: newPasswordController,
                 headingText: "New Password",
-                hintText: "new password",
+                hintText: "Enter new password",
                 focusNode: passwordNode,
                 validator: Validator().validatePassword,
                 onSubmit: (p0) {
@@ -64,7 +64,7 @@ class ChangePasswordScreen extends StatelessWidget {
               PasswordTextFeild(
                 controller: confirmPasswordController,
                 headingText: "Confirm Password",
-                hintText: "confirm password",
+                hintText: "Enter confirm password",
                 focusNode: confirmPasswordNode,
                 validator: (value) {
                   return Validator().validateConfirmPassword(

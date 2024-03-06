@@ -61,37 +61,36 @@ class SearchScreen extends StatelessWidget {
                     fontSize: width * 0.055,
                     fontWeight: FontWeight.w600,
                   ),
-                  MyTextPoppines(
-                    text: "See All",
-                    fontSize: width * 0.04,
-                  ),
+                  // MyTextPoppines(
+                  //   text: "See All",
+                  //   fontSize: width * 0.04,
+                  // ),
                 ],
               ),
               SizedBox(height: height * 0.025),
               SizedBox(
                 width: width,
                 height: height * 0.15,
-                child: GridView.builder(
+                child: ListView.builder(
                   padding: EdgeInsets.zero,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: 4,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 4,
-                    mainAxisSpacing: height * 0.01,
-                    childAspectRatio: 0.8,
-                  ),
+                  physics: const BouncingScrollPhysics(),
+                  itemCount: categoriesName.length,
+                  scrollDirection: Axis.horizontal,
                   itemBuilder: (context, index) {
-                    return CategoriesContainer(
-                      categoriesName: categoriesName[index],
-                      image: images[index],
-                      onTap: () {
-                        Navigator.of(context).pushScreen(
-                          ProductsCollectionScreen(
-                            categorieName: categoriesName[index],
-                            categorieImg: images[index],
-                          ),
-                        );
-                      },
+                    return Padding(
+                      padding: EdgeInsets.only(left: width * 0.035),
+                      child: CategoriesContainer(
+                        categoriesName: categoriesName[index],
+                        image: images[index],
+                        onTap: () {
+                          Navigator.of(context).pushScreen(
+                            ProductsCollectionScreen(
+                              categorieName: categoriesName[index],
+                              categorieImg: images[index],
+                            ),
+                          );
+                        },
+                      ),
                     );
                   },
                 ),

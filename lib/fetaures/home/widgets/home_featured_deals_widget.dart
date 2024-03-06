@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:tree_blazz_01/fetaures/products%20collection/screens/products_collection_screen.dart';
 import 'package:tree_blazz_01/res/comman/app_images.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
@@ -22,9 +23,19 @@ class HomeFeaturedDeals extends StatelessWidget {
               fontSize: width * 0.045,
               fontWeight: FontWeight.w600,
             ),
-            MyTextPoppines(
-              text: "See All",
-              fontSize: width * 0.04,
+            InkWell(
+              onTap: () {
+                Navigator.of(context).pushScreen(
+                  const ProductsCollectionScreen(
+                    categorieName: "Flowers",
+                    categorieImg: AppImages.organicCBDFlower,
+                  ),
+                );
+              },
+              child: MyTextPoppines(
+                text: "See All",
+                fontSize: width * 0.04,
+              ),
             ),
           ],
         ),

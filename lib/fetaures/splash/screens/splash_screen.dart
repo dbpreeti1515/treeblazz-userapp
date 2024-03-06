@@ -43,48 +43,6 @@ class _SplashScreenState extends State<SplashScreen>
     _tabController.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height;
-
-    return Scaffold(
-      body: Stack(
-        alignment: Alignment.center,
-        children: [
-          TabBarView(
-            controller: _tabController,
-            children: screens,
-          ),
-          Positioned(
-            bottom: height * 0.05,
-            child: index == 0
-                ? const SizedBox()
-                : buildIndicator(
-                    (val) {
-                      setState(() {
-                        index = val;
-                        _tabController.animateTo(index);
-                      });
-                    },
-                  ),
-          ),
-          Positioned(
-            top: 50,
-            right: 10,
-            child: InkWell(
-              onTap: () => Navigator.pushNamed(context, "/signin"),
-              child: MyTextPoppines(
-                text: index != 2 ? "Skip" : "Next",
-                color: Colors.black,
-                fontSize: 20,
-              ),
-            ),
-          )
-        ],
-      ),
-    );
-  }
-
   //Dot indicator
   Widget buildIndicator(Function(int)? onTap) {
     final height = MediaQuery.sizeOf(context).height;
@@ -99,6 +57,45 @@ class _SplashScreenState extends State<SplashScreen>
         dotColor: Colors.grey.shade300,
         activeDotColor: AppColor.redColor,
         spacing: width * 0.02,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.of(context).size.height;
+    return Scaffold(
+      body: Stack(
+        alignment: Alignment.center,
+        children: [
+          TabBarView(
+            controller: _tabController,
+            children: screens,
+          ),
+          Positioned(
+            bottom: height * 0.05,
+            child: buildIndicator(
+              (val) {
+                setState(() {
+                  index = val;
+                  _tabController.animateTo(index);
+                });
+              },
+            ),
+          ),
+          Positioned(
+            top: 50,
+            right: 10,
+            child: InkWell(
+              onTap: () => Navigator.pushNamed(context, "/signin"),
+              child: MyTextPoppines(
+                text: index != 2 ? "Skip" : "Next",
+                color: Colors.black,
+                fontSize: 20,
+              ),
+            ),
+          )
+        ],
       ),
     );
   }

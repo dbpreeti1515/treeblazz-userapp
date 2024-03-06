@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tree_blazz_01/fetaures/address/screens/my_address_screen.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
@@ -41,7 +42,14 @@ class CheckoutDeliveryAddressCard extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                   InkWell(
-                    onTap: () => context.pushNamedRoute("/myAddress"),
+                    onTap: () {
+                      Navigator.of(context).pushScreen(
+                        const MyAddressScreen(
+                          isFromCart: true,
+                        ),
+                      );
+                    },
+                    //  onTap: () => context.pushNamedRoute("/myAddress"),
                     child: Icon(
                       Icons.edit,
                       size: width * 0.05,

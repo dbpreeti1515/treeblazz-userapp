@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
 
+import '../../../utils/enum.dart';
 import 'order_cards.dart';
 
 class OrderTabBar extends StatefulWidget {
@@ -17,6 +18,14 @@ class _OrderTabBarState extends State<OrderTabBar> {
 
   /// List of Tab Bar Item
   List<String> items = ["History", "Upcoming"];
+
+  List<OrderStatus> orderStatus = [
+    OrderStatus.delivered,
+    OrderStatus.pending,
+    OrderStatus.cancelled,
+    OrderStatus.delivered,
+    OrderStatus.delivered,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -89,9 +98,11 @@ class _OrderTabBarState extends State<OrderTabBar> {
             physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (context, index) {
               return ListView.builder(
-                itemCount: 5,
+                itemCount: orderStatus.length,
                 itemBuilder: (context, index) {
-                  return const OrderCard();
+                  return OrderCard(
+                    orderStatus: orderStatus[index],
+                  );
                 },
               );
             },

@@ -28,7 +28,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
             leading: Padding(
               padding: EdgeInsets.only(left: width / 20, top: height / 64),
               child: InkWell(
-                onTap: () {},
+                onTap: () => Navigator.pushNamed(context, "/myAddress"),
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(width * 0.036),

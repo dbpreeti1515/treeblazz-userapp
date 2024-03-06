@@ -49,7 +49,10 @@ class AddNewAddresScreen extends StatelessWidget {
             SizedBox(height: height * 0.01),
             CustomButton(
               text: "Add Address",
-              onTap: () => Navigator.of(context).pop(),
+              onTap: () {
+                Navigator.of(context).pop();
+                Navigator.of(context).pop();
+              },
               vspacing: height * 0.02,
               fontSize: width * 0.043,
             ),

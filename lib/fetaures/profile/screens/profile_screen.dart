@@ -34,7 +34,10 @@ class ProfileScreen extends StatelessWidget {
       () {},
       () {},
       () {},
-      () {},
+      () => Navigator.of(context).pushNamedAndRemoveUntil(
+            '/signin',
+            (route) => false,
+          ),
     ];
     return Scaffold(
       appBar: const MyAppBar(text: "Profile"),
