@@ -1,6 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/res/comman/my_text_feild.dart';
 
 class CheckoutDeliveryDeliveryOptionsCard extends StatefulWidget {
   const CheckoutDeliveryDeliveryOptionsCard({super.key});
@@ -13,10 +16,12 @@ class CheckoutDeliveryDeliveryOptionsCard extends StatefulWidget {
 class _CheckoutDeliveryDeliveryOptionsCardState
     extends State<CheckoutDeliveryDeliveryOptionsCard> {
   int selectedOne = 0;
+  bool isScheduleVisible = false;
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    TextEditingController scheduleController = TextEditingController();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -29,14 +34,47 @@ class _CheckoutDeliveryDeliveryOptionsCardState
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _buildContainer(context, selectedOne == 0, "Delivery Now", () {
-              setState(() => selectedOne = 0);
-            }),
-            _buildContainer(context, selectedOne == 1, "Schedule Later", () {
-              setState(() => selectedOne = 1);
-            }),
+            _buildContainer(
+              context,
+              selectedOne == 0,
+              "Delivery Now",
+              () {
+                setState(() {
+                  selectedOne = 0;
+                  isScheduleVisible =
+                      false; // Hide schedule text field when Delivery Now is selected
+                });
+              },
+            ),
+            _buildContainer(
+              context,
+              selectedOne == 1,
+              "Schedule Later",
+              () {
+                setState(() {
+                  selectedOne = 1;
+                  isScheduleVisible =
+                      true; // Show schedule text field when Schedule Later is selected
+                });
+              },
+            ),
           ],
-        )
+        ),
+        // Use AnimatedOpacity and Transform.scale to animate the visibility and size of the text field
+        AnimatedContainer(
+          height: isScheduleVisible ? height * 0.15 : 0,
+          duration: const Duration(milliseconds: 500),
+          child: AnimatedOpacity(
+            opacity: isScheduleVisible ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+            child: MyTextFeild(
+              controller: scheduleController,
+              headingText: "Enter preferred date",
+              hintText: "",
+            ),
+          ),
+        ),
       ],
     );
   }

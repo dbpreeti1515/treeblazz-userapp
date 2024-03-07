@@ -23,8 +23,9 @@ class _OrderTabBarState extends State<OrderTabBar> {
     OrderStatus.delivered,
     OrderStatus.pending,
     OrderStatus.cancelled,
+    OrderStatus.shipped,
     OrderStatus.delivered,
-    OrderStatus.delivered,
+    OrderStatus.outOfDelivery,
   ];
 
   @override

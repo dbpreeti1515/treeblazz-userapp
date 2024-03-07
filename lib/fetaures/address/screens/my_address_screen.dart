@@ -70,7 +70,7 @@ class _MyAddressScreenState extends State<MyAddressScreen> {
             widget.isFromCart ?? false
                 ? CustomButton(
                     text: "Continue",
-                    onTap: () {},
+                    onTap: () => Navigator.of(context).pop(),
                     vspacing: height * 0.02,
                     fontSize: width * 0.043,
                   )

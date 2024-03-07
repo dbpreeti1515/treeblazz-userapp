@@ -29,10 +29,10 @@ class ProfileScreen extends StatelessWidget {
     List onTapOnList = [
       () => context.pushNamedRoute("/myAddress"),
       () => context.pushNamedRoute("/changePassword"),
-      () {},
+      () => context.pushNamedRoute("/support"),
       () => context.pushNamedRoute("/tandc"),
-      () {},
-      () {},
+      () => context.pushNamedRoute("/privacy"),
+      () => context.pushNamedRoute("/faq"),
       () {},
       () => Navigator.of(context).pushNamedAndRemoveUntil(
             '/signin',

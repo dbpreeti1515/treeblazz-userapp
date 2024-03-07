@@ -5,33 +5,26 @@ import 'package:tree_blazz_01/res/comman/my_appbar.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
+import '../../../utils/enum.dart';
 import '../../../utils/order_tracker.dart';
 import '../../../res/comman/my_redbutton.dart';
 
 class TrackOrderScreen extends StatelessWidget {
+  final OrderStatus? orderStatus;
   static const String routeName = '/track';
-  const TrackOrderScreen({super.key});
+  const TrackOrderScreen({super.key, this.orderStatus});
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
-    List<TextDto> orderList = [
-      TextDto("Your order has been placed"),
-    ];
-
-    List<TextDto> shippedList = [
-      TextDto("Your order has been shipped"),
-    ];
-
+    List<TextDto> orderList = [TextDto("Your order has been placed")];
+    List<TextDto> shippedList = [TextDto("Your order has been shipped")];
     List<TextDto> outOfDeliveryList = [
-      TextDto("Your order is out for delivery"),
+      TextDto("Your order is out for delivery")
     ];
-
-    List<TextDto> deliveredList = [
-      TextDto("Your order has been delivered"),
-    ];
+    List<TextDto> deliveredList = [TextDto("Your order has been delivered")];
 
     return Scaffold(
       appBar: const MyAppBar(text: "Track Order"),
@@ -92,7 +85,7 @@ class TrackOrderScreen extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                     child: OrderTracker(
-                      status: Status.delivered,
+                      status: orderStatus ?? OrderStatus.order,
                       activeColor: AppColor.redColor,
                       inActiveColor: AppColor.greyColor.withOpacity(0.6),
                       orderTitleAndDateList: orderList,

@@ -1,0 +1,90 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:tree_blazz_01/res/comman/app_colors.dart';
+import 'package:tree_blazz_01/res/comman/app_images.dart';
+import 'package:tree_blazz_01/res/comman/my_appbar.dart';
+import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/res/comman/my_text_feild.dart';
+
+import '../../../res/comman/my_redbutton.dart';
+
+class SupportScreen extends StatelessWidget {
+  static const String routeName = '/support';
+  const SupportScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    TextEditingController nameController = TextEditingController();
+    TextEditingController emailController = TextEditingController();
+    TextEditingController messageController = TextEditingController();
+    return Scaffold(
+      appBar: MyAppBar(text: "Help & Support"),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.045,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Align(
+                alignment: Alignment.center,
+                child: Image.asset(
+                  AppImages.support,
+                  width: width * 0.5,
+                  height: height * 0.2,
+                ),
+              ),
+              SizedBox(height: height * 0.03),
+              Align(
+                alignment: Alignment.center,
+                child: MyTextPoppines(
+                  text: "Hello \n How can we help you?",
+                  fontSize: width * 0.05,
+                  fontWeight: FontWeight.w600,
+                  color: AppColor.redColor,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              SizedBox(height: height * 0.03),
+              MyTextFeild(
+                controller: nameController,
+                headingText: "Name",
+                hintText: "",
+              ),
+              MyTextFeild(
+                controller: emailController,
+                headingText: "Email",
+                hintText: "",
+              ),
+              MyTextFeild(
+                controller: messageController,
+                headingText: "Query",
+                hintText: "",
+                maxLines: 4,
+              ),
+              SizedBox(height: height * 0.03),
+            ],
+          ),
+        ),
+      ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: width * 0.062,
+          vertical: height * 0.02,
+        ),
+        child: SizedBox(
+          height: height * 0.075,
+          child: CustomButton(
+            text: "Send",
+            onTap: () => Navigator.of(context).pop(),
+            vspacing: height * 0.02,
+            fontSize: width * 0.05,
+          ),
+        ),
+      ),
+    );
+  }
+}

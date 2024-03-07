@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
+import '../../../provider/notifiers/cart_notifier.dart';
 import '../../../res/comman/app_images.dart';
 import '../../../res/comman/my_text.dart';
 
@@ -10,6 +12,8 @@ class CartItemsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final notifer = context.watch<CartNotifier>();
+
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Container(
@@ -82,7 +86,8 @@ class CartItemsCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        "50".priceRow(width * 0.05),
+                        "${notifer.initialQuantity * 50}"
+                            .priceRow(width * 0.05),
                         SizedBox(width: width * 0.015),
                         MyTextPoppines(
                           text: "g",
@@ -104,22 +109,18 @@ class CartItemsCard extends StatelessWidget {
   }
 }
 
-class CartIncDecButton extends StatefulWidget {
+class CartIncDecButton extends StatelessWidget {
   const CartIncDecButton({super.key});
 
   @override
-  State<CartIncDecButton> createState() => _CartIncDecButtonState();
-}
-
-class _CartIncDecButtonState extends State<CartIncDecButton> {
-  int initialVal = 0;
-  @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
+    final notifer = context.watch<CartNotifier>();
+
     return Row(
       children: [
         InkWell(
-          onTap: () => initialVal > 0 ? setState(() => --initialVal) : null,
+          onTap: () => notifer.cartQuantityDec(),
           child: CircleAvatar(
             radius: width * 0.022,
             backgroundColor: AppColor.redColor.withOpacity(0.1),
@@ -133,14 +134,14 @@ class _CartIncDecButtonState extends State<CartIncDecButton> {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: width * 0.013),
           child: MyTextPoppines(
-            text: initialVal.toString(),
+            text: notifer.initialQuantity.toString(),
             fontSize: width * 0.045,
             color: AppColor.redColor,
             fontWeight: FontWeight.w600,
           ),
         ),
         InkWell(
-          onTap: () => setState(() => ++initialVal),
+          onTap: () => notifer.cartQuantityInc(),
           child: CircleAvatar(
             radius: width * 0.022,
             backgroundColor: AppColor.redColor,

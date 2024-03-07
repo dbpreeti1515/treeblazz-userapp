@@ -1,15 +1,23 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:tree_blazz_01/fetaures/notification/screen/notification_screen.dart';
+import 'package:tree_blazz_01/fetaures/product%20detailes/screen/product_details_screen.dart';
 import 'package:tree_blazz_01/fetaures/splash/screens/splash_intro_screen.dart';
 import 'package:tree_blazz_01/fetaures/splash/screens/splash_screen.dart';
+import 'package:tree_blazz_01/res/comman/app_buttomBar.dart';
 
+import 'provider/providers.dart';
 import 'res/routing/router.dart';
 
 void main() {
   runApp(
     DevicePreview(
       enabled: false,
-      builder: (BuildContext context) => const MyApp(),
+      builder: (BuildContext context) => MultiProvider(
+        providers: provider,
+        child: const MyApp(),
+      ),
     ),
   );
 }

@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/fetaures/cart/screens/cart_screen.dart';
 import 'package:tree_blazz_01/fetaures/home/screens/home_screen.dart';
 import 'package:tree_blazz_01/fetaures/orders/screens/orders_screen.dart';
-import 'package:tree_blazz_01/fetaures/profile/screens/profile_screen.dart';
-import 'package:tree_blazz_01/fetaures/store/screens/store_screen.dart';
+import 'package:tree_blazz_01/fetaures/user%20profile/screens/profile_screen.dart';
+import 'package:tree_blazz_01/fetaures/stores/screens/store_screen.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 
 class AppBottomBar extends StatefulWidget {
@@ -47,6 +47,7 @@ class _AppBottomBarState extends State<AppBottomBar> {
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
       body: PageView(
+        physics: const NeverScrollableScrollPhysics(), // Disable swiping
         controller: _pageController,
         onPageChanged: (index) {
           setState(() {

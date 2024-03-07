@@ -1,10 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/fetaures/products%20collection/screens/products_collection_screen.dart';
-import 'package:tree_blazz_01/res/comman/app_images.dart';
+import 'package:tree_blazz_01/res/comman/appList.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
+import 'package:tree_blazz_01/res/comman/app_images.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
+import 'package:tree_blazz_01/utils/utils.dart';
+
+import '../../../data/models/products.dart';
 
 class HomeFeaturedDeals extends StatelessWidget {
   const HomeFeaturedDeals({super.key});
@@ -44,10 +48,14 @@ class HomeFeaturedDeals extends StatelessWidget {
           width: width * 0.9,
           height: height * 0.33,
           child: ListView.builder(
-            itemCount: 5,
+            itemCount: AppList.products.length,
             scrollDirection: Axis.horizontal,
             itemBuilder: (context, index) {
-              return const FeaturedDealsContainer();
+              final product = AppList.products[index];
+              return FeaturedDealsContainer(
+                products: product,
+                image: product.images[index],
+              );
             },
           ),
         )
@@ -57,92 +65,101 @@ class HomeFeaturedDeals extends StatelessWidget {
 }
 
 class FeaturedDealsContainer extends StatelessWidget {
-  const FeaturedDealsContainer({super.key});
+  final Products products;
+  final String image;
+  const FeaturedDealsContainer({
+    super.key,
+    required this.products,
+    required this.image,
+  });
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    return Container(
-      width: width * 0.6,
-      margin: EdgeInsets.only(right: width * 0.05),
-      padding: EdgeInsets.symmetric(
-        vertical: height * 0.01,
-        horizontal: width * 0.03,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(width * 0.015),
-        border: Border.all(color: AppColor.greyColor.withOpacity(0.3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            width: width,
-            height: height * 0.15,
-            child: Image.asset(
-              AppImages.organicCBDFlower,
-              fit: BoxFit.fitHeight,
+    return GestureDetector(
+      onTap: () => context.pushNamedRoute('/productDetail'),
+      child: Container(
+        width: width * 0.6,
+        margin: EdgeInsets.only(right: width * 0.05),
+        padding: EdgeInsets.symmetric(
+          vertical: height * 0.01,
+          horizontal: width * 0.03,
+        ),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(width * 0.015),
+          border: Border.all(color: AppColor.greyColor.withOpacity(0.3)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: width,
+              height: height * 0.15,
+              child: Image.asset(
+                image,
+                fit: BoxFit.fitHeight,
+              ),
             ),
-          ),
-          SizedBox(height: height * 0.015),
-          MyTextSansPro(
-            text: "Flowers",
-            fontSize: width * 0.038,
-            fontWeight: FontWeight.w500,
-            color: AppColor.redColor,
-          ),
-          SizedBox(height: height * 0.008),
-          SizedBox(
-            width: width * 0.4,
-            child: MyTextSansPro(
-              text: "Organic CBD Flower Cured with Terpenes",
-              fontSize: width * 0.042,
+            SizedBox(height: height * 0.015),
+            MyTextSansPro(
+              text: Utils.getCategoryString(products.category),
+              fontSize: width * 0.038,
               fontWeight: FontWeight.w500,
-              maxLines: 2,
+              color: AppColor.redColor,
             ),
-          ),
-          SizedBox(height: height * 0.008),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  "250".priceRow(width * 0.055),
-                  SizedBox(width: width * 0.03),
-                  MyTextPoppines(
-                    text: "20g",
-                    fontSize: width * 0.03,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  SizedBox(width: width * 0.01),
-                  MyTextPoppines(
-                    text: "300",
-                    fontSize: width * 0.04,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.greyColor,
-                    textDecoration: TextDecoration.lineThrough,
-                  ),
-                ],
+            SizedBox(height: height * 0.008),
+            SizedBox(
+              width: width * 0.4,
+              child: MyTextSansPro(
+                text: products.description,
+                fontSize: width * 0.042,
+                fontWeight: FontWeight.w500,
+                maxLines: 2,
               ),
-              Row(
-                children: [
-                  Icon(
-                    CupertinoIcons.star_fill,
-                    color: AppColor.golden,
-                    size: width * 0.035,
-                  ),
-                  SizedBox(width: width * 0.01),
-                  MyTextPoppines(
-                    text: "5.0",
-                    fontSize: width * 0.038,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ],
-              ),
-            ],
-          )
-        ],
+            ),
+            SizedBox(height: height * 0.008),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: [
+                    products.price.toString().priceRow(width * 0.055),
+                    SizedBox(width: width * 0.03),
+                    MyTextPoppines(
+                      text: "20g",
+                      fontSize: width * 0.03,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    SizedBox(width: width * 0.01),
+                    MyTextPoppines(
+                      text: "300",
+                      fontSize: width * 0.04,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.greyColor,
+                      textDecoration: TextDecoration.lineThrough,
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    Icon(
+                      CupertinoIcons.star_fill,
+                      color: AppColor.golden,
+                      size: width * 0.035,
+                    ),
+                    SizedBox(width: width * 0.01),
+                    MyTextPoppines(
+                      text: products.rating.toString(),
+                      fontSize: width * 0.038,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ],
+                ),
+              ],
+            )
+          ],
+        ),
       ),
     );
   }

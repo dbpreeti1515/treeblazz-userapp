@@ -4,6 +4,7 @@ import 'package:tree_blazz_01/fetaures/search/widget/search_textfeild.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/my_appbar.dart';
 
+import '../../../res/comman/app_toast_bar.dart';
 import '../../../res/comman/my_redbutton.dart';
 import '../../../res/comman/my_text.dart';
 
@@ -50,6 +51,7 @@ class AddNewAddresScreen extends StatelessWidget {
             CustomButton(
               text: "Add Address",
               onTap: () {
+                ToastBar.show(context, "Address Added Sucessfully");
                 Navigator.of(context).pop();
                 Navigator.of(context).pop();
               },

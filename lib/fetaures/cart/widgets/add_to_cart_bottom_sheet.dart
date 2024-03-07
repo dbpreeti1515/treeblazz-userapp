@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/fetaures/store/widgets/store_rating_bar.dart';
+import 'package:provider/provider.dart';
+import 'package:tree_blazz_01/fetaures/stores/widgets/store_rating_bar.dart';
+import 'package:tree_blazz_01/provider/notifiers/cart_notifier.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/app_images.dart';
 import 'package:tree_blazz_01/res/comman/my_redbutton.dart';
@@ -11,6 +13,7 @@ import '../../../res/comman/my_text.dart';
 class AddToCartBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final notifer = context.watch<CartNotifier>();
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Container(
@@ -126,7 +129,7 @@ class AddToCartBottomSheet extends StatelessWidget {
                   fontSize: width * 0.04,
                   fontWeight: FontWeight.w500,
                 ),
-                CartIncDecButton(),
+                const CartIncDecButton(),
               ],
             ),
             SizedBox(height: height * 0.025),
@@ -149,7 +152,7 @@ class AddToCartBottomSheet extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                   ),
                   MyTextPoppines(
-                    text: "\$50",
+                    text: "\$${notifer.initialQuantity * 50}",
                     fontSize: width * 0.045,
                     fontWeight: FontWeight.w600,
                     color: AppColor.redColor,
@@ -173,17 +176,12 @@ class AddToCartBottomSheet extends StatelessWidget {
   }
 }
 
-class CartIncDecButton extends StatefulWidget {
+class CartIncDecButton extends StatelessWidget {
   const CartIncDecButton({super.key});
 
   @override
-  State<CartIncDecButton> createState() => _CartIncDecButtonState();
-}
-
-class _CartIncDecButtonState extends State<CartIncDecButton> {
-  int initialVal = 1;
-  @override
   Widget build(BuildContext context) {
+    final notifer = context.watch<CartNotifier>();
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Container(
@@ -201,7 +199,7 @@ class _CartIncDecButtonState extends State<CartIncDecButton> {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           InkWell(
-            onTap: () => initialVal > 1 ? setState(() => --initialVal) : null,
+            onTap: () => notifer.cartQuantityDec(),
             child: Icon(
               Icons.remove,
               size: width * 0.05,
@@ -218,14 +216,14 @@ class _CartIncDecButtonState extends State<CartIncDecButton> {
             ),
             child: Center(
               child: MyTextPoppines(
-                text: initialVal.toString(),
+                text: notifer.initialQuantity.toString(),
                 fontSize: width * 0.04,
                 fontWeight: FontWeight.w500,
               ),
             ),
           ),
           InkWell(
-              onTap: () => setState(() => ++initialVal),
+              onTap: () => notifer.cartQuantityInc(),
               child: Icon(
                 Icons.add,
                 size: width * 0.05,

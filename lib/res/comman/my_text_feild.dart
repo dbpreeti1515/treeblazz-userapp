@@ -6,6 +6,7 @@ class MyTextFeild extends StatelessWidget {
   final String headingText;
   final String hintText;
   final Color? fillColor;
+  final int? maxLines;
 
   final FocusNode? focusNode;
   final Function(String)? onSubmit;
@@ -18,7 +19,8 @@ class MyTextFeild extends StatelessWidget {
       this.fillColor,
       this.validator,
       this.focusNode,
-      this.onSubmit});
+      this.onSubmit,
+      this.maxLines});
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +48,7 @@ class MyTextFeild extends StatelessWidget {
           onTapOutside: (event) => FocusScope.of(context).unfocus(),
           controller: controller,
           cursorColor: Colors.black,
+          maxLines: maxLines ?? 1,
           decoration: InputDecoration(
             contentPadding: EdgeInsets.symmetric(
               horizontal: width * 0.03,

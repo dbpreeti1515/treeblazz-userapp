@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tree_blazz_01/fetaures/track%20order/screens/track_order_screen.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/app_images.dart';
 import 'package:tree_blazz_01/res/comman/my_redbutton.dart';
@@ -15,79 +16,49 @@ class OrderCard extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
+    Map<OrderStatus, Color> statusColors = {
+      OrderStatus.shipped: Colors.orange,
+      OrderStatus.outOfDelivery: Colors.blueAccent,
+      OrderStatus.delivered: Colors.green,
+      OrderStatus.cancelled: Colors.red,
+    };
+
+    Map<OrderStatus, String> statusTexts = {
+      OrderStatus.shipped: "Order Shipped",
+      OrderStatus.outOfDelivery: "Out for Delivery",
+      OrderStatus.delivered: "Order Delivered",
+      OrderStatus.cancelled: "Order Cancelled",
+    };
+
     Row checkOrderStatus() {
-      switch (orderStatus) {
-        case OrderStatus.delivered:
-          return Row(
-            children: [
-              CircleAvatar(
-                radius: width * 0.008,
-                backgroundColor: AppColor.green,
-              ),
-              SizedBox(width: width * 0.01),
-              MyTextPoppines(
-                text: "Order Delivered",
-                fontSize: width * 0.028,
-                color: AppColor.green,
-                fontWeight: FontWeight.w600,
-              ),
-            ],
-          );
-        case OrderStatus.pending:
-          return Row(
-            children: [
-              CircleAvatar(
-                radius: width * 0.008,
-                backgroundColor: AppColor.golden,
-              ),
-              SizedBox(width: width * 0.01),
-              MyTextPoppines(
-                text: "Order Pending",
-                fontSize: width * 0.028,
-                color: AppColor.golden,
-                fontWeight: FontWeight.w600,
-              ),
-            ],
-          );
+      Color statusColor = statusColors[orderStatus] ?? Colors.grey;
+      String statusText = statusTexts[orderStatus] ?? "Order Pending";
 
-        case OrderStatus.cancelled:
-          return Row(
-            children: [
-              CircleAvatar(
-                radius: width * 0.008,
-                backgroundColor: AppColor.redColor,
-              ),
-              SizedBox(width: width * 0.01),
-              MyTextPoppines(
-                text: "Order Cancelled",
-                fontSize: width * 0.028,
-                color: AppColor.redColor,
-                fontWeight: FontWeight.w600,
-              ),
-            ],
-          );
-
-        default:
-          return Row(
-            children: [
-              CircleAvatar(
-                radius: width * 0.008,
-                backgroundColor: AppColor.green,
-              ),
-              SizedBox(width: width * 0.01),
-              MyTextPoppines(
-                text: "Order Delivered",
-                fontSize: width * 0.028,
-                color: AppColor.green,
-                fontWeight: FontWeight.w600,
-              ),
-            ],
-          );
-      }
+      return Row(
+        children: [
+          CircleAvatar(
+            radius: width * 0.008,
+            backgroundColor: statusColor,
+          ),
+          SizedBox(width: width * 0.01),
+          MyTextPoppines(
+            text: statusText,
+            fontSize: width * 0.028,
+            color: statusColor,
+            fontWeight: FontWeight.w600,
+          ),
+        ],
+      );
     }
 
     return InkWell(
-      onTap: () => context.pushNamedRoute("/track"),
+      onTap: () {
+        Navigator.of(context).pushScreen(
+          TrackOrderScreen(
+            orderStatus: orderStatus,
+          ),
+        );
+      },
       child: Container(
         padding: EdgeInsets.symmetric(
           vertical: height * 0.02,
@@ -140,21 +111,6 @@ class OrderCard extends StatelessWidget {
                         ),
                         SizedBox(height: height * 0.007),
                         checkOrderStatus(),
-                        // Row(
-                        //   children: [
-                        //     CircleAvatar(
-                        //       radius: width * 0.008,
-                        //       backgroundColor: AppColor.green,
-                        //     ),
-                        //     SizedBox(width: width * 0.01),
-                        //     MyTextPoppines(
-                        //       text: "Order Delivered",
-                        //       fontSize: width * 0.028,
-                        //       color: AppColor.green,
-                        //       fontWeight: FontWeight.w600,
-                        //     ),
-                        //   ],
-                        // )
                       ],
                     ),
                   ],

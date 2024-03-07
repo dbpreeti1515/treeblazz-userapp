@@ -28,4 +28,6 @@ class AppImages {
   static const sliderBanner = 'assets/img/sliderBanner.png';
   static const bong = 'assets/img/bong.png';
   static const vap = 'assets/img/vap.png';
+
+  static const support = 'assets/img/support.jpg';
 }

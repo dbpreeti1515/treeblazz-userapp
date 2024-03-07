@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:tree_blazz_01/provider/notifiers/cart_notifier.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
@@ -10,8 +12,22 @@ class CheckOutScreenBottomCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final notifier = context.watch<CartNotifier>();
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+
+    //Prices
+    int subTatal = 50 * notifier.initialQuantity;
+    int tax = 15;
+    int discount = 5 * notifier.initialQuantity;
+    int deliveryCharges = 20;
+
+    String calculateTotal() {
+      int total;
+      total = (subTatal + tax - discount + deliveryCharges);
+      return total.toString();
+    }
+
     return Container(
       width: width,
       height: height * 0.33,
@@ -25,27 +41,27 @@ class CheckOutScreenBottomCard extends StatelessWidget {
           buildPriceDetails(
             context: context,
             title: "Sub Total",
-            amount: "50",
+            amount: subTatal.toString(),
           ),
           buildPriceDetails(
             context: context,
             title: "Tax",
-            amount: "50",
+            amount: tax.toString(),
           ),
           buildPriceDetails(
             context: context,
             title: "Discount",
-            amount: "50",
+            amount: discount.toString(),
           ),
           buildPriceDetails(
             context: context,
             title: "Delivery Charges",
-            amount: "5",
+            amount: deliveryCharges.toString(),
           ),
           buildPriceDetails(
             context: context,
             title: "Total",
-            amount: "50",
+            amount: calculateTotal(),
             isTotal: true,
           ),
           SizedBox(height: height * 0.0105),

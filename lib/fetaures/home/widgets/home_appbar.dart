@@ -69,10 +69,13 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                 padding: EdgeInsets.only(top: width * 0.05),
                 child: Row(
                   children: [
-                    Icon(
-                      CupertinoIcons.heart_fill,
-                      size: width * 0.07,
-                      color: AppColor.greyColor,
+                    InkWell(
+                      onTap: () => Navigator.pushNamed(context, "/wishList"),
+                      child: Icon(
+                        CupertinoIcons.heart_fill,
+                        size: width * 0.07,
+                        color: AppColor.greyColor,
+                      ),
                     ),
                     SizedBox(width: width * 0.02),
                     Icon(

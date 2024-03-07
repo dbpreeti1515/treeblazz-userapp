@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 class SplashIntroScreen extends StatefulWidget {
   const SplashIntroScreen({super.key});

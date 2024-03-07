@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tree_blazz_01/utils/enum.dart';
 
 class Utils {
   // Private constructor
@@ -12,5 +13,30 @@ class Utils {
   ) {
     current.unfocus();
     FocusScope.of(context).requestFocus(nextFocus);
+  }
+
+  static String getCategoryString(ProductCategory category) {
+    switch (category) {
+      case ProductCategory.flower:
+        return "Flower";
+      case ProductCategory.preroll:
+        return "Preroll";
+      case ProductCategory.bong:
+        return "Bong";
+      case ProductCategory.pipe:
+        return "Pipe";
+      case ProductCategory.vap:
+        return "Vaporizer";
+      case ProductCategory.grinders:
+        return "Grinder";
+      case ProductCategory.cartridges:
+        return "Cartridges";
+      case ProductCategory.edibles:
+        return "Edibles";
+      case ProductCategory.smoking:
+        return "Smoking Accessories";
+      default:
+        return "Unknown";
+    }
   }
 }
