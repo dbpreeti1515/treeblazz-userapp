@@ -1,6 +1,7 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tree_blazz_01/fetaures/all%20store/screens/all_store_screen.dart';
 import 'package:tree_blazz_01/fetaures/notification/screen/notification_screen.dart';
 import 'package:tree_blazz_01/fetaures/product%20detailes/screen/product_details_screen.dart';
 import 'package:tree_blazz_01/fetaures/splash/screens/splash_intro_screen.dart';
@@ -37,7 +38,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const SplashIntroScreen(),
+      home: const AllStoreScreen(),
       navigatorKey: navigatorKey,
       onGenerateRoute: (settings) => generateRoute(settings),
     );
