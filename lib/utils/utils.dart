@@ -18,7 +18,7 @@ class Utils {
   static String getCategoryString(ProductCategory category) {
     switch (category) {
       case ProductCategory.flower:
-        return "Flower";
+        return "Flowers";
       case ProductCategory.preroll:
         return "Preroll";
       case ProductCategory.bong:

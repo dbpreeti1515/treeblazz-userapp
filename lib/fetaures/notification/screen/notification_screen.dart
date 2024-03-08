@@ -15,14 +15,20 @@ class NotificationScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
-      appBar: MyAppBar(text: "Notifications"),
+      appBar: const MyAppBar(text: "Notifications"),
       body: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: height * 0.03,
-          horizontal: width * 0.045,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: width * 0.045),
         child: Column(
-          children: [NotificationsCard()],
+          children: [
+            Expanded(
+              child: ListView.builder(
+                itemCount: 5,
+                itemBuilder: (context, index) {
+                  return const NotificationsCard();
+                },
+              ),
+            )
+          ],
         ),
       ),
     );
@@ -38,7 +44,7 @@ class NotificationsCard extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     return Container(
       margin: EdgeInsets.symmetric(
-        vertical: height * 0.006,
+        vertical: height * 0.01,
       ),
       padding: EdgeInsets.symmetric(
         vertical: height * 0.014,
@@ -49,7 +55,7 @@ class NotificationsCard extends StatelessWidget {
         border: Border.all(
           color: AppColor.lightPink,
         ),
-        color: Color.fromARGB(255, 252, 203, 203),
+        color: Colors.white,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
@@ -69,9 +75,9 @@ class NotificationsCard extends StatelessWidget {
                 height: height * 0.075,
                 decoration: BoxDecoration(
                   color: AppColor.black,
-                  border: Border.all(
-                    color: AppColor.lightPink,
-                  ),
+                  // border: Border.all(
+                  //   color: AppColor.lightPink,
+                  // ),
                   borderRadius: BorderRadius.circular(width * .02),
                   image: const DecorationImage(
                     image: AssetImage(AppImages.organicCBDFlower),

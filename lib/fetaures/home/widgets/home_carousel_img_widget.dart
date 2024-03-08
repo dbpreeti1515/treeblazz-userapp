@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:tree_blazz_01/res/comman/app_images.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 class HomeCarouselImgs extends StatefulWidget {
   const HomeCarouselImgs({super.key});
@@ -65,16 +66,18 @@ class _HomeCarouselImgsState extends State<HomeCarouselImgs> {
   Widget buildImg(String bannerImg, int index) {
     final width = MediaQuery.sizeOf(context).width;
 
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(width * 0.045),
-        image: DecorationImage(
-          image: AssetImage(bannerImg),
-          filterQuality: FilterQuality.high,
-          fit: BoxFit.cover,
-        ),
-      ),
-    );
+    return GestureDetector(
+        onTap: () => context.pushNamedRoute('/productDetail'),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(width * 0.045),
+            image: DecorationImage(
+              image: AssetImage(bannerImg),
+              filterQuality: FilterQuality.high,
+              fit: BoxFit.cover,
+            ),
+          ),
+        ));
   }
 
   //Dot indicator

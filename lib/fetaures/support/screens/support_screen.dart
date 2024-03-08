@@ -33,36 +33,36 @@ class SupportScreen extends StatelessWidget {
                 alignment: Alignment.center,
                 child: Image.asset(
                   AppImages.support,
-                  width: width * 0.5,
-                  height: height * 0.2,
+                  width: width * 0.7,
+                  height: height * 0.32,
+                  fit: BoxFit.cover,
                 ),
               ),
-              SizedBox(height: height * 0.03),
-              Align(
-                alignment: Alignment.center,
-                child: MyTextPoppines(
-                  text: "Hello \n How can we help you?",
-                  fontSize: width * 0.05,
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.redColor,
-                  textAlign: TextAlign.center,
-                ),
-              ),
+              // Align(
+              //   alignment: Alignment.center,
+              //   child: MyTextPoppines(
+              //     text: "Get the Assistance You Need",
+              //     fontSize: width * 0.038,
+              //     fontWeight: FontWeight.w600,
+              //     color: AppColor.black,
+              //   ),
+              // ),
+
               SizedBox(height: height * 0.03),
               MyTextFeild(
                 controller: nameController,
                 headingText: "Name",
-                hintText: "",
+                hintText: "Enter your name",
               ),
               MyTextFeild(
                 controller: emailController,
                 headingText: "Email",
-                hintText: "",
+                hintText: "Enter your email",
               ),
               MyTextFeild(
                 controller: messageController,
                 headingText: "Query",
-                hintText: "",
+                hintText: "Enter your query here",
                 maxLines: 4,
               ),
               SizedBox(height: height * 0.03),

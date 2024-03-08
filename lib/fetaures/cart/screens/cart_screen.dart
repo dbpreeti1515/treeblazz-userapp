@@ -16,7 +16,7 @@ class CartScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
       backgroundColor: AppColor.scaffoldBg,
-      appBar: const MyAppBar(text: "Shopping Cart"),
+      appBar: const MyAppBarWithButton(text: "Shopping Cart"),
       body: Column(
         children: [
           Expanded(

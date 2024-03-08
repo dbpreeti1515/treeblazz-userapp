@@ -29,5 +29,7 @@ class AppImages {
   static const bong = 'assets/img/bong.png';
   static const vap = 'assets/img/vap.png';
 
-  static const support = 'assets/img/support.jpg';
+  static const support = 'assets/img/support.png';
+  static const burgerBanner = 'assets/img/buger_king_ng.png';
+  static const burgerLogo = 'assets/logo/burger_logo.png';
 }

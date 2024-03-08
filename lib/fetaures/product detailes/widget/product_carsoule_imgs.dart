@@ -19,6 +19,8 @@ class _ProductCarsouleImgsState extends State<ProductCarsouleImgs> {
   int _currentPage = 0;
   @override
   Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
     return Stack(
       children: [
         Container(
@@ -54,7 +56,7 @@ class _ProductCarsouleImgsState extends State<ProductCarsouleImgs> {
         // Showing images
         Positioned(
           bottom: 10,
-          left: 160,
+          left: width * 0.38,
           child: Row(
             children: widget.images
                 .asMap()

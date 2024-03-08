@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tree_blazz_01/fetaures/stores/widgets/store_rating_bar.dart';
 import 'package:tree_blazz_01/provider/notifiers/cart_notifier.dart';
+import 'package:tree_blazz_01/res/comman/app_buttomBar.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/app_images.dart';
 import 'package:tree_blazz_01/res/comman/my_redbutton.dart';
@@ -166,7 +167,14 @@ class AddToCartBottomSheet extends StatelessWidget {
               text: "Add to Cart",
               fontSize: width * 0.045,
               vspacing: height * 0.018,
-              onTap: () => context.pushNamedRoute("/cart"),
+              onTap: () {
+                Navigator.of(context).pushScreen(
+                  const AppBottomBar(
+                    selectedIndex: 3,
+                  ),
+                );
+              },
+              //  onTap: () => context.pushNamedRoute("/cart"),
             ),
             SizedBox(height: height * 0.035),
           ],

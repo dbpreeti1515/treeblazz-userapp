@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:tree_blazz_01/fetaures/all%20store/screens/all_store_screen.dart';
 import 'package:tree_blazz_01/fetaures/cart/screens/cart_screen.dart';
 import 'package:tree_blazz_01/fetaures/home/screens/home_screen.dart';
 import 'package:tree_blazz_01/fetaures/orders/screens/orders_screen.dart';
@@ -8,20 +9,28 @@ import 'package:tree_blazz_01/fetaures/stores/screens/store_screen.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
 
 class AppBottomBar extends StatefulWidget {
+  final int? selectedIndex;
   static const String routeName = '/bottomBar';
-  const AppBottomBar({super.key});
+  const AppBottomBar({super.key, this.selectedIndex});
 
   @override
   State<AppBottomBar> createState() => _AppBottomBarState();
 }
 
 class _AppBottomBarState extends State<AppBottomBar> {
-  int _selectedIndex = 0;
+  late int _selectedIndex;
+  @override
+  void initState() {
+    _selectedIndex = widget.selectedIndex ?? 0;
+    _pageController = PageController(initialPage: _selectedIndex);
+    super.initState();
+  }
+
   PageController _pageController = PageController();
 
   List<Widget> pages = [
     const HomeScreen(),
-    const StoreScreen(),
+    const AllStoreScreen(),
     const OrdersScreen(),
     const CartScreen(),
     const ProfileScreen(),
@@ -30,8 +39,11 @@ class _AppBottomBarState extends State<AppBottomBar> {
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
-      _pageController.animateToPage(index,
-          duration: const Duration(milliseconds: 200), curve: Curves.easeInOut);
+      _pageController.animateToPage(
+        index,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+      );
     });
   }
 

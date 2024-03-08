@@ -45,7 +45,7 @@ class SearchScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            vertical: height * 0.03,
+            vertical: height * 0.01,
             horizontal: width * 0.045,
           ),
           child: Column(
@@ -102,7 +102,7 @@ class SearchScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: AppColor.darkBlue,
               ),
-              SizedBox(height: height * 0.010),
+              SizedBox(height: height * 0.02),
               SizedBox(
                 height: height * 0.435,
                 child: ListView.builder(

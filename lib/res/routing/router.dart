@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/fetaures/address/screens/add_address_screen.dart';
 import 'package:tree_blazz_01/fetaures/address/screens/add_new_address_screen.dart';
 import 'package:tree_blazz_01/fetaures/address/screens/my_address_screen.dart';
+import 'package:tree_blazz_01/fetaures/all%20store/screens/all_store_screen.dart';
 import 'package:tree_blazz_01/fetaures/auth/screen/signin_screen.dart';
 import 'package:tree_blazz_01/fetaures/auth/screen/signup_screen.dart';
 import 'package:tree_blazz_01/fetaures/checkout/screens/checkout_screen.dart';
@@ -17,6 +18,7 @@ import 'package:tree_blazz_01/fetaures/product%20detailes/screen/product_details
 import 'package:tree_blazz_01/fetaures/rider%20review/screen/rider_review_screen.dart';
 import 'package:tree_blazz_01/fetaures/search/screens/search_screen.dart';
 import 'package:tree_blazz_01/fetaures/splash/screens/splash_screen.dart';
+import 'package:tree_blazz_01/fetaures/stores/screens/store_screen.dart';
 import 'package:tree_blazz_01/fetaures/support/screens/support_screen.dart';
 import 'package:tree_blazz_01/fetaures/t&c/screens/terms_and_conditions_screen.dart';
 import 'package:tree_blazz_01/fetaures/track%20order/screens/track_order_screen.dart';
@@ -147,6 +149,16 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
       return MaterialPageRoute(
         settings: routeSettings,
         builder: (_) => const NotificationScreen(),
+      );
+    case StoreScreen.routeName:
+      return MaterialPageRoute(
+        settings: routeSettings,
+        builder: (_) => const StoreScreen(),
+      );
+    case AllStoreScreen.routeName:
+      return MaterialPageRoute(
+        settings: routeSettings,
+        builder: (_) => const AllStoreScreen(),
       );
     default:
       return MaterialPageRoute(

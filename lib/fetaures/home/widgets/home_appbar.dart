@@ -78,10 +78,14 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ),
                     ),
                     SizedBox(width: width * 0.02),
-                    Icon(
-                      CupertinoIcons.bell_fill,
-                      size: width * 0.07,
-                      color: AppColor.greyColor,
+                    InkWell(
+                      onTap: () =>
+                          Navigator.pushNamed(context, "/notification"),
+                      child: Icon(
+                        CupertinoIcons.bell_fill,
+                        size: width * 0.07,
+                        color: AppColor.greyColor,
+                      ),
                     ),
                     SizedBox(width: width * 0.04),
                   ],

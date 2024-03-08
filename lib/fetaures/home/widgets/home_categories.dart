@@ -39,9 +39,9 @@ class HomeCategories extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            MyTextPoppines(
+            MyTextSansPro(
               text: "Categories",
-              fontSize: width * 0.045,
+              fontSize: width * 0.052,
               fontWeight: FontWeight.w600,
             ),
             // MyTextPoppines(

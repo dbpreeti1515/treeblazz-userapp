@@ -24,7 +24,7 @@ class HomeFeaturedDeals extends StatelessWidget {
           children: [
             MyTextSansPro(
               text: "Featured Deals",
-              fontSize: width * 0.045,
+              fontSize: width * 0.052,
               fontWeight: FontWeight.w600,
             ),
             InkWell(
@@ -125,13 +125,13 @@ class FeaturedDealsContainer extends StatelessWidget {
                 Row(
                   children: [
                     products.price.toString().priceRow(width * 0.055),
-                    SizedBox(width: width * 0.03),
+                    SizedBox(width: width * 0.01),
                     MyTextPoppines(
                       text: "20g",
                       fontSize: width * 0.03,
                       fontWeight: FontWeight.w600,
                     ),
-                    SizedBox(width: width * 0.01),
+                    SizedBox(width: width * 0.02),
                     MyTextPoppines(
                       text: "300",
                       fontSize: width * 0.04,

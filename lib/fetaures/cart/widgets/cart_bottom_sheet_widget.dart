@@ -80,7 +80,7 @@ class CartPaymentDetailsBottomCard extends StatelessWidget {
           CustomButton(
             text: "Checkout",
             onTap: () => context.pushNamedRoute("/checkout"),
-            fontSize: width * 0.05,
+            fontSize: width * 0.043,
             vspacing: height * 0.02,
           )
         ],

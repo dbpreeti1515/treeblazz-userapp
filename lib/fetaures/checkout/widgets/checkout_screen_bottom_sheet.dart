@@ -68,7 +68,9 @@ class CheckOutScreenBottomCard extends StatelessWidget {
           CustomButton(
             text: "Confirm Order",
             onTap: () => context.pushNamedRoute("/orderPlaced"),
-            fontSize: width * 0.05,
+            //  fontSize: width * 0.05,
+
+            fontSize: width * 0.043,
             vspacing: height * 0.02,
           ),
           SizedBox(height: height * 0.005),

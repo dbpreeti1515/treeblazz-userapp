@@ -18,21 +18,21 @@ class AppList {
   // List of Products
   static List<Products> products = [
     Products(
-      "GreenGrove Herbal Bliss - Premium Cannabis Flower",
-      39.99,
-      "Indulge in the aromatic delight of our premium cannabis flower, meticulously cultivated and expertly harvested to deliver unparalleled quality and potency. Available in a variety of strains to suit your mood and preferences, GreenGrove Herbal Bliss invites you to elevate your senses and embark on a journey of blissful relaxation and euphoria.",
-      4.8,
+      "Organic CBD Flower Cured With Terpenes",
+      250,
+      "Organic CBD Flower Cured With Terpenes in the aromatic delight of our premium cannabis flower, meticulously cultivated and expertly harvested to deliver unparalleled quality and potency. Available in a variety of strains to suit your mood and preferences, GreenGrove Herbal Bliss invites you to elevate your senses and embark on a journey of blissful relaxation and euphoria.",
+      5.0,
       [
         AppImages.organicCBDFlower,
         AppImages.organicCBDFlower,
         AppImages.organicCBDFlower,
         AppImages.organicCBDFlower,
       ],
-      ProductCategory.cartridges,
+      ProductCategory.flower,
     ),
     Products(
       "GreenGrove Concentrates - Pure Extracts",
-      59.99,
+      59,
       "Experience the pinnacle of potency with our premium cannabis concentrates. Carefully crafted using state-of-the-art extraction methods, GreenGrove Concentrates offer a potent and pure experience that is second to none. Whether you prefer wax, shatter, or live resin, our concentrates deliver exceptional flavor and effects for a truly elevated experience.",
       4.9,
       [
@@ -45,7 +45,7 @@ class AppList {
     ),
     Products(
       "GreenGrove Edibles - Delectable Treats",
-      29.99,
+      29,
       "Satisfy your cravings with our delicious selection of cannabis-infused edibles. From gourmet chocolates to tantalizing gummies, GreenGrove Edibles offer a mouthwatering array of treats to indulge your senses. Made with premium ingredients and precisely dosed for consistency, our edibles provide a delightful experience that's perfect for any occasion.",
       4.7,
       [

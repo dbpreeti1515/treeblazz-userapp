@@ -1,6 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:tree_blazz_01/fetaures/product%20detailes/widget/add_to_fav_button.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../../../res/comman/my_text.dart';
 import '../../cart/widgets/add_to_cart_bottom_sheet.dart';
@@ -28,21 +31,20 @@ class ProductsCollectionProductCard extends StatelessWidget {
         children: [
           Stack(
             children: [
-              SizedBox(
-                width: width,
-                height: height * 0.14,
-                child: Image.asset(
-                  img,
-                  fit: BoxFit.fitHeight,
+              GestureDetector(
+                onTap: () => context.pushNamedRoute("/productDetail"),
+                child: SizedBox(
+                  width: width,
+                  height: height * 0.14,
+                  child: Image.asset(
+                    img,
+                    fit: BoxFit.fitHeight,
+                  ),
                 ),
               ),
               Positioned(
                 right: width * 0.002,
-                child: Icon(
-                  CupertinoIcons.heart,
-                  color: AppColor.greyColor,
-                  size: width * 0.06,
-                ),
+                child: AddtoFavButton(iconSize: width * 0.06),
               ),
             ],
           ),

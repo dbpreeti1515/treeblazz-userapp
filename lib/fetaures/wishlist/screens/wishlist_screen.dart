@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
 import 'package:tree_blazz_01/fetaures/product%20detailes/widget/add_to_fav_button.dart';
 import 'package:tree_blazz_01/res/comman/app_colors.dart';
@@ -22,10 +23,7 @@ class WishListScreen extends StatelessWidget {
     return Scaffold(
       appBar: const MyAppBar(text: "WishList"),
       body: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: height * 0.03,
-          horizontal: width * 0.045,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: width * 0.045),
         child: Column(
           children: [
             Expanded(child: ListView.builder(
@@ -50,9 +48,7 @@ class WishlistItemCard extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Container(
-      margin: EdgeInsets.symmetric(
-        vertical: height * 0.006,
-      ),
+      margin: EdgeInsets.symmetric(vertical: height * 0.01),
       padding: EdgeInsets.symmetric(
         vertical: height * 0.015,
         horizontal: width * 0.04,
@@ -67,11 +63,14 @@ class WishlistItemCard extends StatelessWidget {
       child: Row(
         children: [
           // Product Img
-          SizedBox(
-            width: width * 0.3,
-            child: Image.asset(
-              AppImages.organicCBDFlower,
-              fit: BoxFit.fitHeight,
+          GestureDetector(
+            onTap: () => context.pushNamedRoute('/productDetail'),
+            child: SizedBox(
+              width: width * 0.3,
+              child: Image.asset(
+                AppImages.organicCBDFlower,
+                fit: BoxFit.fitHeight,
+              ),
             ),
           ),
           SizedBox(width: width * 0.07),

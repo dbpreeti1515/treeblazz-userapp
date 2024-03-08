@@ -42,22 +42,28 @@ class _FAQScreenState extends State<FAQScreen> {
               vertical: height * 0.015,
             ),
             child: ExpansionTile(
-              title: MyTextSansPro(
+              shape: Border.all(color: Colors.transparent),
+              title: MyTextPoppines(
                 text: _faqData[index]['question']!,
                 fontWeight: FontWeight.bold,
-                fontSize: width * 0.035,
+                fontSize: width * 0.032,
                 color: AppColor.black,
               ),
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: MyTextSansPro(
+                  padding: EdgeInsets.symmetric(
+                    vertical: height * 0.01,
+                    horizontal: width * 0.04,
+                  ),
+                  child: MyTextPoppines(
                     text: _faqData[index]['answer']!,
-                    fontWeight: FontWeight.w400,
-                    fontSize: width * 0.034,
+                    fontWeight: FontWeight.w500,
+                    fontSize: width * 0.032,
                     maxLines: 200,
+                    height: 1.6,
                   ),
                 ),
+                SizedBox(height: height * 0.01)
               ],
             ),
           );

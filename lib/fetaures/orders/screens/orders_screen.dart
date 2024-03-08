@@ -12,10 +12,9 @@ class OrdersScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
-      appBar: const MyAppBar(text: "Orders"),
+      appBar: const MyAppBarWithButton(text: "Orders"),
       body: Padding(
         padding: EdgeInsets.symmetric(
-          vertical: height * 0.02,
           horizontal: width * 0.045,
         ),
         child: const OrderTabBar(),

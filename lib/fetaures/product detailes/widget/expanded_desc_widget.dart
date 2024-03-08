@@ -47,8 +47,8 @@ class _ExpandedDescriptionState extends State<ExpandableTextWidget> {
           ? MyTextPoppines(
               text: widget.text,
               color: AppColor.greyColor,
-              height: 1,
-              fontSize: width * 0.04,
+              height: 1.4,
+              fontSize: width * 0.032,
               maxLines: 10,
             )
           : Column(

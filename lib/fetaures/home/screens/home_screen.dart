@@ -48,11 +48,11 @@ class HomeScreen extends StatelessWidget {
                         size: width * 0.055,
                         color: AppColor.greyColor,
                       ),
-                      SizedBox(width: width * 0.03),
-                      MyTextPoppines(
-                        text: "Search for popular products and stores",
-                        fontSize: width * 0.035,
-                        fontWeight: FontWeight.w600,
+                      SizedBox(width: width * 0.02),
+                      MyTextSansPro(
+                        text: "Search for products and stores",
+                        fontSize: width * 0.042,
+                        fontWeight: FontWeight.w500,
                         color: AppColor.greyColor,
                       )
                     ],

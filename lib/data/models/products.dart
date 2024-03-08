@@ -3,7 +3,7 @@ import '../../utils/enum.dart';
 class Products {
   final ProductCategory category;
   final String name;
-  final double price;
+  final int price;
   final String description;
   final double rating;
   final List images;
