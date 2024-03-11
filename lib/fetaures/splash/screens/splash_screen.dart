@@ -77,8 +77,8 @@ class _SplashScreenState extends State<SplashScreen>
             child: buildIndicator(
               (val) {
                 setState(() {
-                  index = val;
                   _tabController.animateTo(index);
+                  index = val;
                 });
               },
             ),

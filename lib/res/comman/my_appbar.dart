@@ -92,6 +92,7 @@ class MyAppBarWithButton extends StatelessWidget
             surfaceTintColor: Colors.transparent,
             backgroundColor: Colors.transparent,
             elevation: 0.0,
+            leading: const SizedBox(),
             title: Padding(
               padding: EdgeInsets.only(top: height / 40),
               child: MyTextPoppines(

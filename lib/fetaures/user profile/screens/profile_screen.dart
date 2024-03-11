@@ -40,10 +40,7 @@ class ProfileScreen extends StatelessWidget {
           ),
     ];
     return Scaffold(
-      appBar: const MyAppBar(
-        text: "Profile",
-        isBackIcon: false,
-      ),
+      appBar: const MyAppBarWithButton(text: "Profile"),
       body: Padding(
         padding: EdgeInsets.symmetric(
           vertical: height * 0.01,

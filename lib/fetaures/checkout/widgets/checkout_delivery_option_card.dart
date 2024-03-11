@@ -5,6 +5,8 @@ import 'package:tree_blazz_01/res/comman/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
 import 'package:tree_blazz_01/res/comman/my_text_feild.dart';
 
+import '../../../time.dart';
+
 class CheckoutDeliveryDeliveryOptionsCard extends StatefulWidget {
   const CheckoutDeliveryDeliveryOptionsCard({super.key});
 
@@ -60,19 +62,19 @@ class _CheckoutDeliveryDeliveryOptionsCardState
             ),
           ],
         ),
+        Visibility(
+          visible: isScheduleVisible,
+          child: SizedBox(height: height * 0.02),
+        ),
         // Use AnimatedOpacity and Transform.scale to animate the visibility and size of the text field
         AnimatedContainer(
-          height: isScheduleVisible ? height * 0.15 : 0,
+          height: isScheduleVisible ? height * 0.18 : 0,
           duration: const Duration(milliseconds: 500),
           child: AnimatedOpacity(
             opacity: isScheduleVisible ? 1.0 : 0.0,
             duration: const Duration(milliseconds: 500),
             curve: Curves.easeInOut,
-            child: MyTextFeild(
-              controller: scheduleController,
-              headingText: "Enter preferred date",
-              hintText: "",
-            ),
+            child: const PickerDateTimeRoute(),
           ),
         ),
       ],

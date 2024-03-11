@@ -12,6 +12,7 @@ class FAQScreen extends StatefulWidget {
 
 class _FAQScreenState extends State<FAQScreen> {
   List<bool> _expandStateList = [];
+  int _currentIndex = -1; // Index of the currently expanded tile
 
   @override
   void initState() {
@@ -24,6 +25,22 @@ class _FAQScreenState extends State<FAQScreen> {
       _faqData.length,
       (index) => false,
     );
+  }
+
+  void _toggleExpansion(int index) {
+    _currentIndex = index;
+    setState(() {
+      if (_currentIndex == index) {
+        // If the currently expanded tile is clicked again, collapse it
+        _expandStateList[index] = !_expandStateList[index];
+        _currentIndex = _expandStateList[index] ? index : -1;
+      } else {
+        // If a new tile is clicked, collapse the previously expanded one and expand the new one
+        _expandStateList[_currentIndex] = false;
+        _expandStateList[index] = true;
+        _currentIndex = index;
+      }
+    });
   }
 
   @override
@@ -49,6 +66,10 @@ class _FAQScreenState extends State<FAQScreen> {
                 fontSize: width * 0.032,
                 color: AppColor.black,
               ),
+              onExpansionChanged: (expanded) {
+                _toggleExpansion(index);
+              },
+              initiallyExpanded: _expandStateList[index],
               children: [
                 Padding(
                   padding: EdgeInsets.symmetric(

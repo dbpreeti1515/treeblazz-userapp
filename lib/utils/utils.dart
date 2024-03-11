@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:tree_blazz_01/utils/enum.dart';
 
 class Utils {
@@ -38,5 +39,10 @@ class Utils {
       default:
         return "Unknown";
     }
+  }
+
+  static String getFormattedDateSimple(int time) {
+    DateFormat newFormat = DateFormat("MMMM dd, yyyy");
+    return newFormat.format(DateTime.fromMillisecondsSinceEpoch(time));
   }
 }
