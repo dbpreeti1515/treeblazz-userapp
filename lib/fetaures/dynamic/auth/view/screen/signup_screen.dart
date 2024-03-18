@@ -1,0 +1,156 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/auth/controller/auth_controller.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/auth/view/widgets/passwordTextFeild.dart';
+import 'package:tree_blazz_01/res/comman/my_textfeild.dart';
+
+import '../../../../../res/comman/my_button.dart';
+import '../../../../../res/comman/my_text.dart';
+import '../../../../../utils/utils.dart';
+import '../../../../../utils/validators/validators.dart';
+import '../widgets/custom_checkbox_widget.dart';
+import '../widgets/login_with_socail_widget.dart';
+import '../widgets/signinup_heading_widget.dart';
+
+class SignUpScreen extends StatelessWidget {
+  static const String routeName = '/signup';
+  const SignUpScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    final authController = Get.put(AuthController());
+
+    return Scaffold(
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+          vertical: height * 0.03,
+          horizontal: width * 0.045,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: height * 0.04),
+              // Signup + Signin Button + Create your free account
+              // InkWell(
+              //   onTap: () => Navigator.pop(context),
+              //   child: Container(
+              //     width: width * 0.09,
+              //     height: height * 0.05,
+              //     decoration: BoxDecoration(
+              //       borderRadius: BorderRadius.circular(width * 0.01),
+              //       color: AppColor.lightBlue,
+              //     ),
+              //     child: Icon(
+              //       Icons.arrow_back_ios_new,
+              //       color: AppColor.darkBlue,
+              //       size: width / 22,
+              //     ),
+              //   ),
+              // ),
+              // SizedBox(height: height * 0.02),
+              const SignInUpHeading(isSignIn: false),
+              SizedBox(height: height * 0.03),
+              // Textfields
+              Form(
+                key: authController.signUpFormKey,
+                autovalidateMode: AutovalidateMode.always,
+                child: Column(
+                  children: [
+                    MyTextFeild(
+                      controller: authController.nameController,
+                      headingText: "Full Name",
+                      hintText: "Jhon deo",
+                      focusNode: authController.nameNode,
+                      validator: Validator().nullValidator,
+                      onSubmit: (p0) {
+                        Utils.fieldFocusChange(context, authController.nameNode,
+                            authController.phoneNode);
+                      },
+                    ),
+                    MyTextFeild(
+                      controller: authController.phoneController,
+                      headingText: "Phone Number",
+                      hintText: "79493**00",
+                      focusNode: authController.phoneNode,
+                      validator: Validator().validateContactNo,
+                      onSubmit: (p0) {
+                        Utils.fieldFocusChange(context,
+                            authController.phoneNode, authController.emailNode);
+                      },
+                    ),
+                    MyTextFeild(
+                      controller: authController.emailController,
+                      headingText: "Email Address",
+                      hintText: "****@gmail.com",
+                      focusNode: authController.emailNode,
+                      validator: Validator().validateEmail,
+                      onSubmit: (p0) {
+                        Utils.fieldFocusChange(
+                            context,
+                            authController.emailNode,
+                            authController.passwordNode);
+                      },
+                    ),
+                    PasswordTextFeild(
+                      controller: authController.passwordController,
+                      headingText: "Password",
+                      hintText: "**********",
+                      focusNode: authController.passwordNode,
+                      validator: Validator().validatePassword,
+                      onSubmit: (p0) {
+                        Utils.fieldFocusChange(
+                            context,
+                            authController.passwordNode,
+                            authController.confirmPasswordNode);
+                      },
+                    ),
+                    PasswordTextFeild(
+                      controller: authController.confrimPasswordController,
+                      headingText: "Confrim Password",
+                      hintText: "***********",
+                      focusNode: authController.confirmPasswordNode,
+                      validator: (value) {
+                        return Validator().validateConfirmPassword(
+                          value: value,
+                          valController: authController.passwordController.text,
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+              // Check box + Text
+              SizedBox(height: height * 0.04),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const CustomCheckbox(),
+                  SizedBox(
+                    width: width * 0.8,
+                    child: MyTextPoppines(
+                      text:
+                          "By doing signup you agree with all Terms and Conditions",
+                      fontSize: width * 0.032,
+                      height: 1.5,
+                      color: Colors.black.withOpacity(0.6),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: height * 0.04),
+              CustomButton(
+                text: "Sign Up",
+                onTap: () => authController.onSignUp(context),
+              ),
+              SizedBox(height: height * 0.01),
+              const LoginWithSocialWidget()
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

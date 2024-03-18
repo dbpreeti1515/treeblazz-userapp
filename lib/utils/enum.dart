@@ -19,3 +19,13 @@ enum ProductCategory {
   edibles,
   smoking,
 }
+
+enum PaymentMode { cod, creditCard, debitCard, strip }
+
+enum ProductCategories {
+  cannabis,
+  vegitable,
+  personalCare,
+  homeCare,
+  drinks,
+}

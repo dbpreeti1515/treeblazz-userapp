@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/res/comman/app_colors.dart';
+import 'package:tree_blazz_01/res/constant/app_colors.dart';
 import 'my_text.dart';
 
 class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -69,11 +69,11 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 }
 
-class MyAppBarWithButton extends StatelessWidget
+class MyAppBarWithoutButton extends StatelessWidget
     implements PreferredSizeWidget {
   final String text;
   final Color? textColor;
-  const MyAppBarWithButton({
+  const MyAppBarWithoutButton({
     super.key,
     required this.text,
     this.textColor,

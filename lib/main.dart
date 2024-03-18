@@ -1,13 +1,11 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:provider/provider.dart';
-import 'package:tree_blazz_01/fetaures/all%20store/screens/all_store_screen.dart';
-import 'package:tree_blazz_01/fetaures/notification/screen/notification_screen.dart';
-import 'package:tree_blazz_01/fetaures/product%20detailes/screen/product_details_screen.dart';
-import 'package:tree_blazz_01/fetaures/splash/screens/splash_intro_screen.dart';
-import 'package:tree_blazz_01/fetaures/splash/screens/splash_screen.dart';
-import 'package:tree_blazz_01/res/comman/app_buttomBar.dart';
+import 'package:tree_blazz_01/fetaures/static/bottom%20bar/view/app_bottomBar.dart';
+import 'package:tree_blazz_01/fetaures/static/splash/screens/splash_intro_screen.dart';
 
+import 'fetaures/dynamic/product/controller/product_controller.dart';
 import 'provider/providers.dart';
 import 'res/routing/router.dart';
 
@@ -30,11 +28,12 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
+      initialBinding: InitialBinding(),
       debugShowCheckedModeBanner: false,
       locale: DevicePreview.locale(context),
       builder: DevicePreview.appBuilder,
-      title: 'Tree Blazz',
+      title: 'TB User',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
@@ -43,5 +42,12 @@ class MyApp extends StatelessWidget {
       navigatorKey: navigatorKey,
       onGenerateRoute: (settings) => generateRoute(settings),
     );
+  }
+}
+
+class InitialBinding extends Bindings {
+  @override
+  void dependencies() {
+    Get.put(ProductController());
   }
 }

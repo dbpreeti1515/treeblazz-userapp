@@ -1,31 +1,32 @@
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/fetaures/address/screens/add_address_screen.dart';
-import 'package:tree_blazz_01/fetaures/address/screens/add_new_address_screen.dart';
-import 'package:tree_blazz_01/fetaures/address/screens/my_address_screen.dart';
-import 'package:tree_blazz_01/fetaures/all%20store/screens/all_store_screen.dart';
-import 'package:tree_blazz_01/fetaures/auth/screen/signin_screen.dart';
-import 'package:tree_blazz_01/fetaures/auth/screen/signup_screen.dart';
-import 'package:tree_blazz_01/fetaures/checkout/screens/checkout_screen.dart';
-import 'package:tree_blazz_01/fetaures/checkout/screens/order_placed_screen.dart';
-import 'package:tree_blazz_01/fetaures/edit%20profile/screen/edit_profile_screen.dart';
-import 'package:tree_blazz_01/fetaures/faq/screens/faq_screen.dart';
-import 'package:tree_blazz_01/fetaures/home/screens/home_screen.dart';
-import 'package:tree_blazz_01/fetaures/notification/screen/notification_screen.dart';
-import 'package:tree_blazz_01/fetaures/orders/screens/orders_screen.dart';
-import 'package:tree_blazz_01/fetaures/password/screen/change_password_screen.dart';
-import 'package:tree_blazz_01/fetaures/privacy%20and%20policy/privacy_policy_screen.dart';
-import 'package:tree_blazz_01/fetaures/product%20detailes/screen/product_details_screen.dart';
-import 'package:tree_blazz_01/fetaures/rider%20review/screen/rider_review_screen.dart';
-import 'package:tree_blazz_01/fetaures/search/screens/search_screen.dart';
-import 'package:tree_blazz_01/fetaures/splash/screens/splash_screen.dart';
-import 'package:tree_blazz_01/fetaures/stores/screens/store_screen.dart';
-import 'package:tree_blazz_01/fetaures/support/screens/support_screen.dart';
-import 'package:tree_blazz_01/fetaures/t&c/screens/terms_and_conditions_screen.dart';
-import 'package:tree_blazz_01/fetaures/track%20order/screens/track_order_screen.dart';
-import 'package:tree_blazz_01/fetaures/wishlist/screens/wishlist_screen.dart';
-import 'package:tree_blazz_01/res/comman/app_buttomBar.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/address/view/screens/add_address_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/address/view/screens/add_new_address_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/address/view/screens/my_address_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/all%20store/view/screens/all_store_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/auth/view/screen/signin_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/auth/view/screen/signup_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/checkout/view/screens/checkout_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/checkout/view/screens/order_placed_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/edit%20profile/view/screen/edit_profile_screen.dart';
+import 'package:tree_blazz_01/fetaures/static/faq/screens/faq_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/home/view/screens/home_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/notification/screen/notification_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/order/view/screens/orders_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/edit%20password/screen/change_password_screen.dart';
+import 'package:tree_blazz_01/fetaures/static/onboarding/view/screen/on_boarding_screen.dart';
+import 'package:tree_blazz_01/fetaures/static/privacy%20and%20policy/privacy_policy_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/product/view/screen/product_details_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/rider%20review/screen/rider_review_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/search/screens/search_screen.dart';
+import 'package:tree_blazz_01/fetaures/static/splash/screens/splash_intro_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/stores/view/screens/store_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/support/screens/support_screen.dart';
+import 'package:tree_blazz_01/fetaures/static/t&c/screens/terms_and_conditions_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/order/view/screens/track_order_screen.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/favorite/view/screens/wishlist_screen.dart';
+import 'package:tree_blazz_01/fetaures/static/bottom%20bar/view/app_bottomBar.dart';
 
-import '../../fetaures/cart/screens/cart_screen.dart';
+import '../../fetaures/dynamic/cart/view/screens/cart_screen.dart';
 import '../comman/my_text.dart';
 
 Route<dynamic> generateRoute(RouteSettings routeSettings) {
@@ -40,11 +41,7 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
         settings: routeSettings,
         builder: (_) => const SignUpScreen(),
       );
-    case SplashScreen.routeName:
-      return MaterialPageRoute(
-        settings: routeSettings,
-        builder: (_) => const SplashScreen(),
-      );
+
     case HomeScreen.routeName:
       return MaterialPageRoute(
         settings: routeSettings,
@@ -140,10 +137,10 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
         settings: routeSettings,
         builder: (_) => const ProductDetailsScreen(),
       );
-    case WishListScreen.routeName:
+    case FavoritesScreen.routeName:
       return MaterialPageRoute(
         settings: routeSettings,
-        builder: (_) => const WishListScreen(),
+        builder: (_) => const FavoritesScreen(),
       );
     case NotificationScreen.routeName:
       return MaterialPageRoute(
@@ -159,6 +156,11 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
       return MaterialPageRoute(
         settings: routeSettings,
         builder: (_) => const AllStoreScreen(),
+      );
+    case OnboardingScreen.routeName:
+      return MaterialPageRoute(
+        settings: routeSettings,
+        builder: (_) => const OnboardingScreen(),
       );
     default:
       return MaterialPageRoute(

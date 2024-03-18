@@ -16,6 +16,14 @@ class Utils {
     FocusScope.of(context).requestFocus(nextFocus);
   }
 
+  // Function to remove the splash effect when we click
+  static ThemeData noSplashEffect(BuildContext context) {
+    return Theme.of(context).copyWith(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+    );
+  }
+
   static String getCategoryString(ProductCategory category) {
     switch (category) {
       case ProductCategory.flower:
