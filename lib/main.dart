@@ -1,15 +1,38 @@
 import 'package:device_preview/device_preview.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:provider/provider.dart';
+import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/fetaures/static/bottom%20bar/view/app_bottomBar.dart';
 import 'package:tree_blazz_01/fetaures/static/splash/screens/splash_intro_screen.dart';
+import 'package:tree_blazz_01/firebase_options.dart';
+import 'package:tree_blazz_01/res/constant/app_colors.dart';
 
 import 'fetaures/dynamic/product/controller/product_controller.dart';
 import 'provider/providers.dart';
 import 'res/routing/router.dart';
 
-void main() {
+void main() async {
+  /// Widget binding
+  final WidgetsBinding widgetsBinding =
+      WidgetsFlutterBinding.ensureInitialized();
+
+  /// -- GetX Local Storage
+  await GetStorage.init();
+
+  /// -- Await Splash until item load
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+
+  /// -- Initialize Firebase & Autheantication Repository
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
+      .then(
+    (FirebaseApp value) => Get.put(AuthRepository()),
+  );
+
+  ///
   runApp(
     DevicePreview(
       enabled: false,
@@ -38,7 +61,14 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const AppBottomBar(),
+      home: const Scaffold(
+        backgroundColor: AppColor.white,
+        body: Center(
+          child: CircularProgressIndicator(
+            color: AppColor.redColor,
+          ),
+        ),
+      ),
       navigatorKey: navigatorKey,
       onGenerateRoute: (settings) => generateRoute(settings),
     );

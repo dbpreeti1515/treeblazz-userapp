@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyChPMZG4Uv8GXfdd_w9rCYfG-mnQyL8WFw</string>
+	<key>GCM_SENDER_ID</key>
+	<string>170460970342</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.example.treeBlazz01.RunnerTests</string>
+	<key>PROJECT_ID</key>
+	<string>treeblazz-680ae</string>
+	<key>STORAGE_BUCKET</key>
+	<string>treeblazz-680ae.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:170460970342:ios:d77c6ec84cfdec4bc49ca7</string>
+</dict>
+</plist>

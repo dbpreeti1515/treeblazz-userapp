@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:tree_blazz_01/fetaures/dynamic/auth/view/screen/signin_screen.dart';
 
 class OnboardingController extends GetxController {
@@ -20,15 +21,23 @@ class OnboardingController extends GetxController {
   }
 
   // Update Current Index and jump to next page
-  void nextPage() {
-    if (currentIndex.value == 2) {
-      Get.to(const SignInScreen());
-    }
-  }
+  // void nextPage() {
+  //   if (currentIndex.value == 2) {
+  //     final storage = GetStorage();
+  //     storage.write("isFirstTime", false);
+  //     Get.offAll(const SignInScreen());
+  //   } else {
+  //     int page = currentIndex.value + 1;
+  //     pageController.jumpToPage(page);
+  //   }
+  // }
 
   // Update current index and jump to last Page
   void skipPage() {
+    final storage = GetStorage();
+    storage.write("isFirstTime", false);
     currentIndex.value = 2;
     pageController.jumpToPage(2);
+    Get.offAll(const SignInScreen());
   }
 }

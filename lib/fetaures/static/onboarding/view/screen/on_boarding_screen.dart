@@ -51,7 +51,7 @@ class OnboardingScreen extends StatelessWidget {
               top: 50,
               right: 15,
               child: InkWell(
-                onTap: () => Navigator.pushNamed(context, "/signin"),
+                onTap: () => controller.skipPage(),
                 child: MyTextPoppines(
                   text: controller.currentIndex.value != 2 ? "Skip" : "Next",
                   color: Colors.black,
