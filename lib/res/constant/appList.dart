@@ -1,5 +1,5 @@
 import '../../data/models/products.dart';
-import '../../utils/enum.dart';
+import 'enum.dart';
 import 'app_images.dart';
 
 class AppList {

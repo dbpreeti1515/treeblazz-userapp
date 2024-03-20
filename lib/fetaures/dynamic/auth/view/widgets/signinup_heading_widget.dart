@@ -39,7 +39,7 @@ class SignInUpHeading extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: height * 0.01),
+        SizedBox(height: height * 0.015),
         MyTextPoppines(
           text: isSignIn
               ? "First login your account"

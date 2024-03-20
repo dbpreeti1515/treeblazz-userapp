@@ -19,9 +19,14 @@ class AppColor {
   // background
   static const containerGreyBg = Color(0xFFF8F8F8);
 
-  // text
+  // Text colors
   static const textDarkBlue = Color(0xFF596F79);
 
-  // border color
+  // Border color
   static final containerGreyBorder = greyColor.withOpacity(0.3);
+
+  // State colors
+  static const Color warningColor = Color(0xFFFFD700); // Yellow
+  static const Color errorColor = Color(0xFFB00020); // Red
+  static const Color successColor = Color(0xFF008000); // Green
 }

@@ -1,10 +1,10 @@
 class AppImages {
-  // login with social icons
+  // -- Social Logos
   static const facebookLogo = 'assets/icon/facebook.png';
   static const instaLogo = 'assets/icon/instagram.png';
   static const twitterLogo = 'assets/icon/twitter.png';
 
-  // splash screen imgs
+  // -- Splash
   static const splash = 'assets/img/splash.png';
   static const splash_1 = 'assets/img/splash01.png';
   static const splash_2 = 'assets/img/splash02.png';
@@ -13,11 +13,10 @@ class AppImages {
   static const cbdImg = 'assets/img/cbd.png';
   static const man = 'assets/img/man.png';
 
-  //
+  // -- Products
   static const cartridges = 'assets/img/cartridges.png';
   static const conical = 'assets/img/conical.png';
   static const edibles = 'assets/img/edibles.png';
-
   static const gelato = 'assets/img/gelato.png';
   static const glassRocker = 'assets/img/glassRocker.png';
   static const grapeFruitBanner = 'assets/img/grapeFruitBanner.png';
@@ -32,4 +31,18 @@ class AppImages {
   static const support = 'assets/img/support.png';
   static const burgerBanner = 'assets/img/buger_king_ng.png';
   static const burgerLogo = 'assets/logo/burger_logo.png';
+
+  // -- Animations
+  static const String productsIllustration =
+      "assets/img/animations/sammy-line-workout.gif";
+  static const String productsSaleIllustration =
+      "assets/img/animations/sammy-line-sale.png";
+  static const String staticSuccessIllustration =
+      "assets/img/animations/sammy-line-success.png";
+  static const String deliveredInPlaneIllustration =
+      "assets/img/animations/sammy-line-come-back-later.png";
+  static const String deliveredEmailIllustration =
+      "assets/img/animations/sammy-line-man-receives-a-mail.png";
+  static const String verifyIllustration =
+      "assets/img/animations/sammy-line-travel-backpack-with-passport-and-air-ticket.gif";
 }

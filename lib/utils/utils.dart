@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:tree_blazz_01/utils/enum.dart';
+import 'package:tree_blazz_01/res/constant/enum.dart';
 
 class Utils {
   // Private constructor

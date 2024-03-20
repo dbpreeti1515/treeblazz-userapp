@@ -12,7 +12,7 @@ class FullScreenLoader {
           false, // The dialog cant be dismissed by tapping outside it
 
       builder: (_) => PopScope(
-        canPop: false, // Disanle the poping with the back button
+        canPop: false, // Disable the poping with the back button
         child: Container(
           color: AppColor.white,
           width: double.infinity,

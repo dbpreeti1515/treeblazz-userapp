@@ -4,7 +4,7 @@ import 'package:tree_blazz_01/res/constant/app_colors.dart';
 import 'package:tree_blazz_01/res/constant/app_images.dart';
 import 'package:tree_blazz_01/res/comman/my_button.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
-import 'package:tree_blazz_01/utils/enum.dart';
+import 'package:tree_blazz_01/res/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 class OrderCard extends StatelessWidget {

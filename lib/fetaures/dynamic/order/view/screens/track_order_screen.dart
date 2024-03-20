@@ -5,7 +5,7 @@ import 'package:tree_blazz_01/res/comman/my_appbar.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
-import '../../../../../utils/enum.dart';
+import '../../../../../res/constant/enum.dart';
 import '../../../../../res/helper/order_tracker.dart';
 import '../../../../../res/comman/my_button.dart';
 

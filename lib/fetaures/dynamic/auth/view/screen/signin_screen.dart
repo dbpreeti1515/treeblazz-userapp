@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/fetaures/dynamic/auth/controller/auth_controller.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/auth/view/screen/forget_password_screen.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
 
 import '../../../../../res/comman/my_button.dart';
@@ -76,16 +77,21 @@ class SignInScreen extends StatelessWidget {
               // forget pass
               Align(
                 alignment: Alignment.bottomRight,
-                child: MyTextPoppines(
-                  text: "Forget Password ?",
-                  fontSize: width * 0.035,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w600,
+                child: InkWell(
+                  onTap: () => Get.to(const ForgetPasswordScreen()),
+                  child: MyTextPoppines(
+                    text: "Forget Password ?",
+                    fontSize: width * 0.035,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
               // SignIn button
-              SizedBox(height: height * 0.08),
+              SizedBox(height: height * 0.04),
               CustomButton(
+                fontSize: width * 0.045,
+                vspacing: height * 0.018,
                 text: "Get Started",
                 onTap: () => authController.onSignIn(context),
               ),

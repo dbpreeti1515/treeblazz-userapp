@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/res/constant/app_colors.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
 
-import '../../utils/enum.dart';
+import '../constant/enum.dart';
 
 class OrderTracker extends StatefulWidget {
   final OrderStatus? status;
