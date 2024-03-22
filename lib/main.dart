@@ -26,14 +26,13 @@ void main() async {
   await GetStorage.init();
 
   /// -- Await Splash until item load
-  // FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   /// -- Initialize Firebase & Autheantication Repository
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
-      //     .then(
-      //   (FirebaseApp value) => Get.put(AuthRepository()),
-      // )
-      ;
+      .then(
+    (FirebaseApp value) => Get.put(AuthRepository()),
+  );
 
   ///
   runApp(
@@ -64,15 +63,15 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: VerifyEmailScreen(),
-      // home: const Scaffold(
-      //   backgroundColor: AppColor.white,
-      //   body: Center(
-      //     child: CircularProgressIndicator(
-      //       color: AppColor.redColor,
-      //     ),
-      //   ),
-      // ),
+      //home: VerifyEmailScreen(),
+      home: const Scaffold(
+        backgroundColor: AppColor.white,
+        body: Center(
+          child: CircularProgressIndicator(
+            color: AppColor.redColor,
+          ),
+        ),
+      ),
       navigatorKey: navigatorKey,
       onGenerateRoute: (settings) => generateRoute(settings),
     );

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tree_blazz_01/fetaures/dynamic/auth/controller/auth_controller.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/auth/controller/signup_controller.dart';
 import 'package:tree_blazz_01/fetaures/dynamic/auth/view/widgets/passwordTextFeild.dart';
 import 'package:tree_blazz_01/res/comman/my_textfeild.dart';
 
@@ -20,7 +20,7 @@ class SignUpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final authController = Get.put(AuthController());
+    final signupController = Get.put(SignupController());
 
     return Scaffold(
       body: Padding(
@@ -55,67 +55,72 @@ class SignUpScreen extends StatelessWidget {
               SizedBox(height: height * 0.03),
               // Textfields
               Form(
-                key: authController.signUpFormKey,
+                key: signupController.signUpFormKey,
                 autovalidateMode: AutovalidateMode.always,
                 child: Column(
                   children: [
                     MyTextFeild(
-                      controller: authController.nameController,
+                      controller: signupController.nameController,
                       headingText: "Full Name",
                       hintText: "Jhon deo",
-                      focusNode: authController.nameNode,
+                      focusNode: signupController.nameNode,
                       validator: Validator().nullValidator,
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(context, authController.nameNode,
-                            authController.phoneNode);
+                        Utils.fieldFocusChange(
+                            context,
+                            signupController.nameNode,
+                            signupController.phoneNode);
                       },
                     ),
                     MyTextFeild(
-                      controller: authController.phoneController,
+                      controller: signupController.phoneController,
                       headingText: "Phone Number",
                       hintText: "79493**00",
-                      focusNode: authController.phoneNode,
+                      focusNode: signupController.phoneNode,
                       validator: Validator().validateContactNo,
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(context,
-                            authController.phoneNode, authController.emailNode);
+                        Utils.fieldFocusChange(
+                            context,
+                            signupController.phoneNode,
+                            signupController.emailNode);
                       },
                     ),
                     MyTextFeild(
-                      controller: authController.emailController,
+                      controller: signupController.emailController,
                       headingText: "Email Address",
                       hintText: "****@gmail.com",
-                      focusNode: authController.emailNode,
+                      focusNode: signupController.emailNode,
                       validator: Validator().validateEmail,
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,
-                            authController.emailNode,
-                            authController.passwordNode);
+                            signupController.emailNode,
+                            signupController.passwordNode);
                       },
                     ),
                     PasswordTextFeild(
-                      controller: authController.passwordController,
+                      controller: signupController.passwordController,
                       headingText: "Password",
                       hintText: "**********",
-                      focusNode: authController.passwordNode,
+                      focusNode: signupController.passwordNode,
                       validator: Validator().validatePassword,
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,
-                            authController.passwordNode,
-                            authController.confirmPasswordNode);
+                            signupController.passwordNode,
+                            signupController.confirmPasswordNode);
                       },
                     ),
                     PasswordTextFeild(
-                      controller: authController.confrimPasswordController,
+                      controller: signupController.confrimPasswordController,
                       headingText: "Confrim Password",
                       hintText: "***********",
-                      focusNode: authController.confirmPasswordNode,
+                      focusNode: signupController.confirmPasswordNode,
                       validator: (value) {
                         return Validator().validateConfirmPassword(
                           value: value,
-                          valController: authController.passwordController.text,
+                          valController:
+                              signupController.passwordController.text,
                         );
                       },
                     ),
@@ -143,7 +148,7 @@ class SignUpScreen extends StatelessWidget {
               SizedBox(height: height * 0.04),
               CustomButton(
                 text: "Sign Up",
-                onTap: () => authController.onSignUp(context),
+                onTap: () => signupController.onSignUp(context),
               ),
               SizedBox(height: height * 0.01),
               const LoginWithSocialWidget()

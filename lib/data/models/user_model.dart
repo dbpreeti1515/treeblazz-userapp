@@ -5,7 +5,6 @@ class UserModel {
   final String userName;
   final String email;
   final String phone;
-  final String password;
   final String profilePicture;
 
   UserModel({
@@ -13,9 +12,11 @@ class UserModel {
     required this.userName,
     required this.email,
     required this.phone,
-    required this.password,
     required this.profilePicture,
   });
+
+  // Static function to split full name into first and last name.
+  static List<String> nameParts(fullName) => fullName.split(' ');
 
   // static function to create an empty user model
   static UserModel empty() => UserModel(
@@ -23,7 +24,6 @@ class UserModel {
         userName: '',
         email: '',
         phone: '',
-        password: '',
         profilePicture: '',
       );
 
@@ -34,7 +34,6 @@ class UserModel {
       userName: data['userName'] ?? '',
       email: data['email'] ?? '',
       phone: data['phone'] ?? '',
-      password: data['password'] ?? '',
       profilePicture: data['profilePicture'] ?? '',
     );
   }
@@ -44,7 +43,6 @@ class UserModel {
       'userName': userName,
       'email': email,
       'phone': phone,
-      'password': password,
       'profilePicture': profilePicture,
     };
   }

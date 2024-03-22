@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tree_blazz_01/fetaures/dynamic/auth/controller/auth_controller.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/auth/controller/signin_controller.dart';
 import 'package:tree_blazz_01/fetaures/dynamic/auth/view/screen/forget_password_screen.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
 
@@ -19,7 +19,7 @@ class SignInScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final authController = Get.put(AuthController());
+    final signinController = Get.put(SigninController());
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -54,18 +54,18 @@ class SignInScreen extends StatelessWidget {
               SizedBox(height: height * 0.03),
               // Textfields
               Form(
-                key: authController.signInFormKey,
+                key: signinController.signInFormKey,
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 child: Column(
                   children: [
                     MyTextFeild(
-                      controller: authController.siginEmailController,
+                      controller: signinController.emailController,
                       headingText: "Email Address",
                       hintText: "Enter your email",
                       validator: Validator().validateEmail,
                     ),
                     PasswordTextFeild(
-                      controller: authController.siginPasswordController,
+                      controller: signinController.passwordController,
                       headingText: "Password",
                       hintText: "Enter your password",
                       validator: Validator().validatePassword,
@@ -93,7 +93,7 @@ class SignInScreen extends StatelessWidget {
                 fontSize: width * 0.045,
                 vspacing: height * 0.018,
                 text: "Get Started",
-                onTap: () => authController.onSignIn(context),
+                onTap: () => signinController.emailAndPasswordSignIn(),
               ),
               SizedBox(height: height * 0.02),
               // Login with social

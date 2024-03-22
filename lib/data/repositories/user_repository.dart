@@ -17,8 +17,8 @@ class UserRepository extends GetxController {
       await _db.collection("Users").doc(user.id).set(user.toJson());
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
-    } on FormatException catch (e) {
-      throw FormatExceptionHandler().message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:tree_blazz_01/res/comman/my_button.dart';
 import 'package:tree_blazz_01/res/comman/my_text.dart';
 import 'package:tree_blazz_01/res/comman/sizes.dart';
@@ -26,10 +27,11 @@ class SuccessScreen extends StatelessWidget {
             children: [
               SizedBox(height: height * 0.136),
               // Image
-              Image(
-                image: AssetImage(image),
-                width: width * 0.6,
-              ),
+              Lottie.asset(image),
+              // Image(
+              //   image: AssetImage(image),
+              //   width: width * 0.6,
+              // ),
               const SizedBox(height: TSizes.spaceBtwSections),
               // Title & Subtitle
               MyTextPoppines(

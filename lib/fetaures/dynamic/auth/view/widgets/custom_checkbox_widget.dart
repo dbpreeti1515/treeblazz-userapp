@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/auth/controller/signup_controller.dart';
 import 'package:tree_blazz_01/res/constant/app_colors.dart';
-
-import '../../controller/auth_controller.dart';
 
 class CustomCheckbox extends StatelessWidget {
   const CustomCheckbox({super.key});
@@ -11,10 +10,10 @@ class CustomCheckbox extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final authController = AuthController.instance;
+    final signupController = SignupController.instance;
 
     return GestureDetector(
-      onTap: () => authController.onTNCTapped(),
+      onTap: () => signupController.onTNCTapped(),
       child: Obx(
         () => Container(
           width: width * 0.06,
@@ -22,14 +21,14 @@ class CustomCheckbox extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4.0),
             border: Border.all(
-              color: authController.isTNCAccepted
+              color: signupController.isTNCAccepted
                   ? AppColor.redColor
                   : Colors.black.withOpacity(0.6), // Border color
               width: 2.0,
             ),
             color: Colors.transparent, // Fill color when checked
           ),
-          child: authController.isTNCAccepted
+          child: signupController.isTNCAccepted
               ? Icon(
                   Icons.check,
                   size: width * 0.045,

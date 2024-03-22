@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/auth/controller/signin_controller.dart';
 
 import '../../../../../res/comman/my_text.dart';
 
@@ -9,6 +11,7 @@ class LoginWithSocialWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final signinController = Get.put(SigninController());
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: width * 0.05),
       child: Column(
@@ -34,7 +37,11 @@ class LoginWithSocialWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              buildIcons(context, 'assets/icon/facebook.png', () {}),
+              buildIcons(
+                context,
+                'assets/icon/facebook.png',
+                () => signinController.googleSignIn(),
+              ),
               buildIcons(context, 'assets/icon/instagram.png', () {}),
               buildIcons(context, 'assets/icon/twitter.png', () {})
             ],

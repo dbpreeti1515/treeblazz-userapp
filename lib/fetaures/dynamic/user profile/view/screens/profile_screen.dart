@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/res/constant/appList.dart';
 import 'package:tree_blazz_01/res/constant/app_colors.dart';
 import 'package:tree_blazz_01/res/constant/app_images.dart';
@@ -93,10 +94,12 @@ class ProfileScreen extends StatelessWidget {
                     heading: list[0],
                     onTap: index != 8
                         ? () => context.pushNamedRoute(list[1])
-                        : () => Navigator.of(context).pushNamedAndRemoveUntil(
-                              '/signin',
-                              (route) => false,
-                            ),
+                        : () => AuthRepository.instance.logout(),
+
+                    // Navigator.of(context).pushNamedAndRemoveUntil(
+                    //       '/signin',
+                    //       (route) => false,
+                    //     ),
                     headingColor:
                         index != 8 ? AppColor.black : AppColor.redColor,
                     isArrow: index != 8 ? true : false,

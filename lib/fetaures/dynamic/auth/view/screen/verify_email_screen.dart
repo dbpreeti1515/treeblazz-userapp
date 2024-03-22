@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
+import 'package:tree_blazz_01/fetaures/dynamic/auth/controller/verify_email_controller.dart';
 import 'package:tree_blazz_01/fetaures/dynamic/auth/view/screen/signin_screen.dart';
 import 'package:tree_blazz_01/fetaures/dynamic/auth/view/screen/success_screen.dart';
 import 'package:tree_blazz_01/res/comman/my_button.dart';
@@ -16,14 +18,20 @@ class VerifyEmailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(VerifyEmailController());
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
+      /// The close icon in the app bar is used to log out the user and redirect back to the login screen.
+      /// This approach is taken to handle scenarios where the user enters the registration process.
+      /// end the date is stored. Upon reopening the app, it checks if the email is verified.
+      /// If not verified, the app always navigates to the verification screen.
+
       appBar: AppBar(
         automaticallyImplyLeading: false,
         actions: [
           IconButton(
-            onPressed: () => Get.offAll(() => const SignInScreen()),
+            onPressed: () => AuthRepository.instance.logout(),
             icon: const Icon(CupertinoIcons.clear),
           )
         ],
@@ -69,14 +77,7 @@ class VerifyEmailScreen extends StatelessWidget {
                 text: "Conutine",
                 fontSize: width * 0.042,
                 vspacing: height * 0.018,
-                onTap: () => Get.to(
-                  SuccessScreen(
-                    image: AppImages.staticSuccessIllustration,
-                    title: AppText.yourAccountCreatedTitle,
-                    subtitle: AppText.yourAccountCreatedSubTitle,
-                    onTap: () => Get.to(() => const SignInScreen()),
-                  ),
-                ),
+                onTap: () => controller.checkEmailVerificationStatus(),
               ),
               const SizedBox(height: TSizes.spaceBtwItems),
               CustomButton(
@@ -84,7 +85,7 @@ class VerifyEmailScreen extends StatelessWidget {
                 fontSize: width * 0.035,
                 fontColor: AppColor.redColor,
                 buttonColor: AppColor.white,
-                onTap: () {},
+                onTap: () => controller.sendEmailVerification(),
               ),
             ],
           ),

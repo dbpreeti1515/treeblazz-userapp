@@ -45,4 +45,8 @@ class AppImages {
       "assets/img/animations/sammy-line-man-receives-a-mail.png";
   static const String verifyIllustration =
       "assets/img/animations/sammy-line-travel-backpack-with-passport-and-air-ticket.gif";
+  static const String successAnimation =
+      'assets/img/animations/success-animation.json';
+  static const String loadingAnimation =
+      "assets/img/animations/loading-animation.json";
 }
