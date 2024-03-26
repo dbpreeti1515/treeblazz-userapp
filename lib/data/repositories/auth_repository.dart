@@ -1,6 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -8,10 +7,11 @@ import 'package:tree_blazz_01/data/exceptions/firebase_auth_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/firebase_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/format_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/platform_exception_handler.dart';
-import 'package:tree_blazz_01/fetaures/dynamic/auth/view/screen/signin_screen.dart';
-import 'package:tree_blazz_01/fetaures/dynamic/auth/view/screen/verify_email_screen.dart';
-import 'package:tree_blazz_01/fetaures/static/bottom%20bar/view/app_bottomBar.dart';
-import 'package:tree_blazz_01/fetaures/static/onboarding/view/screen/on_boarding_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/auth/view/screen/signin_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/auth/view/screen/verify_email_screen.dart';
+import 'package:tree_blazz_01/features/static/bottom%20bar/view/app_bottomBar.dart';
+import 'package:tree_blazz_01/features/static/onboarding/view/screen/on_boarding_screen.dart';
+import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen.dart';
 
 class AuthRepository extends GetxController {
   static AuthRepository get instance => Get.find();
@@ -23,9 +23,9 @@ class AuthRepository extends GetxController {
   // Called from main.dart  on app launch
   @override
   void onReady() {
-    FlutterNativeSplash.remove();
+    // FlutterNativeSplash.remove();
     // Redirect to the appropriate screen
-    screenRedirect();
+    SplashScreen.startTimer();
     super.onReady();
   }
 

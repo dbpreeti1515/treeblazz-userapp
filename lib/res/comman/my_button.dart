@@ -36,7 +36,7 @@ class CustomButton extends StatelessWidget {
           horizontal: hspacing ?? width * 0.02,
         ),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(borderRadiuss ?? 6),
+          borderRadius: BorderRadius.circular(borderRadiuss ?? 10),
           color: buttonColor ?? AppColor.redColor,
         ),
         child: Center(

@@ -16,7 +16,6 @@ dependencies:
   intl: ^0.18.1
   logger: ^2.1.0
   url_launcher: ^6.1.12
-  flutter_native_splash: ^2.4.0
   smooth_page_indicator: ^1.1.0
   connectivity_plus: ^5.0.2
 
@@ -41,15 +40,6 @@ dependencies:
   firebase_auth: ^4.17.9
   cloud_firestore: ^4.15.9
   google_sign_in: ^6.2.1
-
-flutter_native_splash:
-  color: "#ffffff"
-  image: assets/img/splash.png
-
-  android_12:
-    color: "#ffffff"
-    image: assets/img/splash.png
-  web: false
 
 dev_dependencies:
   flutter_test:

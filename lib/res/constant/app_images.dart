@@ -1,8 +1,13 @@
 class AppImages {
   // -- Social Logos
-  static const facebookLogo = 'assets/icon/facebook.png';
-  static const instaLogo = 'assets/icon/instagram.png';
-  static const twitterLogo = 'assets/icon/twitter.png';
+  // static const facebookLogo = 'assets/icon/facebook.png';
+  // static const instaLogo = 'assets/icon/instagram.png';
+  // static const twitterLogo = 'assets/icon/twitter.png';
+  static const facebookLogo = 'assets/logo/facebook.png';
+  static const instaLogo = 'assets/logo/instagram.png';
+  static const twitterLogo = 'assets/logo/twitter.png';
+  static const googleLogo = 'assets/logo/google.png';
+  static const appLogo = 'assets/logo/app_logo.png';
 
   // -- Splash
   static const splash = 'assets/img/splash.png';
