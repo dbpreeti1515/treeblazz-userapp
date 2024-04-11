@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/features/dynamic/order/view/screens/track_order_screen.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/constant/app_images.dart';
-import 'package:tree_blazz_01/res/comman/my_button.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
-import 'package:tree_blazz_01/res/constant/enum.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/comman/my_button.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 class OrderCard extends StatelessWidget {

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:tree_blazz_01/res/comman/app_snackbar.dart';
+import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 
 class NetworkManager extends GetxController {
   static NetworkManager get instance => Get.find();

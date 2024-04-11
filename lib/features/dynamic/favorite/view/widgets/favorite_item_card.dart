@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tree_blazz_01/features/dynamic/product/view/widget/add_to_fav_button.dart';
-import 'package:tree_blazz_01/res/comman/my_button.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/comman/my_button.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../../../../../provider/notifiers/cart_notifier.dart';
-import '../../../../../res/comman/app_toastbar.dart';
-import '../../../../../res/comman/my_text.dart';
-import '../../../../../res/constant/app_images.dart';
+import '../../../../../utils/comman/app_toastbar.dart';
+import '../../../../../utils/comman/my_text.dart';
+import '../../../../../utils/constant/app_images.dart';
 
 class FavoriteItemCard extends StatelessWidget {
   const FavoriteItemCard({super.key});

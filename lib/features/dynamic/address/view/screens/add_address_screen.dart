@@ -1,12 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/comman/my_appbar.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
-import 'package:tree_blazz_01/res/comman/my_textfeild.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
-import '../../../../../res/comman/my_button.dart';
+import '../../../../../utils/comman/my_button.dart';
 
 class AddAddressScreen extends StatelessWidget {
   static const String routeName = '/addAddress';

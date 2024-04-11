@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'store_product_card_widget.dart';
 
 class StoreTabBar extends StatefulWidget {

@@ -1,22 +1,27 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tree_blazz_01/features/dynamic/auth/controller/forget_password_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/view/screen/signin_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/auth/view/screen/success_screen.dart';
-import 'package:tree_blazz_01/res/comman/my_button.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
-import 'package:tree_blazz_01/res/comman/sizes.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/constant/app_images.dart';
-import 'package:tree_blazz_01/res/constant/app_text.dart';
+import 'package:tree_blazz_01/utils/comman/my_button.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/comman/sizes.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 
 class ResetPasswordScreen extends StatelessWidget {
-  const ResetPasswordScreen({super.key});
+  final String? email;
+  const ResetPasswordScreen({
+    super.key,
+    this.email,
+  });
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final controller = Get.put(ForgetPasswordController());
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -47,7 +52,7 @@ class ResetPasswordScreen extends StatelessWidget {
               ),
               const SizedBox(height: TSizes.spaceBtwItems),
               MyTextPoppines(
-                text: "support@treeblazz.com",
+                text: email ?? "support@treeblazz.com",
                 fontSize: width * 0.032,
                 fontWeight: FontWeight.w600,
               ),
@@ -68,14 +73,15 @@ class ResetPasswordScreen extends StatelessWidget {
                 text: "Done",
                 fontSize: width * 0.042,
                 vspacing: height * 0.018,
-                onTap: () => Get.to(
-                  SuccessScreen(
-                    image: AppImages.staticSuccessIllustration,
-                    title: AppText.yourAccountCreatedTitle,
-                    subtitle: AppText.yourAccountCreatedSubTitle,
-                    onTap: () => Get.to(() => const SignInScreen()),
-                  ),
-                ),
+                onTap: () => Get.off(() => SignInScreen()),
+                // onTap: () => Get.to(
+                //   SuccessScreen(
+                //     image: AppImages.staticSuccessIllustration,
+                //     title: AppText.yourAccountCreatedTitle,
+                //     subtitle: AppText.yourAccountCreatedSubTitle,
+                //     onTap: () => Get.to(() => const SignInScreen()),
+                //   ),
+                // ),
               ),
               const SizedBox(height: TSizes.spaceBtwItems),
               CustomButton(
@@ -83,7 +89,7 @@ class ResetPasswordScreen extends StatelessWidget {
                 fontSize: width * 0.035,
                 fontColor: AppColor.redColor,
                 buttonColor: AppColor.white,
-                onTap: () {},
+                onTap: () => controller.resendPasswordResetEmail(email!),
               ),
             ],
           ),

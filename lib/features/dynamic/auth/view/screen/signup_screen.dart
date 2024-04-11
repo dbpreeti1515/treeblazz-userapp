@@ -1,13 +1,19 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:tree_blazz_01/features/dynamic/address/controller/address_controller.dart';
+import 'package:tree_blazz_01/features/dynamic/address/view/screens/add_new_address_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/address/view/widgets/address_card_widget.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/controller/signup_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/view/widgets/passwordTextFeild.dart';
-import 'package:tree_blazz_01/res/comman/my_textfeild.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
+import 'package:tree_blazz_01/features/dynamic/auth/view/widgets/signup_upload_identity_widget.dart';
+import 'package:tree_blazz_01/features/dynamic/search/widget/search_textfeild.dart';
+import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
-import '../../../../../res/comman/my_button.dart';
-import '../../../../../res/comman/my_text.dart';
+import '../../../../../utils/comman/my_button.dart';
+import '../../../../../utils/comman/my_text.dart';
 import '../../../../../utils/utils.dart';
 import '../../../../../utils/validators/validators.dart';
 import '../widgets/custom_checkbox_widget.dart';
@@ -23,6 +29,7 @@ class SignUpScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final signupController = Get.put(SignupController());
+    final addressController = Get.put(AddressController());
 
     return Scaffold(
       body: Padding(
@@ -35,27 +42,9 @@ class SignUpScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: height * 0.04),
-              // Signup + Signin Button + Create your free account
-              // InkWell(
-              //   onTap: () => Navigator.pop(context),
-              //   child: Container(
-              //     width: width * 0.09,
-              //     height: height * 0.05,
-              //     decoration: BoxDecoration(
-              //       borderRadius: BorderRadius.circular(width * 0.01),
-              //       color: AppColor.lightBlue,
-              //     ),
-              //     child: Icon(
-              //       Icons.arrow_back_ios_new,
-              //       color: AppColor.darkBlue,
-              //       size: width / 22,
-              //     ),
-              //   ),
-              // ),
-              // SizedBox(height: height * 0.02),
               const SignInUpHeading(isSignIn: false),
               SizedBox(height: height * 0.03),
-              // Textfields
+              // -- Textfields
               Form(
                 key: signupController.signUpFormKey,
                 autovalidateMode: AutovalidateMode.always,
@@ -65,8 +54,9 @@ class SignUpScreen extends StatelessWidget {
                       controller: signupController.nameController,
                       headingText: "Full Name",
                       hintText: "Jhon deo",
+                      prefixIcon: Iconsax.user_copy,
                       focusNode: signupController.nameNode,
-                      validator: Validator().nullValidator,
+                      validator: Validator.nullValidator,
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,
@@ -78,8 +68,9 @@ class SignUpScreen extends StatelessWidget {
                       controller: signupController.phoneController,
                       headingText: "Phone Number",
                       hintText: "79493**00",
+                      prefixIcon: Iconsax.call_copy,
                       focusNode: signupController.phoneNode,
-                      validator: Validator().validateContactNo,
+                      validator: Validator.validateContactNo,
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,
@@ -91,8 +82,9 @@ class SignUpScreen extends StatelessWidget {
                       controller: signupController.emailController,
                       headingText: "Email Address",
                       hintText: "****@gmail.com",
+                      prefixIcon: Iconsax.direct_copy,
                       focusNode: signupController.emailNode,
-                      validator: Validator().validateEmail,
+                      validator: Validator.validateEmail,
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,
@@ -105,7 +97,7 @@ class SignUpScreen extends StatelessWidget {
                       headingText: "Password",
                       hintText: "**********",
                       focusNode: signupController.passwordNode,
-                      validator: Validator().validatePassword,
+                      validator: Validator.validatePassword,
                       onSubmit: (p0) {
                         Utils.fieldFocusChange(
                             context,
@@ -117,9 +109,10 @@ class SignUpScreen extends StatelessWidget {
                       controller: signupController.confrimPasswordController,
                       headingText: "Confrim Password",
                       hintText: "***********",
+                      prefixIcon: Iconsax.security_safe_copy,
                       focusNode: signupController.confirmPasswordNode,
                       validator: (value) {
-                        return Validator().validateConfirmPassword(
+                        return Validator.validateConfirmPassword(
                           value: value,
                           valController:
                               signupController.passwordController.text,
@@ -129,52 +122,122 @@ class SignUpScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              // Check box + Text
-              SizedBox(height: height * 0.04),
+              // -- User Address
+              SizedBox(height: height * 0.02),
+              MyTextPoppines(
+                text: "Address",
+                fontSize: width * 0.038,
+                color: Colors.black.withOpacity(0.4),
+                fontWeight: FontWeight.w600,
+              ),
+              SizedBox(height: height * 0.02),
+              SearchTextFeild(
+                controller: addressController.addressController,
+                heading: "Search for store address",
+              ),
+              SizedBox(height: height * 0.015),
+              Obx(
+                () => MyTextPoppines(
+                  text: addressController.addressList.length != 0
+                      ? "Suggested Address"
+                      : "No Address Found",
+                  fontSize: width * 0.028,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.greyColor,
+                ),
+              ),
+              SizedBox(height: height * 0.01),
+              Obx(
+                () => ListView.builder(
+                  padding: EdgeInsets.zero,
+                  shrinkWrap: true,
+                  itemCount: addressController.addressList.length,
+                  itemBuilder: (context, index) {
+                    final address =
+                        addressController.addressList[index]['description'];
+                    return AddressCard(
+                      address: address,
+                      onTap: () {
+                        addressController.setSelectedAddress(address);
+                      },
+                    );
+                  },
+                ),
+              ),
+              // Upload identity
+              SizedBox(height: height * 0.00),
+              const SignupUploadIdentity(),
+              // -- Accept T&C Check
+              SizedBox(height: height * 0.03),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   const CustomCheckbox(),
+                  SizedBox(width: width * 0.04),
                   SizedBox(
                     width: width * 0.8,
                     child: RichText(
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text: 'By doing signup your agree with all ',
+                            text: 'Accept  ',
                             style: TextStyle(
-                              height: 1.5,
-                              fontSize: width * 0.036,
-                              color: Colors.black.withOpacity(0.6),
+                              fontSize: width * 0.034,
+                              color: Colors.transparent,
+                              shadows: [
+                                Shadow(
+                                  color: Colors.black.withOpacity(0.6),
+                                  offset: const Offset(0, -2),
+                                )
+                              ],
                             ),
                           ),
                           TextSpan(
-                            text: ' Privacy Policy ',
+                            text: 'Privacy Policy',
                             style: TextStyle(
-                              fontSize: width * 0.036,
+                              fontSize: width * 0.034,
                               height: 1.9,
                               fontWeight: FontWeight.w500,
-                              color: AppColor.redColor,
+                              color: Colors.transparent,
                               decoration: TextDecoration.underline,
+                              decorationColor: AppColor.darkBlue,
+                              shadows: const [
+                                Shadow(
+                                  color: AppColor.darkBlue,
+                                  offset: Offset(0, -2),
+                                )
+                              ],
                             ),
                             recognizer: TapGestureRecognizer()..onTap = () {},
                           ),
                           TextSpan(
-                            text: ' and ',
+                            text: '  and  ',
                             style: TextStyle(
-                              height: 1.5,
-                              fontSize: width * 0.036,
-                              color: Colors.black.withOpacity(0.6),
+                              fontSize: width * 0.034,
+                              color: Colors.transparent,
+                              shadows: [
+                                Shadow(
+                                  color: Colors.black.withOpacity(0.6),
+                                  offset: const Offset(0, -2),
+                                )
+                              ],
                             ),
                           ),
                           TextSpan(
-                            text: ' Terms and Conditions',
+                            text: 'Terms and Conditions',
                             style: TextStyle(
-                              fontSize: width * 0.036,
-                              height: 1.5,
-                              color: AppColor.redColor,
-                              decoration: TextDecoration.underline,
+                              fontSize: width * 0.034,
+                              height: 1.9,
                               fontWeight: FontWeight.w500,
+                              color: Colors.transparent,
+                              decoration: TextDecoration.underline,
+                              decorationColor: AppColor.darkBlue,
+                              shadows: const [
+                                Shadow(
+                                  color: AppColor.darkBlue,
+                                  offset: Offset(0, -2),
+                                )
+                              ],
                             ),
                             recognizer: TapGestureRecognizer()..onTap = () {},
                           ),
@@ -184,17 +247,17 @@ class SignUpScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: height * 0.03),
+              SizedBox(height: height * 0.05),
+              // -- SignUp Button
               CustomButton(
                 text: "Create Account",
-                fontSize: width * 0.045,
-                vspacing: height * 0.02,
                 fontWeight: FontWeight.w600,
                 onTap: () => signupController.onSignUp(context),
               ),
-              SizedBox(height: height * 0.03),
+              SizedBox(height: height * 0.02),
+              // -- Login With Social Options
               const LoginWithSocialWidget(),
-              SizedBox(height: height * 0.04),
+              SizedBox(height: height * 0.02),
             ],
           ),
         ),

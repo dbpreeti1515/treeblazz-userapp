@@ -1,0 +1,105 @@
+enum OrderStatus {
+  order,
+  delivered,
+  shipped,
+  outOfDelivery,
+  pending,
+  cancelled,
+  rate
+}
+
+enum ProductCategory {
+  flower,
+  preroll,
+  bong,
+  pipe,
+  vap,
+  grinders,
+  cartridges,
+  edibles,
+  smoking,
+}
+
+enum PaymentMode { paySwifter }
+
+enum ProductCategories {
+  cannabis,
+  vegitable,
+  personalCare,
+  homeCare,
+  drinks,
+}
+
+enum NewCatagories {
+  other,
+  cannabisLuxury,
+  medicinalDispensary,
+  cannabisBakery,
+  cannabisLounges,
+  recreationalDispensary,
+  casual,
+  ediblesStore,
+  oilsAndInfusedProducts,
+}
+
+enum ProductTags {
+  capsules,
+  extract,
+  cbd,
+  cbdCreams,
+  flowers,
+  preRolls,
+  vaporizers,
+  concentrates,
+  edibles,
+  tinctures,
+  topicals,
+  clones,
+  accessories,
+  apparel,
+  infusedOils,
+  gummies,
+  tea,
+}
+
+// enum OrderStatus {
+//   readyForPickup, // Order is ready for pickup by the driver --> show order to delivery company
+//   outForPickup,
+//   pickedUpByDriver, // Order picked up by the driver from the partner
+
+//   // Driver app statuses
+//   outForDelivery, // Driver is en route for delivery
+//   delivered, // Order has been delivered by the driver
+// }
+
+enum NewOrderStatus {
+  /// Order placed
+  /// [0]
+  placed,
+
+  /// Order perparing by seller
+  /// Order is ready to pickup by driver
+  /// [1]
+  readyForPickup,
+
+  /// order is accepted by driver
+  /// driver is on the way to pick order
+  /// [2]
+  outForPickup,
+
+  /// order picked by driver form seller
+  /// [3]
+  pickedUpByDriver,
+
+  /// on the way to deliver the order to buyer
+  /// [4]
+  outForDelivery,
+
+  /// order delivered
+  /// [5]
+  delivered,
+
+  /// order cancelled by user
+  /// [6]
+  cancelled,
+}

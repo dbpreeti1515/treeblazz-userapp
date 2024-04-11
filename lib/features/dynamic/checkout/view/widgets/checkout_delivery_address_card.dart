@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/features/dynamic/address/view/screens/my_address_screen.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 class CheckoutDeliveryAddressCard extends StatelessWidget {

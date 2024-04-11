@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
 
 import '../../../cart/view/widgets/cart_product_card_widget.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/features/dynamic/favorite/view/widgets/favorite_item_card.dart';
-import 'package:tree_blazz_01/res/comman/my_appbar.dart';
+import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 
 class FavoritesScreen extends StatelessWidget {
   static const String routeName = '/favorite';

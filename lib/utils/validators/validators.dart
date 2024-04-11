@@ -1,6 +1,6 @@
 class Validator {
   // VALIDATE EMAIL
-  String? validateEmail(String? value) {
+  static String? validateEmail(String? value) {
     if (value == null || value.isEmpty) {
       return 'Please enter your email address';
     }
@@ -9,7 +9,7 @@ class Validator {
   }
 
   // VALIDATE PASSWORD
-  String? validatePassword(String? value) {
+  static String? validatePassword(String? value) {
     if (value == null || value.isEmpty) {
       return "Password is required";
     } else if (value.length < 8) {
@@ -27,7 +27,7 @@ class Validator {
   }
 
   // VALIDATE CONTACT NUMBER
-  String? validateContactNo(String? value) {
+  static String? validateContactNo(String? value) {
     if (value!.isEmpty || value.length < 10 || value.length > 20) {
       return "Please enter valid contact no";
     }
@@ -35,7 +35,7 @@ class Validator {
   }
 
   // VALIDATE CONFIRM PASSWORD
-  String? validateConfirmPassword({
+  static String? validateConfirmPassword({
     required String? value,
     required String valController,
   }) {
@@ -49,7 +49,7 @@ class Validator {
   }
 
   // VALIDATE NULL VALUE
-  String? nullValidator(String? value) {
+  static String? nullValidator(String? value) {
     if (value == null || value.isEmpty) {
       return "Field cannot be empty";
     }

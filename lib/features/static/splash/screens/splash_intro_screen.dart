@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
-import 'package:tree_blazz_01/res/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_images.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});

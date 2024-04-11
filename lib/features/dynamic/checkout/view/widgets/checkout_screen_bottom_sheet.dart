@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tree_blazz_01/provider/notifiers/cart_notifier.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
-import '../../../../../res/comman/my_button.dart';
+import '../../../../../utils/comman/my_button.dart';
 
 class CheckOutScreenBottomCard extends StatelessWidget {
   const CheckOutScreenBottomCard({super.key});

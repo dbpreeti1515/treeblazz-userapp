@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
-import '../../../../../res/constant/app_colors.dart';
+import '../../../../../utils/constant/app_colors.dart';
 
 class AddtoFavButton extends StatefulWidget {
   final double? iconSize;

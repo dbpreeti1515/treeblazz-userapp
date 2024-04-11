@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
-import 'package:tree_blazz_01/res/constant/enum.dart';
+import 'package:tree_blazz_01/data/models/address_model.dart';
+import 'package:tree_blazz_01/utils/constant/enum.dart';
 
 class Utils {
   // Private constructor
@@ -52,5 +54,36 @@ class Utils {
   static String getFormattedDateSimple(int time) {
     DateFormat newFormat = DateFormat("MMMM dd, yyyy");
     return newFormat.format(DateTime.fromMillisecondsSinceEpoch(time));
+  }
+
+  // Getting the lat and long form address
+  static Future<List<Location>> getCordinates(String address) async {
+    return await locationFromAddress(address);
+  }
+
+  // Extracting the address components
+  static AddressModel extractAddressComponents(String address) {
+    // Split the address by comma
+    List<String> addressComponents = address.split(", ");
+
+    String city = "";
+    String state = "";
+    String country = "";
+
+    // Determine the positions of city, state, and country
+    int cityIndex =
+        addressComponents.length >= 3 ? addressComponents.length - 3 : -1;
+    int stateIndex =
+        addressComponents.length >= 2 ? addressComponents.length - 2 : -1;
+    int countryIndex =
+        addressComponents.length >= 1 ? addressComponents.length - 1 : -1;
+
+    // Assign the values based on positions
+    if (cityIndex != -1) city = addressComponents[cityIndex];
+    if (stateIndex != -1) state = addressComponents[stateIndex];
+    if (countryIndex != -1) country = addressComponents[countryIndex];
+
+    return AddressModel(
+        address: address, city: city, state: state, country: country);
   }
 }

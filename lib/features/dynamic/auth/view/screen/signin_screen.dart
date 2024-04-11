@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/controller/signin_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/view/screen/forget_password_screen.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
 
-import '../../../../../res/comman/my_button.dart';
-import '../../../../../res/comman/my_textfeild.dart';
+import '../../../../../utils/comman/my_button.dart';
+import '../../../../../utils/comman/my_textfeild.dart';
 import '../../../../../utils/validators/validators.dart';
 import '../widgets/login_with_socail_widget.dart';
 import '../widgets/passwordTextFeild.dart';
@@ -33,23 +33,6 @@ class SignInScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: height * 0.04),
-              // InkWell(
-              //   onTap: () => Navigator.pop(context),
-              //   child: Container(
-              //     width: width * 0.09,
-              //     height: height * 0.05,
-              //     decoration: BoxDecoration(
-              //       borderRadius: BorderRadius.circular(width * 0.01),
-              //       color: AppColor.lightBlue,
-              //     ),
-              //     child: Icon(
-              //       Icons.arrow_back_ios_new,
-              //       color: AppColor.darkBlue,
-              //       size: width / 22,
-              //     ),
-              //   ),
-              // ),
-              // SizedBox(height: height * 0.02),
               const SignInUpHeading(isSignIn: true),
               SizedBox(height: height * 0.03),
               // Textfields
@@ -62,19 +45,19 @@ class SignInScreen extends StatelessWidget {
                       controller: signinController.emailController,
                       headingText: "Email Address",
                       hintText: "Enter your email",
-                      validator: Validator().validateEmail,
+                      validator: Validator.validateEmail,
                     ),
                     PasswordTextFeild(
                       controller: signinController.passwordController,
                       headingText: "Password",
                       hintText: "Enter your password",
-                      validator: Validator().validatePassword,
+                      validator: Validator.validatePassword,
                     ),
                   ],
                 ),
               ),
               SizedBox(height: height * 0.02),
-              // forget pass
+              // -- Forget Password Text Button
               Align(
                 alignment: Alignment.bottomRight,
                 child: InkWell(
@@ -87,19 +70,15 @@ class SignInScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              // SignIn button
+              // -- SignIn Button
               SizedBox(height: height * 0.06),
               CustomButton(
-                fontSize: width * 0.045,
-                vspacing: height * 0.02,
                 text: "Get Started",
                 onTap: () => signinController.emailAndPasswordSignIn(),
               ),
               SizedBox(height: height * 0.02),
               // Login with social
-              const LoginWithSocialWidget(
-                isSignUp: false,
-              )
+              const LoginWithSocialWidget()
             ],
           ),
         ),

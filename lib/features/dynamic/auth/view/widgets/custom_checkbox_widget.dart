@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/controller/signup_controller.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 class CustomCheckbox extends StatelessWidget {
   const CustomCheckbox({super.key});

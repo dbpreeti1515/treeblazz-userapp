@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/features/dynamic/product/view/widget/expanded_desc_widget.dart';
 import 'package:tree_blazz_01/features/dynamic/product/view/widget/product_carsoule_imgs.dart';
 import 'package:tree_blazz_01/features/dynamic/product/view/widget/product_detailes_colunm.dart';
-import 'package:tree_blazz_01/res/comman/app_toastbar.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
-import 'package:tree_blazz_01/res/constant/appList.dart';
-import 'package:tree_blazz_01/res/constant/app_text.dart';
+import 'package:tree_blazz_01/utils/comman/app_toastbar.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/appList.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 
-import '../../../../../res/comman/my_button.dart';
-import '../../../../../res/constant/app_colors.dart';
+import '../../../../../utils/comman/my_button.dart';
+import '../../../../../utils/constant/app_colors.dart';
 import '../widget/add_to_fav_button.dart';
 
 class ProductDetailsScreen extends StatelessWidget {

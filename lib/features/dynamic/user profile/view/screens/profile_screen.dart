@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
-import 'package:tree_blazz_01/res/constant/appList.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/constant/app_images.dart';
-import 'package:tree_blazz_01/res/comman/my_appbar.dart';
+import 'package:tree_blazz_01/utils/comman/my_button.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/app_circular_image.dart';
+import 'package:tree_blazz_01/utils/constant/appList.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
-import '../../../../../res/comman/my_text.dart';
+import '../../../../../utils/comman/my_text.dart';
 import '../widgets/profile_card_widget.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -17,95 +21,226 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final userController = UserController.instance;
+    final user = userController.user.value;
 
     return Scaffold(
       appBar: const MyAppBarWithoutButton(text: "Profile"),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: height * 0.01,
-          horizontal: width * 0.045,
-        ),
-        child: Column(
-          children: [
-            // Profile details
-            Container(
-              width: width,
-              height: height * 0.13,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                color: const Color(0xFFEFEFEF),
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: width * 0.03),
-                        child: CircleAvatar(
-                          radius: width * 0.08,
-                          backgroundImage: const AssetImage(AppImages.man),
-                        ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.06,
+            vertical: height * 0.02,
+          ),
+          child: Column(
+            children: [
+              // -- Profile Card
+              Container(
+                width: width,
+                padding: EdgeInsets.symmetric(
+                  vertical: height * 0.024,
+                  horizontal: width * 0.03,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: const Color.fromARGB(141, 239, 239, 239),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // -- Profile Image
+                    Expanded(
+                      child: AppCircularImage(
+                        width: width * 0.06,
+                        image: user.profilePicture,
+                        isNetworkImage: user.profilePicture.isNotEmpty,
                       ),
-                      Column(
+                    ),
+                    SizedBox(width: width * 0.04),
+                    // -- Profile Details
+                    Expanded(
+                      flex: 5,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: height * 0.035),
-                          MyTextSansPro(
-                            text: "Jhon Doe",
-                            fontSize: width * 0.048,
-                            fontWeight: FontWeight.w600,
+                          Row(
+                            children: [
+                              SizedBox(
+                                width: width * 0.5,
+                                child: MyTextSansPro(
+                                  text: user.userName,
+                                  fontSize: width * 0.04,
+                                  fontWeight: FontWeight.w600,
+                                  maxLines: 1,
+                                ),
+                              ),
+                              Visibility(
+                                visible: user.isEmailVerified,
+                                child: Icon(
+                                  Iconsax.verify,
+                                  color: Colors.blue,
+                                  size: width * 0.04,
+                                ),
+                              )
+                            ],
                           ),
-                          SizedBox(height: height * 0.004),
+                          SizedBox(height: height * 0.002),
                           MyTextSansPro(
-                            text: "+1252051511",
+                            text: user.email,
                             fontSize: width * 0.035,
                             fontWeight: FontWeight.w500,
-                            color: const Color.fromARGB(255, 134, 133, 133),
+                            color: AppColor.black,
                           ),
                         ],
                       ),
-                    ],
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(right: width * 0.03),
-                    child: InkWell(
+                    ),
+                    // -- Edit Profile
+                    InkWell(
                       onTap: () => context.pushNamedRoute('/editProfile'),
                       child: CircleAvatar(
                         radius: width * 0.055,
                         backgroundColor: Colors.white,
                         child: Icon(
-                          Icons.edit,
-                          size: width * 0.05,
+                          Iconsax.edit_copy,
+                          size: width * 0.045,
+                          color: AppColor.black,
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            SizedBox(height: height * 0.03),
-            Expanded(
-              child: ListView.builder(
-                itemCount: AppList.profileOptionsList.length,
-                itemBuilder: (context, index) {
-                  final list = AppList.profileOptionsList[index];
-                  return BuildProfileCard(
-                    heading: list[0],
-                    onTap: index != 7
-                        ? () => context.pushNamedRoute(list[1])
-                        : () => AuthRepository.instance.logout(),
+              SizedBox(height: height * 0.05),
+              // -- Account Settings
+              Align(
+                alignment: Alignment.topLeft,
+                child: MyTextPoppines(
+                  text: "Account Settings",
+                  fontSize: width * 0.036,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
+              ),
+              SizedBox(height: height * 0.01),
+              SettingMenuTile(
+                title: "Address",
+                subTitle: "Manage your address book",
+                icon: Iconsax.safe_home_copy,
+                onTap: () => context.pushNamedRoute("/myAddress"),
+              ),
+              // SettingMenuTile(
+              //   title: "Verification",
+              //   subTitle: "Verify your account to access all features",
+              //   icon: Iconsax.verify_copy,
+              //   onTap: () => context.pushNamedRoute("/store-verification"),
+              // ),
+              SettingMenuTile(
+                title: "Change Password",
+                subTitle: "Change your account password",
+                icon: Iconsax.password_check_copy,
+                onTap: () => context.pushNamedRoute("/changePassword"),
+              ),
+              SettingMenuTile(
+                title: "Notifications",
+                subTitle: "Set all kind of notifications messages",
+                icon: Iconsax.notification_copy,
+                onTap: () => context.pushNamedRoute("/setNotification"),
+              ),
+              SettingMenuTile(
+                title: "Terms and Conditions",
+                subTitle: "Set all kind of notifications messages",
+                icon: Iconsax.document_upload_copy,
+                onTap: () => context.pushNamedRoute("/tandc"),
+              ),
+              SettingMenuTile(
+                title: "Help",
+                subTitle: "Set all kind of notifications messages",
+                icon: Iconsax.headphone_copy,
+                onTap: () => context.pushNamedRoute("/support"),
+              ),
+              SettingMenuTile(
+                title: "Privacy Policy",
+                subTitle: "Privacy Policy of the app",
+                icon: Iconsax.security_copy,
+                onTap: () => context.pushNamedRoute("/privacy"),
+              ),
+              SettingMenuTile(
+                title: "Frequently Asked Questions",
+                subTitle: "Set all kind of notifications messages",
+                icon: Iconsax.message_question_copy,
+                onTap: () => context.pushNamedRoute("/faq"),
+              ),
+              SettingMenuTile(
+                title: "Rate Our Application",
+                subTitle: "Rate our application on playstore",
+                icon: Iconsax.play_copy,
+                onTap: () {},
+              ),
+              SizedBox(height: height * 0.02),
+              CustomBorderButton(
+                text: "Logout",
+                onTap: () => AuthRepository.instance.logout(),
+              ),
+              SizedBox(height: height * 0.02),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
-                    // Navigator.of(context).pushNamedAndRemoveUntil(
-                    //       '/signin',
-                    //       (route) => false,
-                    //     ),
-                    headingColor:
-                        index != 7 ? AppColor.black : AppColor.redColor,
-                    isArrow: index != 7 ? true : false,
-                  );
-                },
-              ),
+class SettingMenuTile extends StatelessWidget {
+  final String title, subTitle;
+  final IconData icon;
+  final VoidCallback onTap;
+  const SettingMenuTile(
+      {super.key,
+      required this.title,
+      required this.subTitle,
+      required this.icon,
+      required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    return GestureDetector(
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          vertical: height * 0.02,
+          horizontal: width * 0.015,
+        ),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              size: width * 0.07,
+              color: AppColor.redColor,
+            ),
+            SizedBox(width: width * 0.04),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MyTextPoppines(
+                  text: title,
+                  fontSize: width * 0.038,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                ),
+                SizedBox(height: height * 0.005),
+                SizedBox(
+                  width: width * .7,
+                  child: MyTextPoppines(
+                    text: subTitle,
+                    fontSize: width * 0.026,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.grey,
+                  ),
+                ),
+              ],
             )
           ],
         ),

@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:tree_blazz_01/features/dynamic/auth/controller/change_password_controller.dart';
+import 'package:tree_blazz_01/features/dynamic/auth/view/screen/forget_password_screen.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/view/widgets/passwordTextFeild.dart';
-import 'package:tree_blazz_01/res/comman/my_appbar.dart';
+import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 
-import '../../../../res/comman/my_button.dart';
+import '../../../../utils/comman/my_button.dart';
 import '../../../../utils/utils.dart';
 import '../../../../utils/validators/validators.dart';
 
@@ -14,81 +21,76 @@ class ChangePasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    // Key to validate form
-    final _passwordFormKey = GlobalKey<FormState>();
-
-    // Controllers
-    TextEditingController oldPasswordController = TextEditingController();
-    TextEditingController newPasswordController = TextEditingController();
-    TextEditingController confirmPasswordController = TextEditingController();
-
-    // Nodes
-    FocusNode oldPasswordNode = FocusNode();
-    FocusNode passwordNode = FocusNode();
-    FocusNode confirmPasswordNode = FocusNode();
+    final controller = Get.put(ChangePasswordController());
 
     return Scaffold(
       appBar: const MyAppBar(text: "Change Password"),
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: height * 0.01,
-          horizontal: width * 0.06,
-        ),
-        child: Form(
-          key: _passwordFormKey,
-          autovalidateMode: AutovalidateMode.always,
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: height * 0.01,
+            horizontal: width * 0.045,
+          ),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              PasswordTextFeild(
-                controller: oldPasswordController,
-                headingText: "Current Password",
-                hintText: "Enter old password",
-                validator: Validator().validatePassword,
-                focusNode: oldPasswordNode,
-                onSubmit: (p0) {
-                  Utils.fieldFocusChange(
-                      context, oldPasswordNode, passwordNode);
-                },
+              SizedBox(height: height * 0.01),
+              // Heading
+              MyTextPoppines(
+                text: AppText.changePasswordHeading,
+                fontSize: width * 0.03,
+                fontWeight: FontWeight.w500,
+                color: AppColor.greyColor,
+                maxLines: 5,
               ),
-              PasswordTextFeild(
-                controller: newPasswordController,
-                headingText: "New Password",
-                hintText: "Enter new password",
-                focusNode: passwordNode,
-                validator: Validator().validatePassword,
-                onSubmit: (p0) {
-                  Utils.fieldFocusChange(
-                      context, passwordNode, confirmPasswordNode);
-                },
+              SizedBox(height: height * 0.01),
+              // From Fields
+              Form(
+                key: controller.changepasswordFromKey,
+                autovalidateMode: AutovalidateMode.always,
+                child: Column(
+                  children: [
+                    PasswordTextFeild(
+                      controller: controller.oldPassword,
+                      headingText: "Current Password",
+                      hintText: "Enter old password",
+                      validator: Validator.validatePassword,
+                    ),
+                    PasswordTextFeild(
+                      controller: controller.newPassword,
+                      headingText: "New Password",
+                      hintText: "Enter new password",
+                      prefixIcon: Iconsax.security_copy,
+                      validator: Validator.validatePassword,
+                    ),
+                    PasswordTextFeild(
+                      controller: controller.confrimPassword,
+                      headingText: "Confirm Password",
+                      hintText: "Enter confirm password",
+                      prefixIcon: Iconsax.security_safe_copy,
+                      validator: (value) {
+                        return Validator.validateConfirmPassword(
+                          value: value,
+                          valController: controller.newPassword.text,
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
-              PasswordTextFeild(
-                controller: confirmPasswordController,
-                headingText: "Confirm Password",
-                hintText: "Enter confirm password",
-                focusNode: confirmPasswordNode,
-                validator: (value) {
-                  return Validator().validateConfirmPassword(
-                    value: value,
-                    valController: newPasswordController.text,
-                  );
-                },
+              // Save Button
+              SizedBox(height: height * 0.03),
+              CustomButton(
+                text: "Update",
+                borderRadiuss: 4,
+                onTap: () => controller.changePassword(),
+              ),
+              SizedBox(height: height * 0.02),
+              CustomBorderButton(
+                text: "Forget Password?",
+                onTap: () => Get.to(() => const ForgetPasswordScreen()),
               ),
             ],
-          ),
-        ),
-      ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.062,
-          vertical: height * 0.02,
-        ),
-        child: SizedBox(
-          height: height * 0.07,
-          child: CustomButton(
-            text: "Update",
-            onTap: () => Navigator.of(context).pop(),
-            vspacing: height * 0.02,
-            fontSize: width * 0.05,
           ),
         ),
       ),

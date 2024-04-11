@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/comman/my_appbar.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
 
 class FAQScreen extends StatefulWidget {
   static const String routeName = '/faq';

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/controller/signin_controller.dart';
 
-import '../../../../../res/comman/my_text.dart';
-import '../../../../../res/constant/app_images.dart';
+import '../../../../../utils/comman/my_text.dart';
+import '../../../../../utils/constant/app_images.dart';
 
 class LoginWithSocialWidget extends StatelessWidget {
   final bool? isSignUp;
@@ -27,7 +27,7 @@ class LoginWithSocialWidget extends StatelessWidget {
                 flex: 2,
                 child: MyTextPoppines(
                   text:
-                      "  or ${isSignUp ?? true ? "Sign Up" : "Sign In"}  with social   ",
+                      "  or ${isSignUp ?? false ? "Sign Up" : "Sign In"}  with social   ",
                   fontSize: width * 0.03,
                   color: Colors.black.withOpacity(0.6),
                   fontWeight: FontWeight.w600,
@@ -62,7 +62,7 @@ class LoginWithSocialWidget extends StatelessWidget {
       child: Container(
         width: width * 0.2,
         height: height * 0.07,
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(

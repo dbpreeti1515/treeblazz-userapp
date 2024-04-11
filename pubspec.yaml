@@ -18,6 +18,7 @@ dependencies:
   url_launcher: ^6.1.12
   smooth_page_indicator: ^1.1.0
   connectivity_plus: ^5.0.2
+  permission_handler: ^10.2.0
 
   # Icons
   cupertino_icons: ^1.0.6
@@ -34,12 +35,25 @@ dependencies:
   flutter_rating_bar: ^4.0.1
   google_fonts: ^6.1.0
   lottie: ^3.1.0
+  shimmer: ^3.0.0
+
+  # Address
+  uuid: ^3.0.7
+  geocoding: ^2.1.0
 
   # Firebase
   firebase_core: ^2.27.1
   firebase_auth: ^4.17.9
+  firebase_storage: ^11.6.11
   cloud_firestore: ^4.15.9
   google_sign_in: ^6.2.1
+
+  # File Picker
+  image_picker: ^0.8.7+4
+  path_provider: ^2.0.15
+  open_file: ^3.3.2
+  cached_network_image: ^3.3.1
+  file_picker: ^8.0.0+1
 
 dev_dependencies:
   flutter_test:
@@ -53,12 +67,15 @@ flutter:
 
   #--------------- LOCAL ASSETS ------------------#
   assets:
-    - assets/svg/
-    - assets/icon/
     - assets/logo/
     - assets/img/
     - assets/img/animations/
-    - assets/img/on_boarding_images/
+    - assets/img/on_boarding/
+    - assets/img/banner/
+    - assets/img/products/
+    - assets/img/splash/
+    - assets/img/background/
+    - assets/img/profile/
 
   #--------------- LOCAL FONTS ------------------#
   fonts:

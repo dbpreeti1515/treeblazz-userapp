@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/view/screen/signin_screen.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/view/screen/signup_screen.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/constant/app_images.dart';
 
-import '../../../../../res/comman/my_button.dart';
-import '../../../../../res/comman/my_text.dart';
+import '../../../../../utils/comman/my_button.dart';
+import '../../../../../utils/comman/my_text.dart';
 
 class SignInUpHeading extends StatelessWidget {
   final bool isSignIn;
@@ -18,15 +19,19 @@ class SignInUpHeading extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(height: height * 0.02),
+        SizedBox(height: height * 0.025),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            MyTextPoppines(
-              text: isSignIn ? "Sign in" : "Sign up",
-              fontSize: width * 0.08,
-              fontWeight: FontWeight.w600,
+            Image.asset(
+              AppImages.appLogo,
+              width: width * 0.48,
             ),
+            // MyTextSansPro(
+            //   text: isSignIn ? "Sign in" : "Sign up",
+            //   fontSize: width * 0.08,
+            //   fontWeight: FontWeight.w600,
+            // ),
             CustomButton(
               onTap: () {
                 isSignIn
@@ -35,6 +40,7 @@ class SignInUpHeading extends StatelessWidget {
               },
               hspacing: width * 0.05,
               text: isSignIn ? "Sign up" : "Sign in",
+              vspacing: height * 0.014,
               fontSize: width * 0.04,
               fontWeight: FontWeight.w600,
               buttonColor: const Color.fromARGB(255, 241, 235, 235),
@@ -42,13 +48,17 @@ class SignInUpHeading extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: height * 0.015),
-        MyTextPoppines(
-          text: isSignIn
-              ? "First login your account"
-              : "Create your free account",
-          fontSize: width * 0.035,
-          color: Colors.black.withOpacity(0.4),
+        SizedBox(height: height * 0.0),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: width * 0.03),
+          child: MyTextSansPro(
+            text: isSignIn
+                ? "First login your account"
+                : "Create your free account",
+            fontSize: width * 0.04,
+            color: Colors.black,
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ],
     );

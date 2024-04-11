@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/res/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
-import '../../../../../res/constant/app_colors.dart';
+import '../../../../../utils/constant/app_colors.dart';
 import '../../../product/view/screen/products_collection_screen.dart';
 
 class HomeAdsBanner extends StatelessWidget {

@@ -3,15 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:tree_blazz_01/features/dynamic/stores/view/widgets/store_rating_bar.dart';
-import 'package:tree_blazz_01/features/static/bottom%20bar/view/app_bottomBar.dart';
+import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/provider/notifiers/cart_notifier.dart';
-import 'package:tree_blazz_01/res/comman/inc_dec_button.dart';
-import 'package:tree_blazz_01/res/comman/my_button.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/comman/inc_dec_button.dart';
+import 'package:tree_blazz_01/utils/comman/my_button.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
-import '../../../../../res/comman/my_text.dart';
+import '../../../../../utils/comman/my_text.dart';
 
 class AddToCartBottomSheet extends StatelessWidget {
   const AddToCartBottomSheet({super.key});
@@ -171,8 +171,8 @@ class AddToCartBottomSheet extends StatelessWidget {
               fontSize: width * 0.045,
               vspacing: height * 0.018,
               onTap: () {
-                Get.off(() => const AppBottomBar());
-                // Navigator.of(context).pushScreen(const AppBottomBar());
+                Get.off(() => const NavigationMenu());
+                // Navigator.of(context).pushScreen(const NavigationMenu());
               },
             ),
             SizedBox(height: height * 0.035),

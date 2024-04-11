@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
-import 'package:tree_blazz_01/res/comman/my_textfeild.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
 
-import '../../../../../res/helper/pick_time_date.dart';
+import '../../../../../utils/helper/pick_time_date.dart';
 
 class CheckoutDeliveryDeliveryOptionsCard extends StatefulWidget {
   const CheckoutDeliveryDeliveryOptionsCard({super.key});

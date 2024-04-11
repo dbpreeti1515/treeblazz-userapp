@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/comman/my_appbar.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
-import '../../../../../res/constant/enum.dart';
-import '../../../../../res/helper/order_tracker.dart';
-import '../../../../../res/comman/my_button.dart';
+import '../../../../../utils/constant/enum.dart';
+import '../../../../../utils/helper/order_tracker.dart';
+import '../../../../../utils/comman/my_button.dart';
 
 class TrackOrderScreen extends StatelessWidget {
   final OrderStatus? orderStatus;

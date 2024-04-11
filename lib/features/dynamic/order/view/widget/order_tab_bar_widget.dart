@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
 
-import '../../../../../res/constant/enum.dart';
+import '../../../../../utils/constant/enum.dart';
 import 'order_cards.dart';
 
 class OrderTabBar extends StatefulWidget {

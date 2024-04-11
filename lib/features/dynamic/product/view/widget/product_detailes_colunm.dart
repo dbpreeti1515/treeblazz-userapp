@@ -5,8 +5,8 @@ import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/dynamic/cart/view/widgets/add_to_cart_bottom_sheet.dart';
 import 'package:tree_blazz_01/features/dynamic/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/provider/notifiers/cart_notifier.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
 
 class ProductDetaileColumn extends StatefulWidget {
   final String? productPrice;

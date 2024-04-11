@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:tree_blazz_01/features/dynamic/stores/view/widgets/store_rating_bar.dart';
 import 'package:tree_blazz_01/provider/notifiers/cart_notifier.dart';
-import 'package:tree_blazz_01/features/static/bottom%20bar/view/app_bottomBar.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/constant/app_images.dart';
-import 'package:tree_blazz_01/res/comman/my_button.dart';
+import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
-import '../../../../../res/comman/my_appbar.dart';
-import '../../../../../res/comman/my_text.dart';
+import '../../../../../utils/comman/my_appbar.dart';
+import '../../../../../utils/comman/my_text.dart';
 
 class AddToCartBottomSheet extends StatelessWidget {
   @override
@@ -170,7 +170,7 @@ class AddToCartBottomSheet extends StatelessWidget {
               vspacing: height * 0.018,
               onTap: () {
                 Navigator.of(context).pushScreen(
-                  const AppBottomBar(selectedIndex: 3),
+                  const NavigationMenu(selectedIndex: 3),
                 );
               },
             ),

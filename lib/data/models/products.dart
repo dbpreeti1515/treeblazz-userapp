@@ -1,4 +1,4 @@
-import '../../res/constant/enum.dart';
+import '../../utils/constant/enum.dart';
 
 class Products {
   final ProductCategory category;

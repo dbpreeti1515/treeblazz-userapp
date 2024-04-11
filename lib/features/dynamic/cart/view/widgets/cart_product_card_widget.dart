@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tree_blazz_01/res/comman/inc_dec_button.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/comman/inc_dec_button.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../../../../../provider/notifiers/cart_notifier.dart';
-import '../../../../../res/constant/app_images.dart';
-import '../../../../../res/comman/my_text.dart';
+import '../../../../../utils/constant/app_images.dart';
+import '../../../../../utils/comman/my_text.dart';
 
 class CartItemsCard extends StatelessWidget {
   const CartItemsCard({super.key});

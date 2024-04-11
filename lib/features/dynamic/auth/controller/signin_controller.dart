@@ -4,9 +4,10 @@ import 'package:get_storage/get_storage.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
-import 'package:tree_blazz_01/features/static/bottom%20bar/view/app_bottomBar.dart';
-import 'package:tree_blazz_01/res/comman/app_snackbar.dart';
-import 'package:tree_blazz_01/res/constant/app_images.dart';
+import 'package:tree_blazz_01/features/dynamic/auth/view/screen/verify_email_screen.dart';
+import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
+import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
+import 'package:tree_blazz_01/utils/constant/app_images.dart';
 
 import '../../../../utils/popups/full_screen_loader.dart';
 
@@ -60,26 +61,37 @@ class SigninController extends GetxController {
       }
 
       // Signin user using Email & Password Authenticaton
-      final userCredential = await AuthRepository.instance
-          .signinWithEmailAndPassword(
-            emailController.text.trim(),
-            passwordController.text.trim(),
-          )
-          .onError((error, stackTrace) => FullScreenLoader.stopLoading());
+      await AuthRepository.instance.signinWithEmailAndPassword(
+        emailController.text.trim(),
+        passwordController.text.trim(),
+      );
 
       // Remove Loader
       FullScreenLoader.stopLoading();
+      final authUser = AuthRepository.instance.authUser;
 
-      // Show Success Message
-      MySnackBar.showSuccess(
-        title: 'Congratulations',
-        message: 'Your account has been created! Verify email to continue.',
-      );
-
-      // Move to Verify Email Screen
-      Get.to(() => const AppBottomBar());
+      // Check if the user's email is verified
+      if (authUser!.emailVerified) {
+        // If the user's email is verified, navigate to the Navigation Menu
+        Get.offAll(() => const NavigationMenu());
+        // Show Success Message
+        MySnackBar.showSuccess(
+          title: 'Congratulations',
+          message: 'You have successfully logged in.',
+        );
+      } else {
+        // If the user's email is not verified, navigate to the VerifyEmailScreen
+        Get.offAll(() => VerifyEmailScreen(email: authUser.email));
+        // Show Warning Message
+        MySnackBar.showWarning(
+          title: 'Verification Required',
+          message: 'Please verify your email address.',
+        );
+      }
     } catch (e) {
-      // Show some Generic Error to the user'
+      // Remove Loader
+      FullScreenLoader.stopLoading();
+      // Show some Generic Error to the user
       MySnackBar.showError(title: e.toString());
     }
   }
@@ -106,6 +118,9 @@ class SigninController extends GetxController {
 
       // Store User Record
       await userController.saveUserRecord(userCredential);
+
+      // Fetch User Data
+      // await userController.fetchUserData();
 
       // Remove Loader
       FullScreenLoader.stopLoading();

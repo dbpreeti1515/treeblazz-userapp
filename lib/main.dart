@@ -7,14 +7,14 @@ import 'package:provider/provider.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/view/screen/verify_email_screen.dart';
-import 'package:tree_blazz_01/features/static/bottom%20bar/view/app_bottomBar.dart';
+import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen.dart';
 import 'package:tree_blazz_01/firebase_options.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 import 'features/dynamic/product/controller/product_controller.dart';
 import 'provider/providers.dart';
-import 'res/routing/router.dart';
+import 'utils/routing/router.dart';
 
 void main() async {
   /// Widget binding
@@ -23,16 +23,13 @@ void main() async {
   /// -- GetX Local Storage
   await GetStorage.init();
 
-  /// -- Await Splash until item load
-  // FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
-
   /// -- Initialize Firebase & Autheantication Repository
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
       .then(
     (FirebaseApp value) => Get.put(AuthRepository()),
   );
 
-  ///
+  /// -- Run Application
   runApp(
     DevicePreview(
       enabled: false,
@@ -60,16 +57,9 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
+        scaffoldBackgroundColor: AppColor.white,
       ),
       home: const SplashScreen(),
-      // home: const Scaffold(
-      //   backgroundColor: AppColor.white,
-      //   body: Center(
-      //     child: CircularProgressIndicator(
-      //       color: AppColor.redColor,
-      //     ),
-      //   ),
-      // ),
       navigatorKey: navigatorKey,
       onGenerateRoute: (settings) => generateRoute(settings),
     );

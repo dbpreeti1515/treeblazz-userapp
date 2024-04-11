@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/features/dynamic/checkout/view/widgets/checkout_delivery_option_card.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/comman/my_appbar.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 
 import '../widgets/checkout_delivery_address_card.dart';
 import '../widgets/checkout_payment_method_card.dart';

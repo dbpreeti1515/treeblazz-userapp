@@ -3,41 +3,44 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/exceptions/firebase_auth_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/firebase_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/format_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/platform_exception_handler.dart';
+import 'package:tree_blazz_01/data/repositories/user_repository.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/view/screen/signin_screen.dart';
 import 'package:tree_blazz_01/features/dynamic/auth/view/screen/verify_email_screen.dart';
-import 'package:tree_blazz_01/features/static/bottom%20bar/view/app_bottomBar.dart';
+import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/features/static/onboarding/view/screen/on_boarding_screen.dart';
 import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen.dart';
 
 class AuthRepository extends GetxController {
   static AuthRepository get instance => Get.find();
 
-  // variables
+  // -- Variables
   final deviceStorage = GetStorage();
   final _auth = FirebaseAuth.instance;
 
-  // Called from main.dart  on app launch
+  User? get authUser => _auth.currentUser;
+
+  // -- Called from main.dart  on app launch
   @override
   void onReady() {
-    // FlutterNativeSplash.remove();
     // Redirect to the appropriate screen
     SplashScreen.startTimer();
     super.onReady();
   }
 
-  // Function to share the Relevant Screen
+  // -- Function to share the Relevant Screen
   screenRedirect() async {
     final user = _auth.currentUser;
-
     if (user != null) {
+      Get.put(UserController());
       // If the user is logged in
       if (user.emailVerified) {
         // If the user's email is verified, navigate to the Navigation Menu
-        Get.offAll(() => const AppBottomBar());
+        Get.offAll(() => const NavigationMenu());
       } else {
         // If the user's email is not verified, navigate to the VerifyEmailScreen
         Get.offAll(() => VerifyEmailScreen(email: _auth.currentUser?.email));
@@ -52,14 +55,16 @@ class AuthRepository extends GetxController {
     }
   }
 
-  /*----------------------- Email & Password sign-in -------------------------------*/
+  //? ----------------------- Email & Password sign-in -------------------------------*/
 
-  // [Email Authentication] - signIn
+  // [EmailAuthentication] - SignIn
   Future<UserCredential> signinWithEmailAndPassword(
       String email, String password) async {
     try {
       return await _auth.signInWithEmailAndPassword(
-          email: email, password: password);
+        email: email,
+        password: password,
+      );
     } on FirebaseAuthException catch (e) {
       throw AppFirebaseAuthException(e.code).message;
     } on FirebaseException catch (e) {
@@ -73,7 +78,7 @@ class AuthRepository extends GetxController {
     }
   }
 
-  // [Email Authentication] - REGISTER
+  // [EmailAuthentication] - REGISTER
   Future<UserCredential> registerWithEmailAndPassword(
       String email, String password) async {
     try {
@@ -93,6 +98,29 @@ class AuthRepository extends GetxController {
   }
 
   // [ReAuthentication] - ReAuthenticate User
+  Future<void> reAuthenticate(String email, String password) async {
+    try {
+      // Create a credential
+      AuthCredential credential = EmailAuthProvider.credential(
+        email: email,
+        password: password,
+      );
+      // Reauthenticate
+      await _auth.currentUser?.reauthenticateWithCredential(credential);
+    } on FirebaseAuthException catch (e) {
+      throw AppFirebaseAuthException(e.code).message;
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'An unknown error occurred: $e';
+    }
+  }
+
+  // [Email Verification] - MAIL VERIFICATION
   Future<void> sendEmailVerification() async {
     try {
       await _auth.currentUser?.sendEmailVerification();
@@ -109,11 +137,24 @@ class AuthRepository extends GetxController {
     }
   }
 
-  // [Email Verification] - MAIL VERIFICATION
-
   // [Email Authentication] - FORGET PASSWORD
+  Future<void> sendPasswordResetEmail(String email) async {
+    try {
+      await _auth.sendPasswordResetEmail(email: email);
+    } on FirebaseAuthException catch (e) {
+      throw AppFirebaseAuthException(e.code).message;
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'An unknown error occurred: $e';
+    }
+  }
 
-  /*----------------------- Socail sign-in ------------------------------------------------*/
+  //? ----------------------- Socail sign-in ------------------------------------------------*/
 
   // [Google Authentication] - GOOGLE
   Future<UserCredential?> signInWIthGoogle() async {
@@ -127,10 +168,11 @@ class AuthRepository extends GetxController {
 
       // Create a new credential
       final credentials = GoogleAuthProvider.credential(
-          accessToken: googleAccount?.accessToken,
-          idToken: googleAccount?.idToken);
+        accessToken: googleAccount?.accessToken,
+        idToken: googleAccount?.idToken,
+      );
 
-      // Once signed in, return the UserCredential
+      // Once signed in return the UserCredential
       return await _auth.signInWithCredential(credentials);
     } on FirebaseAuthException catch (e) {
       throw AppFirebaseAuthException(e.code).message;
@@ -147,12 +189,12 @@ class AuthRepository extends GetxController {
 
   // [Facebook Authentication] - FACEBOOK
 
-  /*------------------------ END sign-in ---------------------------------------------------*/
+  //? ------------------------ END sign-in ---------------------------------------------------*/
 
   // [LogoutUser] - valid for any authentication.
   Future<void> logout() async {
     try {
-      // await GoogleSignIn().signOut();
+      await GoogleSignIn().signOut();
       await FirebaseAuth.instance.signOut();
       Get.offAll(() => const SignInScreen());
     } on FirebaseAuthException catch (e) {
@@ -169,4 +211,50 @@ class AuthRepository extends GetxController {
   }
 
   // [Delete User] - Remove user auth & Firebase account.
+  Future<void> deleteAccount() async {
+    try {
+      await UserRepository.instance.removeUserRecord(_auth.currentUser!.uid);
+      await _auth.currentUser?.delete();
+      Get.offAll(() => SignInScreen());
+    } on FirebaseAuthException catch (e) {
+      throw AppFirebaseAuthException(e.code).message;
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'An unknown error occurred: $e';
+    }
+  }
+
+  // [Change Password] - Change user password
+  Future<void> changePassword(String oldPassword, newPassword) async {
+    try {
+      // Create a credential
+      AuthCredential credential = EmailAuthProvider.credential(
+        email: _auth.currentUser!.email!,
+        password: oldPassword,
+      );
+      // Verifing User and If Verified Updating Password
+      await _auth.currentUser?.reauthenticateWithCredential(credential).then(
+            (value) =>
+                _auth.currentUser?.updatePassword(newPassword).then((value) {
+              // Redirecting
+              Get.back();
+            }),
+          );
+    } on FirebaseAuthException catch (e) {
+      throw AppFirebaseAuthException(e.code).message;
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'An unknown error occurred: $e';
+    }
+  }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/res/constant/app_colors.dart';
-import 'package:tree_blazz_01/res/comman/my_button.dart';
-import 'package:tree_blazz_01/res/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/comman/my_button.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
 
 class MyAddressAddressCard extends StatelessWidget {
   final bool isAddSelected;
@@ -21,7 +21,7 @@ class MyAddressAddressCard extends StatelessWidget {
       margin: EdgeInsets.symmetric(vertical: height * 0.01),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(width * 0.02),
-        color: AppColor.white,
+        color: AppColor.scaffoldBg,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -81,7 +81,7 @@ class MyAddressAddressCard extends StatelessWidget {
                       vspacing: height * 0.008,
                       hspacing: width * 0.07,
                       fontSize: width * 0.04,
-                      buttonColor: AppColor.scaffoldBg,
+                      buttonColor: AppColor.white,
                       fontColor: AppColor.redColor,
                       borderRadiuss: width * 0.004,
                     ),
@@ -91,7 +91,7 @@ class MyAddressAddressCard extends StatelessWidget {
                       vspacing: height * 0.008,
                       hspacing: width * 0.06,
                       fontSize: width * 0.04,
-                      buttonColor: AppColor.scaffoldBg,
+                      buttonColor: AppColor.white,
                       fontColor: AppColor.black,
                       borderRadiuss: width * 0.004,
                     )
