@@ -6,11 +6,13 @@ class SearchTextFeild extends StatelessWidget {
   final TextEditingController controller;
   final Function(String)? onChanged;
   final String? heading;
+  final Color? fillColor;
   const SearchTextFeild({
     super.key,
     required this.controller,
     this.onChanged,
     this.heading = "Search for popular products and stores",
+    this.fillColor = const Color.fromARGB(255, 244, 245, 247),
   });
 
   @override
@@ -28,12 +30,12 @@ class SearchTextFeild extends StatelessWidget {
         floatingLabelBehavior: FloatingLabelBehavior.never,
         filled: true,
         focusColor: Colors.black,
-        fillColor: const Color.fromARGB(255, 244, 245, 247),
+        fillColor: fillColor,
         hintText: heading,
         hintStyle: TextStyle(
           fontSize: width * 0.038,
-          fontWeight: FontWeight.w600,
-          color: AppColor.greyColor,
+          color: AppColor.black.withOpacity(0.6),
+          fontWeight: FontWeight.w500,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(width * 0.04),
@@ -41,7 +43,9 @@ class SearchTextFeild extends StatelessWidget {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(width * 0.04),
-          borderSide: const BorderSide(color: Colors.transparent),
+          borderSide: BorderSide(
+            color: Colors.grey.withOpacity(0.4),
+          ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(width * 0.04),
@@ -50,7 +54,7 @@ class SearchTextFeild extends StatelessWidget {
         prefixIcon: Icon(
           CupertinoIcons.search,
           size: width * 0.06,
-          color: AppColor.greyColor,
+          color: AppColor.black.withOpacity(0.6),
         ),
       ),
       onChanged: onChanged,

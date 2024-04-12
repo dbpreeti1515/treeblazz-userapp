@@ -9,6 +9,7 @@ import 'package:path/path.dart' as Path;
 import 'package:tree_blazz_01/data/exceptions/firebase_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/format_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/platform_exception_handler.dart';
+import 'package:tree_blazz_01/data/models/address_model.dart';
 import 'package:tree_blazz_01/data/models/user_model.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 

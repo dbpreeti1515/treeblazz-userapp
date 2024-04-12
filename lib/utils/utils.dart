@@ -76,7 +76,7 @@ class Utils {
     int stateIndex =
         addressComponents.length >= 2 ? addressComponents.length - 2 : -1;
     int countryIndex =
-        addressComponents.length >= 1 ? addressComponents.length - 1 : -1;
+        addressComponents.isNotEmpty ? addressComponents.length - 1 : -1;
 
     // Assign the values based on positions
     if (cityIndex != -1) city = addressComponents[cityIndex];
@@ -84,6 +84,10 @@ class Utils {
     if (countryIndex != -1) country = addressComponents[countryIndex];
 
     return AddressModel(
-        address: address, city: city, state: state, country: country);
+      address: address,
+      city: city,
+      state: state,
+      country: country,
+    );
   }
 }

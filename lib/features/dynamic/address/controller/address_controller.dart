@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:geocoding/geocoding.dart';
@@ -9,9 +11,11 @@ import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/models/address_model.dart';
 import 'package:tree_blazz_01/data/models/user_model.dart';
 import 'package:tree_blazz_01/data/repositories/user_repository.dart';
+import 'package:tree_blazz_01/features/dynamic/address/view/screens/edit_address_screen.dart';
 import 'package:tree_blazz_01/utils/auto%20address/auto_complete_address.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
@@ -27,15 +31,21 @@ class AddressController extends GetxController {
 
   // -- Variables
   TextEditingController addressController = TextEditingController();
+  final userNameController = TextEditingController();
+  final phoneNumberController = TextEditingController();
+  GlobalKey formKey = GlobalKey<FormState>();
 
   RxString userInput = ''.obs;
   String _sessionToken = '';
-  RxList _addressList = [].obs;
-  Rx _selectedAddress = ''.obs;
+  final Rx<AddressModel> _selectedAddressModel = AddressModel.empty().obs;
+
+  final RxList _addressList = [].obs;
+  final Rx _selectedAddress = ''.obs;
 
   // -- Getters
   RxList get addressList => _addressList;
   Rx get selectedAddress => _selectedAddress;
+  Rx<AddressModel> get selectedAddressModel => _selectedAddressModel;
 
   // Add Listener to addressController
 
@@ -45,16 +55,6 @@ class AddressController extends GetxController {
     addressController.addListener(() {
       _onChange();
     });
-  }
-
-  @override
-  void onReady() {
-    super.onReady();
-  }
-
-  @override
-  void onClose() {
-    super.onClose();
   }
 
   // OnChange Address Controller
@@ -87,30 +87,34 @@ class AddressController extends GetxController {
   }
 
   // On Update Adress Tapped
-  void onUpdateAddressTapped() {
-    addressController.text = userController.user.value.address[0].address;
-    _selectedAddress.value = userController.user.value.address[0].address;
-    //  Get.to(() => AddNewAddresScreen());
+  void onUpdateAddressTapped(AddressModel address) {
+    _selectedAddressModel.value = address;
+    userNameController.text = address.userName!;
+    phoneNumberController.text = address.phoneNumber!;
+    addressController.text = address.address;
+    _selectedAddress.value = address.address;
+    Get.to(() => const EditAddressScreen());
+  }
+
+  // Clear All Fields
+  void clearAllFields() {
+    addressController.clear();
+    userNameController.clear();
+    phoneNumberController.clear();
+    _selectedAddress.value = '';
   }
 
   // Add Address
-  void updateAddress() async {
+  void addAddress() async {
     try {
+      // Validate form
+      if (!(formKey.currentState as FormState).validate()) return;
+
       // Check if selected address value is not null
       if (_selectedAddress.value.isEmpty) {
         MySnackBar.showWarning(
           title: "Address Missing",
           message: "Please select address from the suggestions",
-        );
-        return;
-      }
-
-      // Check if address is same as previous
-      if (_selectedAddress.value ==
-          userController.user.value.address[0].address) {
-        MySnackBar.showWarning(
-          title: "Address Same",
-          message: "Please select different address to update",
         );
         return;
       }
@@ -140,34 +144,158 @@ class AddressController extends GetxController {
         _selectedAddress.value,
       );
 
-      // Add Address to database
-      Map<String, dynamic> data = {
-        "address": [
-          AddressModel(
-            address: _selectedAddress.value,
-            city: fullAddress.city,
-            state: fullAddress.state,
-            country: fullAddress.country,
-            latitude: coordinates.latitude,
-            longitude: coordinates.longitude,
-          ).toJson(),
-        ],
-      };
+      // Create Address Model
+      final newAddress = AddressModel(
+        addressId: const Uuid().v4(),
+        userName: userNameController.text.trim(),
+        phoneNumber: phoneNumberController.text.trim(),
+        address: _selectedAddress.value,
+        city: fullAddress.city,
+        state: fullAddress.state,
+        country: fullAddress.country,
+        latitude: coordinates.latitude,
+        longitude: coordinates.longitude,
+        addressType: AddressType.home,
+        isDefault: false,
+      );
+
+      // -- Log of new address data
+      newAddress.toString().log("New Address Data : Address Controller");
+
+      // Parsing the addresses to json
+      List<Map<String, dynamic>> updatedAddresses = userController
+          .user.value.address
+          .map((address) => address.toJson())
+          .toList();
+      updatedAddresses.insert(0, newAddress.toJson());
+
+      final data = {"address": updatedAddresses};
+
+      // Adding New Address to the database
       await userRepository.updateSingleField(data);
 
       // Update the user's name in the controller
-      userController.user.value.address = [
-        AddressModel(
-          address: _selectedAddress.value,
-          city: fullAddress.city,
-          state: fullAddress.state,
-          country: fullAddress.country,
-          latitude: coordinates.latitude,
-          longitude: coordinates.longitude,
-        ),
-      ];
-      //userController.user.refresh();
+      userController.user.value.address.insert(0, newAddress);
+      userController.user.refresh();
 
+      // Clear All Fields
+      clearAllFields();
+      FullScreenLoader.stopLoading(); // Remove Loader
+
+      // Show Success Message
+      MySnackBar.showSuccess(
+        title: "Address Added",
+        message: "Address has been Added successfully.",
+      );
+
+      // Redirect to Back Screen
+      Navigator.of(Get.context!).pop();
+    } catch (e) {
+      FullScreenLoader.stopLoading(); // Remove Loader
+      MySnackBar.showWarning(
+        title: "Oh snap!",
+        message:
+            "Something went wrong while adding address. Please try again later.",
+      );
+    }
+  }
+
+  // Update Address
+  void updateAddress() async {
+    try {
+      // Validate form
+      if (!(formKey.currentState as FormState).validate()) return;
+
+      // Check if selected address value is not null
+      if (_selectedAddress.value.isEmpty) {
+        MySnackBar.showWarning(
+          title: "Address Missing",
+          message: "Please select address from the suggestions",
+        );
+        return;
+      }
+
+      // Check if address is same as previous
+      if (_selectedAddress.value ==
+              userController.user.value.address[0].address &&
+          userNameController.text.trim() ==
+              userController.user.value.address[0].userName &&
+          phoneNumberController.text.trim() ==
+              userController.user.value.address[0].phoneNumber) {
+        MySnackBar.showWarning(
+          title: "Address Same",
+          message: "Please select different address to update",
+        );
+        return;
+      }
+
+      // Start Loading
+      FullScreenLoader.openLoadingDialog(
+        "Updating Address...",
+        AppImages.loadingAnimation,
+      );
+
+      // Check Internet connectivity
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        MySnackBar.showError(
+          title: "No Internet Connection",
+          message: "Connect to a network for making this request",
+        );
+        FullScreenLoader.stopLoading(); // Remove Loader
+        return;
+      }
+
+      // Get Address Cordinates from the Address
+      final coordinates = await getAddressCordinates();
+
+      // Extract City State Country from the Address
+      final fullAddress = Utils.extractAddressComponents(
+        _selectedAddress.value,
+      );
+
+      // Create Address Model
+      final updatedAddress = AddressModel(
+        addressId: _selectedAddressModel.value.addressId!,
+        userName: userNameController.text.trim(),
+        phoneNumber: phoneNumberController.text.trim(),
+        address: _selectedAddress.value,
+        city: fullAddress.city,
+        state: fullAddress.state,
+        country: fullAddress.country,
+        latitude: coordinates.latitude,
+        longitude: coordinates.longitude,
+        addressType: AddressType.home,
+        isDefault: false,
+      );
+
+      // -- Log of updated address data
+      updatedAddress
+          .toString()
+          .log("Updating Address Data : Address Controller");
+
+      final adresses = userController.user.value.address;
+
+      // Update the address in the user's address list
+      AddressModel existingAddress = adresses.firstWhere(
+          (element) => element.addressId == updatedAddress.addressId);
+      int index = adresses.indexOf(existingAddress);
+      adresses[index] = updatedAddress;
+
+      // Parsing the addresses to json
+      final updatedAddresses =
+          adresses.map((address) => address.toJson()).toList();
+      final data = {"address": updatedAddresses};
+
+      // Updating the address in the database
+      await userRepository.updateSingleField(data);
+
+      // Updating the user adresees in the controller
+      userController.user.value.address[index] = updatedAddress;
+      userController.user.refresh();
+
+      // Clear All Fields
+      clearAllFields();
       FullScreenLoader.stopLoading(); // Remove Loader
 
       // Show Success Message
@@ -184,6 +312,81 @@ class AddressController extends GetxController {
         title: "Oh snap!",
         message:
             "Something went wrong while updating address. Please try again later.",
+      );
+    }
+  }
+
+  // Delete Address
+  void deleteAddress() async {
+    try {
+      // Check the length of the address list
+      if (userController.user.value.address.length == 1) {
+        MySnackBar.showWarning(
+          title: "Address Deletion Failed",
+          message: "You can't delete the last address",
+        );
+        return;
+      }
+
+      // Start Loading
+      FullScreenLoader.openLoadingDialog(
+        "Deleting Address...",
+        AppImages.loadingAnimation,
+      );
+
+      // Check Internet connectivity
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        MySnackBar.showError(
+          title: "No Internet Connection",
+          message: "Connect to a network for making this request",
+        );
+        FullScreenLoader.stopLoading(); // Remove Loader
+        return;
+      }
+
+      // Update the address in the user's address list
+      // Find and remove the specific address from the user's address list
+      // userController.user.value.address.removeWhere((element) =>
+      //     element.addressId == _selectedAddressModel.value.addressId);
+      final addresses = userController.user.value.address;
+
+      AddressModel existingAddress = addresses.firstWhere((element) =>
+          element.addressId == _selectedAddressModel.value.addressId);
+      int index = addresses.indexOf(existingAddress);
+      addresses.removeAt(index);
+
+      // Parsing the addresses to json
+      final updatedAddresses =
+          addresses.map((address) => address.toJson()).toList();
+      final data = {"address": updatedAddresses};
+
+      // Deleting the address from the database
+      await userRepository.updateSingleField(data);
+
+      // Updating the user adresees in the controller
+      userController.user.value.address.removeAt(index);
+      userController.user.refresh();
+
+      // Clear All Fields
+      clearAllFields();
+
+      FullScreenLoader.stopLoading(); // Remove Loader
+
+      // Show Success Message
+      MySnackBar.showSuccess(
+        title: "Address Deleted",
+        message: "Address has been Deleted successfully.",
+      );
+
+      // Redirect to Back Screen
+      Navigator.of(Get.context!).pop();
+    } catch (e) {
+      FullScreenLoader.stopLoading(); // Remove Loader
+      MySnackBar.showWarning(
+        title: "Oh snap!",
+        message:
+            "Something went wrong while deleting address. Please try again later.",
       );
     }
   }

@@ -76,6 +76,7 @@ flutter:
     - assets/img/splash/
     - assets/img/background/
     - assets/img/profile/
+    - assets/img/empty/
 
   #--------------- LOCAL FONTS ------------------#
   fonts:

@@ -13,9 +13,11 @@ import 'package:tree_blazz_01/features/dynamic/address/controller/address_contro
 import 'package:tree_blazz_01/features/dynamic/auth/view/screen/verify_email_screen.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
+import 'package:uuid/uuid.dart';
 
 class SignupController extends GetxController {
   static SignupController get instance => Get.find();
@@ -136,12 +138,17 @@ class SignupController extends GetxController {
         profilePicture: '',
         address: [
           AddressModel(
+            addressId: const Uuid().v4(),
+            userName: nameController.text.trim(),
+            phoneNumber: phoneController.text.trim(),
             address: fullAddress.address,
             city: fullAddress.city,
             state: fullAddress.state,
             country: fullAddress.country,
             latitude: coordinates.latitude,
             longitude: coordinates.longitude,
+            addressType: AddressType.home,
+            isDefault: true,
           ),
         ],
         userDocuments: [

@@ -46,7 +46,11 @@ class AppImages {
   static const String splashBackground =
       'assets/img/background/splash_background.jpg';
 
+  // -- Empty
+  static const String emptyBox = 'assets/img/empty/box.png';
+
   // -- Animations
+
   static const String productsIllustration =
       "assets/img/animations/sammy-line-workout.gif";
   static const String productsSaleIllustration =
@@ -65,4 +69,14 @@ class AppImages {
       "assets/img/animations/loading-animation.json";
   static const String verificationAnimation =
       "assets/img/animations/verified_store.json";
+
+  // Add the animation from assests folder and create a path here
+  static const String emptyFileAnimation =
+      "assets/img/animations/empty-file.json";
+  static const String paperPlaneAnimation =
+      "assets/img/animations/paper-plane.json";
+  static const String orderSuccessAnimation =
+      "assets/img/animations/order_success.json";
+  static const String orderFailedAnimation =
+      "assets/img/animations/order_failed.json";
 }

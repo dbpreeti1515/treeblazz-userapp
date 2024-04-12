@@ -22,6 +22,9 @@ enum ProductCategory {
 
 enum PaymentMode { paySwifter }
 
+// -- Address Type Enum
+enum AddressType { home, work }
+
 enum ProductCategories {
   cannabis,
   vegitable,
