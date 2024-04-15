@@ -1,33 +1,33 @@
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/features/dynamic/address/view/screens/add_address_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/address/view/screens/add_new_address_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/address/view/screens/my_address_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/all%20store/view/screens/all_store_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/auth/view/screen/signin_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/auth/view/screen/signup_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/checkout/view/screens/checkout_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/checkout/view/screens/order_placed_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/edit%20profile/view/screen/edit_profile_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/notification/screen/set_notification_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/personalization/address/view/screens/add_address_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/personalization/address/view/screens/add_new_address_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/personalization/address/view/screens/my_address_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/stores/view/screens/all_store_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/authentication/view/screen/signin_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/authentication/view/screen/signup_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/checkout/view/screens/checkout_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/checkout/view/screens/order_placed_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/personalization/edit%20profile/view/screen/edit_profile_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/notification/screen/set_notification_screen.dart';
 import 'package:tree_blazz_01/features/static/faq/screens/faq_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/home/view/screens/home_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/notification/screen/notification_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/order/view/screens/orders_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/edit%20password/screen/change_password_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/home/view/screens/home_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/notification/screen/notification_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/order/view/screens/orders_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/personalization/edit%20password/screen/change_password_screen.dart';
 import 'package:tree_blazz_01/features/static/onboarding/view/screen/on_boarding_screen.dart';
 import 'package:tree_blazz_01/features/static/privacy%20and%20policy/privacy_policy_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/product/view/screen/product_details_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/rider%20review/screen/rider_review_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/search/screens/search_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/product/view/screen/product_details_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/rider%20review/screen/rider_review_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/search/screens/search_screen.dart';
 import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/stores/view/screens/store_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/support/screens/support_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/stores/view/screens/store_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/support/screens/support_screen.dart';
 import 'package:tree_blazz_01/features/static/t&c/screens/terms_and_conditions_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/order/view/screens/track_order_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/favorite/view/screens/wishlist_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/order/view/screens/track_order_screen.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/favorite/view/screens/wishlist_screen.dart';
 import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 
-import '../../features/dynamic/cart/view/screens/cart_screen.dart';
+import '../../features/dynamic/shop/cart/view/screens/cart_screen.dart';
 import '../comman/my_text.dart';
 
 Route<dynamic> generateRoute(RouteSettings routeSettings) {
@@ -153,11 +153,11 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
         settings: routeSettings,
         builder: (_) => const SetNotificationScreen(),
       );
-    case StoreScreen.routeName:
-      return MaterialPageRoute(
-        settings: routeSettings,
-        builder: (_) => const StoreScreen(),
-      );
+    // case StoreScreen.routeName:
+    //   return MaterialPageRoute(
+    //     settings: routeSettings,
+    //     builder: (_) => const StoreScreen(),
+    //   );
     case AllStoreScreen.routeName:
       return MaterialPageRoute(
         settings: routeSettings,
@@ -168,6 +168,7 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
         settings: routeSettings,
         builder: (_) => const OnboardingScreen(),
       );
+
     default:
       return MaterialPageRoute(
         settings: routeSettings,

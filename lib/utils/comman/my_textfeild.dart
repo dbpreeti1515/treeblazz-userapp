@@ -57,6 +57,7 @@ class MyTextFeild extends StatelessWidget {
               ? TextInputType.number
               : TextInputType.text,
           textAlign: TextAlign.start,
+          maxLength: isNumberTypeField ?? false ? 10 : null,
           decoration: InputDecoration(
             alignLabelWithHint: true,
             contentPadding: EdgeInsets.symmetric(

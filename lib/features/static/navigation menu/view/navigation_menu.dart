@@ -5,6 +5,8 @@ import 'package:tree_blazz_01/features/static/navigation%20menu/controller/navig
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
 
+import '../../../../controllers/user_controller.dart';
+
 class NavigationMenu extends StatelessWidget {
   static const String routeName = '/bottomBar';
   final int? selectedIndex;
@@ -17,10 +19,8 @@ class NavigationMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-
-    final controller = Get.put(
-      NavigationMenuController(preferredIndex: selectedIndex ?? 0),
-    );
+    final controller =
+        Get.put(NavigationMenuController(preferredIndex: selectedIndex ?? 0));
 
     return Scaffold(
       body: PageView(
