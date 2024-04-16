@@ -35,6 +35,7 @@ class AuthRepository extends GetxController {
   // -- Function to share the Relevant Screen
   screenRedirect() async {
     final user = _auth.currentUser;
+
     if (user != null) {
       Get.put(UserController());
       // If the user is logged in

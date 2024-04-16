@@ -6,9 +6,6 @@ import 'package:tree_blazz_01/features/dynamic/shop/categories/controller/catego
 import 'package:tree_blazz_01/features/dynamic/shop/categories/view/screen/all_categories_screen.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/categories/view/widget/category_card_widget.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/view/screen/products_collection_screen.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
-import 'package:tree_blazz_01/utils/constant/app_colors.dart';
-import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
@@ -60,9 +57,7 @@ class HomeCategories extends StatelessWidget {
                     return CategoryCard(
                       categoriesName: "View All",
                       image: "",
-                      onTap: () {
-                        Get.to(() => const AllCategoriesScreen());
-                      },
+                      onTap: () => Get.to(() => const AllCategoriesScreen()),
                     );
                   }
                   return CategoryCard(

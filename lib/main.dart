@@ -1,4 +1,3 @@
-import 'package:device_preview/device_preview.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -30,15 +29,7 @@ void main() async {
   );
 
   /// -- Run Application
-  runApp(
-    DevicePreview(
-      enabled: false,
-      builder: (BuildContext context) => MultiProvider(
-        providers: provider,
-        child: const MyApp(),
-      ),
-    ),
-  );
+  runApp(const MyApp());
 }
 
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -51,8 +42,6 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       initialBinding: InitialBinding(),
       debugShowCheckedModeBanner: false,
-      locale: DevicePreview.locale(context),
-      builder: DevicePreview.appBuilder,
       title: 'TB User',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
@@ -75,22 +64,22 @@ class InitialBinding extends Bindings {
 }
 
 
-// -- TODO [Banners]
-// 1. Show Address on AppBar -- Done
-// 2. Create Home Banner Model -- Done
-// 3. Add Data on Firebase -- Done
-// 4. Setup Routing of Getx
-// 5. Fetch Data from Firebase -- Done
-// 6. Add Default Address adding Feature -- Done
-
-// -- TODO [Categories]
-
 //-- TODO 
 /* 16-04 -> Stores + Filter + Featured Products
    17-04 -> Popular Products + Product Details
    18-04 -> Categories Products Based on Categories for Catoegories Screen and Store Screen + WishList
    19-04 -> Cart
    22-04 -> Cart + Checkout
+   23-04 -> Orders History + Rating Review Product + Driver
+   24-04 -> Search Products + Review All Fetaures
+ */
+
+//-- TODO 
+/* 16-04 -> Featured Products + Popular Products + Product Details
+   17-04 -> Product Details + Filter Store + Show Product Based on Category (Store Screen + Categories Screen)
+   18-04 -> WishList + Cart
+   19-04 -> Cart
+   22-04 -> Checkout 
    23-04 -> Orders History + Rating Review Product + Driver
    24-04 -> Search Products + Review All Fetaures
  */

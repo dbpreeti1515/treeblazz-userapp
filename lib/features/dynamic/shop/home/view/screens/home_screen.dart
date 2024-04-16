@@ -1,19 +1,17 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:lottie/lottie.dart';
-import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
-import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../widgets/home_ads_banner_widget.dart';
 import '../widgets/home_appbar.dart';
-import '../widgets/home_carousel_img_widget.dart';
 import '../widgets/home_categories.dart';
 import '../widgets/home_featured_deals_widget.dart';
 import '../widgets/home_popular_product_widget.dart';
+import '../widgets/home_promo_banners.dart';
 
 class HomeScreen extends StatelessWidget {
   static const String routeName = '/home';
@@ -68,7 +66,7 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               spacing,
-              const HomeCarouselImgs(),
+              const HomePromoBanners(),
               spacing,
               const HomeFeaturedDeals(),
               spacing,

@@ -14,7 +14,7 @@ class CategoryRepository extends GetxController {
   // Variables
   final _db = FirebaseFirestore.instance;
 
-  // Fetch Banners
+  // Fetch Categories
   Future<List<CategoryModel>> fetchCategories() async {
     try {
       final result = await _db.collection("Categories").get();

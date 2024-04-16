@@ -1,6 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
+import 'package:tree_blazz_01/data/models/products.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
@@ -15,11 +19,8 @@ class HomePopularProducts extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    List<String> productImage = [
-      AppImages.organicCBDFlower,
-      AppImages.conical,
-      AppImages.glassRocker,
-    ];
+    final controller = ProductController.instance;
+
     return Column(
       children: [
         Row(
@@ -47,18 +48,19 @@ class HomePopularProducts extends StatelessWidget {
           ],
         ),
         SizedBox(height: height * 0.02),
-        SizedBox(
-          width: double.infinity,
-          height: height * 0.58,
-          child: ListView.builder(
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: 3,
-            itemBuilder: (context, index) {
-              return PopularProductsCard(
-                img: productImage[index],
-              );
-            },
-          ),
+        Obx(
+          () {
+            return ListView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: controller.popularProduct.length,
+              itemBuilder: (context, index) {
+                return PopularProductsCard(
+                  product: controller.popularProduct[index],
+                );
+              },
+            );
+          },
         )
       ],
     );
@@ -66,8 +68,8 @@ class HomePopularProducts extends StatelessWidget {
 }
 
 class PopularProductsCard extends StatelessWidget {
-  final String img;
-  const PopularProductsCard({super.key, required this.img});
+  final NewProductModel product;
+  const PopularProductsCard({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
@@ -97,12 +99,19 @@ class PopularProductsCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             // Product Img
-            SizedBox(
-              width: width * 0.3,
+            AppCacheImage(
+              width: width * 0.28,
               height: height * 0.15,
-              child: Image.asset(img),
+              image: product.thumbnailImg,
+              isNetworkImage: product.thumbnailImg.isNotEmpty,
+              fit: BoxFit.contain,
             ),
-            SizedBox(height: height * 0.015),
+            // SizedBox(
+            //   width: width * 0.3,
+            //   height: height * 0.15,
+            //   child: Image.asset(img),
+            // ),
+            SizedBox(width: width * 0.025),
             // Product Deatails
             Expanded(
               child: Column(
@@ -110,7 +119,7 @@ class PopularProductsCard extends StatelessWidget {
                 children: [
                   SizedBox(height: height * 0.01),
                   MyTextSansPro(
-                    text: "Flowers",
+                    text: product.category.name,
                     fontSize: width * 0.035,
                     fontWeight: FontWeight.w500,
                     color: AppColor.redColor,
@@ -118,8 +127,9 @@ class PopularProductsCard extends StatelessWidget {
                   SizedBox(height: height * 0.006),
                   SizedBox(
                     width: width * 0.5,
+                    height: height * 0.05,
                     child: MyTextSansPro(
-                      text: "Organic CBD Flower Cured with Terpenes",
+                      text: product.name,
                       fontSize: width * 0.042,
                       fontWeight: FontWeight.w500,
                       maxLines: 2,
@@ -132,12 +142,22 @@ class PopularProductsCard extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          "250".priceRow(width * 0.055),
+                          product.price.toString().priceRow(width * 0.055),
                           SizedBox(width: width * 0.02),
-                          MyTextPoppines(
-                            text: "20g",
-                            fontSize: width * 0.03,
-                            fontWeight: FontWeight.w600,
+                          // MyTextPoppines(
+                          //   text: "20g",
+                          //   fontSize: width * 0.03,
+                          //   fontWeight: FontWeight.w600,
+                          // ),
+                          SizedBox(width: width * 0.02),
+                          Text(
+                            product.salePrice.toString(),
+                            style: TextStyle(
+                              fontSize: width * 0.04,
+                              fontWeight: FontWeight.w500,
+                              color: AppColor.greyColor,
+                              decoration: TextDecoration.lineThrough,
+                            ),
                           ),
                         ],
                       ),

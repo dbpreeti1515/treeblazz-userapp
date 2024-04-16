@@ -1,12 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/view/screen/products_collection_screen.dart';
-import 'package:tree_blazz_01/utils/constant/appList.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
-import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
-import 'package:tree_blazz_01/utils/utils.dart';
 
 import '../../../../../../data/models/products.dart';
 
@@ -17,6 +18,8 @@ class HomeFeaturedDeals extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final controller = ProductController.instance;
+
     return Column(
       children: [
         Row(
@@ -29,12 +32,12 @@ class HomeFeaturedDeals extends StatelessWidget {
             ),
             InkWell(
               onTap: () {
-                Navigator.of(context).pushScreen(
-                  const ProductsCollectionScreen(
-                    categorieName: "Flowers",
-                    categorieImg: AppImages.organicCBDFlower,
-                  ),
-                );
+                // Navigator.of(context).pushScreen(
+                //   const ProductsCollectionScreen(
+                //     categorieName: "Flowers",
+                //     categorieImg: AppImages.organicCBDFlower,
+                //   ),
+                // );
               },
               child: MyTextPoppines(
                 text: "See All",
@@ -44,20 +47,24 @@ class HomeFeaturedDeals extends StatelessWidget {
           ],
         ),
         SizedBox(height: height * 0.020),
-        SizedBox(
-          width: width * 0.9,
-          height: height * 0.33,
-          child: ListView.builder(
-            itemCount: AppList.products.length,
-            scrollDirection: Axis.horizontal,
-            itemBuilder: (context, index) {
-              final product = AppList.products[index];
-              return FeaturedDealsContainer(
-                products: product,
-                image: product.images[index],
-              );
-            },
-          ),
+        Obx(
+          () {
+            return SizedBox(
+              width: width * 0.9,
+              height: height * 0.33,
+              child: ListView.builder(
+                itemCount: controller.fetauredProduct.length,
+                scrollDirection: Axis.horizontal,
+                itemBuilder: (context, index) {
+                  final product = controller.fetauredProduct[index];
+                  return FeaturedDealsContainer(
+                    products: product,
+                    //   image: product.imgs[index],
+                  );
+                },
+              ),
+            );
+          },
         )
       ],
     );
@@ -65,20 +72,22 @@ class HomeFeaturedDeals extends StatelessWidget {
 }
 
 class FeaturedDealsContainer extends StatelessWidget {
-  final Products products;
-  final String image;
+  final NewProductModel products;
   const FeaturedDealsContainer({
     super.key,
     required this.products,
-    required this.image,
   });
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final controller = ProductController.instance;
+
     return GestureDetector(
-      onTap: () => context.pushNamedRoute('/productDetail'),
+      onTap: () => controller.goToProductDetail(products),
+
+      //   onTap: () => context.pushNamedRoute('/productDetail'),
       child: Container(
         width: width * 0.6,
         margin: EdgeInsets.only(right: width * 0.05),
@@ -93,23 +102,23 @@ class FeaturedDealsContainer extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
+            AppCacheImage(
               width: width,
               height: height * 0.15,
-              child: Image.asset(
-                image,
-                fit: BoxFit.fitHeight,
-              ),
+              image: products.thumbnailImg,
+              isNetworkImage: products.thumbnailImg.isNotEmpty,
+              fit: BoxFit.contain,
             ),
             SizedBox(height: height * 0.015),
             MyTextSansPro(
-              text: Utils.getCategoryString(products.category),
+              text: products.category.name,
               fontSize: width * 0.038,
               fontWeight: FontWeight.w500,
               color: AppColor.redColor,
             ),
             SizedBox(height: height * 0.008),
             SizedBox(
+              height: height * 0.06,
               width: width * 0.4,
               child: MyTextSansPro(
                 text: products.description,
@@ -126,14 +135,14 @@ class FeaturedDealsContainer extends StatelessWidget {
                   children: [
                     products.price.toString().priceRow(width * 0.055),
                     SizedBox(width: width * 0.01),
-                    MyTextPoppines(
-                      text: "20g",
-                      fontSize: width * 0.03,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    // MyTextPoppines(
+                    //   text: "20g",
+                    //   fontSize: width * 0.03,
+                    //   fontWeight: FontWeight.w600,
+                    // ),
                     SizedBox(width: width * 0.02),
                     MyTextPoppines(
-                      text: "300",
+                      text: products.salePrice.toString(),
                       fontSize: width * 0.04,
                       fontWeight: FontWeight.w500,
                       color: AppColor.greyColor,
@@ -150,7 +159,7 @@ class FeaturedDealsContainer extends StatelessWidget {
                     ),
                     SizedBox(width: width * 0.01),
                     MyTextPoppines(
-                      text: products.rating.toString(),
+                      text: "5",
                       fontSize: width * 0.038,
                       fontWeight: FontWeight.w500,
                     ),

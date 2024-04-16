@@ -1,9 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/utils/comman/shimmer/app_shimmer_effect.dart';
-import 'package:tree_blazz_01/utils/comman/sizes.dart';
-import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 
@@ -50,7 +47,8 @@ class AppCacheImage extends StatelessWidget {
                   height: height,
                   radius: 1,
                 ),
-                errorWidget: (context, url, error) => const Icon(Icons.error),
+                errorListener: (value) => const Icon(Icons.error),
+                errorWidget: (_, __, ___) => const Icon(Icons.error),
               )
             : Image(
                 fit: fit,

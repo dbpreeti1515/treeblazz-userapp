@@ -13,7 +13,7 @@ dependencies:
 
   # Utility Packages
   http: ^1.1.0
-  intl: ^0.18.1
+  intl: ^0.19.0
   logger: ^2.1.0
   url_launcher: ^6.1.12
   smooth_page_indicator: ^1.1.0
@@ -60,7 +60,6 @@ dev_dependencies:
     sdk: flutter
 
   flutter_lints: ^3.0.0
-  device_preview: ^1.1.0
 
 flutter:
   uses-material-design: true

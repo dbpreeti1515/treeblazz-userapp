@@ -5,7 +5,6 @@ import 'package:tree_blazz_01/data/exceptions/firebase_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/format_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/platform_exception_handler.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
-import 'package:tree_blazz_01/data/models/store_model.dart';
 
 class ProductRepositories extends GetxController {
   static ProductRepositories get instance => ProductRepositories();

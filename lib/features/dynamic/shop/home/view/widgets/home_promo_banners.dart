@@ -9,21 +9,15 @@ import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
-class HomeCarouselImgs extends StatelessWidget {
-  const HomeCarouselImgs({super.key});
+class HomePromoBanners extends StatelessWidget {
+  const HomePromoBanners({super.key});
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(BannerController());
-    // List<String> bannerImgs = [
-    //   AppImages.sliderBanner,
-    //   AppImages.sliderBanner,
-    //   AppImages.sliderBanner,
-    //   AppImages.sliderBanner,
-    //   AppImages.sliderBanner,
-    // ];
+
     return Stack(
       children: [
         Obx(
@@ -49,7 +43,6 @@ class HomeCarouselImgs extends StatelessWidget {
               ),
               itemCount: controller.banners.length,
               itemBuilder: (context, index, realIndex) {
-                // final bannerImg = bannerImgs[index];
                 final bannerImg = controller.banners[index].imageUrl;
                 return GestureDetector(
                   onTap: () => context
@@ -58,26 +51,17 @@ class HomeCarouselImgs extends StatelessWidget {
                     borderRadius: BorderRadius.circular(width * 0.045),
                     child: AppCacheImage(
                       image: bannerImg,
-                      isNetworkImage: true,
+                      isNetworkImage: bannerImg.isNotEmpty,
                       width: width,
                       fit: BoxFit.cover,
                     ),
                   ),
-                  // Container(
-                  //   decoration: BoxDecoration(
-                  //     borderRadius: BorderRadius.circular(width * 0.045),
-                  //     image: DecorationImage(
-                  //       image: NetworkImage(bannerImg),
-                  //       filterQuality: FilterQuality.high,
-                  //       fit: BoxFit.cover,
-                  //     ),
-                  //   ),
-                  // ),
                 );
               },
             );
           },
         ),
+
         //Dots indicator
         Positioned(
           bottom: height * 0.02,

@@ -10,7 +10,10 @@ import '../../../cart/view/widgets/add_to_cart_bottom_sheet.dart';
 
 class ProductsCollectionProductCard extends StatelessWidget {
   final String img;
-  const ProductsCollectionProductCard({super.key, required this.img});
+  const ProductsCollectionProductCard({
+    super.key,
+    required this.img,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +39,7 @@ class ProductsCollectionProductCard extends StatelessWidget {
                 child: SizedBox(
                   width: width,
                   height: height * 0.14,
-                  child: Image.asset(
+                  child: Image.network(
                     img,
                     fit: BoxFit.fitHeight,
                   ),

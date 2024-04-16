@@ -71,4 +71,10 @@ class CategoryModel {
       description: description ?? this.description,
     );
   }
+
+  // toString Method
+  @override
+  String toString() {
+    return 'CategoryModel{id: $id, name: $name, image: $image, description: $description}';
+  }
 }

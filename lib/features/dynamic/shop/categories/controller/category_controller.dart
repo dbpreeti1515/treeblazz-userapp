@@ -33,7 +33,7 @@ class CategoryController extends GetxController {
       final categories = await categoryRepo.fetchCategories();
 
       // Log fetched data
-      categories.toString().log("Fetched Categories : Category Controller");
+      // categories.toString().log("Fetched Categories : Category Controller");
 
       // Assign data to variable
       this.categories.assignAll(categories);

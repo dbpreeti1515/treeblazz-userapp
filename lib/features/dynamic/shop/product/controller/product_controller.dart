@@ -3,6 +3,7 @@ import 'package:carousel_slider/carousel_options.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/repositories/product_repositories.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/product/view/screen/product_details_screen.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
@@ -13,9 +14,9 @@ class ProductController extends GetxController {
   void onInit() {
     super.onInit();
     // fetchProducts();
-    // fetchFeaturedProducts();
-    // fetchPopularProducts();
-    fetchProductsBasedOnCategory("other");
+    fetchFeaturedProducts();
+    fetchPopularProducts();
+    // fetchProductsBasedOnCategory("other");
   }
 
   // controllers
@@ -28,6 +29,7 @@ class ProductController extends GetxController {
   final RxList<NewProductModel> _product = <NewProductModel>[].obs;
   final RxList<NewProductModel> _fetauredProduct = <NewProductModel>[].obs;
   final RxList<NewProductModel> _popularProduct = <NewProductModel>[].obs;
+  final Rx<NewProductModel> _productDetail = NewProductModel.empty().obs;
 
   // getters
   int get currentProductPhotoIndex => _currentProductPhotoIndex.value;
@@ -35,6 +37,7 @@ class ProductController extends GetxController {
   List<NewProductModel> get product => _product;
   List<NewProductModel> get fetauredProduct => _fetauredProduct;
   List<NewProductModel> get popularProduct => _popularProduct;
+  NewProductModel get productDetail => _productDetail.value;
 
   // methods
   void onPhotoChanged(int index, CarouselPageChangedReason reason) {
@@ -51,6 +54,15 @@ class ProductController extends GetxController {
 
   void cartQuantityInc() {
     ++_productInitialQuantity.value;
+  }
+
+  void setSelectedProduct(NewProductModel product) {
+    _productDetail.value = product;
+  }
+
+  void goToProductDetail(NewProductModel product) {
+    setSelectedProduct(product);
+    Get.to(() => const ProductDetailsScreen());
   }
 
   // Fetch All Products
@@ -141,4 +153,6 @@ class ProductController extends GetxController {
       isLoading(false);
     }
   }
+
+  // -- Fetch Product By ID
 }

@@ -32,11 +32,25 @@ extension PriceExtension on String {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        MyTextPoppines(
-          text: "\$",
-          fontSize: size / 2,
-          fontWeight: FontWeight.w600,
+        Text(
+          "\$",
+          style: TextStyle(
+            fontSize: size / 2,
+            fontWeight: FontWeight.w600,
+          ),
         ),
+        // MyTextPoppines(
+        //   text: "\$",
+        //   fontSize: size / 2,
+        //   fontWeight: FontWeight.w600,
+        // ),
+        // Text(
+        //   this,
+        //   style: TextStyle(
+        //     fontSize: size,
+        //     fontWeight: FontWeight.w600,
+        //   ),
+        // ),
         MyTextPoppines(
           text: this,
           fontSize: size,
