@@ -2,29 +2,22 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/cart/view/widgets/add_to_cart_bottom_sheet.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/provider/notifiers/cart_notifier.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/utils.dart';
 
-class ProductDetaileColumn extends StatefulWidget {
-  final String? productPrice;
-  final double productId;
-  final double avgRating;
+class ProductDetaileColumn extends StatelessWidget {
+  final NewProductModel product;
 
   const ProductDetaileColumn({
     super.key,
-    this.productPrice,
-    required this.productId,
-    required this.avgRating,
+    required this.product,
   });
 
-  @override
-  State<ProductDetaileColumn> createState() => _ProductDetaileColumnState();
-}
-
-class _ProductDetaileColumnState extends State<ProductDetaileColumn> {
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -34,7 +27,7 @@ class _ProductDetaileColumnState extends State<ProductDetaileColumn> {
       children: [
         // Product Name
         MyTextPoppines(
-          text: "GreenGrove Herbal Bliss",
+          text: product.name,
           fontSize: width * 0.05,
           color: AppColor.black,
           fontWeight: FontWeight.normal,
@@ -51,7 +44,15 @@ class _ProductDetaileColumnState extends State<ProductDetaileColumn> {
             ),
             SizedBox(width: width * 0.01),
             MyTextPoppines(
-              text: "4.5",
+              text: Utils.calculateAverageRating(product.ratingReview!)
+                  .toString(),
+              fontSize: width * 0.045,
+              color: AppColor.black,
+              fontWeight: FontWeight.w600,
+            ),
+            SizedBox(width: width * 0.01),
+            MyTextPoppines(
+              text: "(${product.ratingReview?.length})",
               fontSize: width * 0.045,
               color: AppColor.black,
               fontWeight: FontWeight.w600,
@@ -64,7 +65,7 @@ class _ProductDetaileColumnState extends State<ProductDetaileColumn> {
           children: [
             // Price of Product
             MyTextPoppines(
-              text: "\$25",
+              text: "\$${product.price}",
               fontSize: width * 0.1,
               color: AppColor.redColor,
               fontWeight: FontWeight.w600,

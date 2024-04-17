@@ -27,7 +27,8 @@ class ProductRepositories extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something went wrong. Please try again';
+      rethrow;
+      //throw 'Something went wrong. Please try again';
     }
   }
 
@@ -46,7 +47,8 @@ class ProductRepositories extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something went wrong. Please try again';
+      rethrow;
+      //throw 'Something went wrong. Please try again';
     }
   }
 
@@ -57,6 +59,7 @@ class ProductRepositories extends GetxController {
           .collection("Products")
           .where("isPopular", isEqualTo: true)
           .get();
+
       return result.docs.map((e) => NewProductModel.fromSnapshot(e)).toList();
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
@@ -65,7 +68,8 @@ class ProductRepositories extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something went wrong. Please try again';
+      rethrow;
+      //throw 'Something went wrong. Please try again';
     }
   }
 
@@ -81,7 +85,8 @@ class ProductRepositories extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something went wrong. Please try again';
+      rethrow;
+      //throw 'Something went wrong. Please try again';
     }
   }
 
@@ -100,7 +105,28 @@ class ProductRepositories extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something went wrong. Please try again';
+      rethrow;
+      //throw 'Something went wrong. Please try again';
+    }
+  }
+
+  // Fetch Store Products by Store Id
+  Future<List<NewProductModel>> fetchProductsByStoreId(String storeId) async {
+    try {
+      final result = await _db
+          .collection("Products")
+          .where("storeId", isEqualTo: storeId)
+          .get();
+      return result.docs.map((e) => NewProductModel.fromSnapshot(e)).toList();
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      rethrow;
+      //throw 'Something went wrong. Please try again';
     }
   }
 }

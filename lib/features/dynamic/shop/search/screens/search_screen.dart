@@ -87,7 +87,7 @@ class SearchScreen extends StatelessWidget {
                           Navigator.of(context).pushScreen(
                             ProductsCollectionScreen(
                               categorieName: categoriesName[index],
-                              categorieImg: images[index],
+                              //  categorieImg: images[index],
                             ),
                           );
                         },

@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/categories/controller/category_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/categories/view/screen/all_categories_screen.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/categories/view/widget/category_card_widget.dart';
@@ -17,22 +18,14 @@ class HomeCategories extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(CategoryController());
-
+    final categories = controller.categories;
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            MyTextSansPro(
-              text: "Categories",
-              fontSize: width * 0.052,
-              fontWeight: FontWeight.w600,
-            ),
-            // MyTextPoppines(
-            //   text: "See All",
-            //   fontSize: width * 0.04,
-            // ),
-          ],
+        MyTextSansPro(
+          text: "Categories",
+          fontSize: width * 0.052,
+          fontWeight: FontWeight.w600,
         ),
         SizedBox(height: height * 0.025),
         Obx(
@@ -43,16 +36,16 @@ class HomeCategories extends StatelessWidget {
               child: GridView.builder(
                 padding: EdgeInsets.zero,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount: controller.categories.length <= 8
-                    ? controller.categories.length
-                    : 8,
+                itemCount: categories.length <= 8 ? categories.length : 8,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 4,
                   mainAxisSpacing: height * 0.01,
                   childAspectRatio: 0.8,
                 ),
                 itemBuilder: (context, index) {
-                  final category = controller.categories[index];
+                  final category = categories[index];
+                  final isLoading = controller.activeIndex == index &&
+                      controller.isLoading.value;
                   if (index == 7) {
                     return CategoryCard(
                       categoriesName: "View All",
@@ -61,16 +54,9 @@ class HomeCategories extends StatelessWidget {
                     );
                   }
                   return CategoryCard(
-                    categoriesName: category.name,
+                    categoriesName: !isLoading ? category.name : "Loading...",
                     image: category.image,
-                    onTap: () {
-                      Navigator.of(context).pushScreen(
-                        ProductsCollectionScreen(
-                          categorieName: category.name,
-                          categorieImg: category.image,
-                        ),
-                      );
-                    },
+                    onTap: () => controller.showProductsBasedOnCategory(index),
                   );
                 },
               ),

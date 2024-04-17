@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:tree_blazz_01/features/dynamic/shop/product/view/widget/add_to_fav_button.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/favorite/view/widgets/add_to_fav_button.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
@@ -15,7 +15,7 @@ class FavoriteItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final notifer = context.watch<CartNotifier>();
+    // final notifer = context.watch<CartNotifier>();
 
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
@@ -79,8 +79,7 @@ class FavoriteItemCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        "${notifer.initialQuantity * 50}"
-                            .priceRow(width * 0.05),
+                        "50".priceRow(width * 0.05),
                         SizedBox(width: width * 0.015),
                         MyTextPoppines(
                           text: "g",

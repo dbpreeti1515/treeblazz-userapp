@@ -75,8 +75,8 @@ class InitialBinding extends Bindings {
  */
 
 //-- TODO 
-/* 16-04 -> Featured Products + Popular Products + Product Details
-   17-04 -> Product Details + Filter Store + Show Product Based on Category (Store Screen + Categories Screen)
+/* 16-04 -> Featured Products + Popular Products + Product Details -- Done
+   17-04 -> Product Details + Filter Store + Show Product Based on Category (Store Screen + Categories Screen) -- Done
    18-04 -> WishList + Cart
    19-04 -> Cart
    22-04 -> Checkout 

@@ -76,7 +76,7 @@ class ProductController extends GetxController {
       final products = await productRepo.fetchAllProducts();
 
       // Log fetched data
-      products.toString().log("Fetched Products : Product Controller");
+      // products.toString().log("Fetched Products : Product Controller");
 
       // Assign data to variable
       _product.assignAll(products);
@@ -98,7 +98,7 @@ class ProductController extends GetxController {
       final products = await productRepo.fetchFeaturedProducts();
 
       // Log fetched data
-      products.toString().log("Fetched Featured Products : Product Controller");
+      // products.toString().log("Fetched Featured Products : Product Controller");
 
       // Assign data to variable
       _fetauredProduct.assignAll(products);
@@ -120,33 +120,10 @@ class ProductController extends GetxController {
       final products = await productRepo.fetchPopularProducts();
 
       // Log fetched data
-      products.toString().log("Fetched Popular Products : Product Controller");
+      // products.toString().log("Fetched Popular Products : Product Controller");
 
       // Assign data to variable
       _popularProduct.assignAll(products);
-    } catch (e) {
-      MySnackBar.showError(title: "Oh Snap!", message: e.toString());
-    } finally {
-      isLoading(false);
-    }
-  }
-
-  // Get Product Based on Category
-  Future<void> fetchProductsBasedOnCategory(String category) async {
-    try {
-      // Show Loader while fetching data
-      isLoading(true);
-
-      // fetch products
-      final productRepo = Get.put(ProductRepositories());
-      final products = await productRepo.fetchProductsByCategory(category);
-
-      // Log fetched data
-      products
-          .toString()
-          .log("Fetched Products Based on Category : Product Controller");
-
-      // Assign data to variable
     } catch (e) {
       MySnackBar.showError(title: "Oh Snap!", message: e.toString());
     } finally {

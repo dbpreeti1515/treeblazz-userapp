@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:tree_blazz_01/data/models/categories_model.dart';
+import 'package:tree_blazz_01/data/models/rating_review_model.dart';
 
 import '../../utils/constant/enum.dart';
 
@@ -62,6 +63,7 @@ class NewProductModel {
   CategoryModel category;
   final String storeId;
   final String storeName;
+  List<RatingReviewModel>? ratingReview;
 
   NewProductModel({
     required this.id,
@@ -80,6 +82,7 @@ class NewProductModel {
     required this.published,
     required this.storeId,
     required this.storeName,
+    required this.ratingReview,
   });
 
   // Empty Helper Function
@@ -100,6 +103,7 @@ class NewProductModel {
         published: false,
         storeId: "",
         storeName: "",
+        ratingReview: [],
       );
 
   // Conver Model to Json strucutre so that you can store data in Firestore
@@ -121,6 +125,7 @@ class NewProductModel {
       "published": published,
       "storeId": storeId,
       "storeName": storeName,
+      "ratingReview": ratingReview!.map((e) => e!.toJson()).toList(),
     };
   }
 
@@ -130,6 +135,7 @@ class NewProductModel {
     if (json.data() == null) return NewProductModel.empty();
 
     final data = json.data()!;
+
     return NewProductModel(
       id: json.id,
       name: data['name'] ?? "",
@@ -148,12 +154,16 @@ class NewProductModel {
       published: data['published'] ?? false,
       storeId: data['storeId'] ?? "",
       storeName: data['storeName'] ?? "",
+      ratingReview: (data['ratingReview'] as List)
+              .map((item) => RatingReviewModel.fromJson(item))
+              .toList() ??
+          [],
     );
   }
 
   // toString Method
   @override
   String toString() {
-    return 'NewProductModel(id: $id, name: $name, price: $price, salePrice: $salePrice, description: $description, availableQuantity: $availableQuantity, isFeatured: $isFeatured, isPopular: $isPopular, imgs: $imgs, thumbnailImg: $thumbnailImg, thcPercentage: $thcPercentage, cbdPercentage: $cbdPercentage, category: $category, published: $published, storeId: $storeId, storeName: $storeName)';
+    return 'NewProductModel{id: $id, name: $name, price: $price, salePrice: $salePrice, description: $description, availableQuantity: $availableQuantity, isFeatured: $isFeatured, isPopular: $isPopular, imgs: $imgs, thumbnailImg: $thumbnailImg, thcPercentage: $thcPercentage, cbdPercentage: $cbdPercentage, category: $category, storeId: $storeId, storeName: $storeName, ratingReview: $ratingReview}';
   }
 }

@@ -10,7 +10,7 @@ import 'package:tree_blazz_01/utils/constant/app_text.dart';
 
 import '../../../../../../utils/comman/my_button.dart';
 import '../../../../../../utils/constant/app_colors.dart';
-import '../widget/add_to_fav_button.dart';
+import '../../../favorite/view/widgets/add_to_fav_button.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   static const String routeName = '/productDetail';
@@ -22,10 +22,10 @@ class ProductDetailsScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller = ProductController.instance;
     return Scaffold(
-      backgroundColor: AppColor.white,
       body: SingleChildScrollView(
         child: SafeArea(
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // -- Product Images
               const ProductImageSlider(),
@@ -36,21 +36,18 @@ class ProductDetailsScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    const ProductDetaileColumn(
-                      productId: 1,
-                      avgRating: 4,
-                    ),
+                    ProductDetaileColumn(product: controller.productDetail),
                     SizedBox(height: height * 0.02),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: MyTextPoppines(
                         text: "Description",
-                        fontSize: width * 0.05,
+                        fontSize: width * 0.04,
                       ),
                     ),
                     SizedBox(height: height * 0.01),
-                    const ExpandableTextWidget(
-                      text: AppText.productDesc,
+                    ExpandableTextWidget(
+                      text: controller.productDetail.description,
                     )
                   ],
                 ),

@@ -1,7 +1,10 @@
 import 'package:carousel_slider/carousel_options.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/models/categories_model.dart';
+import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/categories/repositories/categories_repositories.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/product/repositories/product_repositories.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/product/view/screen/products_collection_screen.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
@@ -18,9 +21,49 @@ class CategoryController extends GetxController {
   final isLoading = false.obs;
   final Rx<int> _activeIndex = 0.obs;
   final RxList<CategoryModel> categories = <CategoryModel>[].obs;
+  final RxList<NewProductModel> products = <NewProductModel>[].obs;
 
   // -- Getter
   int get activeIndex => _activeIndex.value;
+
+  // -- Show Products Based on Category
+  void showProductsBasedOnCategory(int index) async {
+    try {
+      _activeIndex.value = index;
+      final category = categories[index];
+      final products = await fetchProductsBasedOnCategory(category.name);
+      Get.to(() => ProductsCollectionScreen(
+            categorieName: category.name,
+            products: products,
+          ));
+    } catch (e) {
+      MySnackBar.showError(title: "Oh Snap!", message: e.toString());
+    }
+  }
+
+  // -- Fetch Product Based on Category
+  // Get Product Based on Category
+  Future<List<NewProductModel>> fetchProductsBasedOnCategory(
+      String category) async {
+    try {
+      // Show Loader while fetching data
+      isLoading(true);
+
+      // fetch products
+      final productRepo = ProductRepositories.instance;
+      final products = await productRepo.fetchProductsByCategory(category);
+
+      // Log fetched data
+      print(products);
+
+      return products;
+    } catch (e) {
+      MySnackBar.showError(title: "Oh Snap!", message: e.toString());
+      return [];
+    } finally {
+      isLoading(false);
+    }
+  }
 
   // -- Fetch Banner
   Future<void> fetchCatgory() async {

@@ -34,9 +34,9 @@ class HomePopularProducts extends StatelessWidget {
             GestureDetector(
               onTap: () {
                 Navigator.of(context).pushScreen(
-                  const ProductsCollectionScreen(
+                  ProductsCollectionScreen(
                     categorieName: "Popular Products",
-                    categorieImg: AppImages.gelato,
+                    products: controller.popularProduct,
                   ),
                 );
               },
@@ -75,8 +75,9 @@ class PopularProductsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final productController = ProductController.instance;
     return GestureDetector(
-      onTap: () => context.pushNamedRoute('/productDetail'),
+      onTap: () => productController.goToProductDetail(product),
       child: Container(
         width: width * 0.65,
         margin: EdgeInsets.symmetric(
@@ -88,12 +89,13 @@ class PopularProductsCard extends StatelessWidget {
           horizontal: width * 0.02,
         ),
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(width * 0.015),
-            border: Border.all(
-              width: 0.6,
-              color: AppColor.greyColor.withOpacity(0.3),
-            ),
-            color: AppColor.white),
+          borderRadius: BorderRadius.circular(width * 0.015),
+          border: Border.all(
+            width: 0.6,
+            color: AppColor.greyColor.withOpacity(0.3),
+          ),
+          color: AppColor.white,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,

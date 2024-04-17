@@ -22,6 +22,8 @@ class AllCategoriesScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = CategoryController.instance;
+    final categories = controller.categories;
+
     return Scaffold(
       appBar: const MyAppBar(text: "All Categories"),
       body: Padding(
@@ -49,25 +51,22 @@ class AllCategoriesScreen extends StatelessWidget {
                   child: GridView.builder(
                     padding: EdgeInsets.zero,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: controller.categories.length,
+                    itemCount: categories.length <= 8 ? categories.length : 8,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 4,
                       mainAxisSpacing: height * 0.01,
                       childAspectRatio: 0.8,
                     ),
                     itemBuilder: (context, index) {
-                      final category = controller.categories[index];
+                      final category = categories[index];
+                      final isLoading = controller.activeIndex == index &&
+                          controller.isLoading.value;
                       return CategoryCard(
-                        categoriesName: category.name,
+                        categoriesName:
+                            !isLoading ? category.name : "Loading...",
                         image: category.image,
-                        onTap: () {
-                          Navigator.of(context).pushScreen(
-                            ProductsCollectionScreen(
-                              categorieName: category.name,
-                              categorieImg: category.image,
-                            ),
-                          );
-                        },
+                        onTap: () =>
+                            controller.showProductsBasedOnCategory(index),
                       );
                     },
                   ),

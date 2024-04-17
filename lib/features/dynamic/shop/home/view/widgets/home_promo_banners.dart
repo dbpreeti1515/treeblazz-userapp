@@ -27,6 +27,14 @@ class HomePromoBanners extends StatelessWidget {
                 width: width,
                 height: height * 0.25,
               );
+            } else if (controller.isNavigating.value) {
+              return SizedBox(
+                width: width,
+                height: height * 0.25,
+                child: const Center(
+                  child: CircularProgressIndicator(color: AppColor.redColor),
+                ),
+              );
             }
             return CarouselSlider.builder(
               options: CarouselOptions(
@@ -34,19 +42,18 @@ class HomePromoBanners extends StatelessWidget {
                 aspectRatio: 16 / 9,
                 initialPage: 0,
                 reverse: false,
-                autoPlay: false,
+                autoPlay: true,
                 enlargeCenterPage: true,
                 viewportFraction: 1,
-                enableInfiniteScroll: false,
-                autoPlayInterval: const Duration(seconds: 2),
+                enableInfiniteScroll: true,
+                autoPlayInterval: const Duration(seconds: 6),
                 onPageChanged: controller.onPageChange,
               ),
               itemCount: controller.banners.length,
               itemBuilder: (context, index, realIndex) {
                 final bannerImg = controller.banners[index].imageUrl;
                 return GestureDetector(
-                  onTap: () => context
-                      .pushNamedRoute(controller.banners[index].targetScreen),
+                  onTap: () => controller.navigateToTargetScreen(index),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(width * 0.045),
                     child: AppCacheImage(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
 import 'package:tree_blazz_01/data/models/address_model.dart';
+import 'package:tree_blazz_01/data/models/rating_review_model.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 
 class Utils {
@@ -89,5 +90,21 @@ class Utils {
       state: state,
       country: country,
     );
+  }
+
+  // Calculate the average rating
+  static double calculateAverageRating(List<RatingReviewModel> ratings) {
+    if (ratings.isEmpty) {
+      return 0.0;
+    }
+    double totalRating = 0.0;
+    for (var rating in ratings) {
+      try {
+        totalRating += double.parse(rating.rating);
+      } catch (e) {
+        print("Invalid rating encountered: ${rating.rating}");
+      }
+    }
+    return totalRating / ratings.length;
   }
 }

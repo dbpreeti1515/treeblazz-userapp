@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/models/store_model.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/app_circular_image.dart';
@@ -20,7 +22,10 @@ class StoreDetailScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
-      appBar: const MyAppBar(text: "Store Deatils"),
+      appBar: MyAppBar(
+        text: "Store Deatil",
+        onBack: () => Get.offAll(() => Get.back()),
+      ),
       body: Column(
         children: [
           SizedBox(height: height * 0.02),

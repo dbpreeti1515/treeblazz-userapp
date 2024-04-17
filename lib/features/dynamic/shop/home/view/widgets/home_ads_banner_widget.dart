@@ -17,7 +17,6 @@ class HomeAdsBanner extends StatelessWidget {
         Navigator.of(context).pushScreen(
           const ProductsCollectionScreen(
             categorieName: "GrapeFruit",
-            categorieImg: AppImages.gelato,
           ),
         );
       },

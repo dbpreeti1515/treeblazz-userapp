@@ -1,15 +1,19 @@
 import 'package:get_storage/get_storage.dart';
 
 class AppLocalStorage {
-  static final AppLocalStorage _instance = AppLocalStorage._internal();
+  late final GetStorage _storage;
 
-  factory AppLocalStorage() {
-    return _instance;
-  }
+  // Singleton instance
+  static AppLocalStorage? _instance;
 
   AppLocalStorage._internal();
 
-  final _storage = GetStorage();
+  factory AppLocalStorage.instance() {
+    _instance ??= AppLocalStorage._internal();
+    return _instance!;
+  }
+
+  //final _storage = GetStorage();
 
   // Generic method to save data
   Future<void> saveData<T>(String key, T value) async {

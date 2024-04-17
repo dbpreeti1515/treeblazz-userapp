@@ -44,14 +44,19 @@ class _ExpandedDescriptionState extends State<ExpandableTextWidget> {
     final width = MediaQuery.sizeOf(context).width;
     return Container(
       child: secondHalf.isEmpty
-          ? MyTextPoppines(
-              text: widget.text,
-              color: AppColor.greyColor,
-              height: 1.4,
-              fontSize: width * 0.032,
-              maxLines: 10,
+          ? Align(
+              alignment: Alignment.topLeft,
+              child: MyTextPoppines(
+                text: widget.text,
+                color: AppColor.greyColor,
+                height: 1.4,
+                fontSize: width * 0.032,
+                maxLines: 10,
+                textAlign: TextAlign.start,
+              ),
             )
           : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 MyTextPoppines(
                   text: hiddenText
@@ -73,16 +78,17 @@ class _ExpandedDescriptionState extends State<ExpandableTextWidget> {
                     children: [
                       MyTextPoppines(
                         text: hiddenText ? "Show more" : "Show Less",
-                        color: AppColor.redColor,
-                        fontSize: width * 0.038,
+                        color: AppColor.black,
+                        fontSize: width * 0.034,
+                        fontWeight: FontWeight.w600,
                       ),
                       const SizedBox(width: 4),
                       Icon(
                         hiddenText
                             ? CupertinoIcons.chevron_down
                             : CupertinoIcons.chevron_up,
-                        color: AppColor.redColor,
-                        size: width * 0.04,
+                        color: AppColor.black,
+                        size: width * 0.034,
                       )
                     ],
                   ),

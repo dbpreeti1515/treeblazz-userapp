@@ -1,7 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:tree_blazz_01/features/dynamic/shop/product/view/widget/add_to_fav_button.dart';
+import 'package:tree_blazz_01/data/models/products.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/favorite/view/widgets/add_to_fav_button.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
@@ -9,16 +12,17 @@ import '../../../../../../utils/comman/my_text.dart';
 import '../../../cart/view/widgets/add_to_cart_bottom_sheet.dart';
 
 class ProductsCollectionProductCard extends StatelessWidget {
-  final String img;
+  final NewProductModel product;
   const ProductsCollectionProductCard({
     super.key,
-    required this.img,
+    required this.product,
   });
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final productController = ProductController.instance;
     return Container(
       width: width * 0.4,
       decoration: BoxDecoration(
@@ -35,14 +39,12 @@ class ProductsCollectionProductCard extends StatelessWidget {
           Stack(
             children: [
               GestureDetector(
-                onTap: () => context.pushNamedRoute("/productDetail"),
-                child: SizedBox(
+                onTap: () => productController.goToProductDetail(product),
+                child: AppCacheImage(
                   width: width,
                   height: height * 0.14,
-                  child: Image.network(
-                    img,
-                    fit: BoxFit.fitHeight,
-                  ),
+                  image: product.thumbnailImg,
+                  isNetworkImage: true,
                 ),
               ),
               Positioned(
@@ -51,10 +53,11 @@ class ProductsCollectionProductCard extends StatelessWidget {
               ),
             ],
           ),
+          SizedBox(height: height * 0.006),
           SizedBox(
             width: width * 0.3,
             child: MyTextPoppines(
-              text: "Organic CBD ",
+              text: product.name,
               fontSize: width * 0.038,
               fontWeight: FontWeight.w600,
               maxLines: 1,
@@ -62,7 +65,7 @@ class ProductsCollectionProductCard extends StatelessWidget {
           ),
           SizedBox(height: height * 0.006),
           MyTextPoppines(
-            text: "Quantity : 28g",
+            text: "THC : ${product.thcPercentage} %",
             fontSize: width * 0.027,
             fontWeight: FontWeight.w600,
             color: const Color.fromARGB(255, 136, 134, 134),
@@ -72,7 +75,7 @@ class ProductsCollectionProductCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               MyTextPoppines(
-                text: "\$50",
+                text: "\$${product.price}",
                 fontSize: width * 0.042,
                 fontWeight: FontWeight.w600,
                 color: AppColor.redColor,

@@ -48,6 +48,7 @@ class AppImages {
 
   // -- Empty
   static const String emptyBox = 'assets/img/empty/box.png';
+  static const String emptyStore = 'assets/img/empty/store.png';
 
   // -- Animations
 

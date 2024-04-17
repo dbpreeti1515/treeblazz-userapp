@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_image_controller.dart';
-import 'package:tree_blazz_01/features/dynamic/shop/product/view/widget/add_to_fav_button.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/favorite/view/widgets/add_to_fav_button.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
@@ -48,7 +48,7 @@ class ProductImageSlider extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               separatorBuilder: (_, __) => const SizedBox(width: 10),
               itemCount: images.length,
-              physics: const AlwaysScrollableScrollPhysics(),
+              physics: const BouncingScrollPhysics(),
               itemBuilder: (_, index) => Obx(
                 () {
                   final imageSelected =

@@ -32,12 +32,12 @@ class HomeFeaturedDeals extends StatelessWidget {
             ),
             InkWell(
               onTap: () {
-                // Navigator.of(context).pushScreen(
-                //   const ProductsCollectionScreen(
-                //     categorieName: "Flowers",
-                //     categorieImg: AppImages.organicCBDFlower,
-                //   ),
-                // );
+                Navigator.of(context).pushScreen(
+                  ProductsCollectionScreen(
+                    categorieName: "Flowers",
+                    products: controller.fetauredProduct,
+                  ),
+                );
               },
               child: MyTextPoppines(
                 text: "See All",

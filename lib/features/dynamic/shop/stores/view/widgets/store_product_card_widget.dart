@@ -1,27 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:tree_blazz_01/data/models/products.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
-import '../../../../../../utils/constant/app_images.dart';
 import '../../../../../../utils/comman/my_text.dart';
 
 class StoreProductCard extends StatelessWidget {
-  const StoreProductCard({super.key});
+  final NewProductModel product;
+  const StoreProductCard({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final productController = ProductController.instance;
     return GestureDetector(
-      onTap: () => context.pushNamedRoute('/productDetail'),
+      onTap: () => productController.goToProductDetail(product),
       child: Container(
         width: width * 0.65,
-        margin: EdgeInsets.only(
-          bottom: height * 0.02,
-          left: width * 0.02,
-          right: width * 0.02,
-        ),
+        margin: EdgeInsets.all(width * 0.02),
         padding: EdgeInsets.symmetric(
           vertical: height * 0.02,
           horizontal: width * 0.03,
@@ -35,13 +34,11 @@ class StoreProductCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             // Product Img
-            SizedBox(
+            AppCacheImage(
+              image: product.thumbnailImg,
               width: width * 0.3,
-              height: height * 0.15,
-              child: Image.asset(
-                AppImages.organicCBDFlower,
-                fit: BoxFit.cover,
-              ),
+              height: height * 0.12,
+              isNetworkImage: true,
             ),
             SizedBox(width: width * 0.03),
             // Product Deatails
@@ -51,7 +48,7 @@ class StoreProductCard extends StatelessWidget {
                 children: [
                   SizedBox(height: height * 0.01),
                   MyTextSansPro(
-                    text: "Flowers",
+                    text: product.category.name,
                     fontSize: width * 0.038,
                     fontWeight: FontWeight.w500,
                     color: AppColor.redColor,
@@ -59,11 +56,12 @@ class StoreProductCard extends StatelessWidget {
                   SizedBox(height: height * 0.01),
                   SizedBox(
                     width: width * 0.5,
+                    //height: height * 0.06,
                     child: MyTextSansPro(
-                      text: "Organic CBD Flower Cured with Terpenes",
+                      text: product.name,
                       fontSize: width * 0.042,
                       fontWeight: FontWeight.w500,
-                      maxLines: 2,
+                      maxLines: 1,
                     ),
                   ),
                   SizedBox(height: height * 0.012),
@@ -73,7 +71,7 @@ class StoreProductCard extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          "250".priceRow(width * 0.055),
+                          product.price.toString().priceRow(width * 0.055),
                           SizedBox(width: width * 0.035),
                           MyTextPoppines(
                             text: "20g",

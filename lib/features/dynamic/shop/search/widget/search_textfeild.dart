@@ -7,12 +7,14 @@ class SearchTextFeild extends StatelessWidget {
   final Function(String)? onChanged;
   final String? heading;
   final Color? fillColor;
+  final Color? borderColor;
   const SearchTextFeild({
     super.key,
     required this.controller,
     this.onChanged,
     this.heading = "Search for popular products and stores",
     this.fillColor = const Color.fromARGB(255, 244, 245, 247),
+    this.borderColor = const Color.fromARGB(178, 158, 158, 158),
   });
 
   @override
@@ -44,7 +46,7 @@ class SearchTextFeild extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(width * 0.04),
           borderSide: BorderSide(
-            color: Colors.grey.withOpacity(0.4),
+            color: borderColor!,
           ),
         ),
         errorBorder: OutlineInputBorder(
