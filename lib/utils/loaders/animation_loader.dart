@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 class AnimationLoaderWidget extends StatelessWidget {
   final String text;
@@ -33,13 +35,23 @@ class AnimationLoaderWidget extends StatelessWidget {
           SizedBox(height: height * 0.02),
           showAction ?? false
               ? SizedBox(
-                  width: 250,
-                  child: OutlinedButton(
-                    onPressed: onActionTapped,
-                    child: MyTextPoppines(
-                      text: actionText!,
-                    ),
+                  width: width * 0.5,
+                  child: CustomBorderButton(
+                    borderColor: AppColor.black.withOpacity(0.4),
+                    fontColor: AppColor.black.withOpacity(0.8),
+                    borderRadiuss: 200,
+                    fontSize: width * 0.032,
+                    vspacing: height * 0.015,
+                    text: actionText!,
+                    onTap: onActionTapped!,
                   ),
+
+                  //  OutlinedButton(
+                  //   onPressed: onActionTapped,
+                  //   child: MyTextPoppines(
+                  //     text: actionText!,
+                  //   ),
+                  // ),
                 )
               : const SizedBox(),
         ],

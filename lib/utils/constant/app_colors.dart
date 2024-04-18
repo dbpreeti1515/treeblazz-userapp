@@ -16,6 +16,9 @@ class AppColor {
   static const scaffoldBg = Color(0xFFF7F9FC);
   static const green = Color(0xFF29AE61);
 
+  //
+  static const transparent = Colors.transparent;
+
   // background
   static const containerGreyBg = Color(0xFFF8F8F8);
 

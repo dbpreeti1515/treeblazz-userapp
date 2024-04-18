@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 import '../../../../../provider/notifiers/cart_notifier.dart';
@@ -12,7 +13,7 @@ class CartIncDecButtonStyle1 extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final notifer = context.watch<CartNotifier>();
+    // final notifer = context.watch<CartNotifier>();
     return Container(
       width: width * 0.35,
       height: height * 0.06,
@@ -28,7 +29,7 @@ class CartIncDecButtonStyle1 extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           InkWell(
-            onTap: () => notifer.cartQuantityDec(),
+            onTap: () {},
             child: Icon(
               Icons.remove,
               size: width * 0.05,
@@ -45,18 +46,19 @@ class CartIncDecButtonStyle1 extends StatelessWidget {
             ),
             child: Center(
               child: MyTextPoppines(
-                text: notifer.initialQuantity.toString(),
+                text: "1",
                 fontSize: width * 0.04,
                 fontWeight: FontWeight.w500,
               ),
             ),
           ),
           InkWell(
-              onTap: () => notifer.cartQuantityInc(),
-              child: Icon(
-                Icons.add,
-                size: width * 0.05,
-              )),
+            onTap: () {},
+            child: Icon(
+              Icons.add,
+              size: width * 0.05,
+            ),
+          ),
         ],
       ),
     );
@@ -69,12 +71,11 @@ class CartIncDecButtonStyle2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final notifer = context.watch<CartNotifier>();
-
+    final controller = CartController.instance;
     return Row(
       children: [
         InkWell(
-          onTap: () => notifer.cartQuantityDec(),
+          onTap: () {},
           child: CircleAvatar(
             radius: width * 0.022,
             backgroundColor: AppColor.redColor.withOpacity(0.1),
@@ -86,16 +87,17 @@ class CartIncDecButtonStyle2 extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.013),
+          padding: EdgeInsets.symmetric(horizontal: width * 0.024),
           child: MyTextPoppines(
-            text: notifer.initialQuantity.toString(),
+            text: "1",
+            //   text: notifer.initialQuantity.toString(),
             fontSize: width * 0.045,
             color: AppColor.redColor,
             fontWeight: FontWeight.w600,
           ),
         ),
         InkWell(
-          onTap: () => notifer.cartQuantityInc(),
+          //  onTap: () => notifer.cartQuantityInc(),
           child: CircleAvatar(
             radius: width * 0.022,
             backgroundColor: AppColor.redColor,

@@ -38,7 +38,7 @@ class ProductsCollectionScreen extends StatelessWidget {
                         crossAxisCount: 2,
                         crossAxisSpacing: width * 0.04,
                         mainAxisSpacing: height * 0.015,
-                        childAspectRatio: height * 0.001,
+                        childAspectRatio: height * 0.0009,
                       ),
                       itemBuilder: (context, index) {
                         return ProductsCollectionProductCard(

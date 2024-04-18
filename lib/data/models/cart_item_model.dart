@@ -2,8 +2,8 @@ class CartItemModel {
   final String productId;
   final String name;
   final String image;
-  final String price;
-  final int quantity;
+  double price;
+  int quantity;
   final String storeName;
 
   CartItemModel({
@@ -33,7 +33,7 @@ class CartItemModel {
       productId: data['productId'] ?? '',
       name: data['name'] ?? '',
       image: data['image'] ?? '',
-      price: data['price'] ?? '',
+      price: data['price'] ?? 0.0,
       quantity: data['quantity'] ?? 0,
       storeName: data['storeName'] ?? '',
     );

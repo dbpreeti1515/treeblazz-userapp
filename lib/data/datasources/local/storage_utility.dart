@@ -13,6 +13,12 @@ class AppLocalStorage {
     return _instance!;
   }
 
+  static Future<void> init(String bucketName) async {
+    await GetStorage.init(bucketName);
+    _instance = AppLocalStorage.instance();
+    _instance!._storage = GetStorage(bucketName);
+  }
+
   //final _storage = GetStorage();
 
   // Generic method to save data

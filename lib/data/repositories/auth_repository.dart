@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
+import 'package:tree_blazz_01/data/datasources/local/storage_utility.dart';
 import 'package:tree_blazz_01/data/exceptions/firebase_auth_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/firebase_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/format_exception.dart';
@@ -40,6 +41,9 @@ class AuthRepository extends GetxController {
       Get.put(UserController());
       // If the user is logged in
       if (user.emailVerified) {
+        // Initialize User Specific Data
+        await AppLocalStorage.init(user.uid);
+
         // If the user's email is verified, navigate to the Navigation Menu
         Get.offAll(() => const NavigationMenu());
       } else {
@@ -197,6 +201,8 @@ class AuthRepository extends GetxController {
     try {
       await GoogleSignIn().signOut();
       await FirebaseAuth.instance.signOut();
+      // Remove the user data from the local storage
+      await AppLocalStorage.instance().clearAll();
       Get.offAll(() => const SignInScreen());
     } on FirebaseAuthException catch (e) {
       throw AppFirebaseAuthException(e.code).message;

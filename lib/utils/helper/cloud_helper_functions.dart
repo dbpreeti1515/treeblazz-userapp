@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// Helper functions for cloud-related operations.
-class TCloudHelperFunctions {
+class AppCloudHelperFunctions {
   /// Helper function to check the state of a single database record.
   ///
   /// Returns a Widget based on the state of the snapshot.

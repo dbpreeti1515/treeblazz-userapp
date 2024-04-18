@@ -15,68 +15,72 @@ class CartPaymentDetailsBottomCard extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     return Container(
       width: width,
-      height: height * 0.34,
+      //  height: height * 0.34,
       color: const Color.fromARGB(255, 245, 245, 245),
       padding: EdgeInsets.symmetric(
           horizontal: width * 0.05, vertical: height * 0.01),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           // Enter Coupon
-          DottedBorder(
-            borderType: BorderType.RRect,
-            radius: Radius.circular(width * 0.04),
-            color: AppColor.greyColor,
-            dashPattern: const [4, 4],
-            strokeWidth: 2,
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: height * 0.006),
-              margin: EdgeInsets.symmetric(horizontal: width * 0.02),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  MyTextPoppines(
-                    text: "  Enter Coupon",
-                    fontSize: width * 0.038,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.black,
-                  ),
-                  CustomButton(
-                    text: "Apply",
-                    onTap: () {},
-                    fontSize: width * 0.038,
-                    hspacing: width * 0.1,
-                    vspacing: height * 0.015,
-                    borderRadiuss: width * 0.04,
-                  )
-                ],
-              ),
-            ),
-          ),
-          SizedBox(height: height * 0.005),
+          // DottedBorder(
+          //   borderType: BorderType.RRect,
+          //   radius: Radius.circular(width * 0.04),
+          //   color: AppColor.greyColor,
+          //   dashPattern: const [4, 4],
+          //   strokeWidth: 2,
+          //   child: Container(
+          //     padding: EdgeInsets.symmetric(vertical: height * 0.006),
+          //     margin: EdgeInsets.symmetric(horizontal: width * 0.02),
+          //     child: Row(
+          //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //       children: [
+          //         MyTextPoppines(
+          //           text: "  Enter Coupon",
+          //           fontSize: width * 0.038,
+          //           fontWeight: FontWeight.w500,
+          //           color: AppColor.black,
+          //         ),
+          //         CustomButton(
+          //           text: "Apply",
+          //           onTap: () {},
+          //           fontSize: width * 0.038,
+          //           hspacing: width * 0.1,
+          //           vspacing: height * 0.015,
+          //           borderRadiuss: width * 0.04,
+          //         )
+          //       ],
+          //     ),
+          //   ),
+          // ),
+          // SizedBox(height: height * 0.005),
           // Amount Total Breakdown
           buildPriceDetails(
             context: context,
-            title: "Sub Total",
+            title: "Subtotal",
             amount: "50",
           ),
+          SizedBox(height: height * 0.01),
           buildPriceDetails(
             context: context,
-            title: "Tax",
+            title: "Tax fee",
             amount: "50",
           ),
+          SizedBox(height: height * 0.01),
           buildPriceDetails(
             context: context,
             title: "Discount",
             amount: "50",
           ),
+          SizedBox(height: height * 0.01),
           buildPriceDetails(
             context: context,
-            title: "Total",
+            title: "Order Total",
             amount: "50",
             isTotal: true,
           ),
-          SizedBox(height: height * 0.005),
+          SizedBox(height: height * 0.015),
           CustomButton(
             text: "Checkout",
             onTap: () => context.pushNamedRoute("/checkout"),

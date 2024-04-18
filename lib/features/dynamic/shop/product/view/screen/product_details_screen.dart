@@ -10,7 +10,7 @@ import 'package:tree_blazz_01/utils/constant/app_text.dart';
 
 import '../../../../../../utils/comman/my_button.dart';
 import '../../../../../../utils/constant/app_colors.dart';
-import '../../../favorite/view/widgets/add_to_fav_button.dart';
+import '../../../favorite/view/widgets/app_favorite_icon.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   static const String routeName = '/productDetail';

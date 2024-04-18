@@ -4,6 +4,40 @@ import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 class MySnackBar {
+  static hideSnackBar() =>
+      ScaffoldMessenger.of(Get.context!).hideCurrentSnackBar();
+
+  static customToast({required message}) {
+    ScaffoldMessenger.of(Get.context!).showSnackBar(
+      SnackBar(
+        elevation: 0,
+        content: Container(
+          padding: const EdgeInsets.all(12.0),
+          margin: const EdgeInsets.symmetric(horizontal: 20.0),
+          decoration: BoxDecoration(
+            color: Colors.grey.withOpacity(0.2),
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Center(
+            child: Text(
+              message,
+              style: const TextStyle(
+                color: AppColor.black,
+                fontSize: 12,
+              ),
+            ),
+          ),
+        ),
+        duration: const Duration(seconds: 3),
+        backgroundColor: AppColor.transparent,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
+      ),
+    );
+  }
+
   static void show(BuildContext context, String content) {
     final snackBar = SnackBar(
       content: Text(content),

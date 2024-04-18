@@ -15,7 +15,7 @@ class CartScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
-      backgroundColor: AppColor.scaffoldBg,
+      // backgroundColor: AppColor.scaffoldBg,
       appBar: const MyAppBarWithoutButton(text: "Shopping Cart"),
       body: Column(
         children: [
@@ -28,14 +28,14 @@ class CartScreen extends StatelessWidget {
               },
             ),
           ),
-          SizedBox(height: height * 0.02),
-          MyTextPoppines(
-            text: "Add more items",
-            fontSize: width * 0.04,
-            fontWeight: FontWeight.w500,
-            color: AppColor.redColor,
-          ),
-          SizedBox(height: height * 0.02),
+          // SizedBox(height: height * 0.02),
+          // MyTextPoppines(
+          //   text: "Add more items",
+          //   fontSize: width * 0.04,
+          //   fontWeight: FontWeight.w500,
+          //   color: AppColor.redColor,
+          // ),
+          // SizedBox(height: height * 0.02),
         ],
       ),
       bottomNavigationBar: const CartPaymentDetailsBottomCard(),

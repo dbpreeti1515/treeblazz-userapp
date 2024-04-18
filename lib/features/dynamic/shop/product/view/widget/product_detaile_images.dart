@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_image_controller.dart';
-import 'package:tree_blazz_01/features/dynamic/shop/favorite/view/widgets/add_to_fav_button.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/favorite/view/widgets/app_favorite_icon.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
@@ -15,8 +15,8 @@ class ProductImageSlider extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(ProductImageController());
-    final images = controller
-        .getAllProductImages(ProductController.instance.productDetail);
+    final productDetail = ProductController.instance.productDetail;
+    final images = controller.getAllProductImages(productDetail);
     final centerImg = (width - width * 0.2 * images.length) / 2.6;
     return Stack(
       children: [
@@ -25,57 +25,66 @@ class ProductImageSlider extends StatelessWidget {
           onTap: () =>
               controller.showLargedImage(controller.selectedProductImage.value),
           child: SizedBox(
-            height: height * 0.42,
+            height: height * 0.55,
             child: Obx(
-              () => AppCacheImage(
-                width: width,
-                image: controller.selectedProductImage.value,
-                isNetworkImage: true,
+              () => Padding(
+                padding: EdgeInsets.symmetric(horizontal: width * 0.03),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(width * 0.04),
+                  child: AppCacheImage(
+                    width: width,
+                    image: controller.selectedProductImage.value,
+                    isNetworkImage: true,
+                  ),
+                ),
               ),
             ),
           ),
         ),
         // -- Image Silder
         Positioned(
-          left: centerImg,
-          right: centerImg,
+          // left: centerImg,
+          // right: centerImg,
           bottom: 15,
           child: SizedBox(
             height: 80,
             width: width,
-            child: ListView.separated(
-              shrinkWrap: true,
-              scrollDirection: Axis.horizontal,
-              separatorBuilder: (_, __) => const SizedBox(width: 10),
-              itemCount: images.length,
-              physics: const BouncingScrollPhysics(),
-              itemBuilder: (_, index) => Obx(
-                () {
-                  final imageSelected =
-                      controller.selectedProductImage.value == images[index];
-                  return Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: imageSelected
-                            ? AppColor.redColor
-                            : Colors.transparent,
-                        width: 1.5,
-                      ),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: GestureDetector(
-                      onTap: () => controller.setSelectedImage(images[index]),
-                      child: ClipRRect(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+              child: ListView.separated(
+                shrinkWrap: true,
+                scrollDirection: Axis.horizontal,
+                separatorBuilder: (_, __) => const SizedBox(width: 10),
+                itemCount: images.length,
+                physics: const BouncingScrollPhysics(),
+                itemBuilder: (_, index) => Obx(
+                  () {
+                    final imageSelected =
+                        controller.selectedProductImage.value == images[index];
+                    return Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: imageSelected
+                              ? AppColor.redColor
+                              : Colors.transparent,
+                          width: 1.5,
+                        ),
                         borderRadius: BorderRadius.circular(10),
-                        child: AppCacheImage(
-                          width: imageSelected ? width * 0.25 : width * 0.2,
-                          image: images[index],
-                          isNetworkImage: true,
+                      ),
+                      child: GestureDetector(
+                        onTap: () => controller.setSelectedImage(images[index]),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: AppCacheImage(
+                            width: imageSelected ? width * 0.25 : width * 0.2,
+                            image: images[index],
+                            isNetworkImage: true,
+                          ),
                         ),
                       ),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ),
             ),
           ),
@@ -83,8 +92,8 @@ class ProductImageSlider extends StatelessWidget {
         // -- AppBar
         Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: width * 0.03,
-            vertical: height * 0.02,
+            horizontal: width * 0.06,
+            vertical: height * 0.025,
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -105,7 +114,7 @@ class ProductImageSlider extends StatelessWidget {
                   ),
                 ),
               ),
-              const AddtoFavButton(),
+              AppFavoriteIcon(productId: productDetail.id),
             ],
           ),
         ),

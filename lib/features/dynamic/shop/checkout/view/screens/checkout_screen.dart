@@ -45,7 +45,7 @@ class CheckoutScreen extends StatelessWidget {
         ),
       ),
       // Bill Description
-      bottomSheet: const CheckOutScreenBottomCard(),
+      // bottomSheet: const CheckOutScreenBottomCard(),
     );
   }
 }

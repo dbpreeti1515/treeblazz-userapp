@@ -1,17 +1,64 @@
+import 'dart:convert';
+
 import 'package:get/get.dart';
+import 'package:tree_blazz_01/data/datasources/local/storage_utility.dart';
+import 'package:tree_blazz_01/data/models/products.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/product/repositories/product_repositories.dart';
+import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 
-class WishListController extends GetxController {
-  static WishListController get instance => Get.find();
+class FavoriteController extends GetxController {
+  static FavoriteController get instance => Get.find();
 
-  // variables
-  final Rx<bool> _favorites = false.obs;
+  // -- Variables
+  final favorites = <String, bool>{}.obs;
 
-  // getters
-  bool get favarites => _favorites.value;
+  @override
+  void onInit() {
+    initFavorites();
+    super.onInit();
+  }
 
-  // check is wishlisted
-  void isFavorites() {}
+  // Check is product is in favorites
+  bool isFavorites(String productId) {
+    return favorites[productId] ?? false;
+  }
 
-  // toggle wishlisted product
-  void toggleFavoriteProduct() {}
+  // Method to initialize favorites by reading from storage
+  void initFavorites() {
+    final json = AppLocalStorage.instance().readData('favorites');
+    if (json != null) {
+      final storedFavorites = jsonDecode(json) as Map<String, dynamic>;
+      favorites.assignAll(
+          storedFavorites.map((key, value) => MapEntry(key, value as bool)));
+    }
+  }
+
+  // Toggle Wishlisted product
+  void toggleFavoriteProduct(String productId) {
+    if (favorites.containsKey(productId)) {
+      AppLocalStorage.instance().removeData(productId);
+      favorites.remove(productId);
+      MySnackBar.customToast(
+          message: "Product has been removed from the Wishlist.");
+    } else {
+      favorites[productId] = true;
+      MySnackBar.customToast(
+          message: "Product has been added to the Wishlist.");
+    }
+    saveFavorites();
+    favorites.refresh();
+  }
+
+  // Method to save favorites to storage
+  void saveFavorites() {
+    final json = jsonEncode(favorites);
+    AppLocalStorage.instance().saveData('favorites', json);
+  }
+
+  // Fetch products
+  Future<List<NewProductModel>> fetchProducts() async {
+    return await ProductRepositories.instance.getFavouriteProducts(
+      favorites.keys.toList(),
+    );
+  }
 }

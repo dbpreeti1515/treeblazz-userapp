@@ -86,8 +86,6 @@ class FeaturedDealsContainer extends StatelessWidget {
 
     return GestureDetector(
       onTap: () => controller.goToProductDetail(products),
-
-      //   onTap: () => context.pushNamedRoute('/productDetail'),
       child: Container(
         width: width * 0.6,
         margin: EdgeInsets.only(right: width * 0.05),

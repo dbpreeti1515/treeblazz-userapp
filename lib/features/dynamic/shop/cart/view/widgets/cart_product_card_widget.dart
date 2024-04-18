@@ -13,8 +13,6 @@ class CartItemsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final notifer = context.watch<CartNotifier>();
-
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Container(
@@ -25,7 +23,7 @@ class CartItemsCard extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: height * 0.01),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(width * 0.02),
-        color: Colors.white,
+        color: AppColor.scaffoldBg,
       ),
       child: Row(
         children: [
@@ -87,8 +85,7 @@ class CartItemsCard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        "${notifer.initialQuantity * 50}"
-                            .priceRow(width * 0.05),
+                        "50".priceRow(width * 0.05),
                         SizedBox(width: width * 0.015),
                         MyTextPoppines(
                           text: "g",

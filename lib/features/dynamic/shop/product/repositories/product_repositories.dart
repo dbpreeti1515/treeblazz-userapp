@@ -12,7 +12,7 @@ class ProductRepositories extends GetxController {
   // Variables
   final _db = FirebaseFirestore.instance;
 
-  // Fetch Stores
+  // Fetch Products
   Future<List<NewProductModel>> fetchAllProducts() async {
     try {
       final result = await _db
@@ -116,6 +116,28 @@ class ProductRepositories extends GetxController {
       final result = await _db
           .collection("Products")
           .where("storeId", isEqualTo: storeId)
+          .get();
+      return result.docs.map((e) => NewProductModel.fromSnapshot(e)).toList();
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      rethrow;
+      //throw 'Something went wrong. Please try again';
+    }
+  }
+
+  // Get Products based on Search Query
+  Future<List<NewProductModel>> getFavouriteProducts(
+    List<String> productIds,
+  ) async {
+    try {
+      final result = await _db
+          .collection("Products")
+          .where(FieldPath.documentId, whereIn: productIds)
           .get();
       return result.docs.map((e) => NewProductModel.fromSnapshot(e)).toList();
     } on FirebaseException catch (e) {

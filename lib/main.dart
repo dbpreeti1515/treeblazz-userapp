@@ -24,9 +24,7 @@ void main() async {
 
   /// -- Initialize Firebase & Autheantication Repository
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
-      .then(
-    (FirebaseApp value) => Get.put(AuthRepository()),
-  );
+      .then((FirebaseApp value) => Get.put(AuthRepository()));
 
   /// -- Run Application
   runApp(const MyApp());
