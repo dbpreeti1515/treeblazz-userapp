@@ -1,5 +1,8 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
@@ -26,43 +29,116 @@ class PickerDateTimeRouteState extends State<PickerDateTimeRoute> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        CustomButton(
-          buttonColor: AppColor.lightPink,
-          borderRadiuss: 12,
-          text: "PICK DATE & TIME",
-          fontColor: AppColor.black,
-          fontSize: width * 0.04,
-          hspacing: width * 0.06,
-          onTap: () {
-            showDialogPicker(context);
-          },
-        ),
-        SizedBox(height: height * 0.02),
-        date == "-"
-            ? const SizedBox()
-            : Container(
+        // CustomBorderButton(
+        //   borderColor: AppColor.black.withOpacity(0.3),
+        //   borderRadiuss: 0,
+        //   text: "PICK DATE & TIME",
+        //   fontColor: AppColor.black,
+        //   fontSize: width * 0.036,
+        //   fontWeight: FontWeight.w600,
+        //   onTap: () {
+        //     showDialogPicker(context);
+        //   },
+        // ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment: MainAxisAlignment.end,
+          // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            GestureDetector(
+              onTap: () => showDialogPicker(context),
+              child: Container(
                 padding: EdgeInsets.symmetric(
-                    vertical: height * 0.015, horizontal: width * 0.05),
-                decoration: BoxDecoration(
-                  color: Colors.grey[200],
-                  borderRadius: BorderRadius.circular(width * 0.03),
-                  border: Border.all(color: AppColor.green, width: 2),
+                  vertical: height * 0.012,
+                  horizontal: width * 0.05,
                 ),
-                child: Column(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(width * 0.02),
+                  border: Border.all(
+                    color: Colors.black.withOpacity(0.2),
+                  ),
+                ),
+                child: Row(
                   children: [
                     MyTextPoppines(
-                      text: time,
-                      fontSize: width * 0.04,
+                      text: date == "-" ? "Pick Date" : date,
+                      //   text: "Sun, 12th Nov",
+                      fontSize: width * 0.036,
                       fontWeight: FontWeight.w600,
+                      color: AppColor.black,
                     ),
-                    MyTextPoppines(
-                      text: date,
-                      fontSize: width * 0.04,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    SizedBox(width: width * 0.04),
+                    Icon(
+                      Iconsax.calendar_copy,
+                      color: AppColor.redColor,
+                      size: width * 0.05,
+                    )
                   ],
                 ),
               ),
+            ),
+            SizedBox(width: width * 0.04),
+            GestureDetector(
+              onTap: () => showDialogTimePicker(context),
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  vertical: height * 0.012,
+                  horizontal: width * 0.05,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(width * 0.02),
+                  border: Border.all(
+                    color: Colors.black.withOpacity(0.2),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    MyTextPoppines(
+                      text: time == "-" ? "Pick Time" : time,
+                      // text: "06:30 PM",
+                      fontSize: width * 0.036,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.black,
+                    ),
+                    SizedBox(width: width * 0.04),
+                    Icon(
+                      Iconsax.clock_copy,
+                      color: AppColor.redColor,
+                      size: width * 0.05,
+                    )
+                  ],
+                ),
+              ),
+            )
+          ],
+        ),
+
+        //SizedBox(height: height * 0.02),
+        // date == "-"
+        //     ? const SizedBox()
+        //     : Container(
+        //         padding: EdgeInsets.symmetric(
+        //             vertical: height * 0.015, horizontal: width * 0.05),
+        //         decoration: BoxDecoration(
+        //           color: Colors.grey[200],
+        //           borderRadius: BorderRadius.circular(width * 0.03),
+        //           border: Border.all(color: AppColor.green, width: 2),
+        //         ),
+        //         child: Column(
+        //           children: [
+        //             MyTextPoppines(
+        //               text: time,
+        //               fontSize: width * 0.04,
+        //               fontWeight: FontWeight.w600,
+        //             ),
+        //             MyTextPoppines(
+        //               text: date,
+        //               fontSize: width * 0.04,
+        //               fontWeight: FontWeight.w600,
+        //             ),
+        //           ],
+        //         ),
+        //       ),
       ],
     );
   }
@@ -77,14 +153,14 @@ class PickerDateTimeRouteState extends State<PickerDateTimeRoute> {
       builder: (BuildContext context, Widget? child) {
         return Theme(
           data: ThemeData.light().copyWith(
-            colorScheme: ColorScheme.light(
-              // primary: MyColors.primary,
-              primary: Theme.of(context).colorScheme.primary,
+            colorScheme: const ColorScheme.light(
+              primary: AppColor.black,
+              // primary: Theme.of(context).colorScheme.primary,
               onPrimary: Colors.white,
               surface: Colors.white,
               onSurface: Colors.black,
             ),
-            //.dialogBackgroundColor:Colors.blue[900],
+            // dialogBackgroundColor: Colors.blue[900],
           ),
           child: child!,
         );
@@ -95,7 +171,7 @@ class PickerDateTimeRouteState extends State<PickerDateTimeRoute> {
         if (value == null) return;
         date = Utils.getFormattedDateSimple(value.millisecondsSinceEpoch);
       });
-      showDialogTimePicker(context);
+      // showDialogTimePicker(context);
     }, onError: (error) {
       if (kDebugMode) {
         print(error);
@@ -110,9 +186,9 @@ class PickerDateTimeRouteState extends State<PickerDateTimeRoute> {
       builder: (BuildContext context, Widget? child) {
         return Theme(
           data: ThemeData.light().copyWith(
-            colorScheme: ColorScheme.light(
-              // primary: MyColors.primary,
-              primary: Theme.of(context).colorScheme.primary,
+            colorScheme: const ColorScheme.light(
+              primary: AppColor.black,
+              // primary: Theme.of(context).colorScheme.primary,
               onPrimary: Colors.white,
               surface: Colors.white,
               onSurface: Colors.black,
@@ -126,7 +202,7 @@ class PickerDateTimeRouteState extends State<PickerDateTimeRoute> {
     selectedTime.then((value) {
       setState(() {
         if (value == null) return;
-        time = "${value.hour} : ${value.minute}";
+        time = value.format(context);
       });
     }, onError: (error) {
       if (kDebugMode) {

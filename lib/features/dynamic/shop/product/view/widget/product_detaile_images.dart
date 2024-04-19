@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -25,12 +26,12 @@ class ProductImageSlider extends StatelessWidget {
           onTap: () =>
               controller.showLargedImage(controller.selectedProductImage.value),
           child: SizedBox(
-            height: height * 0.55,
+            height: height * 0.4,
             child: Obx(
               () => Padding(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.03),
+                padding: EdgeInsets.symmetric(horizontal: width * 0.0),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(width * 0.04),
+                  //  borderRadius: BorderRadius.circular(width * 0.04),
                   child: AppCacheImage(
                     width: width,
                     image: controller.selectedProductImage.value,
@@ -89,35 +90,40 @@ class ProductImageSlider extends StatelessWidget {
             ),
           ),
         ),
+
+        Positioned(
+            right: 10,
+            top: 20,
+            child: AppFavoriteIcon(productId: productDetail.id)),
         // -- AppBar
-        Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: width * 0.06,
-            vertical: height * 0.025,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              InkWell(
-                onTap: () => Navigator.pop(context),
-                child: Container(
-                  width: width * 0.09,
-                  height: height * 0.05,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(width * 0.01),
-                    color: AppColor.lightBlue,
-                  ),
-                  child: Icon(
-                    Icons.arrow_back_ios_new,
-                    color: AppColor.darkBlue,
-                    size: width / 22,
-                  ),
-                ),
-              ),
-              AppFavoriteIcon(productId: productDetail.id),
-            ],
-          ),
-        ),
+        // Padding(
+        //   padding: EdgeInsets.symmetric(
+        //     horizontal: width * 0.06,
+        //     vertical: height * 0.025,
+        //   ),
+        //   child: Row(
+        //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //     children: [
+        //       InkWell(
+        //         onTap: () => Navigator.pop(context),
+        //         child: Container(
+        //           width: width * 0.09,
+        //           height: height * 0.05,
+        //           decoration: BoxDecoration(
+        //             borderRadius: BorderRadius.circular(width * 0.01),
+        //             color: AppColor.lightBlue,
+        //           ),
+        //           child: Icon(
+        //             Icons.arrow_back_ios_new,
+        //             color: AppColor.darkBlue,
+        //             size: width / 22,
+        //           ),
+        //         ),
+        //       ),
+        //       AppFavoriteIcon(productId: productDetail.id),
+        //     ],
+        //   ),
+        // ),
       ],
     );
   }

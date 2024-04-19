@@ -56,9 +56,19 @@ class AddressController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    initialAddressSetup();
     addressController.addListener(() {
       _onChange();
     });
+  }
+
+  // -- Initial Address Setup
+  void initialAddressSetup() {
+    final addresses = userController.user.value.address;
+    if (addresses.isNotEmpty) {
+      _selectedAddress.value = addresses[0].address;
+      _selectedAddressModel.value = addresses[0];
+    }
   }
 
   // OnChange Address Controller
@@ -77,7 +87,9 @@ class AddressController extends GetxController {
   void setSelectedAddress(int index) {
     final addresses = userController.user.value.address;
     addresses[index].log("Selected Address");
+    _selectedIndex.value = index;
     _selectedAddress.value = addresses[index].address;
+    _selectedAddressModel.value = addresses[index];
     addressController.text = addresses[index].address;
   }
 

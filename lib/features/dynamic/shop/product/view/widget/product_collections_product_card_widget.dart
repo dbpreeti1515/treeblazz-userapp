@@ -170,18 +170,20 @@ class ProductAddToCartButton extends StatelessWidget {
               size: width * 0.04,
             ),
             SizedBox(width: width * 0.01),
-            Obx(() {
-              final productQuantityInCart =
-                  controller.getProductQuantityInCart(product.id);
-              return MyTextPoppines(
-                text: productQuantityInCart == 0
-                    ? "Add"
-                    : productQuantityInCart.toString(),
-                fontSize: width * 0.028,
-                fontWeight: FontWeight.w600,
-                color: AppColor.redColor,
-              );
-            })
+            Obx(
+              () {
+                final productQuantityInCart =
+                    controller.getProductQuantityInCart(product.id);
+                return MyTextPoppines(
+                  text: productQuantityInCart == 0
+                      ? "Add"
+                      : productQuantityInCart.toString(),
+                  fontSize: width * 0.028,
+                  fontWeight: FontWeight.w600,
+                  color: AppColor.redColor,
+                );
+              },
+            )
           ],
         ),
       ),

@@ -71,7 +71,7 @@ class ProductDetaileColumn extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
             // Qunatity Inc Dec Button
-            const ProductQuantityIncDecButton()
+            // const ProductQuantityIncDecButton()
           ],
         ),
       ],

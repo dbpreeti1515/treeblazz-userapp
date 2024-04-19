@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
@@ -23,7 +24,7 @@ class HomeScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final spacing = SizedBox(height: height * 0.035);
     Get.put(ProductController());
-
+    Get.put(CartController());
     return Scaffold(
       backgroundColor: AppColor.white,
       appBar: const HomeAppBar(),

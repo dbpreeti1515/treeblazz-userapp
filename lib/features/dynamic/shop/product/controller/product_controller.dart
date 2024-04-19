@@ -16,7 +16,6 @@ class ProductController extends GetxController {
     // fetchProducts();
     fetchFeaturedProducts();
     fetchPopularProducts();
-    // fetchProductsBasedOnCategory("other");
   }
 
   // controllers
@@ -132,4 +131,24 @@ class ProductController extends GetxController {
   }
 
   // -- Fetch Product By ID
+  Future<NewProductModel> fetchProductById(String productId) async {
+    try {
+      // Show Loader while fetching data
+      isLoading(true);
+
+      // fetch products
+      final productRepo = Get.put(ProductRepositories());
+      final product = await productRepo.fetchProductById(productId);
+
+      // Log fetched data
+      // product.toString().log("Fetched Product By ID : Product Controller");
+
+      return product;
+    } catch (e) {
+      MySnackBar.showError(title: "Oh Snap!", message: e.toString());
+      return NewProductModel.empty();
+    } finally {
+      isLoading(false);
+    }
+  }
 }

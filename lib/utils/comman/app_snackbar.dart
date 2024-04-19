@@ -15,7 +15,7 @@ class MySnackBar {
           padding: const EdgeInsets.all(12.0),
           margin: const EdgeInsets.symmetric(horizontal: 20.0),
           decoration: BoxDecoration(
-            color: Colors.grey.withOpacity(0.2),
+            color: Colors.grey.withOpacity(0.4),
             borderRadius: BorderRadius.circular(30),
           ),
           child: Center(
@@ -23,6 +23,7 @@ class MySnackBar {
               message,
               style: const TextStyle(
                 color: AppColor.black,
+                fontWeight: FontWeight.w500,
                 fontSize: 12,
               ),
             ),

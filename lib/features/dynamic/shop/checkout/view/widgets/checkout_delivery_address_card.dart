@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:tree_blazz_01/controllers/user_controller.dart';
+import 'package:tree_blazz_01/features/dynamic/personalization/address/controller/address_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/personalization/address/view/screens/my_address_screen.dart';
+import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
@@ -11,71 +15,93 @@ class CheckoutDeliveryAddressCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        MyTextSansPro(
-          text: "Delivery Address",
-          fontSize: width * 0.048,
-          fontWeight: FontWeight.w600,
-        ),
-        SizedBox(height: height * 0.02),
-        Container(
-          width: width,
-          padding: EdgeInsets.symmetric(
-            vertical: height * 0.02,
-            horizontal: width * 0.045,
-          ),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(width * 0.03),
-            color: AppColor.white,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    final addressController = Get.put(AddressController());
+
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        vertical: height * 0.01,
+        horizontal: width * 0.045,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  MyTextPoppines(
-                    text: "Home",
-                    fontSize: width * 0.04,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  InkWell(
-                    onTap: () {
-                      Navigator.of(context).pushScreen(
-                        const MyAddressScreen(
-                          isFromCart: true,
-                        ),
-                      );
-                    },
-                    //  onTap: () => context.pushNamedRoute("/myAddress"),
-                    child: Icon(
-                      Icons.edit,
-                      size: width * 0.05,
-                      color: AppColor.greyColor,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: height * 0.012),
               MyTextPoppines(
-                text: "Amber Pearson (+91-86395385)",
-                fontSize: width * 0.032,
-                fontWeight: FontWeight.w500,
-                color: AppColor.greyColor,
+                text: "Deliver to:",
+                fontSize: width * 0.04,
+                fontWeight: FontWeight.w600,
               ),
-              SizedBox(height: height * 0.005),
-              MyTextPoppines(
-                text: "72th Church Gate, Mumbai",
+              CustomBorderButton(
                 fontSize: width * 0.032,
+                vspacing: height * 0.01,
+                hspacing: width * 0.04,
                 fontWeight: FontWeight.w500,
-                color: AppColor.greyColor,
-              ),
+                text: "Change",
+                borderColor: AppColor.greyColor.withOpacity(0.5),
+                onTap: () => Get.to(() => const MyAddressScreen()),
+              )
             ],
           ),
-        ),
-      ],
+          SizedBox(height: height * 0.02),
+          Obx(
+            () => Container(
+              width: width,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(width * 0.03),
+                color: AppColor.white,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      MyTextPoppines(
+                        text: addressController
+                            .selectedAddressModel.value.userName!,
+                        fontSize: width * 0.045,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      SizedBox(width: width * 0.04),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: height * 0.006,
+                          horizontal: width * 0.03,
+                        ),
+                        decoration: BoxDecoration(
+                            color: AppColor.greyColor.withOpacity(0.2)),
+                        child: MyTextPoppines(
+                          text: "HOME",
+                          fontSize: width * 0.022,
+                          fontWeight: FontWeight.w600,
+                          color: AppColor.black.withOpacity(0.6),
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: height * 0.02),
+                  MyTextPoppines(
+                    text: addressController.selectedAddressModel.value.address,
+                    fontSize: width * 0.03,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.black,
+                  ),
+                  SizedBox(height: height * 0.015),
+                  MyTextPoppines(
+                    text: addressController
+                        .selectedAddressModel.value.phoneNumber!,
+                    fontSize: width * 0.030,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.black,
+                  ),
+                  SizedBox(height: height * 0.015),
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
     );
   }
 }

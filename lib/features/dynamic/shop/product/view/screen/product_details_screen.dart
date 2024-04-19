@@ -1,16 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/view/widget/expanded_desc_widget.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/product/view/widget/product_detaile_bottomBar.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/view/widget/product_detaile_images.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/view/widget/product_detailes_colunm.dart';
-import 'package:tree_blazz_01/utils/comman/app_toastbar.dart';
+import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
-import 'package:tree_blazz_01/utils/constant/app_text.dart';
-
-import '../../../../../../utils/comman/my_button.dart';
-import '../../../../../../utils/constant/app_colors.dart';
-import '../../../favorite/view/widgets/app_favorite_icon.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   static const String routeName = '/productDetail';
@@ -22,6 +17,7 @@ class ProductDetailsScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller = ProductController.instance;
     return Scaffold(
+      appBar: const MyAppBar(text: "Product Details"),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Column(
@@ -56,63 +52,8 @@ class ProductDetailsScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.062,
-          vertical: height * 0.02,
-        ),
-        child: SizedBox(
-          height: height * 0.075,
-          child: CustomButton(
-            text: "Add to Cart",
-            onTap: () {
-              ToastBar.show(context, "Product Successfully added to Card");
-              Navigator.of(context).pop();
-            },
-            vspacing: height * 0.02,
-            fontSize: width * 0.05,
-          ),
-        ),
-      ),
+      bottomNavigationBar:
+          ProductDetaileBottomBar(product: controller.productDetail),
     );
   }
-
-  // Widget _buildAppBar(BuildContext context) {
-  //   final height = MediaQuery.sizeOf(context).height;
-  //   final width = MediaQuery.sizeOf(context).width;
-  //   return SliverAppBar(
-  //     expandedHeight: height * 0.4,
-  //     backgroundColor: Colors.transparent,
-  //     pinned: true,
-  //     centerTitle: false,
-  //     automaticallyImplyLeading: false,
-  //     flexibleSpace: ProductCarsouleImgs(images: AppList.productsImg),
-  //     title: _buildBackButton(context),
-  //     actions: [
-  //       const AddtoFavButton(),
-  //       SizedBox(width: width * 0.04),
-  //     ],
-  //   );
-  // }
-
-  // Widget _buildBackButton(BuildContext context) {
-  //   final height = MediaQuery.sizeOf(context).height;
-  //   final width = MediaQuery.sizeOf(context).width;
-  //   return InkWell(
-  //     onTap: () => Navigator.pop(context),
-  //     child: Container(
-  //       width: width * 0.09,
-  //       height: height * 0.05,
-  //       decoration: BoxDecoration(
-  //         borderRadius: BorderRadius.circular(width * 0.01),
-  //         color: AppColor.lightBlue,
-  //       ),
-  //       child: Icon(
-  //         Icons.arrow_back_ios_new,
-  //         color: AppColor.darkBlue,
-  //         size: width / 22,
-  //       ),
-  //     ),
-  //   );
-  // }
 }

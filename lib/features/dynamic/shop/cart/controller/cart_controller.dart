@@ -3,11 +3,13 @@ import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/datasources/local/storage_utility.dart';
 import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
 
 class CartController extends GetxController {
   static CartController get instance => Get.find<CartController>();
+  final productController = ProductController.instance;
 
   CartController() {
     loadCartItems();
@@ -182,10 +184,28 @@ class CartController extends GetxController {
           onConfirm: () {
             cartItems.removeAt(index);
             MySnackBar.customToast(message: "Product removed from the cart.");
-            Get.back();
+            // Get.back();
           },
         );
       },
     );
+  }
+
+  // -- Initialize already added item's Count in the cart
+  void updateAlreadtAddedProductCount(NewProductModel product) {
+    productQuantityInCart.value = getProductQuantityInCart(product.id);
+  }
+
+  // -- Check if the product is already in the cart
+  bool isProductInCart(String productId) {
+    final index =
+        cartItems.indexWhere((element) => element.productId == productId);
+    return index >= 0;
+  }
+
+  // -- Go to Product Detaile Page
+  void goToProductDetailePage(String productId) async {
+    final product = await productController.fetchProductById(productId);
+    productController.goToProductDetail(product);
   }
 }

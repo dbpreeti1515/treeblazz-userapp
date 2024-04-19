@@ -75,9 +75,9 @@ class InitialBinding extends Bindings {
 //-- TODO 
 /* 16-04 -> Featured Products + Popular Products + Product Details -- Done
    17-04 -> Product Details + Filter Store + Show Product Based on Category (Store Screen + Categories Screen) -- Done
-   18-04 -> WishList + Cart
-   19-04 -> Cart
-   22-04 -> Checkout 
+   18-04 -> WishList + Cart -- Done
+   19-04 -> Cart ( Show added Products in Cart + Show Empty state if no product added in cart ) -- Done
+   22-04 -> Checkout ( Add Bottom Sheet for Checkout + Payment Page + Place Order Firebase + Show Order )
    23-04 -> Orders History + Rating Review Product + Driver
    24-04 -> Search Products + Review All Fetaures
  */
