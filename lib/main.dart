@@ -78,6 +78,6 @@ class InitialBinding extends Bindings {
    18-04 -> WishList + Cart -- Done
    19-04 -> Cart ( Show added Products in Cart + Show Empty state if no product added in cart ) -- Done
    22-04 -> Checkout ( Add Bottom Sheet for Checkout + Payment Page + Place Order Firebase + Show Order )
-   23-04 -> Orders History + Rating Review Product + Driver
+   23-04 -> Orders History + Rating Review Product + Driver ( OrderHistory UI + Order Details UI + Integration + Rate Product + Rate Driver + Track Order )
    24-04 -> Search Products + Review All Fetaures
  */

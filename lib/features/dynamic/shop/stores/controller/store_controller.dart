@@ -57,6 +57,18 @@ class StoreController extends GetxController {
     }
   }
 
+  // -- Fetch Store By Id
+  Future<StoreModel> fetchStoreById(String id) async {
+    try {
+      final storeRepo = Get.put(StoreRepositories());
+      final store = await storeRepo.fetchStoreById(id);
+      return store;
+    } catch (e) {
+      MySnackBar.showError(title: "Oh Snap!", message: e.toString());
+      return StoreModel.empty();
+    }
+  }
+
   // -- Fetch Store Products
   Future<List<NewProductModel>> fetchStoreProducts() async {
     try {

@@ -107,4 +107,24 @@ class Utils {
     }
     return totalRating / ratings.length;
   }
+
+  // Format Date and Time From DateTIme and return string as yesterday, today, or date
+
+  static String formatDateTime(DateTime dateTime) {
+    DateTime now = DateTime.now();
+    DateTime yesterday = DateTime(now.year, now.month, now.day - 1);
+    DateTime today = DateTime(now.year, now.month, now.day);
+
+    if (dateTime.year == now.year &&
+        dateTime.month == now.month &&
+        dateTime.day == now.day) {
+      return "Today";
+    } else if (dateTime.year == yesterday.year &&
+        dateTime.month == yesterday.month &&
+        dateTime.day == yesterday.day) {
+      return "Yesterday";
+    } else {
+      return DateFormat("MMMM dd, yyyy").format(dateTime);
+    }
+  }
 }

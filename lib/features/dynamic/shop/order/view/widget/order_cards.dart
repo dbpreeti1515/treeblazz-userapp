@@ -1,63 +1,72 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:tree_blazz_01/data/models/order_model.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/order/view/screens/track_order_screen.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
+import 'package:tree_blazz_01/utils/utils.dart';
 
 class OrderCard extends StatelessWidget {
+  final OrderModel order;
   final OrderStatus orderStatus;
-  const OrderCard({super.key, required this.orderStatus});
+  const OrderCard({
+    super.key,
+    required this.orderStatus,
+    required this.order,
+  });
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
-    Map<OrderStatus, Color> statusColors = {
-      OrderStatus.shipped: Colors.orange,
-      OrderStatus.outOfDelivery: Colors.blueAccent,
-      OrderStatus.delivered: Colors.green,
-      OrderStatus.cancelled: Colors.red,
-    };
+    // Map<OrderStatus, Color> statusColors = {
+    //   OrderStatus.shipped: Colors.orange,
+    //   OrderStatus.outOfDelivery: Colors.blueAccent,
+    //   OrderStatus.delivered: Colors.green,
+    //   OrderStatus.cancelled: Colors.red,
+    // };
 
-    Map<OrderStatus, String> statusTexts = {
-      OrderStatus.shipped: "Order Shipped",
-      OrderStatus.outOfDelivery: "Out for Delivery",
-      OrderStatus.delivered: "Order Delivered",
-      OrderStatus.cancelled: "Order Cancelled",
-    };
+    // Map<OrderStatus, String> statusTexts = {
+    //   OrderStatus.shipped: "Order Shipped",
+    //   OrderStatus.outOfDelivery: "Out for Delivery",
+    //   OrderStatus.delivered: "Order Delivered",
+    //   OrderStatus.cancelled: "Order Cancelled",
+    // };
 
-    Row checkOrderStatus() {
-      Color statusColor = statusColors[orderStatus] ?? Colors.grey;
-      String statusText = statusTexts[orderStatus] ?? "Order Pending";
+    // Row checkOrderStatus() {
+    //   Color statusColor = statusColors[orderStatus] ?? Colors.grey;
+    //   String statusText = statusTexts[orderStatus] ?? "Order Pending";
 
-      return Row(
-        children: [
-          CircleAvatar(
-            radius: width * 0.008,
-            backgroundColor: statusColor,
-          ),
-          SizedBox(width: width * 0.01),
-          MyTextPoppines(
-            text: statusText,
-            fontSize: width * 0.028,
-            color: statusColor,
-            fontWeight: FontWeight.w600,
-          ),
-        ],
-      );
-    }
+    //   return Row(
+    //     children: [
+    //       CircleAvatar(
+    //         radius: width * 0.008,
+    //         backgroundColor: statusColor,
+    //       ),
+    //       SizedBox(width: width * 0.01),
+    //       MyTextPoppines(
+    //         text: statusText,
+    //         fontSize: width * 0.028,
+    //         color: statusColor,
+    //         fontWeight: FontWeight.w600,
+    //       ),
+    //     ],
+    //   );
+    // }
 
     return InkWell(
       onTap: () {
-        Navigator.of(context).pushScreen(
-          TrackOrderScreen(
-            orderStatus: orderStatus,
-          ),
-        );
+        // Navigator.of(context).pushScreen(
+        //   TrackOrderScreen(
+        //     orderStatus: orderStatus,
+        //   ),
+        // );
       },
       child: Container(
         padding: EdgeInsets.symmetric(
@@ -78,47 +87,74 @@ class OrderCard extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Img
-                    Container(
-                      width: width * 0.15,
-                      height: height * 0.075,
-                      margin: EdgeInsets.only(bottom: height * 0.026),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(width * 0.02),
-                        color: AppColor.greyColor.withOpacity(0.9),
-                        image: const DecorationImage(
-                          image: AssetImage(AppImages.edibles),
-                          fit: BoxFit.fill,
-                        ),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(width * 0.02),
+                      child: AppCacheImage(
+                        width: width * 0.15,
+                        height: height * 0.075,
+                        image: order.cart.items.first.image,
+                        isNetworkImage: true,
                       ),
                     ),
+                    // Img
+
                     SizedBox(width: width * 0.03),
                     // Brand Name + Total Items + Status of Order
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        MyTextSansPro(
-                          text: "Dominos",
-                          fontSize: width * 0.042,
-                          fontWeight: FontWeight.w600,
+                        SizedBox(
+                          width: width * 0.4,
+                          child: MyTextPoppines(
+                            text: "Order Id : ${order.id.substring(0, 5)}",
+                            fontSize: width * 0.032,
+                            fontWeight: FontWeight.w600,
+                            maxLines: 1,
+                          ),
                         ),
-                        SizedBox(height: height * 0.003),
-                        MyTextSansPro(
-                          text: "1 Items",
-                          fontSize: width * 0.032,
+                        SizedBox(height: height * 0.005),
+                        SizedBox(
+                          width: width * 0.4,
+                          child: MyTextPoppines(
+                            text: Utils.formatDateTime(order.placedAt),
+                            fontSize: width * 0.032,
+                            fontWeight: FontWeight.w600,
+                            maxLines: 1,
+                          ),
+                        ),
+                        SizedBox(height: height * 0.005),
+                        SizedBox(
+                          width: width * 0.4,
+                          child: MyTextPoppines(
+                            text: order.statusHistory.first.status.toString(),
+                            fontSize: width * 0.032,
+                            fontWeight: FontWeight.w600,
+                            maxLines: 1,
+                          ),
+                        ),
+                        SizedBox(height: height * 0.005),
+                        MyTextPoppines(
+                          text: "${order.cart.items.length} Items",
+                          fontSize: width * 0.028,
                           color: AppColor.greyColor,
                           fontWeight: FontWeight.w600,
                         ),
                         SizedBox(height: height * 0.007),
-                        checkOrderStatus(),
+                        // checkOrderStatus(),
                       ],
                     ),
                   ],
                 ),
-                "35".priceRow(width * 0.045)
+                MyTextPoppines(
+                  text: "\$ ${order.cart.total.toStringAsFixed(2)}",
+                  fontSize: width * 0.04,
+                  fontWeight: FontWeight.w600,
+                  maxLines: 1,
+                ),
               ],
             ),
             // Buttons
+            SizedBox(height: height * 0.02),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [

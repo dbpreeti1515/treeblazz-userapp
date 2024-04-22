@@ -12,17 +12,16 @@ class MySnackBar {
       SnackBar(
         elevation: 0,
         content: Container(
-          padding: const EdgeInsets.all(12.0),
-          margin: const EdgeInsets.symmetric(horizontal: 20.0),
+          padding: const EdgeInsets.all(10.0),
           decoration: BoxDecoration(
-            color: Colors.grey.withOpacity(0.4),
-            borderRadius: BorderRadius.circular(30),
+            color: Colors.black.withOpacity(0.8),
+            borderRadius: BorderRadius.circular(8),
           ),
           child: Center(
             child: Text(
               message,
               style: const TextStyle(
-                color: AppColor.black,
+                color: AppColor.white,
                 fontWeight: FontWeight.w500,
                 fontSize: 12,
               ),

@@ -1,0 +1,212 @@
+import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/cart/controller/cart_controller.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+
+import '../../../../../../utils/comman/my_button.dart';
+
+class CheckoutPriceDetailsCard extends StatelessWidget {
+  const CheckoutPriceDetailsCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    final cartController = CartController.instance;
+
+    return Container(
+      width: width,
+      color: AppColor.white,
+      padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: height * 0.02),
+          MyTextPoppines(
+            text: "Price Details",
+            fontSize: width * 0.04,
+            fontWeight: FontWeight.w600,
+          ),
+          SizedBox(height: height * 0.02),
+          // Enter Coupon
+          Obx(
+            () {
+              if (cartController.isPromoCodeApplied.value) {
+                return Container(
+                  decoration: BoxDecoration(
+                    color: AppColor.green,
+                    borderRadius: BorderRadius.circular(width * 0.1),
+                  ),
+                  padding: EdgeInsets.symmetric(
+                    vertical: height * 0.015,
+                    horizontal: width * 0.04,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            Iconsax.verify,
+                            color: AppColor.white,
+                            size: width * 0.06,
+                          ),
+                          SizedBox(width: width * 0.02),
+                          MyTextPoppines(
+                            text: "Coupon Applied",
+                            fontSize: width * 0.038,
+                            fontWeight: FontWeight.w600,
+                            color: AppColor.white,
+                          ),
+                        ],
+                      ),
+                      InkWell(
+                        onTap: () => cartController.removePromoCode(),
+                        child: Icon(
+                          Icons.close,
+                          color: AppColor.white,
+                          size: width * 0.06,
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              } else {
+                return DottedBorder(
+                  borderType: BorderType.RRect,
+                  radius: Radius.circular(width * 0.02),
+                  color: AppColor.greyColor,
+                  dashPattern: const [4, 4],
+                  strokeWidth: 2,
+                  child: Container(
+                    margin: EdgeInsets.symmetric(horizontal: width * 0.02),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: TextFormField(
+                            controller: cartController.promoController,
+                            style: TextStyle(
+                              fontSize: width * 0.038,
+                              fontWeight: FontWeight.w500,
+                              color: AppColor.black,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: "Enter Coupon",
+                              border: InputBorder.none,
+                              contentPadding: EdgeInsets.symmetric(
+                                horizontal: width * 0.03,
+                              ),
+                            ),
+                          ),
+                        ),
+                        if (cartController.isPromoCodeLoading.value)
+                          SizedBox(
+                            width: width * 0.06,
+                            height: width * 0.06,
+                            child: const CircularProgressIndicator(
+                              color: AppColor.redColor,
+                            ),
+                          )
+                        else
+                          CustomButton(
+                            text: "Apply",
+                            onTap: () => cartController.applyPromoCode(),
+                            fontSize: width * 0.038,
+                            hspacing: width * 0.06,
+                            vspacing: height * 0.01,
+                            borderRadiuss: width * 0.02,
+                          )
+                      ],
+                    ),
+                  ),
+                );
+              }
+            },
+          ),
+          SizedBox(height: height * 0.02),
+          // Amount Total Breakdown
+          Obx(
+            () => buildPriceDetails(
+              context: context,
+              title: "Subtotal (${cartController.cartItems.length} items)",
+              amount: cartController.totalCartAmount.toStringAsFixed(2),
+            ),
+          ),
+          SizedBox(height: height * 0.01),
+          Obx(
+            () => buildPriceDetails(
+              context: context,
+              title: "Tax fee",
+              amount: cartController.orderTax.toStringAsFixed(2),
+            ),
+          ),
+          SizedBox(height: height * 0.01),
+          Obx(
+            () => buildPriceDetails(
+              context: context,
+              title: "Discount",
+              amount: cartController.orderDiscount.toStringAsFixed(2),
+            ),
+          ),
+          SizedBox(height: height * 0.01),
+          Obx(
+            () => buildPriceDetails(
+              context: context,
+              title: "Shipping fee",
+              amount: cartController.orderShipping.toStringAsFixed(2),
+            ),
+          ),
+          SizedBox(height: height * 0.01),
+          Divider(color: AppColor.greyColor.withOpacity(0.3)),
+          SizedBox(height: height * 0.01),
+          Obx(
+            () => buildPriceDetails(
+              context: context,
+              title: "Order Total",
+              amount: cartController.orderTotal.toStringAsFixed(2),
+              isTotal: true,
+            ),
+          ),
+          SizedBox(height: height * 0.01),
+          Divider(color: AppColor.greyColor.withOpacity(0.3)),
+          SizedBox(height: height * 0.015),
+        ],
+      ),
+    );
+  }
+
+  Widget buildPriceDetails({
+    required BuildContext context,
+    required String title,
+    required String amount,
+    bool? isTotal,
+  }) {
+    final width = MediaQuery.of(context).size.width;
+
+    final fontWeight = isTotal ?? false ? FontWeight.w700 : FontWeight.w400;
+    final color = isTotal ?? false ? AppColor.redColor : AppColor.black;
+    final fontSize = isTotal ?? false ? width * 0.042 : width * 0.038;
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        MyTextSansPro(
+          text: title,
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+        ),
+        MyTextPoppines(
+          text: "\$$amount",
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+        ),
+      ],
+    );
+  }
+}

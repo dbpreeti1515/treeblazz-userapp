@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:get/get_rx/get_rx.dart';
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/state_manager.dart';
 import 'package:tree_blazz_01/data/datasources/local/storage_utility.dart';
 import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
@@ -20,6 +24,14 @@ class CartController extends GetxController {
   RxDouble totalCartAmount = 0.0.obs;
   RxInt productQuantityInCart = 0.obs;
   RxList<CartItemModel> cartItems = <CartItemModel>[].obs;
+  RxDouble orderTax = 0.0.obs;
+  RxDouble orderDiscount = 0.0.obs;
+  RxDouble orderShipping = 0.0.obs;
+  RxDouble orderTotal = 0.0.obs;
+  RxBool isPromoCodeApplied = false.obs;
+  RxBool isPromoCodeLoading = false.obs;
+  final promoController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
 
   // This function converts a ProductModel in a CartItemModel
   CartItemModel convertProductToCartItem(
@@ -33,6 +45,7 @@ class CartController extends GetxController {
       quantity: quantity,
       image: product.thumbnailImg,
       storeName: product.storeName,
+      storeId: product.storeId,
     );
   }
 
@@ -40,6 +53,7 @@ class CartController extends GetxController {
   void updateCart() {
     updateCartTotal();
     saveCartItems();
+    calculateOrderAmount();
     cartItems.refresh();
   }
 
@@ -81,6 +95,8 @@ class CartController extends GetxController {
   void clearCart() {
     productQuantityInCart.value = 0;
     cartItems.clear();
+    promoController.clear();
+    isPromoCodeApplied.value = false;
     updateCart();
   }
 
@@ -123,7 +139,7 @@ class CartController extends GetxController {
     MySnackBar.customToast(message: "Your Product has been added to the cart.");
   }
 
-  //
+  // Add one item to the cart
   void addOneToCart(CartItemModel item) {
     final index =
         cartItems.indexWhere((element) => element.productId == item.productId);
@@ -167,6 +183,7 @@ class CartController extends GetxController {
         quantity: quantity,
         image: item.image,
         storeName: item.storeName,
+        storeId: item.storeId,
       );
       cartItems.add(newItem);
     }
@@ -207,5 +224,72 @@ class CartController extends GetxController {
   void goToProductDetailePage(String productId) async {
     final product = await productController.fetchProductById(productId);
     productController.goToProductDetail(product);
+  }
+
+  // -- Calculate Total Amount, Discount, Shipping, Tax and Total
+  // Tax is 5% of the total amount and Shipping is 10% of the total amount and Discount is 10% of the total amount and sum of all of them is total order amount
+  void calculateOrderAmount() {
+    final totalAmount = totalCartAmount.value;
+    final tax = totalAmount * 0.05;
+    final shipping = totalAmount * 0.1;
+    const discount = 0.0;
+    final total = totalAmount + tax + shipping - discount;
+
+    orderTax.value = tax;
+    orderShipping.value = shipping;
+    orderDiscount.value = discount;
+    orderTotal.value = total;
+    isPromoCodeApplied.value = false;
+  }
+
+  // Apply promo code to the order
+  void applyPromoCode() async {
+    try {
+      if (promoController.text.isEmpty) {
+        MySnackBar.showWarning(
+          title: "Empty Promo Code",
+          message: "Please enter a promo code.",
+        );
+        return;
+      }
+
+      isPromoCodeLoading.value = true;
+
+      // Wait for few seconds
+      await Future.delayed(const Duration(seconds: 2));
+      // Igonore the case of the promo code
+
+      if (promoController.text.toLowerCase() == "DISCOUNT10".toLowerCase()) {
+        isPromoCodeApplied.value = true;
+        orderDiscount.value = totalCartAmount.value * 0.1;
+        orderTax.value = totalCartAmount.value * 0.05;
+        orderShipping.value = totalCartAmount.value * 0.1;
+        orderTotal.value = totalCartAmount.value +
+            orderTax.value +
+            orderShipping.value -
+            orderDiscount.value;
+
+        MySnackBar.customToast(message: "Promo code applied successfully.");
+      } else {
+        MySnackBar.showWarning(
+          title: "Invalid Promo Code",
+          message: "Please enter a valid promo code.",
+        );
+      }
+    } catch (e) {
+      MySnackBar.showError(title: "Oh snap!", message: e.toString());
+    } finally {
+      isPromoCodeLoading.value = false;
+    }
+  }
+
+  // Remove promo code from the order
+  void removePromoCode() {
+    promoController.clear();
+    isPromoCodeApplied.value = false;
+    orderDiscount.value = 0.0;
+    orderTotal.value =
+        totalCartAmount.value + orderTax.value + orderShipping.value;
+    MySnackBar.customToast(message: "Promo code removed successfully.");
   }
 }

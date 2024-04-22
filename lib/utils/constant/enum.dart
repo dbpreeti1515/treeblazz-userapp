@@ -106,3 +106,5 @@ enum NewOrderStatus {
   /// [6]
   cancelled,
 }
+
+enum DeliveryOption { now, schedule }

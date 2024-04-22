@@ -1,19 +1,25 @@
 import 'cart_item_model.dart';
 
 class CartModel {
-  final String id;
   final String userId;
+  final String storeId;
   final List<CartItemModel> items;
-  final double tax;
-  final double discount;
-  final double total;
+  final String? promoCode;
+  final dynamic subTotal;
+  final dynamic tax;
+  final dynamic discount;
+  final dynamic shipping;
+  final dynamic total;
 
   CartModel({
-    required this.id,
     required this.userId,
+    required this.storeId,
     required this.items,
+    this.promoCode,
+    required this.subTotal,
     required this.tax,
     required this.discount,
+    required this.shipping,
     required this.total,
   });
 
@@ -21,34 +27,50 @@ class CartModel {
   Map<String, dynamic> toJson() {
     return {
       'userId': userId,
+      'storeId': storeId,
       'items': items.map((item) => item.toJson()).toList(),
+      'promoCode': promoCode,
+      'subTotal': subTotal,
       'tax': tax,
       'discount': discount,
+      'shipping': shipping,
       'total': total,
     };
   }
 
   // static function to create an empty cart model
   static CartModel empty() => CartModel(
-        id: '',
         userId: '',
+        storeId: '',
         items: [],
+        promoCode: '',
+        subTotal: 0,
         tax: 0,
         discount: 0,
+        shipping: 0,
         total: 0,
       );
 
   // fromJson
   factory CartModel.fromJson(Map<String, dynamic> data) {
     return CartModel(
-      id: data['id'] ?? '',
-      userId: data['userId'] ?? '',
+      userId: data['userId'],
+      storeId: data['storeId'],
       items: (data['items'] as List)
           .map((item) => CartItemModel.fromJson(item))
           .toList(),
-      tax: data['tax'] ?? 0,
-      discount: data['discount'] ?? 0,
-      total: data['total'] ?? 0,
+      promoCode: data['promoCode'],
+      subTotal: data['subTotal'],
+      tax: data['tax'],
+      discount: data['discount'],
+      shipping: data['shipping'],
+      total: data['total'],
     );
+  }
+
+  // toString Method
+  @override
+  String toString() {
+    return 'CartModel{userId: $userId, storeId: $storeId, items: $items, promoCode: $promoCode, subTotal: $subTotal, tax: $tax, discount: $discount, shipping: $shipping, total: $total}';
   }
 }

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:tree_blazz_01/features/static/navigation%20menu/controller/navigation_menu_controller.dart';
+import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
@@ -51,7 +54,7 @@ class OrderPlacedScreen extends StatelessWidget {
               children: [
                 CustomButton(
                   text: "Continue Shopping",
-                  onTap: () => context.pushNamedRoute("/bottomBar"),
+                  onTap: () => Get.offAll(() => const NavigationMenu()),
                   vspacing: height * 0.02,
                   fontSize: width * 0.043,
                   buttonColor: AppColor.black,
@@ -59,7 +62,10 @@ class OrderPlacedScreen extends StatelessWidget {
                 SizedBox(height: height * 0.01),
                 CustomButton(
                   text: "Track Order",
-                  onTap: () => context.pushNamedRoute("/track"),
+                  onTap: () {
+                    Get.offAll(() => const NavigationMenu());
+                    NavigationMenuController.instance.onItemTapped(2);
+                  },
                   vspacing: height * 0.02,
                   fontSize: width * 0.043,
                 ),

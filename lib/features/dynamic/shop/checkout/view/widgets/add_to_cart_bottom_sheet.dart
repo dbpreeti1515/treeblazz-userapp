@@ -13,6 +13,8 @@ import '../../../../../../utils/comman/my_appbar.dart';
 import '../../../../../../utils/comman/my_text.dart';
 
 class AddToCartBottomSheet extends StatelessWidget {
+  const AddToCartBottomSheet({super.key});
+
   @override
   Widget build(BuildContext context) {
     final notifer = context.watch<CartNotifier>();

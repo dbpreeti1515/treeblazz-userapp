@@ -5,6 +5,7 @@ class CartItemModel {
   double price;
   int quantity;
   final String storeName;
+  final String storeId;
 
   CartItemModel({
     required this.productId,
@@ -13,6 +14,7 @@ class CartItemModel {
     required this.price,
     required this.quantity,
     required this.storeName,
+    required this.storeId,
   });
 
   // to json
@@ -24,6 +26,7 @@ class CartItemModel {
       'price': price,
       'quantity': quantity,
       'storeName': storeName,
+      'storeId': storeId,
     };
   }
 
@@ -36,6 +39,13 @@ class CartItemModel {
       price: data['price'] ?? 0.0,
       quantity: data['quantity'] ?? 0,
       storeName: data['storeName'] ?? '',
+      storeId: data['storeId'] ?? '',
     );
+  }
+
+  // toString
+  @override
+  String toString() {
+    return 'CartItemModel(productId: $productId, name: $name, image: $image, price: $price, quantity: $quantity, storeName: $storeName, storeId: $storeId)';
   }
 }

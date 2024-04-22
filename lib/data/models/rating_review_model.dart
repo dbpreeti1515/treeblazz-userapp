@@ -89,4 +89,10 @@ class RatingReviewModel {
       date: json['date'] ?? '',
     );
   }
+
+  // toString Method
+  @override
+  String toString() {
+    return 'RatingReviewModel( userId: $userId, userName: $userName, userImage: $userImage, review: $review, rating: $rating, date: $date)';
+  }
 }

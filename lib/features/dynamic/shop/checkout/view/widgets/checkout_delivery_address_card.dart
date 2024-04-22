@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/personalization/address/controller/address_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/personalization/address/view/screens/my_address_screen.dart';
@@ -81,19 +83,46 @@ class CheckoutDeliveryAddressCard extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: height * 0.02),
-                  MyTextPoppines(
-                    text: addressController.selectedAddressModel.value.address,
-                    fontSize: width * 0.03,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.black,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.location_history,
+                        size: width * 0.05,
+                        color: AppColor.redColor,
+                      ),
+                      SizedBox(width: width * 0.03),
+                      Expanded(
+                        child: MyTextPoppines(
+                          text: addressController
+                              .selectedAddressModel.value.address,
+                          fontSize: width * 0.03,
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.black,
+                        ),
+                      ),
+                    ],
                   ),
                   SizedBox(height: height * 0.015),
-                  MyTextPoppines(
-                    text: addressController
-                        .selectedAddressModel.value.phoneNumber!,
-                    fontSize: width * 0.030,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.black,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Iconsax.call_copy,
+                        size: width * 0.04,
+                        color: AppColor.redColor,
+                      ),
+                      SizedBox(width: width * 0.03),
+                      Expanded(
+                        child: MyTextPoppines(
+                          text: addressController
+                              .selectedAddressModel.value.phoneNumber!,
+                          fontSize: width * 0.03,
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.black,
+                        ),
+                      ),
+                    ],
                   ),
                   SizedBox(height: height * 0.015),
                 ],
