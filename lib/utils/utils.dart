@@ -109,7 +109,6 @@ class Utils {
   }
 
   // Format Date and Time From DateTIme and return string as yesterday, today, or date
-
   static String formatDateTime(DateTime dateTime) {
     DateTime now = DateTime.now();
     DateTime yesterday = DateTime(now.year, now.month, now.day - 1);
@@ -125,6 +124,34 @@ class Utils {
       return "Yesterday";
     } else {
       return DateFormat("MMMM dd, yyyy").format(dateTime);
+    }
+  }
+
+  // Format Date Time from String and Return String "MMMM dd" and "hh:mm am/pm"
+  static String formatDateTimeFromString(String dateTime) {
+    DateTime date = DateTime.parse(dateTime);
+    return "${DateFormat("MMMM dd").format(date)} at ${DateFormat("hh:mm a").format(date)}";
+  }
+
+  // Convernt [NewOrderStatus] Emnu into String
+  static String getOrderStatusString(NewOrderStatus status) {
+    switch (status) {
+      case NewOrderStatus.placed:
+        return "Placed";
+      case NewOrderStatus.readyForPickup:
+        return "Ready for Pickup";
+      case NewOrderStatus.outForPickup:
+        return "Out for Pickup";
+      case NewOrderStatus.pickedUpByDriver:
+        return "Picked up by Driver";
+      case NewOrderStatus.outForDelivery:
+        return "Out of Delivery";
+      case NewOrderStatus.delivered:
+        return "Delivered";
+      case NewOrderStatus.cancelled:
+        return "Cancelled";
+      default:
+        return "Unknown";
     }
   }
 }

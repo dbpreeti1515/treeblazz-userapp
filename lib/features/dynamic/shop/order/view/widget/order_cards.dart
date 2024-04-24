@@ -1,8 +1,11 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/models/order_model.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/order/view/screens/order_detail_screen.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/order/view/screens/track_order_screen.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
@@ -13,10 +16,8 @@ import 'package:tree_blazz_01/utils/utils.dart';
 
 class OrderCard extends StatelessWidget {
   final OrderModel order;
-  final OrderStatus orderStatus;
   const OrderCard({
     super.key,
-    required this.orderStatus,
     required this.order,
   });
 
@@ -25,43 +26,9 @@ class OrderCard extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
-    // Map<OrderStatus, Color> statusColors = {
-    //   OrderStatus.shipped: Colors.orange,
-    //   OrderStatus.outOfDelivery: Colors.blueAccent,
-    //   OrderStatus.delivered: Colors.green,
-    //   OrderStatus.cancelled: Colors.red,
-    // };
-
-    // Map<OrderStatus, String> statusTexts = {
-    //   OrderStatus.shipped: "Order Shipped",
-    //   OrderStatus.outOfDelivery: "Out for Delivery",
-    //   OrderStatus.delivered: "Order Delivered",
-    //   OrderStatus.cancelled: "Order Cancelled",
-    // };
-
-    // Row checkOrderStatus() {
-    //   Color statusColor = statusColors[orderStatus] ?? Colors.grey;
-    //   String statusText = statusTexts[orderStatus] ?? "Order Pending";
-
-    //   return Row(
-    //     children: [
-    //       CircleAvatar(
-    //         radius: width * 0.008,
-    //         backgroundColor: statusColor,
-    //       ),
-    //       SizedBox(width: width * 0.01),
-    //       MyTextPoppines(
-    //         text: statusText,
-    //         fontSize: width * 0.028,
-    //         color: statusColor,
-    //         fontWeight: FontWeight.w600,
-    //       ),
-    //     ],
-    //   );
-    // }
-
     return InkWell(
       onTap: () {
+        Get.to(() => OrderDetailScreen(order: order));
         // Navigator.of(context).pushScreen(
         //   TrackOrderScreen(
         //     orderStatus: orderStatus,
@@ -92,7 +59,7 @@ class OrderCard extends StatelessWidget {
                       child: AppCacheImage(
                         width: width * 0.15,
                         height: height * 0.075,
-                        image: order.cart.items.first.image,
+                        image: order.cart.items.first.product.thumbnailImg,
                         isNetworkImage: true,
                       ),
                     ),
@@ -113,25 +80,30 @@ class OrderCard extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: height * 0.005),
-                        SizedBox(
-                          width: width * 0.4,
-                          child: MyTextPoppines(
-                            text: Utils.formatDateTime(order.placedAt),
-                            fontSize: width * 0.032,
-                            fontWeight: FontWeight.w600,
-                            maxLines: 1,
-                          ),
+                        // SizedBox(
+                        //   width: width * 0.4,
+                        //   child: MyTextPoppines(
+                        //     text: Utils.formatDateTime(order.placedAt),
+                        //     fontSize: width * 0.03,
+                        //     color: AppColor.greyColor,
+                        //     fontWeight: FontWeight.w600,
+                        //     maxLines: 1,
+                        //   ),
+                        // ),
+                        // SizedBox(height: height * 0.005),
+                        BuildOrderStatusRow.checkOrderStatus(
+                          order.statusHistory.first.status,
+                          width,
                         ),
-                        SizedBox(height: height * 0.005),
-                        SizedBox(
-                          width: width * 0.4,
-                          child: MyTextPoppines(
-                            text: order.statusHistory.first.status.toString(),
-                            fontSize: width * 0.032,
-                            fontWeight: FontWeight.w600,
-                            maxLines: 1,
-                          ),
-                        ),
+                        // SizedBox(
+                        //   width: width * 0.4,
+                        //   child: MyTextPoppines(
+                        //     text: order.statusHistory.first.status.toString(),
+                        //     fontSize: width * 0.032,
+                        //     fontWeight: FontWeight.w600,
+                        //     maxLines: 1,
+                        //   ),
+                        // ),
                         SizedBox(height: height * 0.005),
                         MyTextPoppines(
                           text: "${order.cart.items.length} Items",
@@ -153,34 +125,57 @@ class OrderCard extends StatelessWidget {
                 ),
               ],
             ),
-            // Buttons
-            SizedBox(height: height * 0.02),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                CustomButton(
-                  text: "Re-Order",
-                  hspacing: width * 0.11,
-                  fontSize: width * 0.035,
-                  buttonColor: AppColor.black,
-                  borderRadiuss: width * 0.015,
-                  onTap: () {},
-                ),
-                CustomButton(
-                  text: "Rate",
-                  hspacing: width * 0.16,
-                  fontSize: width * 0.035,
-                  fontWeight: FontWeight.w600,
-                  buttonColor: AppColor.greyColor.withOpacity(0.4),
-                  fontColor: AppColor.black,
-                  borderRadiuss: width * 0.015,
-                  onTap: () => context.pushNamedRoute('/riderReview'),
-                )
-              ],
-            )
+            // // Buttons
+            // SizedBox(height: height * 0.02),
+            // Row(
+            //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //   children: [
+            //     CustomButton(
+            //       text: "Re-Order",
+            //       hspacing: width * 0.11,
+            //       fontSize: width * 0.035,
+            //       buttonColor: AppColor.black,
+            //       borderRadiuss: width * 0.015,
+            //       onTap: () {},
+            //     ),
+            //     CustomButton(
+            //       text: "Rate",
+            //       hspacing: width * 0.16,
+            //       fontSize: width * 0.035,
+            //       fontWeight: FontWeight.w600,
+            //       buttonColor: AppColor.greyColor.withOpacity(0.4),
+            //       fontColor: AppColor.black,
+            //       borderRadiuss: width * 0.015,
+            //       onTap: () => context.pushNamedRoute('/riderReview'),
+            //     )
+            //   ],
+            // )
           ],
         ),
       ),
+    );
+  }
+}
+
+class BuildOrderStatusRow {
+  static Row checkOrderStatus(NewOrderStatus orderStatus, double width) {
+    Color statusColor = AppColor.getOrderStatusColor(orderStatus);
+    String statusText = Utils.getOrderStatusString(orderStatus);
+
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: width * 0.008,
+          backgroundColor: statusColor,
+        ),
+        SizedBox(width: width * 0.01),
+        MyTextPoppines(
+          text: statusText,
+          fontSize: width * 0.028,
+          color: statusColor,
+          fontWeight: FontWeight.w600,
+        ),
+      ],
     );
   }
 }

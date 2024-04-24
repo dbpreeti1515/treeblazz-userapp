@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
@@ -21,6 +22,8 @@ class ProductsCollectionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    print(width * 0.38);
+    print(height * 0.27);
     return Scaffold(
       backgroundColor: AppColor.scaffoldBg,
       appBar: MyAppBar(text: categorieName),
@@ -38,42 +41,17 @@ class ProductsCollectionScreen extends StatelessWidget {
                         crossAxisCount: 2,
                         crossAxisSpacing: width * 0.04,
                         mainAxisSpacing: height * 0.015,
-                        childAspectRatio: height * 0.0009,
+                        childAspectRatio: width * 0.38 / 210,
                       ),
                       itemBuilder: (context, index) {
+                        width * 0.4;
                         return ProductsCollectionProductCard(
                           product: products![index],
                         );
                       },
                     ),
                   )
-                : Column(
-                    children: [
-                      SizedBox(height: height * 0.16),
-                      Image.asset(
-                        AppImages.emptyBox,
-                        height: height * 0.4,
-                        width: width,
-                      ),
-                      SizedBox(height: height * 0.005),
-                      MyTextPoppines(
-                        text: "No Product Found!",
-                        fontSize: width * 0.032,
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.black,
-                      ),
-                      SizedBox(height: height * 0.005),
-                      MyTextPoppines(
-                        text:
-                            "At the moment there are no products found. Please check back later.",
-                        fontSize: width * 0.028,
-                        fontWeight: FontWeight.w500,
-                        color: AppColor.black.withOpacity(0.6),
-                        textAlign: TextAlign.center,
-                        height: 1.5,
-                      ),
-                    ],
-                  ),
+                : const NoItemsFound(),
           ],
         ),
       ),

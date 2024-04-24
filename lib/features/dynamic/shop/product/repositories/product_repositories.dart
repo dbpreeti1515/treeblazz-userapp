@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/exceptions/firebase_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/format_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/platform_exception_handler.dart';
+import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
 
 class ProductRepositories extends GetxController {
@@ -149,6 +150,58 @@ class ProductRepositories extends GetxController {
     } catch (e) {
       rethrow;
       //throw 'Something went wrong. Please try again';
+    }
+  }
+
+  // Update any field in specific Store Collections
+  Future<void> updateSingleField(productId, Map<String, dynamic> json) async {
+    try {
+      await _db.collection("Products").doc(productId).update(json);
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'Something wen wrong. Please try again';
+    }
+  }
+
+  // Update any field in specific Store Collections
+  Future<void> updateListOfSingleField(
+      List productIds, List<Map<String, dynamic>> json) async {
+    try {
+      for (int i = 0; i < productIds.length; i++) {
+        await _db.collection("Products").doc(productIds[i]).update(json[i]);
+      }
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'Something wen wrong. Please try again';
+    }
+  }
+
+  // Update any field in specific Store Collections
+  Future<void> updateProductStock(List<CartItemModel> items) async {
+    try {
+      for (CartItemModel item in items) {
+        _db.collection("Products").doc(item.product.id).update({
+          'availableQuantity': FieldValue.increment(-item.quantity),
+        });
+      }
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'Something wen wrong. Please try again';
     }
   }
 }

@@ -5,12 +5,13 @@ import 'package:tree_blazz_01/features/dynamic/personalization/address/controlle
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 
 import '../widgets/my_address_addres_card.dart';
 
-class MyAddressScreen extends StatefulWidget {
+class MyAddressScreen extends StatelessWidget {
   final bool? isFromCart;
   static const String routeName = '/myAddress';
   const MyAddressScreen({
@@ -18,13 +19,6 @@ class MyAddressScreen extends StatefulWidget {
     this.isFromCart = false,
   });
 
-  @override
-  State<MyAddressScreen> createState() => _MyAddressScreenState();
-}
-
-//int selectedIndex = 0;
-
-class _MyAddressScreenState extends State<MyAddressScreen> {
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -41,53 +35,35 @@ class _MyAddressScreenState extends State<MyAddressScreen> {
         child: Column(
           children: [
             userController.user.value.address.isNotEmpty
-                ? Expanded(
-                    child: ListView.builder(
-                      itemCount: userController.user.value.address.length,
-                      itemBuilder: (context, index) {
-                        final address =
-                            userController.user.value.address[index];
-                        return Obx(
-                          () => NewAddressCard(
-                            address: address,
-                            isAddSelected:
-                                addressController.selectedIndex.value == index,
-                            onIconTap: () {
-                              addressController.onUpdateAddressTapped(address);
-                            },
-                            onTap: () {
-                              addressController.setSelectedAddress(index);
-                              // setState(() => selectedIndex = index);
-                            },
-                          ),
-                        );
-                      },
+                ? Obx(
+                    () => Expanded(
+                      child: ListView.builder(
+                        itemCount: userController.user.value.address.length,
+                        itemBuilder: (context, index) {
+                          final address =
+                              userController.user.value.address[index];
+                          return Obx(
+                            () => NewAddressCard(
+                              address: address,
+                              isAddSelected:
+                                  addressController.selectedIndex.value ==
+                                      index,
+                              onIconTap: () => addressController
+                                  .onUpdateAddressTapped(address),
+                              onTap: () =>
+                                  addressController.selectUserAddress(index),
+                            ),
+                          );
+                        },
+                      ),
                     ),
                   )
-                : Column(
-                    children: [
-                      SizedBox(height: height * 0.12),
-                      Image.asset(
-                        AppImages.emptyBox,
-                        height: height * 0.4,
-                        width: width,
-                      ),
-                      SizedBox(height: height * 0.005),
-                      MyTextPoppines(
-                        text: "No addressess saved yet",
-                        fontSize: width * 0.032,
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.black,
-                      ),
-                      SizedBox(height: height * 0.005),
-                      MyTextPoppines(
-                        text: "Add a new address to continue shopping",
-                        fontSize: width * 0.028,
-                        fontWeight: FontWeight.w500,
-                        color: AppColor.black.withOpacity(0.6),
-                      ),
-                    ],
+                : NoItemsFound(
+                    spacing: height * 0.12,
+                    title: "No addressess saved yet",
+                    subTitle: "Add a new address to continue shopping",
                   ),
+
             SizedBox(height: height * 0.02),
             // -- Default Address Helper Text
             Visibility(
@@ -121,27 +97,12 @@ class _MyAddressScreenState extends State<MyAddressScreen> {
           horizontal: width * 0.045,
         ),
         child: SizedBox(
-            height: height * 0.07,
-            //  height: widget.isFromCart! ? height * 0.15 : height * 0.07,
-            child: Column(
-              children: [
-                CustomButton(
-                  text: "Add New Address",
-                  onTap: () => addressController.onAddAddressTapped(),
-                ),
-                // Visibility(
-                //   visible: widget.isFromCart!,
-                //   child: SizedBox(height: height * 0.01),
-                // ),
-                // Visibility(
-                //   visible: widget.isFromCart!,
-                //   child: CustomButton(
-                //     text: "Continue",
-                //     onTap: () => Navigator.of(context).pop(),
-                //   ),
-                // )
-              ],
-            )),
+          height: height * 0.07,
+          child: CustomButton(
+            text: "Add New Address",
+            onTap: () => addressController.onAddAddressTapped(),
+          ),
+        ),
       ),
     );
   }

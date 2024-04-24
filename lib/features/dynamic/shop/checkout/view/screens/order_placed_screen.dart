@@ -4,6 +4,7 @@ import 'package:tree_blazz_01/features/static/navigation%20menu/controller/navig
 import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../../../../../../utils/comman/my_button.dart';
@@ -29,7 +30,7 @@ class OrderPlacedScreen extends StatelessWidget {
             Column(
               children: [
                 Image.asset(
-                  "assets/img/fireworks.png",
+                  AppImages.fireworkBackground,
                   width: width * 0.5,
                 ),
                 SizedBox(height: height * 0.04),
@@ -59,16 +60,16 @@ class OrderPlacedScreen extends StatelessWidget {
                   fontSize: width * 0.043,
                   buttonColor: AppColor.black,
                 ),
-                SizedBox(height: height * 0.01),
-                CustomButton(
-                  text: "Track Order",
-                  onTap: () {
-                    Get.offAll(() => const NavigationMenu());
-                    NavigationMenuController.instance.onItemTapped(2);
-                  },
-                  vspacing: height * 0.02,
-                  fontSize: width * 0.043,
-                ),
+                // SizedBox(height: height * 0.01),
+                // CustomButton(
+                //   text: "Track Order",
+                //   onTap: () {
+                //     Get.offAll(() => const NavigationMenu());
+                //     NavigationMenuController.instance.onItemTapped(2);
+                //   },
+                //   vspacing: height * 0.02,
+                //   fontSize: width * 0.043,
+                // ),
               ],
             )
           ],

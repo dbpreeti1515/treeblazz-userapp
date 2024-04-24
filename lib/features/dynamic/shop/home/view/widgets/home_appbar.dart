@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
+import 'package:tree_blazz_01/utils/comman/shimmer/app_shimmer_effect.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 import '../../../../../../utils/comman/my_text.dart';
@@ -58,7 +59,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                     fontWeight: FontWeight.w500,
                     color: AppColor.greyColor,
                   ),
-                  SizedBox(height: height * 0.001),
+                  SizedBox(height: height * 0.006),
                   // -- Address
                   Obx(
                     () {
@@ -70,12 +71,10 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                           maxLines: 1,
                         );
                       } else if (userController.userLoading.value) {
-                        return SizedBox(
-                          width: width * 0.05,
-                          height: width * 0.05,
-                          child: const CircularProgressIndicator(
-                            color: AppColor.redColor,
-                          ),
+                        return AppShimerEffect(
+                          width: width,
+                          height: height * 0.02,
+                          radius: 0,
                         );
                       } else {
                         return MyTextPoppines(

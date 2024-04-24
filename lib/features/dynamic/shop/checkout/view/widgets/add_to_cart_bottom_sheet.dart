@@ -1,8 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/stores/view/widgets/store_rating_bar.dart';
-import 'package:tree_blazz_01/provider/notifiers/cart_notifier.dart';
 import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
@@ -17,7 +15,6 @@ class AddToCartBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final notifer = context.watch<CartNotifier>();
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Container(
@@ -133,7 +130,7 @@ class AddToCartBottomSheet extends StatelessWidget {
                   fontSize: width * 0.04,
                   fontWeight: FontWeight.w500,
                 ),
-                const CartIncDecButton(),
+                //   const CartIncDecButton(),
               ],
             ),
             SizedBox(height: height * 0.025),
@@ -155,12 +152,12 @@ class AddToCartBottomSheet extends StatelessWidget {
                     fontSize: width * 0.045,
                     fontWeight: FontWeight.w500,
                   ),
-                  MyTextPoppines(
-                    text: "\$${notifer.initialQuantity * 50}",
-                    fontSize: width * 0.045,
-                    fontWeight: FontWeight.w600,
-                    color: AppColor.redColor,
-                  ),
+                  // MyTextPoppines(
+                  //   text: "\$${notifer.initialQuantity * 50}",
+                  //   fontSize: width * 0.045,
+                  //   fontWeight: FontWeight.w600,
+                  //   color: AppColor.redColor,
+                  // ),
                 ],
               ),
             ),
@@ -184,60 +181,60 @@ class AddToCartBottomSheet extends StatelessWidget {
   }
 }
 
-class CartIncDecButton extends StatelessWidget {
-  const CartIncDecButton({super.key});
+// class CartIncDecButton extends StatelessWidget {
+//   const CartIncDecButton({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
-    final width = MediaQuery.sizeOf(context).width;
-    final notifer = context.watch<CartNotifier>();
-    return Container(
-      width: width * 0.35,
-      height: height * 0.06,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(width * 0.016),
-        color: AppColor.white,
-        border: Border.all(
-          width: 0.9,
-          color: AppColor.greyColor,
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          InkWell(
-            onTap: () => notifer.cartQuantityDec(),
-            child: Icon(
-              Icons.remove,
-              size: width * 0.05,
-            ),
-          ),
-          Container(
-            width: width * 0.1,
-            height: height * 0.06,
-            decoration: BoxDecoration(
-              border: Border.all(
-                width: 0.9,
-                color: AppColor.greyColor.withOpacity(0.4),
-              ),
-            ),
-            child: Center(
-              child: MyTextPoppines(
-                text: notifer.initialQuantity.toString(),
-                fontSize: width * 0.04,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-          InkWell(
-              onTap: () => notifer.cartQuantityInc(),
-              child: Icon(
-                Icons.add,
-                size: width * 0.05,
-              )),
-        ],
-      ),
-    );
-  }
-}
+//   @override
+//   Widget build(BuildContext context) {
+//     final height = MediaQuery.sizeOf(context).height;
+//     final width = MediaQuery.sizeOf(context).width;
+//     final notifer = context.watch<CartNotifier>();
+//     return Container(
+//       width: width * 0.35,
+//       height: height * 0.06,
+//       decoration: BoxDecoration(
+//         borderRadius: BorderRadius.circular(width * 0.016),
+//         color: AppColor.white,
+//         border: Border.all(
+//           width: 0.9,
+//           color: AppColor.greyColor,
+//         ),
+//       ),
+//       child: Row(
+//         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+//         children: [
+//           InkWell(
+//             onTap: () => notifer.cartQuantityDec(),
+//             child: Icon(
+//               Icons.remove,
+//               size: width * 0.05,
+//             ),
+//           ),
+//           Container(
+//             width: width * 0.1,
+//             height: height * 0.06,
+//             decoration: BoxDecoration(
+//               border: Border.all(
+//                 width: 0.9,
+//                 color: AppColor.greyColor.withOpacity(0.4),
+//               ),
+//             ),
+//             child: Center(
+//               child: MyTextPoppines(
+//                 text: notifer.initialQuantity.toString(),
+//                 fontSize: width * 0.04,
+//                 fontWeight: FontWeight.w500,
+//               ),
+//             ),
+//           ),
+//           InkWell(
+//               onTap: () => notifer.cartQuantityInc(),
+//               child: Icon(
+//                 Icons.add,
+//                 size: width * 0.05,
+//               )),
+//         ],
+//       ),
+//     );
+//   }
+// }

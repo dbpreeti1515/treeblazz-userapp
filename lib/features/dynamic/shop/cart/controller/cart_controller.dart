@@ -1,14 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:get/get_rx/get_rx.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-import 'package:get/state_manager.dart';
 import 'package:tree_blazz_01/data/datasources/local/storage_utility.dart';
 import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
+import 'package:tree_blazz_01/utils/helper/debouncing.dart';
 import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
 
 class CartController extends GetxController {
@@ -32,6 +31,8 @@ class CartController extends GetxController {
   RxBool isPromoCodeLoading = false.obs;
   final promoController = TextEditingController();
   final formKey = GlobalKey<FormState>();
+  // Debounce duration
+  final _debouncer = AppDebouncer(milliseconds: 1000);
 
   // This function converts a ProductModel in a CartItemModel
   CartItemModel convertProductToCartItem(
@@ -39,13 +40,14 @@ class CartController extends GetxController {
     int quantity,
   ) {
     return CartItemModel(
-      productId: product.id,
-      name: product.name,
-      price: product.salePrice > 0.0 ? product.salePrice : product.price,
+      product: product,
       quantity: quantity,
-      image: product.thumbnailImg,
-      storeName: product.storeName,
-      storeId: product.storeId,
+      // productId: product.id,
+      // name: product.name,
+      // price: product.salePrice > 0.0 ? product.salePrice : product.price,
+      // image: product.thumbnailImg,
+      // storeName: product.storeName,
+      // storeId: product.storeId,
     );
   }
 
@@ -62,7 +64,7 @@ class CartController extends GetxController {
     int calculatedTotalItems = 0;
 
     for (var item in cartItems) {
-      calculatedTotalAmount += (item.price) * item.quantity.toDouble();
+      calculatedTotalAmount += (item.product.price) * item.quantity.toDouble();
       calculatedTotalItems += item.quantity;
     }
 
@@ -87,7 +89,7 @@ class CartController extends GetxController {
 
   int getProductQuantityInCart(String productId) {
     final foundItem = cartItems
-        .where((item) => item.productId == productId)
+        .where((item) => item.product.id == productId)
         .fold(0, (previousValue, element) => previousValue + element.quantity);
     return foundItem;
   }
@@ -107,12 +109,20 @@ class CartController extends GetxController {
       MySnackBar.customToast(message: "Please select quantity");
       return;
     }
-
     // Out of Stock Check
     if (product.availableQuantity < 1) {
       MySnackBar.showWarning(
         title: "Out of Stock",
         message: "Selected Product is out of stock.",
+      );
+      return;
+    }
+
+    // Check the available quantity of the product
+    if (productQuantityInCart.value > product.availableQuantity) {
+      MySnackBar.showWarning(
+        title: "Out of Stock",
+        message: "Only ${product.availableQuantity} items are available.",
       );
       return;
     }
@@ -125,7 +135,7 @@ class CartController extends GetxController {
 
     // Check if the product is already in the cart
     final index =
-        cartItems.indexWhere((element) => element.productId == product.id);
+        cartItems.indexWhere((element) => element.product.id == product.id);
 
     if (index >= 0) {
       // This quantity is already added or updated/removed from the assign
@@ -141,8 +151,20 @@ class CartController extends GetxController {
 
   // Add one item to the cart
   void addOneToCart(CartItemModel item) {
-    final index =
-        cartItems.indexWhere((element) => element.productId == item.productId);
+    // Check the available quantity of the product
+    if (item.quantity >= item.product.availableQuantity) {
+      _debouncer.run(() {
+        MySnackBar.showWarning(
+          title: "Out of Stock",
+          message:
+              "Only ${item.product.availableQuantity} items are available.",
+        );
+      });
+      return;
+    }
+
+    final index = cartItems
+        .indexWhere((element) => element.product.id == item.product.id);
     if (index >= 0) {
       cartItems[index].quantity += 1;
     } else {
@@ -153,8 +175,8 @@ class CartController extends GetxController {
 
   // Remove one item from the cart
   void removeOneFromCart(CartItemModel item) {
-    final index =
-        cartItems.indexWhere((element) => element.productId == item.productId);
+    final index = cartItems
+        .indexWhere((element) => element.product.id == item.product.id);
     if (index >= 0) {
       if (cartItems[index].quantity > 1) {
         cartItems[index].quantity -= 1;
@@ -169,21 +191,22 @@ class CartController extends GetxController {
 
   // Add No of items in the cart
   void addItemsToCart(CartItemModel item, int quantity) {
-    final index =
-        cartItems.indexWhere((element) => element.productId == item.productId);
+    final index = cartItems
+        .indexWhere((element) => element.product.id == item.product.id);
     if (index >= 0) {
       // Item already exists in cart, update its quantity
       cartItems[index].quantity += quantity;
     } else {
       // Item not in cart, add it with the provided quantity
       final newItem = CartItemModel(
-        productId: item.productId,
-        name: item.name,
-        price: item.price,
+        product: item.product,
         quantity: quantity,
-        image: item.image,
-        storeName: item.storeName,
-        storeId: item.storeId,
+        rating: item.rating,
+        // name: item.name,
+        // price: item.price,
+        // image: item.image,
+        // storeName: item.storeName,
+        // storeId: item.storeId,
       );
       cartItems.add(newItem);
     }
@@ -216,7 +239,7 @@ class CartController extends GetxController {
   // -- Check if the product is already in the cart
   bool isProductInCart(String productId) {
     final index =
-        cartItems.indexWhere((element) => element.productId == productId);
+        cartItems.indexWhere((element) => element.product.id == productId);
     return index >= 0;
   }
 

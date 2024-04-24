@@ -18,7 +18,7 @@ import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen
 
 class AuthRepository extends GetxController {
   static AuthRepository get instance => Get.find();
-
+  final userController = Get.put(UserController());
   // -- Variables
   final deviceStorage = GetStorage();
   final _auth = FirebaseAuth.instance;
@@ -36,14 +36,12 @@ class AuthRepository extends GetxController {
   // -- Function to share the Relevant Screen
   screenRedirect() async {
     final user = _auth.currentUser;
-
     if (user != null) {
-      Get.put(UserController());
       // If the user is logged in
       if (user.emailVerified) {
+        userController.fetchUserData();
         // Initialize User Specific Data
         await AppLocalStorage.init(user.uid);
-
         // If the user's email is verified, navigate to the Navigation Menu
         Get.offAll(() => const NavigationMenu());
       } else {
@@ -56,7 +54,7 @@ class AuthRepository extends GetxController {
       // Check if it's the first time launching the app
       deviceStorage.read("isFirstTime") != true
           ? Get.offAll(() => const SignInScreen())
-          : Get.offAll(const OnboardingScreen());
+          : Get.offAll(() => const OnboardingScreen());
     }
   }
 
@@ -200,9 +198,9 @@ class AuthRepository extends GetxController {
   Future<void> logout() async {
     try {
       await GoogleSignIn().signOut();
-      await FirebaseAuth.instance.signOut();
       // Remove the user data from the local storage
-      await AppLocalStorage.instance().clearAll();
+      await AppLocalStorage.reset();
+      await FirebaseAuth.instance.signOut();
       Get.offAll(() => const SignInScreen());
     } on FirebaseAuthException catch (e) {
       throw AppFirebaseAuthException(e.code).message;
@@ -222,7 +220,7 @@ class AuthRepository extends GetxController {
     try {
       await UserRepository.instance.removeUserRecord(_auth.currentUser!.uid);
       await _auth.currentUser?.delete();
-      Get.offAll(() => SignInScreen());
+      Get.offAll(() => const SignInScreen());
     } on FirebaseAuthException catch (e) {
       throw AppFirebaseAuthException(e.code).message;
     } on FirebaseException catch (e) {

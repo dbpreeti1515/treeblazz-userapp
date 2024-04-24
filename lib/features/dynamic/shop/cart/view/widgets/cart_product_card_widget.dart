@@ -3,7 +3,7 @@ import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/favorite/view/widgets/app_favorite_icon.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 import '../../../../../../utils/comman/my_text.dart';
@@ -21,7 +21,7 @@ class CartItemsCard extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller = CartController.instance;
     return GestureDetector(
-      onTap: () => controller.goToProductDetailePage(cartItem.productId),
+      onTap: () => controller.goToProductDetailePage(cartItem.product.id),
       child: Container(
         margin: EdgeInsets.symmetric(vertical: height * 0.006),
         decoration: BoxDecoration(
@@ -39,7 +39,7 @@ class CartItemsCard extends StatelessWidget {
               child: Stack(
                 children: [
                   AppCacheImage(
-                    image: cartItem.image,
+                    image: cartItem.product.thumbnailImg,
                     height: height * 0.15,
                     width: width * 0.32,
                     isNetworkImage: true,
@@ -48,7 +48,7 @@ class CartItemsCard extends StatelessWidget {
                     top: height * 0.01,
                     left: width * 0.02,
                     child: AppFavoriteIcon(
-                      productId: cartItem.productId,
+                      productId: cartItem.product.id,
                       iconSize: width * 0.04,
                     ),
                   ),
@@ -69,7 +69,7 @@ class CartItemsCard extends StatelessWidget {
                         SizedBox(
                           width: width * 0.4,
                           child: MyTextPoppines(
-                            text: cartItem.storeName,
+                            text: cartItem.product.storeName,
                             fontSize: width * 0.036,
                             fontWeight: FontWeight.w500,
                             color: const Color.fromARGB(255, 136, 134, 134),
@@ -88,7 +88,7 @@ class CartItemsCard extends StatelessWidget {
                       width: width * 0.4,
                       height: height * 0.04,
                       child: MyTextPoppines(
-                        text: cartItem.name,
+                        text: cartItem.product.name,
                         fontSize: width * 0.032,
                         fontWeight: FontWeight.w500,
                         maxLines: 2,
@@ -106,7 +106,8 @@ class CartItemsCard extends StatelessWidget {
                           remove: () => controller.removeOneFromCart(cartItem),
                         ),
                         MyTextPoppines(
-                          text: "\$${(cartItem.price).toStringAsFixed(1)}",
+                          text:
+                              "\$ ${(cartItem.quantity * cartItem.product.price).toStringAsFixed(1)}",
                           fontSize: width * 0.04,
                           fontWeight: FontWeight.w600,
                         )

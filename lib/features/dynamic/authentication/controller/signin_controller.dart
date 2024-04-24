@@ -21,7 +21,7 @@ class SigninController extends GetxController {
   final signInFormKey = GlobalKey<FormState>();
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
-  final userController = Get.put(UserController());
+
   // @override
   // void onInit() {
   //   emailController.text = localStorage.read("REMEMBER_ME_EMAIL");
@@ -68,28 +68,29 @@ class SigninController extends GetxController {
 
       // Remove Loader
       FullScreenLoader.stopLoading();
-      final authUser = AuthRepository.instance.authUser;
+      // final authUser = AuthRepository.instance.authUser;
 
       // Check if the user's email is verified
-      if (authUser!.emailVerified) {
-        // Fetch User Data
-        await userController.fetchUserData();
-        // If the user's email is verified, navigate to the Navigation Menu
-        Get.offAll(() => const NavigationMenu());
-        // Show Success Message
-        MySnackBar.showSuccess(
-          title: 'Congratulations',
-          message: 'You have successfully logged in.',
-        );
-      } else {
-        // If the user's email is not verified, navigate to the VerifyEmailScreen
-        Get.offAll(() => VerifyEmailScreen(email: authUser.email));
-        // Show Warning Message
-        MySnackBar.showWarning(
-          title: 'Verification Required',
-          message: 'Please verify your email address.',
-        );
-      }
+      AuthRepository.instance.screenRedirect();
+      // if (authUser!.emailVerified) {
+      //   // Fetch User Data
+      //   await userController.fetchUserData();
+      //   // If the user's email is verified, navigate to the Navigation Menu
+      //   Get.offAll(() => const NavigationMenu());
+      //   // Show Success Message
+      //   MySnackBar.showSuccess(
+      //     title: 'Congratulations',
+      //     message: 'You have successfully logged in.',
+      //   );
+      // } else {
+      //   // If the user's email is not verified, navigate to the VerifyEmailScreen
+      //   Get.offAll(() => VerifyEmailScreen(email: authUser.email));
+      //   // Show Warning Message
+      //   MySnackBar.showWarning(
+      //     title: 'Verification Required',
+      //     message: 'Please verify your email address.',
+      //   );
+      // }
     } catch (e) {
       // Remove Loader
       FullScreenLoader.stopLoading();
@@ -100,6 +101,7 @@ class SigninController extends GetxController {
 
   // -- Google SignIn Authentication
   Future<void> googleSignIn() async {
+    final userController = Get.put(UserController());
     try {
       // Start Loading
       FullScreenLoader.openLoadingDialog(

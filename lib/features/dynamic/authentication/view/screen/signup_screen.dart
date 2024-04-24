@@ -67,7 +67,7 @@ class SignUpScreen extends StatelessWidget {
                     MyTextFeild(
                       controller: signupController.phoneController,
                       headingText: "Phone Number",
-                      hintText: "79493**00",
+                      isNumberTypeField: true,
                       prefixIcon: Iconsax.call_copy,
                       focusNode: signupController.phoneNode,
                       validator: Validator.validateContactNo,
@@ -138,7 +138,7 @@ class SignUpScreen extends StatelessWidget {
               SizedBox(height: height * 0.015),
               Obx(
                 () => MyTextPoppines(
-                  text: addressController.addressList.length != 0
+                  text: addressController.addressList.isNotEmpty
                       ? "Suggested Address"
                       : "No Address Found",
                   fontSize: width * 0.028,
@@ -158,7 +158,7 @@ class SignUpScreen extends StatelessWidget {
                     return AddressCard(
                       address: address,
                       onTap: () {
-                        addressController.setSelectedAddress(address);
+                        addressController.selectGoogleAddress(address);
                       },
                     );
                   },

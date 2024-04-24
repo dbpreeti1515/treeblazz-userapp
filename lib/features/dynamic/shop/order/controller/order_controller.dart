@@ -12,11 +12,13 @@ import 'package:tree_blazz_01/features/dynamic/personalization/address/controlle
 import 'package:tree_blazz_01/features/dynamic/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/checkout/view/screens/order_placed_screen.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/order/repositories/order_repository.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/product/repositories/product_repositories.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/stores/controller/store_controller.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
+import 'package:tree_blazz_01/utils/helper/random_orderId_generator.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 import 'package:uuid/uuid.dart';
 
@@ -48,6 +50,47 @@ class OrderController extends GetxController {
 
     // Fetch Store Address
     return address.address.first;
+  }
+
+  // -- Set Cart
+  CartModel setCart() {
+    final cart = CartModel(
+      userId: userController.user.value.id,
+      storeId: cartController.cartItems.first.product.storeId,
+      items: cartController.cartItems,
+      subTotal: cartController.totalCartAmount.value,
+      tax: cartController.orderTax.value,
+      promoCode: cartController.isPromoCodeApplied.value
+          ? cartController.promoController.text
+          : '',
+      discount: cartController.orderDiscount.value,
+      shipping: cartController.orderShipping.value,
+      total: cartController.orderTotal.value,
+    );
+    return cart;
+  }
+
+  // -- Set Delivery Options
+  DeliveryOptionModel setDeliveryOption() {
+    final deliveryOption = DeliveryOptionModel(
+      deliveryOption: checkoutController.isScheduleVisible.value
+          ? DeliveryOption.schedule
+          : DeliveryOption.now,
+      deliveryTime: checkoutController.isScheduleVisible.value
+          ? "${checkoutController.date.value} ${checkoutController.time.value}"
+          : DateTime.now().toString(),
+    );
+    return deliveryOption;
+  }
+
+  // -- Set Status History
+  List<OrderStatusHistory> setOrderStatusHistory() {
+    final statusHistory = OrderStatusHistory(
+      status: NewOrderStatus.placed,
+      startDate: DateTime.now(),
+      reason: "Order Successfully Placed by User.",
+    );
+    return [statusHistory];
   }
 
   // -- Place Order
@@ -83,55 +126,39 @@ class OrderController extends GetxController {
         return;
       }
 
-      // -- Cart Model
-      final cart = CartModel(
-        userId: userController.user.value.id,
-        storeId: cartController.cartItems.first.storeId,
-        items: cartController.cartItems,
-        subTotal: cartController.totalCartAmount.value,
-        tax: cartController.orderTax.value,
-        promoCode: cartController.isPromoCodeApplied.value
-            ? cartController.promoController.text
-            : '',
-        discount: cartController.orderDiscount.value,
-        shipping: cartController.orderShipping.value,
-        total: cartController.orderTotal.value,
-      );
-
-      // -- Deliver Method Option Model
-      final deliveryOption = DeliveryOptionModel(
-        deliveryOption: checkoutController.isScheduleVisible.value
-            ? DeliveryOption.schedule
-            : DeliveryOption.now,
-        deliveryTime: checkoutController.isScheduleVisible.value
-            ? "${checkoutController.date.value} ${checkoutController.time.value}"
-            : DateTime.now().toString(),
-      );
-
       // -- fetch store address
-      final pickupAddress =
-          await fetchStoreAddress(cartController.cartItems.first.storeId);
+      final pickupAddress = await fetchStoreAddress(
+        cartController.cartItems.first.product.storeId,
+      );
+
+      // -- Generate Order Id
+      final orderId = generateOrderID(
+        userController.user.value.id,
+        cartController.cartItems.first.product.storeId,
+        cartController.cartItems.first.product.id,
+      );
 
       // Order Model
       final orderModel = OrderModel(
-        id: const Uuid().v4(),
-        cart: cart,
-        deliveryOption: deliveryOption,
+        id: orderId,
+        cart: setCart(),
+        deliveryOption: setDeliveryOption(),
         paymentId: '',
         deliveryAddress: addressController.selectedAddressModel.value,
         pickupAddress: pickupAddress,
-        review: RatingReviewModel.empty(),
         placedAt: DateTime.now(),
-        statusHistory: [
-          OrderStatusHistory(
-              status: NewOrderStatus.placed,
-              startDate: DateTime.now(),
-              reason: "Order Successfully Placed by User."),
-        ],
+        statusHistory: setOrderStatusHistory(),
       );
 
       // Placing order on Firestore DB
-      await orderRepo.placeOrder(orderModel);
+      await orderRepo
+          .placeOrder(orderModel)
+          .onError((error, stackTrace) => throw stackTrace);
+
+      // Update Product Stock
+      await ProductRepositories.instance.updateProductStock(
+        cartController.cartItems,
+      );
 
       orderModel.toJson().log("Order Details : Order Controller");
 
@@ -147,8 +174,12 @@ class OrderController extends GetxController {
         message: 'Your order has been placed successfully.',
       );
 
-      //
-      Get.to(() => OrderPlacedScreen());
+      // Add Order to Orders List
+      orders.insert(0, orderModel);
+      orders.refresh();
+
+      // Navigate to Order Placed Screen
+      Get.to(() => const OrderPlacedScreen());
     } catch (e) {
       // Remove Loader
       FullScreenLoader.stopLoading();

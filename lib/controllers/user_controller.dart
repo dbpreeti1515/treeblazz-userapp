@@ -22,11 +22,11 @@ class UserController extends GetxController {
   final userRepository = Get.put(UserRepository());
   final filePicker = Get.put(FilePickerController());
 
-  @override
-  onInit() {
-    super.onInit();
-    fetchUserData();
-  }
+  // @override
+  // onInit() {
+  //   super.onInit();
+  //   fetchUserData();
+  // }
 
   // -- Variables
   final Rx<UserModel> user = UserModel.empty().obs;
@@ -45,8 +45,8 @@ class UserController extends GetxController {
       this.user(user);
       this.user.refresh();
     } catch (e) {
-      MySnackBar.showError(title: e.toString());
       user(UserModel.empty());
+      MySnackBar.showError(title: e.toString());
     } finally {
       userLoading.value = false;
     }

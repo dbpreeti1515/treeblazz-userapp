@@ -38,10 +38,11 @@ class AddressController extends GetxController {
   GlobalKey formKey = GlobalKey<FormState>();
   RxString userInput = ''.obs;
   String _sessionToken = '';
-  final Rx<AddressModel> _selectedAddressModel = AddressModel.empty().obs;
-  final RxList _addressList = [].obs;
-  final Rx _selectedAddress = ''.obs;
   final RxBool _isDefault = false.obs;
+
+  final RxList _addressList = [].obs;
+  final Rx<AddressModel> _selectedAddressModel = AddressModel.empty().obs;
+  final Rx _selectedAddress = ''.obs;
   final RxInt _selectedIndex = 0.obs;
 
   // -- Getters
@@ -84,13 +85,19 @@ class AddressController extends GetxController {
   }
 
   // Set Selected Address
-  void setSelectedAddress(int index) {
+  void selectUserAddress(int index) {
     final addresses = userController.user.value.address;
     addresses[index].log("Selected Address");
     _selectedIndex.value = index;
-    _selectedAddress.value = addresses[index].address;
+    //  _selectedAddress.value = addresses[index].address;
     _selectedAddressModel.value = addresses[index];
     addressController.text = addresses[index].address;
+  }
+
+  // Set Selected Address for Signup
+  void selectGoogleAddress(String address) {
+    _selectedAddress.value = address;
+    addressController.text = address;
   }
 
   void setSelectedIndex(int index) {
@@ -215,6 +222,7 @@ class AddressController extends GetxController {
       // Update the user's name in the controller
       userController.user.value.address.insert(0, newAddress);
       userController.user.refresh();
+      print(userController.user.value.address);
 
       // Clear All Fields
       clearAllFields();

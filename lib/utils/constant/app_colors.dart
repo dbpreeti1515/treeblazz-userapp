@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tree_blazz_01/utils/constant/enum.dart';
 
 class AppColor {
   //static const rColor = Color(0xFF);
@@ -32,4 +33,26 @@ class AppColor {
   static const Color warningColor = Color(0xFFFFD700); // Yellow
   static const Color errorColor = Color(0xFFB00020); // Red
   static const Color successColor = Color(0xFF008000); // Green
+
+  // Convernt [NewOrderStatus] Emnu into Colors acc to Enum
+  static Color getOrderStatusColor(NewOrderStatus status) {
+    switch (status) {
+      case NewOrderStatus.placed:
+        return const Color(0xFF29AE61);
+      case NewOrderStatus.readyForPickup:
+        return Colors.blue; // Example color
+      case NewOrderStatus.outForPickup:
+        return Colors.orange; // Example color
+      case NewOrderStatus.pickedUpByDriver:
+        return Colors.yellow; // Example color
+      case NewOrderStatus.outForDelivery:
+        return Colors.purple; // Example color
+      case NewOrderStatus.delivered:
+        return Colors.green; // Example color
+      case NewOrderStatus.cancelled:
+        return Colors.red; // Example color
+      default:
+        return Colors.grey; // Example color for unknown status
+    }
+  }
 }

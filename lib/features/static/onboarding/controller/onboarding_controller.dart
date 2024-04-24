@@ -38,6 +38,6 @@ class OnboardingController extends GetxController {
     storage.write("isFirstTime", false);
     currentIndex.value = 2;
     pageController.jumpToPage(2);
-    Get.offAll(const SignInScreen());
+    Get.offAll(() => const SignInScreen());
   }
 }

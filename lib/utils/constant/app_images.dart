@@ -45,11 +45,16 @@ class AppImages {
   // -- Background
   static const String splashBackground =
       'assets/img/background/splash_background.jpg';
+  static const String fireworkBackground =
+      'assets/img/background/fireworks.png';
 
   // -- Empty
   static const String emptyBox = 'assets/img/empty/box.png';
   static const String emptyStore = 'assets/img/empty/store.png';
   static const String emptyWishlist = 'assets/img/empty/wishlist.png';
+  static const String imageNotFound = 'assets/img/empty/imageDefault.png';
+  static const String emptyAddress = 'assets/img/empty/address.png';
+
   // -- Animations
 
   static const String productsIllustration =

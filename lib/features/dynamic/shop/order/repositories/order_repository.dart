@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/exceptions/firebase_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/format_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/platform_exception_handler.dart';
+import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/data/models/order_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
@@ -99,6 +100,68 @@ class OrderRepository extends GetxController {
     } catch (e) {
       rethrow;
       //throw 'Something went wrong. Please try again';
+    }
+  }
+
+  // Update any field in specific Store Collections
+  Future<void> updateSingleField(orderId, Map<String, dynamic> json) async {
+    try {
+      await _db.collection("Orders").doc(orderId).update(json);
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'Something wen wrong. Please try again';
+    }
+  }
+
+  Future<void> createOrderAndUpdateStock(OrderModel order) async {
+    try {
+      print(order.cart.items.length);
+      // Run a transaction
+      _db.runTransaction((transaction) async {
+        // Create a new order document
+        DocumentReference newOrderRef = _db.collection("Orders").doc(order.id);
+        transaction.set(newOrderRef, order.toJson());
+
+        for (CartItemModel item in order.cart.items) {
+          DocumentReference<Map<String, dynamic>> productRef =
+              _db.collection('Products').doc(item.product.id);
+
+          // Fetch the current product data
+          DocumentSnapshot<Map<String, dynamic>> productSnapshot =
+              await transaction.get(productRef);
+          Map<String, dynamic>? productData = productSnapshot.data();
+
+          if (productData != null) {
+            // Calculate the new available quantity for the product
+            int currentQuantity = productData['availableQuantity'] ?? 0;
+            int newQuantity = currentQuantity - item.quantity;
+
+            // Update the available quantity in the product document
+            transaction.update(productRef, {'availableQuantity': newQuantity});
+          } else {
+            print('Product data not found for ID: ${item.product.id}');
+            // Handle the case where product data is not found
+          }
+        }
+      }).then((_) {
+        print('Transaction successfully committed.');
+      }).catchError((error) {
+        print('Transaction failed: $error');
+        // Handle error gracefully
+      });
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'Something wen wrong. Please try again';
     }
   }
 }

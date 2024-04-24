@@ -14,6 +14,7 @@ class AppCacheImage extends StatelessWidget {
     this.height = 56,
     this.fit = BoxFit.cover,
     this.onDoubleTap,
+    this.errorWidget,
   });
 
   final BoxFit? fit;
@@ -23,6 +24,7 @@ class AppCacheImage extends StatelessWidget {
   final double width;
   final double height;
   final VoidCallback? onDoubleTap;
+  final Widget? errorWidget;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +50,9 @@ class AppCacheImage extends StatelessWidget {
                   radius: 1,
                 ),
                 errorListener: (value) => const Icon(Icons.error),
-                errorWidget: (_, __, ___) => const Icon(Icons.error),
+                errorWidget: (_, __, ___) =>
+                    errorWidget ?? Image.asset(AppImages.imageNotFound),
+                // const Icon(Icons.error),
               )
             : Image(
                 fit: fit,

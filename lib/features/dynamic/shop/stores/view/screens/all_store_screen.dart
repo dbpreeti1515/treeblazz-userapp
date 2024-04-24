@@ -8,7 +8,7 @@ import 'package:tree_blazz_01/features/dynamic/shop/search/widget/search_textfei
 import 'package:tree_blazz_01/features/dynamic/shop/stores/controller/store_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/stores/view/screens/store_screen.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
@@ -172,83 +172,83 @@ class StoreCard extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
 
-    return Container(
-      margin: EdgeInsets.symmetric(
-        vertical: height * 0.02,
-        horizontal: width * 0.05,
-      ),
-      padding: EdgeInsets.symmetric(
-        vertical: height * 0.02,
-        horizontal: width * 0.015,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(width * 0.03),
-        color: AppColor.scaffoldBg,
-        boxShadow: [
-          BoxShadow(
-            offset: const Offset(5, 5),
-            blurRadius: 10,
-            spreadRadius: 3,
-            color: AppColor.black.withOpacity(0.09),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(width * 0.02),
-            child: AppCacheImage(
-              width: width * 0.3,
-              height: height * 0.14,
-              image: store.storeImages[0],
-              isNetworkImage: store.storeImages.isNotEmpty,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: EdgeInsets.symmetric(
+          vertical: height * 0.02,
+          horizontal: width * 0.05,
+        ),
+        padding: EdgeInsets.symmetric(
+          vertical: height * 0.02,
+          horizontal: width * 0.015,
+        ),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(width * 0.03),
+          color: AppColor.scaffoldBg,
+          boxShadow: [
+            BoxShadow(
+              offset: const Offset(5, 5),
+              blurRadius: 10,
+              spreadRadius: 3,
+              color: AppColor.black.withOpacity(0.09),
             ),
-          ),
-          SizedBox(width: width * 0.03),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: width * 0.45,
-                child: MyTextPoppines(
-                  text: store.storeName,
-                  color: AppColor.black,
-                  fontSize: width * 0.036,
-                  maxLines: 2,
-                  fontWeight: FontWeight.w600,
-                ),
+          ],
+        ),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(width * 0.02),
+              child: AppCacheImage(
+                width: width * 0.3,
+                height: height * 0.14,
+                image: store.storeImages[0],
+                isNetworkImage: store.storeImages.isNotEmpty,
               ),
-              SizedBox(height: height * 0.012),
-              SizedBox(
-                width: width * 0.4,
-                child: MyTextPoppines(
-                  text: store.address[0].address,
-                  color: AppColor.black,
-                  fontSize: width * 0.03,
-                  maxLines: 2,
-                  fontWeight: FontWeight.w500,
+            ),
+            SizedBox(width: width * 0.03),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: width * 0.45,
+                  child: MyTextPoppines(
+                    text: store.storeName,
+                    color: AppColor.black,
+                    fontSize: width * 0.036,
+                    maxLines: 2,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-              ),
-              SizedBox(height: height * 0.012),
-              RatingBarIndicator(
-                rating: store.averageRating,
-                itemBuilder: (context, index) => const Icon(
-                  Icons.star,
-                  color: Colors.amber,
+                SizedBox(height: height * 0.012),
+                SizedBox(
+                  width: width * 0.4,
+                  child: MyTextPoppines(
+                    text: store.address[0].address,
+                    color: AppColor.black,
+                    fontSize: width * 0.03,
+                    maxLines: 2,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-                itemCount: 5,
-                itemSize: width * 0.04,
-              ),
-            ],
-          ),
-          InkWell(
-            onTap: onTap,
-            child: Icon(
+                SizedBox(height: height * 0.012),
+                RatingBarIndicator(
+                  rating: store.averageRating,
+                  itemBuilder: (context, index) => const Icon(
+                    Icons.star,
+                    color: Colors.amber,
+                  ),
+                  itemCount: 5,
+                  itemSize: width * 0.04,
+                ),
+              ],
+            ),
+            Icon(
               CupertinoIcons.chevron_right,
               size: width * 0.06,
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

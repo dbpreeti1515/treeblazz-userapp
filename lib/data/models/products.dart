@@ -125,7 +125,7 @@ class NewProductModel {
       "published": published,
       "storeId": storeId,
       "storeName": storeName,
-      "ratingReview": ratingReview!.map((e) => e!.toJson()).toList(),
+      "ratingReview": ratingReview!.map((e) => e.toJson()).toList(),
     };
   }
 
@@ -154,6 +154,32 @@ class NewProductModel {
       published: data['published'] ?? false,
       storeId: data['storeId'] ?? "",
       storeName: data['storeName'] ?? "",
+      ratingReview: (data['ratingReview'] as List)
+              .map((item) => RatingReviewModel.fromJson(item))
+              .toList() ??
+          [],
+    );
+  }
+
+  // from Json
+  factory NewProductModel.fromJson(Map<String, dynamic> data) {
+    return NewProductModel(
+      id: data['id'] ?? '',
+      name: data['name'] ?? '',
+      price: data['price'] ?? 0.0,
+      salePrice: data['salePrice'] ?? 0.0,
+      description: data['description'] ?? '',
+      availableQuantity: data['availableQuantity'] ?? 0,
+      isFeatured: data['isFeatured'] ?? false,
+      isPopular: data['isPopular'] ?? false,
+      imgs: data['imgs'] ?? [],
+      thumbnailImg: data['thumbnailImg'] ?? '',
+      thcPercentage: data['thcPercentage'] ?? 0.0,
+      cbdPercentage: data['cbdPercentage'] ?? 0.0,
+      category: CategoryModel.fromJson(data['category']),
+      published: data['published'] ?? false,
+      storeId: data['storeId'] ?? '',
+      storeName: data['storeName'] ?? '',
       ratingReview: (data['ratingReview'] as List)
               .map((item) => RatingReviewModel.fromJson(item))
               .toList() ??

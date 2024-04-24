@@ -7,6 +7,7 @@ import 'package:tree_blazz_01/features/dynamic/personalization/address/view/widg
 import 'package:tree_blazz_01/features/dynamic/shop/search/widget/search_textfeild.dart';
 import 'package:tree_blazz_01/utils/comman/buttons/switch_button_with_subheading.dart';
 import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/show_google_addresses.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/validators/validators.dart';
@@ -66,56 +67,7 @@ class AddNewAddresScreen extends StatelessWidget {
 
               SizedBox(height: height * 0.03),
               // -- Address Information
-              MyTextPoppines(
-                text: "Address Information",
-                fontSize: width * 0.036,
-                fontWeight: FontWeight.w600,
-                color: Colors.black,
-              ),
-              SizedBox(height: height * 0.02),
-              SearchTextFeild(
-                controller: addressController.addressController,
-                heading: "Search Address",
-                fillColor: AppColor.white,
-              ),
-              Obx(
-                () => Visibility(
-                  visible: addressController.addressList.isNotEmpty,
-                  child: SizedBox(height: height * 0.02),
-                ),
-              ),
-              Obx(
-                () => Visibility(
-                  visible: addressController.addressList.isNotEmpty,
-                  child: MyTextPoppines(
-                    text: "Suggested Address",
-                    fontSize: width * 0.03,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.darkBlue,
-                  ),
-                ),
-              ),
-              SizedBox(height: height * 0.01),
-              Obx(
-                () => Visibility(
-                  visible: addressController.addressList.isNotEmpty,
-                  child: ListView.builder(
-                    padding: EdgeInsets.zero,
-                    shrinkWrap: true,
-                    itemCount: addressController.addressList.length,
-                    itemBuilder: (context, index) {
-                      final address =
-                          addressController.addressList[index]['description'];
-                      return AddressCard(
-                        address: address,
-                        onTap: () {
-                          addressController.setSelectedAddress(index);
-                        },
-                      );
-                    },
-                  ),
-                ),
-              ),
+              const GoogleAutoCompleteAddressWidget(),
               SizedBox(height: height * 0.02),
               // -- Set As Default Address
               Obx(

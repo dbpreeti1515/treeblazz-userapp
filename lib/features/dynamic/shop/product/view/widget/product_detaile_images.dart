@@ -2,10 +2,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_image_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/favorite/view/widgets/app_favorite_icon.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_box_image.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 class ProductImageSlider extends StatelessWidget {
@@ -80,6 +81,11 @@ class ProductImageSlider extends StatelessWidget {
                             width: imageSelected ? width * 0.25 : width * 0.2,
                             image: images[index],
                             isNetworkImage: true,
+                            errorWidget: Icon(
+                              Iconsax.image,
+                              color: AppColor.redColor,
+                              size: width * 0.08,
+                            ),
                           ),
                         ),
                       ),

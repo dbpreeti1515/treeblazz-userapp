@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
-import '../../../../../provider/notifiers/cart_notifier.dart';
 import 'my_text.dart';
 
 class CartIncDecButtonStyle1 extends StatelessWidget {

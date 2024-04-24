@@ -1,15 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/foundation.dart';
 import 'package:tree_blazz_01/data/models/address_model.dart';
 import 'package:tree_blazz_01/data/models/cart_model.dart';
 import 'package:tree_blazz_01/data/models/delivery_options_model.dart';
 import 'package:tree_blazz_01/data/models/rating_review_model.dart';
-import 'package:tree_blazz_01/data/models/user_model.dart';
 
-import '../../utils/constant/enum.dart';
-import 'cart_item_model.dart';
 import 'order_status_history_model.dart';
-import 'products.dart';
 
 class OrderModel {
   final String id;
@@ -18,7 +13,11 @@ class OrderModel {
   final String paymentId;
   final AddressModel deliveryAddress;
   final AddressModel pickupAddress;
-  final RatingReviewModel review;
+  // final bool isProductRated;
+  // final bool isDriverRated;
+  final RatingReviewModel? productReview;
+  final RatingReviewModel? driverReview;
+
   final DateTime placedAt;
   final List<OrderStatusHistory> statusHistory;
 
@@ -29,7 +28,8 @@ class OrderModel {
     required this.paymentId,
     required this.deliveryAddress,
     required this.pickupAddress,
-    required this.review,
+    this.productReview,
+    this.driverReview,
     required this.placedAt,
     required this.statusHistory,
   });
@@ -42,7 +42,8 @@ class OrderModel {
         paymentId: '',
         deliveryAddress: AddressModel.empty(),
         pickupAddress: AddressModel.empty(),
-        review: RatingReviewModel.empty(),
+        productReview: RatingReviewModel.empty(),
+        driverReview: RatingReviewModel.empty(),
         placedAt: DateTime.now(),
         statusHistory: [],
       );
@@ -56,7 +57,8 @@ class OrderModel {
       'paymentId': paymentId,
       'deliveryAddress': deliveryAddress.toJson(),
       'pickupAddress': pickupAddress.toJson(),
-      'review': review.toJson(),
+      'productReview': productReview?.toJson(),
+      'driverReview': driverReview?.toJson(),
       'placedAt': placedAt,
       'statusHistory': statusHistory.map((e) => e.toJson()).toList(),
     };
@@ -74,7 +76,8 @@ class OrderModel {
       paymentId: data['paymentId'] ?? '',
       deliveryAddress: AddressModel.fromJson(json['deliveryAddress']),
       pickupAddress: AddressModel.fromJson(json['pickupAddress']),
-      review: RatingReviewModel.fromJson(json['review']),
+      productReview: RatingReviewModel.fromJson(json['productReview'] ?? {}),
+      driverReview: RatingReviewModel.fromJson(json['driverReview'] ?? {}),
       placedAt: data['placedAt'].toDate(),
       statusHistory: (data['statusHistory'] as List)
           .map((item) => OrderStatusHistory.fromJson(item))
@@ -85,6 +88,6 @@ class OrderModel {
   // toString Method
   @override
   String toString() {
-    return 'OrderModel( id: $id, cart: $cart, deliveryOption: $deliveryOption, paymentId: $paymentId, deliveryAddress: $deliveryAddress, pickupAddress: $pickupAddress, review: $review, placedAt: $placedAt, statusHistory: $statusHistory)';
+    return 'OrderModel{id: $id, cart: $cart, deliveryOption: $deliveryOption, paymentId: $paymentId, deliveryAddress: $deliveryAddress, pickupAddress: $pickupAddress, productReview: $productReview, driverReview: $driverReview, placedAt: $placedAt, statusHistory: $statusHistory}';
   }
 }

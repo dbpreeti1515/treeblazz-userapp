@@ -54,7 +54,7 @@ class CheckoutDeliveryShoppingListCard extends StatelessWidget {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: cartController.cartItems.length,
-                  itemBuilder: (context, index) {
+                  itemBuilder: (_, index) {
                     return CartItemsCard(
                       cartItem: cartController.cartItems[index],
                     );

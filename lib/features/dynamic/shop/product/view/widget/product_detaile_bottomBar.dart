@@ -75,8 +75,10 @@ class ProductDetaileBottomBar extends StatelessWidget {
                   ? "Go to Cart"
                   : "Add to Cart",
               buttonColor: controller.productQuantityInCart.value < 1
-                  ? AppColor.greyColor
-                  : AppColor.redColor,
+                  ? AppColor.greyColor.withOpacity(0.5)
+                  : controller.isProductInCart(product.id)
+                      ? AppColor.green
+                      : AppColor.redColor,
               fontSize: width * 0.038,
               vspacing: height * 0.01,
               hspacing: width * 0.1,

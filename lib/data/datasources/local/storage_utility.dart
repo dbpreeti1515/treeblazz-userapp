@@ -19,6 +19,12 @@ class AppLocalStorage {
     _instance!._storage = GetStorage(bucketName);
   }
 
+  // Reset AppLocalStorage initialization
+  static Future<void> reset() async {
+    await AppLocalStorage.instance().clearAll();
+    _instance = null;
+  }
+
   //final _storage = GetStorage();
 
   // Generic method to save data

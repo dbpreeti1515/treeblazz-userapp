@@ -2,7 +2,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:provider/provider.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/features/dynamic/authentication/view/screen/verify_email_screen.dart';
@@ -12,7 +11,6 @@ import 'package:tree_blazz_01/firebase_options.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 import 'features/dynamic/shop/product/controller/product_controller.dart';
-import 'provider/providers.dart';
 import 'utils/routing/router.dart';
 
 void main() async {
@@ -39,7 +37,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       initialBinding: InitialBinding(),
-      debugShowCheckedModeBanner: false,
+      //  debugShowCheckedModeBanner: false,
       title: 'TB User',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
