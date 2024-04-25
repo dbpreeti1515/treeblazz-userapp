@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/datasources/local/storage_utility.dart';
 import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
+import 'package:tree_blazz_01/data/models/rating_review_model.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/helper/debouncing.dart';
@@ -34,20 +35,30 @@ class CartController extends GetxController {
   // Debounce duration
   final _debouncer = AppDebouncer(milliseconds: 1000);
 
+  // Conver Product To CartItemProduct
+  CartItemProduct convertProductToCartItemProduct(NewProductModel product) {
+    return CartItemProduct(
+      id: product.id,
+      name: product.name,
+      price: product.salePrice > 0.0 ? product.salePrice : product.price,
+      availableQuantity: product.availableQuantity,
+      thumbnailImg: product.thumbnailImg,
+      thcPercentage: product.thcPercentage,
+      cbdPercentage: product.cbdPercentage,
+      ratingReview: RatingReviewModel.empty(),
+      storeName: product.storeName,
+      storeId: product.storeId,
+    );
+  }
+
   // This function converts a ProductModel in a CartItemModel
   CartItemModel convertProductToCartItem(
     NewProductModel product,
     int quantity,
   ) {
     return CartItemModel(
-      product: product,
+      product: convertProductToCartItemProduct(product),
       quantity: quantity,
-      // productId: product.id,
-      // name: product.name,
-      // price: product.salePrice > 0.0 ? product.salePrice : product.price,
-      // image: product.thumbnailImg,
-      // storeName: product.storeName,
-      // storeId: product.storeId,
     );
   }
 

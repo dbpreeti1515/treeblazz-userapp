@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
@@ -21,6 +22,27 @@ class RatingReviewController extends GetxController {
 
   // Variables
   final reviewController = TextEditingController();
+  //  OrderModel updatedOrderRating = OrderModel.empty();
+
+  // // -- Method to update the rating of Products
+  // updateRating(OrderModel order, int index, double rating) {
+  //   // Create a copy of the order
+  //   updatedOrderRating = order.copyWith();
+
+  //   // Find the index of the item being rated
+  //   int itemIndex = updatedOrderRating.cart.items.indexWhere(
+  //       (item) => item.product.id == order.cart.items[index].product.id);
+
+  //   if (itemIndex != -1) {
+  //     // Update the rating of the item
+  //     updatedOrderRating.cart.items[itemIndex] =
+  //         updatedOrderRating.cart.items[itemIndex].copyWith(rating: rating);
+  //   }
+
+  //   print(updatedOrderRating.cart.items[0].rating);
+  //   print(updatedOrderRating.cart.items[1].rating);
+  //   print(updatedOrderRating.cart.items[2].rating);
+  // }
 
   // -- Create Review Json
   RatingReviewModel createReviewJson(dynamic rating, String orderId) {
@@ -64,10 +86,14 @@ class RatingReviewController extends GetxController {
 
       // -- Fetching the Ratings from CartItems
       final ratings = order.cart.items
-          .map((e) => e.rating)
+          .map((e) => e.copyWith().rating)
           .toList()
           .where((element) => element != null)
           .toList();
+
+      // print(ratings);
+
+      // -- Fetching the Temporary Ratings from  All CartItems
 
       // -- Fetching the ProductIds from CartItems
       final productIds = order.cart.items.map((e) => e.product.id).toList();
@@ -84,6 +110,8 @@ class RatingReviewController extends GetxController {
         final review = createReviewJson(ratings[i], order.id);
         productReviews!.insert(0, review);
 
+        order.cart.items[i].product.ratingReview = review;
+
         // Converting the List of Review List<Map<String, dynamic>>
         final updatedReviews =
             productReviews.map((review) => review.toJson()).toList();
@@ -93,8 +121,34 @@ class RatingReviewController extends GetxController {
         await productRepo.updateSingleField(productIds[i], data);
       }
 
+      // -- Loop through the each Order Cart Items and update the product rating according to nre review and then update the order
+      for (int i = 0; i < order.cart.items.length; i++) {
+        // Fetcing Product
+        final product = await productRepo.fetchProductById(productIds[i]);
+
+        // Getting the past review of Product
+        final productReviews = product.ratingReview;
+
+        // Add new Review to Product
+        final review = createReviewJson(ratings[i], order.id);
+        productReviews!.insert(0, review);
+
+        // Update the order item product rating
+        order.cart.items[i].product.ratingReview = review;
+
+        // Converting the List of Review List<Map<String, dynamic>>
+        final updatedReviews =
+            productReviews.map((review) => review.toJson()).toList();
+        Map<String, dynamic> data = {"ratingReview": updatedReviews};
+
+        // Update the Product with new Review in DB
+        await productRepo.updateSingleField(productIds[i], data);
+      }
+
+      // -- Update the product Order Id in the Review List of product
+
       // -- Add Review To Order CartItems in Review String To tracking the Review
-      updateOrderCartItemReview(order.id, order.cart.items);
+      updateOrderCartItemReview(order, order.id, order.cart.items);
 
       FullScreenLoader.stopLoading();
 
@@ -108,15 +162,24 @@ class RatingReviewController extends GetxController {
     }
   }
 
+  // -- Update the Order Cart Item Products After Review
+  void updateOrderCartItemProduct() {}
+
   // -- Add Review To Order CartItems in Review String To tracking the Review
   void updateOrderCartItemReview(
+    OrderModel order,
     String orderId,
     List<CartItemModel> items,
   ) async {
+    final productRating = order.cart.items.map((e) => e.rating).toList();
+
+    print("Order Id");
+    //  print(items[0].product.ratingReview![0].orderId);
     try {
       final json = {
         "cart.items": items.map((e) => e.toJson()).toList(),
       };
+      json.log();
       await OrderRepository.instance.updateSingleField(orderId, json);
     } catch (e) {
       MySnackBar.showWarning(title: "Oh snap!", message: e.toString());

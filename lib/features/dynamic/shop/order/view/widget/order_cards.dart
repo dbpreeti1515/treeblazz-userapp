@@ -29,11 +29,6 @@ class OrderCard extends StatelessWidget {
     return InkWell(
       onTap: () {
         Get.to(() => OrderDetailScreen(order: order));
-        // Navigator.of(context).pushScreen(
-        //   TrackOrderScreen(
-        //     orderStatus: orderStatus,
-        //   ),
-        // );
       },
       child: Container(
         padding: EdgeInsets.symmetric(

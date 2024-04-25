@@ -1,7 +1,9 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
+import 'package:tree_blazz_01/data/models/rating_review_model.dart';
 
 // class CartItemModel {
-//   final NewProductModel product;
+//   final CartItemProduct product;
 //   int quantity;
 //   // final String productId;
 //   // final String name;
@@ -58,7 +60,7 @@ import 'package:tree_blazz_01/data/models/products.dart';
 // }
 
 class CartItemModel {
-  final NewProductModel product;
+  final CartItemProduct product;
   int quantity;
   dynamic rating;
 
@@ -80,7 +82,7 @@ class CartItemModel {
   // fromJson
   factory CartItemModel.fromJson(Map<String, dynamic> data) {
     return CartItemModel(
-      product: NewProductModel.fromJson(data['product']),
+      product: CartItemProduct.fromJson(data['product']),
       quantity: data['quantity'] ?? 0,
       rating: data['rating'] ?? 0.0,
     );
@@ -94,7 +96,7 @@ class CartItemModel {
 
   // copyWith
   CartItemModel copyWith({
-    NewProductModel? product,
+    CartItemProduct? product,
     int? quantity,
     dynamic rating,
   }) {
@@ -103,5 +105,104 @@ class CartItemModel {
       quantity: quantity ?? this.quantity,
       rating: rating ?? this.rating,
     );
+  }
+}
+
+class CartItemProduct {
+  final String id;
+  final String name;
+  final double price;
+  int availableQuantity;
+  final String thumbnailImg;
+  final double thcPercentage;
+  final double cbdPercentage;
+  final String storeId;
+  final String storeName;
+  RatingReviewModel? ratingReview;
+
+  CartItemProduct({
+    required this.id,
+    required this.name,
+    required this.price,
+    required this.availableQuantity,
+    required this.thumbnailImg,
+    required this.thcPercentage,
+    required this.cbdPercentage,
+    required this.storeId,
+    required this.storeName,
+    required this.ratingReview,
+  });
+
+  // Empty Helper Function
+  static CartItemProduct empty() => CartItemProduct(
+        id: "",
+        name: "",
+        price: 0.0,
+        availableQuantity: 0,
+        thumbnailImg: "",
+        thcPercentage: 0.0,
+        cbdPercentage: 0.0,
+        storeId: "",
+        storeName: "",
+        ratingReview: RatingReviewModel.empty(),
+      );
+
+  // Conver Model to Json strucutre so that you can store data in Firestore
+  Map<String, dynamic> toJson() {
+    return {
+      "id": id,
+      "name": name,
+      "price": price,
+      "availableQuantity": availableQuantity,
+      "thumbnailImg": thumbnailImg,
+      "thcPercentage": thcPercentage,
+      "cbdPercentage": cbdPercentage,
+      "storeId": storeId,
+      "storeName": storeName,
+      "ratingReview": ratingReview!.toJson(),
+    };
+  }
+
+  // Map Json oriented document snapshot from Firesbase to CategoryModel
+  factory CartItemProduct.fromSnapshot(
+      DocumentSnapshot<Map<String, dynamic>> json) {
+    if (json.data() == null) return CartItemProduct.empty();
+
+    final data = json.data()!;
+
+    return CartItemProduct(
+      id: json.id,
+      name: data['name'] ?? "",
+      price: data['price'] ?? 0.0,
+      availableQuantity: data['availableQuantity'] ?? 0,
+      thumbnailImg: data['thumbnailImg'] ?? "",
+      thcPercentage: data['thcPercentage'] ?? 0.0,
+      cbdPercentage: data['cbdPercentage'] ?? 0.0,
+      storeId: data['storeId'] ?? "",
+      storeName: data['storeName'] ?? "",
+      ratingReview: RatingReviewModel.fromJson(data['ratingReview']),
+    );
+  }
+
+  // from Json
+  factory CartItemProduct.fromJson(Map<String, dynamic> data) {
+    return CartItemProduct(
+      id: data['id'] ?? '',
+      name: data['name'] ?? '',
+      price: data['price'] ?? 0.0,
+      availableQuantity: data['availableQuantity'] ?? 0,
+      thumbnailImg: data['thumbnailImg'] ?? '',
+      thcPercentage: data['thcPercentage'] ?? 0.0,
+      cbdPercentage: data['cbdPercentage'] ?? 0.0,
+      storeId: data['storeId'] ?? '',
+      storeName: data['storeName'] ?? '',
+      ratingReview: RatingReviewModel.fromJson(data['ratingReview']),
+    );
+  }
+
+  // toString Method
+  @override
+  String toString() {
+    return 'CartItemProduct{id: $id, name: $name, price: $price, availableQuantity: $availableQuantity, thumbnailImg: $thumbnailImg, thcPercentage: $thcPercentage, cbdPercentage: $cbdPercentage, storeId: $storeId, storeName: $storeName, ratingReview: $ratingReview}';
   }
 }

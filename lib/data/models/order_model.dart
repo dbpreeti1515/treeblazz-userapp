@@ -90,4 +90,31 @@ class OrderModel {
   String toString() {
     return 'OrderModel{id: $id, cart: $cart, deliveryOption: $deliveryOption, paymentId: $paymentId, deliveryAddress: $deliveryAddress, pickupAddress: $pickupAddress, productReview: $productReview, driverReview: $driverReview, placedAt: $placedAt, statusHistory: $statusHistory}';
   }
+
+  // CopyWith Method
+  OrderModel copyWith({
+    String? id,
+    CartModel? cart,
+    DeliveryOptionModel? deliveryOption,
+    String? paymentId,
+    AddressModel? deliveryAddress,
+    AddressModel? pickupAddress,
+    RatingReviewModel? productReview,
+    RatingReviewModel? driverReview,
+    DateTime? placedAt,
+    List<OrderStatusHistory>? statusHistory,
+  }) {
+    return OrderModel(
+      id: id ?? this.id,
+      cart: cart ?? this.cart,
+      deliveryOption: deliveryOption ?? this.deliveryOption,
+      paymentId: paymentId ?? this.paymentId,
+      deliveryAddress: deliveryAddress ?? this.deliveryAddress,
+      pickupAddress: pickupAddress ?? this.pickupAddress,
+      productReview: productReview ?? this.productReview,
+      driverReview: driverReview ?? this.driverReview,
+      placedAt: placedAt ?? this.placedAt,
+      statusHistory: statusHistory ?? this.statusHistory,
+    );
+  }
 }

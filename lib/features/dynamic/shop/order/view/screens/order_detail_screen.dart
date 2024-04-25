@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -103,7 +105,26 @@ class OrderReviewCard extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(RatingReviewController());
 
-    // print(order.cart.items.first.rating);
+    // bool allItemsRated(OrderModel order) {
+    //   // Iterate through each item in the order's cart
+    //   for (var item in order.cart.items) {
+    //     print(order.cart.items.length);
+    //     // Check if the item's rating review list is empty
+    //     // or if there is no rating review with a matching orderId
+    //     if (item.product.ratingReview == null ||
+    //         item.product.ratingReview!.isEmpty ||
+    //         !item.product.ratingReview!
+    //             .any((review) => review.orderId == order.id)) {
+    //       // print(item.product.ratingReview!.isEmpty);
+    //       print("Order ID: ${order.id}");
+    //       print(item.product.ratingReview!.map((e) => e.orderId));
+    //       print(false);
+    //       return false; // If any item is not rated, return false
+    //     }
+    //   }
+    //   //  print(true);
+    //   return true; // If all items are rated, return true
+    // }
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -114,91 +135,91 @@ class OrderReviewCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(height: height * 0.01),
-          MyTextPoppines(
-            text: order.cart.items.first.rating == 0
-                ? "Review Your Order"
-                : "Order Reviewed",
-            fontSize: width * 0.04,
-            fontWeight: FontWeight.w600,
-          ),
+          // MyTextPoppines(
+          //   // Check the Condition By Matching the rating of the product by order id
+          //   text:
+          //       !allItemsRated(order) ? "Review Your Order" : "Order Reviewed",
+          //   fontSize: width * 0.04,
+          //   fontWeight: FontWeight.w600,
+          // ),
           SizedBox(height: height * 0.02),
-          if (order.cart.items.any((element) => element.rating == 0))
-            // Subheading for review your order
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                MyTextPoppines(
-                  text: "Review your ordered Products and Delivery Partner",
-                  fontSize: width * 0.028,
-                  color: AppColor.greyColor,
-                  fontWeight: FontWeight.w500,
-                ),
-                SizedBox(height: height * 0.015),
-                // Rating Review
-                ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: order.cart.items.length,
-                  itemBuilder: (context, index) {
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        SizedBox(width: width * 0.02),
-                        // Product Name
-                        Expanded(
-                          flex: 2,
-                          child: MyTextPoppines(
-                            text:
-                                "${order.cart.items[index].quantity} X ${order.cart.items[index].product.name}",
-                            fontSize: width * 0.032,
-                            fontWeight: FontWeight.w500,
-                          ),
+          //      if (order.cart.items.any((element) => element.rating == 0))
+          // Subheading for review your order
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MyTextPoppines(
+                text: "Review your ordered Products and Delivery Partner",
+                fontSize: width * 0.028,
+                color: AppColor.greyColor,
+                fontWeight: FontWeight.w500,
+              ),
+              SizedBox(height: height * 0.015),
+              // Rating Review
+              ListView.builder(
+                shrinkWrap: true,
+                itemCount: order.cart.items.length,
+                itemBuilder: (context, index) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      SizedBox(width: width * 0.02),
+                      // Product Name
+                      Expanded(
+                        flex: 2,
+                        child: MyTextPoppines(
+                          text:
+                              "${order.cart.items[index].quantity} X ${order.cart.items[index].product.name}",
+                          fontSize: width * 0.032,
+                          fontWeight: FontWeight.w500,
                         ),
-                        // Rating Bar
-                        Expanded(
-                          child: RatingBar.builder(
-                            initialRating: 0,
-                            minRating: 1,
-                            itemSize: width * 0.05,
-                            direction: Axis.horizontal,
-                            updateOnDrag: true,
-                            unratedColor: AppColor.greyColor,
-                            glow: false,
-                            allowHalfRating: true,
-                            itemBuilder: (context, _) => Padding(
-                              padding: EdgeInsets.only(right: width * 0.01),
-                              child: const Icon(
-                                Icons.star_rounded,
-                                color: AppColor.golden,
-                              ),
+                      ),
+                      // Rating Bar
+                      Expanded(
+                        child: RatingBar.builder(
+                          initialRating: 0,
+                          minRating: 1,
+                          itemSize: width * 0.05,
+                          direction: Axis.horizontal,
+                          updateOnDrag: true,
+                          unratedColor: AppColor.greyColor,
+                          glow: false,
+                          allowHalfRating: true,
+                          itemBuilder: (context, _) => Padding(
+                            padding: EdgeInsets.only(right: width * 0.01),
+                            child: const Icon(
+                              Icons.star_rounded,
+                              color: AppColor.golden,
                             ),
-                            onRatingUpdate: (rating) {
-                              order.cart.items[index].rating = rating;
-                              print(order.cart.items[index].rating);
-                            },
                           ),
+                          onRatingUpdate: (rating) {
+                            order.cart.items[index].rating = rating;
+                            print(order.cart.items[index].rating);
+                          },
                         ),
-                      ],
-                    );
-                  },
-                ),
-                // Review Text Field
-                MyTextFeild(
-                  controller: controller.reviewController,
-                  headingText: "Tell us about your experience",
-                  maxLines: 3,
-                ),
-                SizedBox(height: height * 0.02),
-                // Submit Button
-                CustomBorderButton(
-                  fontSize: width * 0.032,
-                  vspacing: height * 0.014,
-                  fontWeight: FontWeight.w500,
-                  text: "Submit",
-                  borderColor: AppColor.redColor,
-                  onTap: () => controller.postReviews(order),
-                ),
-              ],
-            ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+              // Review Text Field
+              MyTextFeild(
+                controller: controller.reviewController,
+                headingText: "Tell us about your experience",
+                maxLines: 3,
+              ),
+              SizedBox(height: height * 0.02),
+              // Submit Button
+              CustomBorderButton(
+                fontSize: width * 0.032,
+                vspacing: height * 0.014,
+                fontWeight: FontWeight.w500,
+                text: "Submit",
+                borderColor: AppColor.redColor,
+                onTap: () => controller.postReviews(order),
+              ),
+            ],
+          ),
         ],
       ),
     );

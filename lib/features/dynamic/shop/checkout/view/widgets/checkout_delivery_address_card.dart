@@ -17,6 +17,7 @@ class CheckoutDeliveryAddressCard extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final addressController = Get.put(AddressController());
+    print(addressController.addressList.length);
     return Padding(
       padding: EdgeInsets.symmetric(
         vertical: height * 0.01,
@@ -24,7 +25,7 @@ class CheckoutDeliveryAddressCard extends StatelessWidget {
       ),
       child: Obx(
         () {
-          if (addressController.addressList.isEmpty) {
+          if (addressController.selectedAddress.value.isEmpty) {
             return Column(
               children: [
                 NoItemsFound(
