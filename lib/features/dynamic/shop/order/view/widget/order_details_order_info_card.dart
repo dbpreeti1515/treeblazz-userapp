@@ -80,7 +80,9 @@ class OrderDetailsOrderInfoCard extends StatelessWidget {
           ProfileMenu(
             onTap: () {},
             title: "Store Name",
-            value: order.cart.items.first.product.storeName,
+            value: order.cart.items.isNotEmpty
+                ? order.cart.items.first.product.storeName
+                : "",
             icon: Iconsax.shop_copy,
           ),
         ],

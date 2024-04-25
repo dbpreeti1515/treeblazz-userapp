@@ -62,7 +62,18 @@ class FavoritesScreen extends StatelessWidget {
                     //   onActionTapped: () =>
                     //       Get.off(() => const NavigationMenu()),
                     // );
-                    final loader = AppShimerEffect(width: width, height: 200);
+                    final loader = ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: 8,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding:
+                              EdgeInsets.symmetric(vertical: height * 0.01),
+                          child: AppShimerEffect(
+                              width: width, height: height * 0.12),
+                        );
+                      },
+                    );
                     final widget =
                         AppCloudHelperFunctions.checkMultiRecordState(
                       snapshot: snapshot,

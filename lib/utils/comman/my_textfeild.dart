@@ -12,6 +12,7 @@ class MyTextFeild extends StatelessWidget {
   final int? maxLines;
   final IconData? prefixIcon;
   final bool? isNumberTypeField;
+  final TextInputType? keyboardType;
 
   final FocusNode? focusNode;
   final Function(String)? onSubmit;
@@ -28,6 +29,7 @@ class MyTextFeild extends StatelessWidget {
     this.maxLines = 1,
     this.prefixIcon,
     this.isNumberTypeField,
+    this.keyboardType,
   });
 
   @override
@@ -55,7 +57,7 @@ class MyTextFeild extends StatelessWidget {
               : [],
           keyboardType: isNumberTypeField ?? false
               ? TextInputType.number
-              : TextInputType.text,
+              : keyboardType ?? TextInputType.text,
           textAlign: TextAlign.start,
           maxLength: isNumberTypeField ?? false ? 10 : null,
           decoration: InputDecoration(

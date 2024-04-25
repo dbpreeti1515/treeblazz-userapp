@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tree_blazz_01/controllers/file_picker_controller.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
@@ -118,10 +119,16 @@ class SignupController extends GetxController {
       // Register user in the Firebase Authentication & Save user data in the Firebase
       final userCredential = await AuthRepository.instance
           .registerWithEmailAndPassword(
-            emailController.text.trim(),
-            passwordController.text.trim(),
-          )
-          .onError((error, stackTrace) => FullScreenLoader.stopLoading());
+        emailController.text.trim(),
+        passwordController.text.trim(),
+      )
+          .onError(
+        (error, stackTrace) {
+          // Remove Loader
+          FullScreenLoader.stopLoading();
+          throw stackTrace;
+        },
+      );
 
       // Upload Documents
       String documentUrl = await userRepository.uploadImage(
@@ -172,8 +179,12 @@ class SignupController extends GetxController {
 
       // Save Authenticated user data in the Firebase Firestore
       await userRepository.saveUserRecord(newUser).onError(
-            (error, stackTrace) => FullScreenLoader.stopLoading(),
-          );
+        (error, stackTrace) {
+          // Remove Loader
+          FullScreenLoader.stopLoading();
+          throw stackTrace;
+        },
+      );
 
       // Remove Loader
       FullScreenLoader.stopLoading();
@@ -186,8 +197,10 @@ class SignupController extends GetxController {
 
       filepickerController.clearAll(); // Clear All Images
 
+      AuthRepository.instance.screenRedirect();
+
       // Move to Verify Email Screen
-      Get.to(() => VerifyEmailScreen(email: emailController.text.trim()));
+      // Get.to(() => VerifyEmailScreen(email: emailController.text.trim()));
     } catch (e) {
       // Remove Loader
       FullScreenLoader.stopLoading();

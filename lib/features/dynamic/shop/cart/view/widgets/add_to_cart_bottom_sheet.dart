@@ -163,10 +163,14 @@ class _ProductCard extends StatelessWidget {
             children: [
               SizedBox(height: height * 0.006),
               // Product Name
-              MyTextPoppines(
-                text: product.name,
-                fontSize: width * 0.045,
-                fontWeight: FontWeight.w500,
+              SizedBox(
+                width: width * 0.5,
+                child: MyTextPoppines(
+                  text: product.name,
+                  fontSize: width * 0.04,
+                  fontWeight: FontWeight.w500,
+                  maxLines: 1,
+                ),
               ),
               SizedBox(height: height * 0.006),
               // Store Name

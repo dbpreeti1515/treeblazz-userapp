@@ -215,6 +215,24 @@ class AuthRepository extends GetxController {
     }
   }
 
+  Future<void> logoutFromVirfyScreen() async {
+    try {
+      await GoogleSignIn().signOut();
+      await FirebaseAuth.instance.signOut();
+      Get.offAll(() => const SignInScreen());
+    } on FirebaseAuthException catch (e) {
+      throw AppFirebaseAuthException(e.code).message;
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'An unknown error occurred: $e';
+    }
+  }
+
   // [Delete User] - Remove user auth & Firebase account.
   Future<void> deleteAccount() async {
     try {

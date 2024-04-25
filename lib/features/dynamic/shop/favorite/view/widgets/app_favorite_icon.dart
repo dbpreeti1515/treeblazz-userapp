@@ -18,15 +18,15 @@ class AppFavoriteIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(FavoriteController());
     final width = MediaQuery.sizeOf(context).width;
-    return Container(
-      padding: EdgeInsets.all(width * 0.02),
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: Colors.white.withOpacity(0.8),
-      ),
-      child: Obx(
-        () => GestureDetector(
-          onTap: () => controller.toggleFavoriteProduct(productId),
+    return Obx(
+      () => GestureDetector(
+        onTap: () => controller.toggleFavoriteProduct(productId),
+        child: Container(
+          padding: EdgeInsets.all(width * 0.02),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Colors.white.withOpacity(0.8),
+          ),
           child: Icon(
             controller.isFavorites(productId)
                 ? CupertinoIcons.heart_fill

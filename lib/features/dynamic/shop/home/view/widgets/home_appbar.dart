@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
+import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/shimmer/app_shimmer_effect.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
@@ -31,7 +32,11 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
             elevation: 0.0,
             leadingWidth: width / 6.5,
             leading: Padding(
-              padding: EdgeInsets.only(left: width / 20, top: height / 64),
+              padding: EdgeInsets.only(
+                left: width / 20,
+                top: height / 64,
+                bottom: 2,
+              ),
               child: InkWell(
                 onTap: () => Navigator.pushNamed(context, "/myAddress"),
                 child: Container(
@@ -59,7 +64,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                     fontWeight: FontWeight.w500,
                     color: AppColor.greyColor,
                   ),
-                  SizedBox(height: height * 0.006),
+                  SizedBox(height: height * 0.002),
                   // -- Address
                   Obx(
                     () {
@@ -77,10 +82,27 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                           radius: 0,
                         );
                       } else {
-                        return MyTextPoppines(
-                          text: "Add Address",
-                          fontSize: width * 0.036,
-                          fontWeight: FontWeight.w600,
+                        return GestureDetector(
+                          onTap: () =>
+                              Navigator.pushNamed(context, "/myAddress"),
+                          child: Row(
+                            children: [
+                              MyTextPoppines(
+                                text: "No Address Found",
+                                fontSize: width * 0.032,
+                                fontWeight: FontWeight.w600,
+                              ),
+                              SizedBox(width: width * 0.02),
+                              CustomBorderButton(
+                                hspacing: width * 0.03,
+                                fontSize: width * 0.022,
+                                vspacing: height * 0.002,
+                                text: "Add",
+                                onTap: () =>
+                                    Navigator.pushNamed(context, "/myAddress"),
+                              )
+                            ],
+                          ),
                         );
                       }
                     },

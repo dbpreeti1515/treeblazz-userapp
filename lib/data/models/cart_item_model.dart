@@ -40,7 +40,7 @@ import 'package:tree_blazz_01/data/models/rating_review_model.dart';
 
 //   // fromJson
 //   factory CartItemModel.fromJson(Map<String, dynamic> data) {
-//     return CartItemModel(
+//     return CartItemModel
 //       productId: data['productId'] ?? '',
 //       name: data['name'] ?? '',
 //       image: data['image'] ?? '',
@@ -92,19 +92,6 @@ class CartItemModel {
   @override
   String toString() {
     return 'CartItemModel{product: $product, quantity: $quantity, rating: $rating}';
-  }
-
-  // copyWith
-  CartItemModel copyWith({
-    CartItemProduct? product,
-    int? quantity,
-    dynamic rating,
-  }) {
-    return CartItemModel(
-      product: product ?? this.product,
-      quantity: quantity ?? this.quantity,
-      rating: rating ?? this.rating,
-    );
   }
 }
 

@@ -29,7 +29,7 @@ class VerifyEmailScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
         actions: [
           IconButton(
-            onPressed: () => AuthRepository.instance.logout(),
+            onPressed: () => AuthRepository.instance.logoutFromVirfyScreen(),
             icon: const Icon(CupertinoIcons.clear),
           )
         ],

@@ -82,6 +82,7 @@ class SignUpScreen extends StatelessWidget {
                       controller: signupController.emailController,
                       headingText: "Email Address",
                       hintText: "****@gmail.com",
+                      keyboardType: TextInputType.emailAddress,
                       prefixIcon: Iconsax.direct_copy,
                       focusNode: signupController.emailNode,
                       validator: Validator.validateEmail,

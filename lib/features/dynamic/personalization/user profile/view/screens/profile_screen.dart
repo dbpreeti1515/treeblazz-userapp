@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
@@ -67,13 +68,15 @@ class ProfileScreen extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              SizedBox(
-                                width: width * 0.5,
-                                child: MyTextSansPro(
-                                  text: user.userName,
-                                  fontSize: width * 0.04,
-                                  fontWeight: FontWeight.w600,
-                                  maxLines: 1,
+                              Obx(
+                                () => SizedBox(
+                                  width: width * 0.5,
+                                  child: MyTextSansPro(
+                                    text: userController.user.value.userName,
+                                    fontSize: width * 0.04,
+                                    fontWeight: FontWeight.w600,
+                                    maxLines: 1,
+                                  ),
                                 ),
                               ),
                               Visibility(

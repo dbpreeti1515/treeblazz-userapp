@@ -43,6 +43,15 @@ class OrderController extends GetxController {
   RxBool isOrderPlacingLoading = false.obs;
   RxBool isOrderFetchingLoading = false.obs;
   RxList<OrderModel> orders = <OrderModel>[].obs;
+  Rx<OrderModel> selectedOrder = OrderModel.empty().obs;
+
+  // -- Getters
+  //OrderModel get selectedOrder => _selectedOrder.value;
+
+  // -- Set Selected Order
+  void setSelectedOrder(OrderModel order) {
+    selectedOrder.value = order;
+  }
 
   // -- Get Store By Id
   Future<AddressModel> fetchStoreAddress(String storeId) async {
@@ -112,6 +121,13 @@ class OrderController extends GetxController {
         return;
       }
 
+      if (addressController.selectedAddressModel.value.address.isEmpty) {
+        MySnackBar.showWarning(
+            title: "Select Address",
+            message: "Please select address to place order.");
+        return;
+      }
+
       // Start Loading
       FullScreenLoader.openLoadingDialog(
         "Processing Order...",
@@ -126,7 +142,7 @@ class OrderController extends GetxController {
         return;
       }
 
-      // -- fetch store address
+      // -- Fetch store address
       final pickupAddress = await fetchStoreAddress(
         cartController.cartItems.first.product.storeId,
       );
@@ -189,16 +205,14 @@ class OrderController extends GetxController {
   }
 
   // -- Fetch Orders
-  Future<List<OrderModel>> fetchOrders() async {
+  Future<void> fetchOrders() async {
     try {
       isOrderFetchingLoading.value = true;
       orders.value = await orderRepo.fetchOrders().onError((error, stackTrace) {
         return throw stackTrace;
       });
-      return orders;
     } catch (e) {
       MySnackBar.showError(title: "Oh snap!", message: e.toString());
-      return [];
     } finally {
       isOrderFetchingLoading.value = false;
     }

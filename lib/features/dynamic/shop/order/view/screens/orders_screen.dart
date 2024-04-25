@@ -16,7 +16,6 @@ class OrdersScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
     final orderController = Get.put(OrderController());
-    // orderController.fetchOrders();
 
     return Scaffold(
       appBar: const MyAppBarWithoutButton(text: "Orders History"),
@@ -27,6 +26,7 @@ class OrdersScreen extends StatelessWidget {
             () => Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                // -- Loading State
                 if (orderController.isOrderFetchingLoading.value)
                   ListView.builder(
                     shrinkWrap: true,
@@ -39,6 +39,7 @@ class OrdersScreen extends StatelessWidget {
                       );
                     },
                   )
+                // -- Orders List
                 else if (orderController.orders.isNotEmpty)
                   ListView.builder(
                     shrinkWrap: true,
@@ -48,6 +49,7 @@ class OrdersScreen extends StatelessWidget {
                       return OrderCard(order: order);
                     },
                   )
+                // -- No Orders Found
                 else
                   NoItemsFound(
                     title: "No Orders Found",
