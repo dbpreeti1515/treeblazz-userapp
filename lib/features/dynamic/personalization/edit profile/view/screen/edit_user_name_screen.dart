@@ -19,7 +19,7 @@ class EditUserNameScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(EditUsernameController());
     return Scaffold(
-      appBar: MyAppBar(text: "Update User Name"),
+      appBar: const MyAppBar(text: "Update User Name"),
       body: Padding(
         padding: EdgeInsets.symmetric(
           vertical: height * 0.01,

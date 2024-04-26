@@ -7,6 +7,7 @@ import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_c
 import 'package:tree_blazz_01/features/dynamic/shop/product/controller/product_image_controller.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/favorite/view/widgets/app_favorite_icon.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/full_screen_image_viewer.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 class ProductImageSlider extends StatelessWidget {
@@ -24,8 +25,9 @@ class ProductImageSlider extends StatelessWidget {
       children: [
         // Main Large Image
         GestureDetector(
-          onTap: () =>
-              controller.showLargedImage(controller.selectedProductImage.value),
+          onTap: () => Get.to(
+              () => FullScreenImageView(images: images, currentIndex: 0)),
+          //   controller.showLargedImage(controller.selectedProductImage.value),
           child: SizedBox(
             height: height * 0.4,
             child: Obx(

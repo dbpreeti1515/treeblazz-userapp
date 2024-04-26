@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:tree_blazz_01/data/models/order_model.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/checkout/view/widgets/order_detail_price_detail_card.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/order/controller/order_controller.dart';
+import 'package:tree_blazz_01/features/dynamic/shop/order/view/screens/track_order_screen.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/order/view/widget/delivery_patner_review_card.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/order/view/widget/order_detail_address_card.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/order/view/widget/order_detail_products_card.dart';
@@ -16,7 +15,6 @@ import 'package:tree_blazz_01/utils/constant/enum.dart';
 
 class OrderDetailScreen extends StatelessWidget {
   static const String routeName = '/orderDetail';
-
   const OrderDetailScreen({super.key});
 
   @override
@@ -41,13 +39,13 @@ class OrderDetailScreen extends StatelessWidget {
             Obx(
               () => Visibility(
                 visible: orderController.selectedOrder.value.statusHistory
-                    .map((e) => e.status == NewOrderStatus.placed)
+                    .map((e) => e.status == NewOrderStatus.delivered)
                     .contains(true),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     spacing,
-                    OrderReviewCard(),
+                    const OrderReviewCard(),
                   ],
                 ),
               ),
@@ -83,7 +81,14 @@ class OrderDetailScreen extends StatelessWidget {
               ),
               child: CustomButton(
                 text: "Track Order",
-                onTap: () {},
+                onTap: () {
+                  Get.to(
+                    () => TrackOrderScreen(
+                      orderStatus: order.statusHistory.first.status,
+                      orderId: order.id,
+                    ),
+                  );
+                },
               ),
             ),
             spacing,

@@ -10,6 +10,8 @@ import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/comman/shimmer/app_shimmer_effect.dart';
 import 'package:tree_blazz_01/utils/comman/sizes.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/app_circular_image.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/full_screen_image_viewer.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
@@ -42,18 +44,37 @@ class EditProfileScreen extends StatelessWidget {
                 children: [
                   Obx(() {
                     if (controller.updateProfilePictureLoading.value == true) {
-                      return AppShimerEffect(
+                      return Container(
                         width: width * 0.24,
                         height: height * 0.12,
-                        radius: 200,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(100),
+                          color: Colors.grey[200],
+                        ),
+                        child: Center(
+                          child: SizedBox(
+                            width: width * 0.04,
+                            height: width * 0.04,
+                            child: const CircularProgressIndicator(
+                              color: AppColor.redColor,
+                            ),
+                          ),
+                        ),
                       );
                     }
-                    return AppCircularImage(
-                      width: width * 0.12,
-                      height: height * 0.12,
-                      image: controller.user.value.profilePicture,
-                      isNetworkImage:
-                          controller.user.value.profilePicture.isNotEmpty,
+                    return GestureDetector(
+                      onTap: () => Get.to(
+                        () => FullScreenImageView(
+                            images: [controller.user.value.profilePicture],
+                            currentIndex: 0),
+                      ),
+                      child: AppCircularImage(
+                        width: width * 0.12,
+                        height: height * 0.12,
+                        image: controller.user.value.profilePicture,
+                        isNetworkImage:
+                            controller.user.value.profilePicture.isNotEmpty,
+                      ),
                     );
                   }),
                   Positioned(
@@ -88,7 +109,7 @@ class EditProfileScreen extends StatelessWidget {
                 color: Colors.black,
               ),
             ),
-            SizedBox(height: TSizes.spaceBtwItems),
+            const SizedBox(height: TSizes.spaceBtwItems),
             ProfileMenu(
               onTap: () {
                 Clipboard.setData(ClipboardData(text: user.id));

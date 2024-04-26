@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/features/dynamic/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/features/static/navigation%20menu/controller/navigation_menu_controller.dart';
+import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/utils/comman/buttons/circular_icon_button.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 
@@ -84,8 +85,8 @@ class ProductDetaileBottomBar extends StatelessWidget {
               hspacing: width * 0.1,
               onTap: controller.isProductInCart(product.id)
                   ? () {
-                      Get.back();
-                      NavigationMenuController.instance.onItemTapped(3);
+                      Get.delete<NavigationMenuController>();
+                      Get.to(() => const NavigationMenu(selectedIndex: 3));
                     }
                   : controller.productQuantityInCart.value < 1
                       ? () {}

@@ -98,11 +98,7 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
         settings: routeSettings,
         builder: (_) => const OrdersScreen(),
       );
-    case TrackOrderScreen.routeName:
-      return MaterialPageRoute(
-        settings: routeSettings,
-        builder: (_) => const TrackOrderScreen(),
-      );
+
     case TermsAndConditionsScreen.routeName:
       return MaterialPageRoute(
         settings: routeSettings,

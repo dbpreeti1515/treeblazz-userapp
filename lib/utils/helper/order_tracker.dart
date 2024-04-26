@@ -6,7 +6,7 @@ import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import '../constant/enum.dart';
 
 class OrderTracker extends StatefulWidget {
-  final OrderStatus? status;
+  final NewOrderStatus? status;
   final List<TextDto>? orderTitleAndDateList;
   final List<TextDto>? shippedTitleAndDateList;
   final List<TextDto>? outOfDeliveryTitleAndDateList;
@@ -52,8 +52,8 @@ class _OrderTrackerState extends State<OrderTracker>
 
   @override
   void initState() {
-    if (widget.status?.name == OrderStatus.order.name ||
-        widget.status?.name == OrderStatus.cancelled.name) {
+    if (widget.status?.name == NewOrderStatus.placed.name ||
+        widget.status?.name == NewOrderStatus.cancelled.name) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -64,7 +64,8 @@ class _OrderTrackerState extends State<OrderTracker>
           }
           setState(() {});
         });
-    } else if (widget.status?.name == OrderStatus.shipped.name) {
+    } else if (widget.status?.name == NewOrderStatus.readyForPickup.name ||
+        widget.status?.name == NewOrderStatus.outForPickup.name) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -92,8 +93,8 @@ class _OrderTrackerState extends State<OrderTracker>
           }
           setState(() {});
         });
-    } else if (widget.status?.name == OrderStatus.outOfDelivery.name ||
-        widget.status?.name == OrderStatus.delivered.name) {
+    } else if (widget.status?.name == NewOrderStatus.outForDelivery.name ||
+        widget.status?.name == NewOrderStatus.delivered.name) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -160,14 +161,12 @@ class _OrderTrackerState extends State<OrderTracker>
           isOrder: true,
           status: widget.status,
           controller: controller,
-          activeColor: widget.status == OrderStatus.pending
-              ? Colors.grey[300]
-              : widget.activeColor,
+          activeColor: widget.activeColor,
           isCompleted: isFirst,
           itemTitleAndDateList: widget.orderTitleAndDateList,
         ),
         // Add Cancelled status card if order has been cancelled
-        widget.status == OrderStatus.cancelled
+        widget.status == NewOrderStatus.cancelled
             ? OrderTrackerCard(
                 title: "Cancelled",
                 status: widget.status,
@@ -184,7 +183,7 @@ class _OrderTrackerState extends State<OrderTracker>
                 children: [
                   // Order Shipped
                   OrderTrackerCard(
-                    title: "Shipped",
+                    title: "Ready and Out for Pickup",
                     status: widget.status,
                     controller: controller2,
                     activeColor: widget.activeColor,
@@ -206,17 +205,18 @@ class _OrderTrackerState extends State<OrderTracker>
                     status: widget.status,
                     activeColor: widget.activeColor,
                     itemTitleAndDateList: widget.deliveredTitleAndDateList,
-                  ),
-                  // Rate Us
-                  OrderTrackerCard(
-                    title: "Rate Us",
-                    status: widget.status,
-                    activeColor: widget.inActiveColor,
-                    itemTitleAndDateList: [
-                      TextDto("Help us to improve our services by rating"),
-                    ],
                     isRateUs: true,
                   ),
+                  // Rate Us
+                  // OrderTrackerCard(
+                  //   title: "Rate Us",
+                  //   status: widget.status,
+                  //   activeColor: widget.inActiveColor,
+                  //   itemTitleAndDateList: [
+                  //     TextDto("Help us to improve our services by rating"),
+                  //   ],
+                  //   isRateUs: true,
+                  // ),
                 ],
               ),
       ],
@@ -225,7 +225,7 @@ class _OrderTrackerState extends State<OrderTracker>
 }
 
 class OrderTrackerCard extends StatefulWidget {
-  final OrderStatus? status;
+  final NewOrderStatus? status;
   final bool? isCompleted;
   final bool? isOrder;
   final String title;
@@ -262,11 +262,13 @@ class _OrderTrackerCardState extends State<OrderTrackerCard> {
     Color getContainerColor() {
       Color? contianerColor = widget.isOrder ?? false
           ? widget.activeColor
-          : (widget.status?.name == OrderStatus.shipped.name ||
-                      widget.status?.name == OrderStatus.outOfDelivery.name ||
-                      widget.status?.name == OrderStatus.delivered.name) &&
+          : (widget.status?.name == NewOrderStatus.readyForPickup.name ||
+                      widget.status?.name == NewOrderStatus.outForPickup.name ||
+                      widget.status?.name ==
+                          NewOrderStatus.outForDelivery.name ||
+                      widget.status?.name == NewOrderStatus.delivered.name) &&
                   (widget.isCompleted == true ||
-                      widget.status?.name == OrderStatus.delivered.name)
+                      widget.status?.name == NewOrderStatus.delivered.name)
               ? widget.activeColor ?? Colors.green
               : Colors.grey[300];
       return contianerColor!;

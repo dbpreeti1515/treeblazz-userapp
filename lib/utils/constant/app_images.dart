@@ -17,6 +17,7 @@ class AppImages {
   // -- Profile
   static const man = 'assets/img/man.png';
   static const driver = 'assets/img/profile/driver.png';
+  static const user = 'assets/img/profile/people.png';
 
   // -- Products
   static const cartridges = 'assets/img/products/cartridges.png';

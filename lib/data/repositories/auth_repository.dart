@@ -62,7 +62,9 @@ class AuthRepository extends GetxController {
 
   // [EmailAuthentication] - SignIn
   Future<UserCredential> signinWithEmailAndPassword(
-      String email, String password) async {
+    String email,
+    String password,
+  ) async {
     try {
       return await _auth.signInWithEmailAndPassword(
         email: email,
@@ -86,7 +88,9 @@ class AuthRepository extends GetxController {
       String email, String password) async {
     try {
       return await _auth.createUserWithEmailAndPassword(
-          email: email, password: password);
+        email: email,
+        password: password,
+      );
     } on FirebaseAuthException catch (e) {
       throw AppFirebaseAuthException(e.code).message;
     } on FirebaseException catch (e) {

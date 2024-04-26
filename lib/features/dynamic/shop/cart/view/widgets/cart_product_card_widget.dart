@@ -143,32 +143,41 @@ class CartProductQuanitiyWithIncAndDecButton extends StatelessWidget {
         InkWell(
           onTap: remove,
           child: CircleAvatar(
-            radius: width * 0.022,
-            backgroundColor: AppColor.redColor.withOpacity(0.1),
-            child: Icon(
-              Icons.remove,
-              size: width * 0.032,
-              color: AppColor.redColor,
+            radius: width * 0.035,
+            backgroundColor: AppColor.transparent,
+            child: CircleAvatar(
+              radius: width * 0.022,
+              backgroundColor: AppColor.redColor.withOpacity(0.1),
+              child: Icon(
+                Icons.remove,
+                size: width * 0.032,
+                color: AppColor.redColor,
+              ),
             ),
           ),
         ),
         Padding(
-            padding: EdgeInsets.symmetric(horizontal: width * 0.024),
-            child: MyTextPoppines(
-              text: item.quantity.toString(),
-              fontSize: width * 0.045,
-              color: AppColor.redColor,
-              fontWeight: FontWeight.w600,
-            )),
+          padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+          child: MyTextPoppines(
+            text: item.quantity.toString(),
+            fontSize: width * 0.045,
+            color: AppColor.redColor,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
         InkWell(
           onTap: add,
           child: CircleAvatar(
-            radius: width * 0.022,
-            backgroundColor: AppColor.redColor,
-            child: Icon(
-              Icons.add,
-              size: width * 0.032,
-              color: AppColor.white,
+            radius: width * 0.035,
+            backgroundColor: AppColor.transparent,
+            child: CircleAvatar(
+              radius: width * 0.022,
+              backgroundColor: AppColor.redColor,
+              child: Icon(
+                Icons.add,
+                size: width * 0.032,
+                color: AppColor.white,
+              ),
             ),
           ),
         ),

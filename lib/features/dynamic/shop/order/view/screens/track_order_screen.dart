@@ -10,9 +10,14 @@ import '../../../../../../utils/helper/order_tracker.dart';
 import '../../../../../../utils/comman/my_button.dart';
 
 class TrackOrderScreen extends StatelessWidget {
-  final OrderStatus? orderStatus;
+  final NewOrderStatus? orderStatus;
+  final String? orderId;
   static const String routeName = '/track';
-  const TrackOrderScreen({super.key, this.orderStatus});
+  const TrackOrderScreen({
+    super.key,
+    this.orderStatus,
+    required this.orderId,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +25,9 @@ class TrackOrderScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
 
     List<TextDto> orderList = [TextDto("Your order has been placed")];
-    List<TextDto> shippedList = [TextDto("Your order has been shipped")];
+    List<TextDto> shippedList = [
+      TextDto("Your order has been ready for pickup")
+    ];
     List<TextDto> outOfDeliveryList = [
       TextDto("Your order is out for delivery")
     ];
@@ -33,20 +40,14 @@ class TrackOrderScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            MyTextSansPro(
-              text: "Estimated",
-              fontSize: width * 0.038,
-              fontWeight: FontWeight.w600,
-              color: AppColor.black.withOpacity(0.7),
-            ),
-            SizedBox(height: height * 0.008),
-            MyTextPoppines(
-              text: "28 Mar, 2024 / 9.30 PM",
-              fontSize: width * 0.045,
-              fontWeight: FontWeight.w600,
-              color: AppColor.black,
-            ),
-            SizedBox(height: height * 0.035),
+            // SizedBox(height: height * 0.035),
+            // MyTextPoppines(
+            //   text: "Track Your Order Here !",
+            //   fontSize: width * 0.032,
+            //   fontWeight: FontWeight.w600,
+            //   color: AppColor.black.withOpacity(0.7),
+            // ),
+            SizedBox(height: height * 0.025),
             Container(
               padding: EdgeInsets.symmetric(
                 vertical: height * 0.02,
@@ -64,13 +65,13 @@ class TrackOrderScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         MyTextSansPro(
-                          text: "Track",
+                          text: "Order ID :",
                           fontSize: width * 0.038,
                           fontWeight: FontWeight.w600,
                           color: AppColor.black,
                         ),
                         MyTextSansPro(
-                          text: "BFCSXV",
+                          text: orderId ?? "",
                           fontSize: width * 0.038,
                           fontWeight: FontWeight.w600,
                           color: AppColor.greyColor,
@@ -85,7 +86,7 @@ class TrackOrderScreen extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: width * 0.05),
                     child: OrderTracker(
-                      status: orderStatus ?? OrderStatus.order,
+                      status: orderStatus ?? NewOrderStatus.placed,
                       activeColor: AppColor.redColor,
                       inActiveColor: AppColor.greyColor.withOpacity(0.6),
                       orderTitleAndDateList: orderList,
@@ -103,21 +104,6 @@ class TrackOrderScreen extends StatelessWidget {
               ),
             )
           ],
-        ),
-      ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.062,
-          vertical: height * 0.02,
-        ),
-        child: SizedBox(
-          height: height * 0.07,
-          child: CustomButton(
-            text: "Orders",
-            onTap: () => context.pushNamedRoute("/orders"),
-            vspacing: height * 0.02,
-            fontSize: width * 0.05,
-          ),
         ),
       ),
     );

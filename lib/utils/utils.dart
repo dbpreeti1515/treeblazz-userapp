@@ -27,30 +27,30 @@ class Utils {
     );
   }
 
-  static String getCategoryString(ProductCategory category) {
-    switch (category) {
-      case ProductCategory.flower:
-        return "Flowers";
-      case ProductCategory.preroll:
-        return "Preroll";
-      case ProductCategory.bong:
-        return "Bong";
-      case ProductCategory.pipe:
-        return "Pipe";
-      case ProductCategory.vap:
-        return "Vaporizer";
-      case ProductCategory.grinders:
-        return "Grinder";
-      case ProductCategory.cartridges:
-        return "Cartridges";
-      case ProductCategory.edibles:
-        return "Edibles";
-      case ProductCategory.smoking:
-        return "Smoking Accessories";
-      default:
-        return "Unknown";
-    }
-  }
+  // static String getCategoryString(ProductCategory category) {
+  //   switch (category) {
+  //     case ProductCategory.flower:
+  //       return "Flowers";
+  //     case ProductCategory.preroll:
+  //       return "Preroll";
+  //     case ProductCategory.bong:
+  //       return "Bong";
+  //     case ProductCategory.pipe:
+  //       return "Pipe";
+  //     case ProductCategory.vap:
+  //       return "Vaporizer";
+  //     case ProductCategory.grinders:
+  //       return "Grinder";
+  //     case ProductCategory.cartridges:
+  //       return "Cartridges";
+  //     case ProductCategory.edibles:
+  //       return "Edibles";
+  //     case ProductCategory.smoking:
+  //       return "Smoking Accessories";
+  //     default:
+  //       return "Unknown";
+  //   }
+  // }
 
   static String getFormattedDateSimple(int time) {
     DateFormat newFormat = DateFormat("MMMM dd, yyyy");
@@ -129,8 +129,23 @@ class Utils {
 
   // Format Date Time from String and Return String "MMMM dd" and "hh:mm am/pm"
   static String formatDateTimeFromString(String dateTime) {
-    DateTime date = DateTime.parse(dateTime);
+    // Define the format of your input date string
+    DateFormat inputFormat = DateFormat("MMMM dd, yyyy HH:mm");
+
+    // Parse the input date string using the defined format
+    DateTime date = inputFormat.parse(dateTime);
+
+    // Format the DateTime object into your desired output format
     return "${DateFormat("MMMM dd").format(date)} at ${DateFormat("hh:mm a").format(date)}";
+
+    // print(dateTime);
+    // DateTime date = DateTime.parse(dateTime);
+    // return "${DateFormat("MMMM dd").format(date)} at ${DateFormat("hh:mm a").format(date)}";
+  }
+
+  // Format Date Time from DateTime and Return String "MMMM dd" and "hh:mm am/pm"
+  static String formatDateTimeFromDateTime(DateTime dateTime) {
+    return "${DateFormat("MMMM dd").format(dateTime)} at ${DateFormat("hh:mm a").format(dateTime)}";
   }
 
   // Convernt [NewOrderStatus] Emnu into String

@@ -1,24 +1,14 @@
-enum OrderStatus {
-  order,
-  delivered,
-  shipped,
-  outOfDelivery,
-  pending,
-  cancelled,
-  rate
-}
-
-enum ProductCategory {
-  flower,
-  preroll,
-  bong,
-  pipe,
-  vap,
-  grinders,
-  cartridges,
-  edibles,
-  smoking,
-}
+// enum ProductCategory {
+//   flower,
+//   preroll,
+//   bong,
+//   pipe,
+//   vap,
+//   grinders,
+//   cartridges,
+//   edibles,
+//   smoking,
+// }
 
 enum PaymentMode { paySwifter }
 
@@ -73,6 +63,16 @@ enum ProductTags {
 //   // Driver app statuses
 //   outForDelivery, // Driver is en route for delivery
 //   delivered, // Order has been delivered by the driver
+// }
+
+// enum OrderStatus {
+//   pending,
+//   order, // Placed
+//   shipped, // Ready for Pickup
+//   outOfDelivery, // pickedUpByDriver  Out for Delivery
+//   delivered,
+//   cancelled,
+//   rate
 // }
 
 enum NewOrderStatus {

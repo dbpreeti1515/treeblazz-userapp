@@ -51,7 +51,7 @@ class AppFirebaseException implements Exception {
       case 'operation-not-allowed':
         return 'This operation is not allowed. Contact support for assistance.';
       case 'invalid-credential':
-        return 'The supplied credential is invalid. Please check the credential and try again.';
+        return 'Invalid Email/Password. Please check your credentials and try again.';
       case 'invalid-verification-code':
         return 'Invalid verification code. Please enter a valid code.';
       case 'invalid-verification-id':

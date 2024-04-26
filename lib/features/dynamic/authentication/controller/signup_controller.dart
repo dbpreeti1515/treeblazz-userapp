@@ -117,18 +117,19 @@ class SignupController extends GetxController {
       );
 
       // Register user in the Firebase Authentication & Save user data in the Firebase
-      final userCredential = await AuthRepository.instance
-          .registerWithEmailAndPassword(
+      final userCredential =
+          await AuthRepository.instance.registerWithEmailAndPassword(
         emailController.text.trim(),
         passwordController.text.trim(),
       )
-          .onError(
-        (error, stackTrace) {
-          // Remove Loader
-          FullScreenLoader.stopLoading();
-          throw stackTrace;
-        },
-      );
+          //     .onError(
+          //   (error, stackTrace) {
+          //     // Remove Loader
+          //     FullScreenLoader.stopLoading();
+          //     throw stackTrace;
+          //   },
+          // )
+          ;
 
       // Upload Documents
       String documentUrl = await userRepository.uploadImage(
@@ -178,13 +179,15 @@ class SignupController extends GetxController {
       newUser.toString().log("User Model -> onSignup");
 
       // Save Authenticated user data in the Firebase Firestore
-      await userRepository.saveUserRecord(newUser).onError(
-        (error, stackTrace) {
-          // Remove Loader
-          FullScreenLoader.stopLoading();
-          throw stackTrace;
-        },
-      );
+      await userRepository.saveUserRecord(newUser)
+          // .onError(
+          //   (error, stackTrace) {
+          //     // Remove Loader
+          //     FullScreenLoader.stopLoading();
+          //     throw stackTrace;
+          //   },
+          // )
+          ;
 
       // Remove Loader
       FullScreenLoader.stopLoading();
@@ -206,6 +209,7 @@ class SignupController extends GetxController {
       FullScreenLoader.stopLoading();
       // Show some Generic Error to the user'
       MySnackBar.showWarning(title: e.toString());
+      throw Exception();
     }
   }
 }

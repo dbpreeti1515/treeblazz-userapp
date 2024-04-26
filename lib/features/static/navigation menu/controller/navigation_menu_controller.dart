@@ -14,6 +14,7 @@ class NavigationMenuController extends GetxController {
 
   @override
   void onInit() {
+    selectedIndex.value = preferredIndex ?? 0;
     pageController = PageController(initialPage: selectedIndex.value);
     super.onInit();
   }

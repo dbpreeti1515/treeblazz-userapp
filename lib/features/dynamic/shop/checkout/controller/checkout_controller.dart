@@ -60,8 +60,7 @@ class CheckoutCotroller extends GetxController {
     );
     selectedDate.then((value) {
       if (value == null) return;
-      if (value.millisecondsSinceEpoch <
-          DateTime.now().millisecondsSinceEpoch) {
+      if (value.day < DateTime.now().day) {
         MySnackBar.showWarning(
             title: "Invalid Date", message: "Please select a valid date");
         return;
@@ -85,7 +84,7 @@ class CheckoutCotroller extends GetxController {
           data: ThemeData.light().copyWith(
             colorScheme: const ColorScheme.light(
               primary: AppColor.redColor,
-              secondary: AppColor.transparent,
+              secondary: AppColor.redColor,
               onPrimary: Colors.white,
               surface: Colors.white,
               onSurface: Colors.black,
@@ -97,7 +96,15 @@ class CheckoutCotroller extends GetxController {
     );
     controller.selectedTime.then((value) {
       if (value == null) return;
-      if (value.hour < DateTime.now().hour) {
+      DateTime now = DateTime.now();
+      DateTime selectedDateTime = DateTime(
+        now.year,
+        now.month,
+        now.day,
+        value.hour,
+        value.minute,
+      );
+      if (selectedDateTime.isBefore(now)) {
         MySnackBar.showWarning(
           title: "Invalid Time",
           message: "Please select a valid time",

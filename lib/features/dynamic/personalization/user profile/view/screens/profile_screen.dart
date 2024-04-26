@@ -54,6 +54,9 @@ class ProfileScreen extends StatelessWidget {
                     // -- Profile Image
                     Expanded(
                       child: AppCircularImage(
+                        backgroundColor: user.profilePicture.isNotEmpty
+                            ? AppColor.greyColor
+                            : AppColor.white,
                         width: width * 0.06,
                         image: user.profilePicture,
                         isNetworkImage: user.profilePicture.isNotEmpty,

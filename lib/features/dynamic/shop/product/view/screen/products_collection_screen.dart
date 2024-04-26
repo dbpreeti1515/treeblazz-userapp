@@ -22,8 +22,7 @@ class ProductsCollectionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    print(width * 0.38);
-    print(height * 0.27);
+
     return Scaffold(
       backgroundColor: AppColor.scaffoldBg,
       appBar: MyAppBar(text: categorieName),
@@ -41,7 +40,8 @@ class ProductsCollectionScreen extends StatelessWidget {
                         crossAxisCount: 2,
                         crossAxisSpacing: width * 0.04,
                         mainAxisSpacing: height * 0.015,
-                        childAspectRatio: width * 0.38 / 210,
+                        mainAxisExtent: width * 0.58,
+                        //   childAspectRatio: width * 0.38 / 210,
                       ),
                       itemBuilder: (context, index) {
                         width * 0.4;

@@ -15,6 +15,7 @@ class AppCircularImage extends StatelessWidget {
     this.width = 56,
     this.height = 56,
     this.fit = BoxFit.cover,
+    this.assestImage,
   });
 
   final BoxFit? fit;
@@ -24,6 +25,7 @@ class AppCircularImage extends StatelessWidget {
   final Color? backgroundColor;
   final double width;
   final double height;
+  final String? assestImage;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,7 @@ class AppCircularImage extends StatelessWidget {
     final w = MediaQuery.sizeOf(context).width;
     return CircleAvatar(
       radius: width,
-      backgroundColor: AppColor.greyColor,
+      backgroundColor: backgroundColor ?? AppColor.greyColor,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(100),
         child: Center(
@@ -51,7 +53,7 @@ class AppCircularImage extends StatelessWidget {
                 )
               : Image(
                   fit: fit,
-                  image: const AssetImage(AppImages.man),
+                  image: AssetImage(assestImage ?? AppImages.user),
                   color: overlayColor,
                   height: height,
                 ),
