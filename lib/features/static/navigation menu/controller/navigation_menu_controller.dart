@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tree_blazz_01/features/dynamic/shop/cart/view/screens/cart_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/shop/home/view/screens/home_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/shop/order/view/screens/orders_screen.dart';
-import 'package:tree_blazz_01/features/dynamic/personalization/user%20profile/view/screens/profile_screen.dart';
+import 'package:tree_blazz_01/features/shop/cart/view/screens/cart_screen.dart';
+import 'package:tree_blazz_01/features/shop/home/view/screens/home_screen.dart';
+import 'package:tree_blazz_01/features/shop/order/view/screens/orders_screen.dart';
+import 'package:tree_blazz_01/features/personalization/user%20profile/view/screens/profile_screen.dart';
 
-import '../../../dynamic/shop/stores/view/screens/all_store_screen.dart';
+import '../../../shop/stores/view/screens/all_store_screen.dart';
 
 class NavigationMenuController extends GetxController {
   final int? preferredIndex;

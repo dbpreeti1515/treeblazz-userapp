@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:tree_blazz_01/features/dynamic/authentication/view/screen/signin_screen.dart';
+import 'package:tree_blazz_01/features/authentication/view/screen/signin_screen.dart';
 
 class OnboardingController extends GetxController {
   static OnboardingController get instance => Get.find();

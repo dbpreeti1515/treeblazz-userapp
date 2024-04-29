@@ -108,3 +108,10 @@ enum NewOrderStatus {
 }
 
 enum DeliveryOption { now, schedule }
+
+enum HttpMethod {
+  get,
+  post,
+  put,
+  delete,
+}

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/features/dynamic/shop/cart/controller/cart_controller.dart';
+import 'package:tree_blazz_01/features/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 import 'my_text.dart';

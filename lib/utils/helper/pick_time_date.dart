@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:tree_blazz_01/features/dynamic/shop/checkout/controller/checkout_controller.dart';
+import 'package:tree_blazz_01/features/shop/checkout/controller/checkout_controller.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 

@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:tree_blazz_01/data/models/order_model.dart';
+import 'package:tree_blazz_01/features/personalization/edit%20profile/view/screen/edit_profile_screen.dart';
+import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/enum.dart';
+import 'package:tree_blazz_01/utils/utils.dart';
+
+class OrderDetailsOrderInfoCard extends StatelessWidget {
+  final OrderModel order;
+  const OrderDetailsOrderInfoCard({super.key, required this.order});
+
+  @override
+  Widget build(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        vertical: height * 0.01,
+        horizontal: width * 0.045,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: height * 0.01),
+          MyTextPoppines(
+            text: "Order Information",
+            fontSize: width * 0.04,
+            fontWeight: FontWeight.w600,
+          ),
+          SizedBox(height: height * 0.02),
+          ProfileMenu(
+            onTap: () {
+              Clipboard.setData(ClipboardData(text: order.id));
+              MySnackBar.customToast(message: "Order Id Copied");
+            },
+            title: "Order Id",
+            value: order.id.substring(0, 10),
+            icon: Iconsax.copy_copy,
+          ),
+          ProfileMenu(
+            onTap: () {},
+            title: "Ordered At",
+            value: Utils.formatDateTime(order.placedAt),
+            icon: Iconsax.calendar_copy,
+          ),
+          ProfileMenu(
+            onTap: () {},
+            title: "Order Status",
+            value: Utils.getOrderStatusString(order.statusHistory.first.status),
+            icon: Iconsax.status_copy,
+          ),
+          ProfileMenu(
+            onTap: () {},
+            title: "Order Items",
+            value: order.cart.items.length.toString(),
+            icon: Iconsax.box_copy,
+          ),
+          ProfileMenu(
+            onTap: () {},
+            title: "Delivery Type",
+            value:
+                order.deliveryOption.deliveryOption == DeliveryOption.schedule
+                    ? "Scheduled Delivery"
+                    : "Fast Delivery",
+            icon: Icons.delivery_dining_outlined,
+          ),
+          ProfileMenu(
+            onTap: () {},
+            title: "Delivery Time",
+            value:
+                order.deliveryOption.deliveryOption == DeliveryOption.schedule
+                    ? Utils.formatDateTimeFromString(
+                        order.deliveryOption.deliveryTime)
+                    : "1 Hour Delivery",
+            icon: Icons.timeline,
+          ),
+          ProfileMenu(
+            onTap: () {},
+            title: "Store Name",
+            value: order.cart.items.isNotEmpty
+                ? order.cart.items.first.product.storeName
+                : "",
+            icon: Iconsax.shop_copy,
+          ),
+        ],
+      ),
+    );
+  }
+}
