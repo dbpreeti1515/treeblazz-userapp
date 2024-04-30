@@ -5,7 +5,9 @@ import 'package:tree_blazz_01/features/shop/product/view/widget/product_detaile_
 import 'package:tree_blazz_01/features/shop/product/view/widget/product_detaile_images.dart';
 import 'package:tree_blazz_01/features/shop/product/view/widget/product_detailes_colunm.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
+import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   static const String routeName = '/productDetail';
@@ -52,8 +54,22 @@ class ProductDetailsScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar:
-          ProductDetaileBottomBar(product: controller.productDetail),
+      bottomNavigationBar: controller.productDetail.availableQuantity != 0
+          ? ProductDetaileBottomBar(product: controller.productDetail)
+          : Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: width * 0.03,
+                vertical: height * 0.01,
+              ),
+              child: SizedBox(
+                height: height * 0.065,
+                child: CustomButton(
+                  fontSize: width * 0.04,
+                  text: 'OUT OF STOCK',
+                  onTap: () {},
+                ),
+              ),
+            ),
     );
   }
 }

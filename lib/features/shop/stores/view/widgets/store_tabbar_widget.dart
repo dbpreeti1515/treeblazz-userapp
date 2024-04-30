@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tree_blazz_01/features/shop/product/view/widget/product_horizontal_card.dart';
 import 'package:tree_blazz_01/features/shop/stores/controller/store_tabbar_controller.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
@@ -17,10 +18,10 @@ class StoreTabBar extends StatelessWidget {
     final controller = Get.put(StoreTabBarController());
     return Padding(
       padding: EdgeInsets.symmetric(
-        vertical: height * 0.02,
         horizontal: width * 0.02,
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           // -- Category TabBar
           Obx(
@@ -29,6 +30,7 @@ class StoreTabBar extends StatelessWidget {
               return SizedBox(
                 height: height * 0.06,
                 child: ListView.builder(
+                  shrinkWrap: true,
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
                   itemCount: controller.categories.length,
@@ -45,19 +47,24 @@ class StoreTabBar extends StatelessWidget {
                               horizontal: width * 0.05,
                             ),
                             decoration: BoxDecoration(
-                              color: current == index
-                                  ? AppColor.redColor
-                                  : const Color.fromARGB(255, 221, 221, 221),
-                              borderRadius: BorderRadius.circular(7),
+                              // color: current == index
+                              //     ? const Color.fromARGB(255, 253, 15, 43)
+                              //     : AppColor.containerGreyBorder,
+                              border: Border.all(
+                                color: current == index
+                                    ? const Color.fromARGB(255, 253, 15, 43)
+                                    : AppColor.greyColor.withOpacity(0.6),
+                              ),
+                              borderRadius: BorderRadius.circular(20),
                             ),
                             child: Center(
                               child: MyTextPoppines(
                                 text: controller.categories[index].name,
-                                fontSize: width * 0.038,
-                                fontWeight: FontWeight.w500,
+                                fontSize: width * 0.034,
+                                fontWeight: FontWeight.bold,
                                 color: current == index
-                                    ? Colors.white
-                                    : Colors.black,
+                                    ? AppColor.redColor
+                                    : Colors.black.withOpacity(0.6),
                               ),
                             ),
                           ),
@@ -69,7 +76,6 @@ class StoreTabBar extends StatelessWidget {
               );
             },
           ),
-          SizedBox(height: height * 0.015),
           // -- Product Lising
           Obx(() {
             // -- Loading State
@@ -111,17 +117,24 @@ class StoreTabBar extends StatelessWidget {
               );
             }
             // -- Product List
-            return Expanded(
+            return SizedBox(
+              height: height * 0.8,
               child: PageView.builder(
                 itemCount: controller.categories.length,
                 controller: controller.pageController,
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return ListView.builder(
+                    shrinkWrap: true,
                     itemCount: controller.filteredProducts.length,
                     itemBuilder: (context, index) {
-                      return StoreProductCard(
-                        product: controller.filteredProducts[index],
+                      return Column(
+                        children: [
+                          HorizontalProductCard(
+                            backgorundColor: AppColor.white,
+                            product: controller.filteredProducts[index],
+                          ),
+                        ],
                       );
                     },
                   );

@@ -69,20 +69,40 @@ class VerifyEmailScreen extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
 
-              // Buttons
               const SizedBox(height: TSizes.spaceBtwSections),
-              CustomButton(
-                text: "Conutine",
-                fontSize: width * 0.042,
-                vspacing: height * 0.018,
-                onTap: () => controller.checkEmailVerificationStatus(),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  MyTextPoppines(
+                    text: "Auto Redirect in",
+                    fontSize: width * 0.032,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  SizedBox(width: width * 0.05),
+                  SizedBox(
+                    width: width * 0.03,
+                    height: width * 0.03,
+                    child: const CircularProgressIndicator(
+                      color: AppColor.redColor,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: TSizes.spaceBtwItems),
+              const SizedBox(height: TSizes.spaceBtwSections),
+              // Button
+              // CustomButton(
+              //   text: "Conutine",
+              //   fontSize: width * 0.042,
+              //   vspacing: height * 0.018,
+              //   onTap: () => controller.checkEmailVerificationStatus(),
+              // ),
+              // const SizedBox(height: TSizes.spaceBtwItems),
               CustomButton(
                 text: "Resend Email",
                 fontSize: width * 0.035,
-                fontColor: AppColor.redColor,
-                buttonColor: AppColor.white,
+                //fontColor: AppColor.redColor,
+                //  buttonColor: AppColor.white,
                 onTap: () => controller.sendEmailVerification(),
               ),
             ],

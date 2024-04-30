@@ -26,7 +26,6 @@ class HomeScreen extends StatelessWidget {
     Get.put(ProductController());
     Get.put(CartController());
     return Scaffold(
-      backgroundColor: AppColor.white,
       appBar: const HomeAppBar(),
       body: SingleChildScrollView(
         child: Padding(

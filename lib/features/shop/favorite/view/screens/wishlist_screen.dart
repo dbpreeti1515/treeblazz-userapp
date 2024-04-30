@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/shop/favorite/controller/favorite_controller.dart';
 import 'package:tree_blazz_01/features/shop/favorite/view/widgets/favorite_item_card.dart';
+import 'package:tree_blazz_01/features/shop/product/view/widget/product_horizontal_card.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/comman/shimmer/app_shimmer_effect.dart';
@@ -54,14 +55,6 @@ class FavoritesScreen extends StatelessWidget {
                         ),
                       ],
                     );
-                    // final emptyWidget = AnimationLoaderWidget(
-                    //   text: "Whoops! Whishlist is Empty..",
-                    //   animation: AppImages.paperPlaneAnimation,
-                    //   showAction: true,
-                    //   actionText: "Lets add some",
-                    //   onActionTapped: () =>
-                    //       Get.off(() => const NavigationMenu()),
-                    // );
                     final loader = ListView.builder(
                       shrinkWrap: true,
                       itemCount: 8,
@@ -86,7 +79,7 @@ class FavoritesScreen extends StatelessWidget {
                       shrinkWrap: true,
                       itemCount: product.length,
                       itemBuilder: (context, index) {
-                        return FavoriteItemCard(
+                        return HorizontalProductCard(
                           product: product[index],
                         );
                       },

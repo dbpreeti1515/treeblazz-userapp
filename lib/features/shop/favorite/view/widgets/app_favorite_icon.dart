@@ -8,10 +8,13 @@ import '../../../../../utils/constant/app_colors.dart';
 class AppFavoriteIcon extends StatelessWidget {
   final String productId;
   final double? iconSize;
+  final Color? backgorundColor;
+
   const AppFavoriteIcon({
     super.key,
     required this.productId,
     this.iconSize,
+    this.backgorundColor,
   });
 
   @override
@@ -25,7 +28,7 @@ class AppFavoriteIcon extends StatelessWidget {
           padding: EdgeInsets.all(width * 0.02),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.white.withOpacity(0.8),
+            color: backgorundColor ?? Colors.white.withOpacity(0.8),
           ),
           child: Icon(
             controller.isFavorites(productId)

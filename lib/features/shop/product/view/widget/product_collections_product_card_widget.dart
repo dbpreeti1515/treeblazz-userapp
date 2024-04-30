@@ -129,9 +129,11 @@ class ProductsCollectionProductCard extends StatelessWidget {
 
 class ProductAddToCartButton extends StatelessWidget {
   final NewProductModel product;
+  final bool? isSinglePop;
   const ProductAddToCartButton({
     super.key,
     required this.product,
+    this.isSinglePop = false,
   });
 
   @override
@@ -145,7 +147,10 @@ class ProductAddToCartButton extends StatelessWidget {
         showModalBottomSheet(
           context: context,
           builder: (BuildContext context) {
-            return AddToCartBottomSheet(product: product);
+            return AddToCartBottomSheet(
+              product: product,
+              isSinglePop: isSinglePop,
+            );
           },
         );
       },

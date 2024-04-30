@@ -6,6 +6,7 @@ import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/features/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/features/shop/stores/view/widgets/store_rating_bar.dart';
 import 'package:tree_blazz_01/features/static/navigation%20menu/controller/navigation_menu_controller.dart';
+import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
@@ -15,7 +16,12 @@ import '../../../../../utils/comman/my_text.dart';
 
 class AddToCartBottomSheet extends StatelessWidget {
   final NewProductModel product;
-  const AddToCartBottomSheet({super.key, required this.product});
+  final bool? isSinglePop;
+  const AddToCartBottomSheet({
+    super.key,
+    required this.product,
+    this.isSinglePop = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -102,22 +108,37 @@ class AddToCartBottomSheet extends StatelessWidget {
               () {
                 final productQuantityInCart =
                     controller.getProductQuantityInCart(product.id);
+                final isProductInCart = productQuantityInCart == 0;
                 return CustomButton(
-                  text:
-                      productQuantityInCart == 0 ? "Add to Cart" : "Go to Cart",
-                  fontSize: width * 0.045,
-                  vspacing: height * 0.018,
-                  onTap: () {
-                    productQuantityInCart == 0
-                        ? controller.addOneToCart(
-                            controller.convertProductToCartItem(product, 1))
-                        : {
-                            Get.back(),
-                            Get.back(),
-                            NavigationMenuController.instance.onItemTapped(3),
-                          };
-                  },
-                );
+                    text: isProductInCart ? "Add to Cart" : "Go to Cart",
+                    fontSize: width * 0.045,
+                    vspacing: height * 0.018,
+                    buttonColor:
+                        isProductInCart ? AppColor.redColor : AppColor.green,
+                    onTap: isProductInCart
+                        ? () {
+                            controller.addOneToCart(controller
+                                .convertProductToCartItem(product, 1));
+                          }
+                        : () {
+                            Get.delete<NavigationMenuController>();
+                            Get.to(
+                                () => const NavigationMenu(selectedIndex: 3));
+                            // // check if there is any screen in stack
+                            // // if no then pop the bottom sheet and navigate to cart screen
+                            // if (isSinglePop!) {
+                            //   Get.back();
+                            //   NavigationMenuController.instance.onItemTapped(3);
+                            //   return;
+                            // }
+                            // // if yes then delete the NavigationMenuController
+                            // else {
+                            //   Get.delete<NavigationMenuController>();
+                            //   Get.to(
+                            //       () => const NavigationMenu(selectedIndex: 3));
+                            //   return;
+                            // }
+                          });
               },
             ),
             SizedBox(height: height * 0.035),
