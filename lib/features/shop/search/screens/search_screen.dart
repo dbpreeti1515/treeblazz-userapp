@@ -1,16 +1,15 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:tree_blazz_01/features/shop/categories/view/widget/category_card_widget.dart';
-import 'package:tree_blazz_01/features/shop/home/view/widgets/home_categories.dart';
+import 'package:get/get.dart';
+import 'package:tree_blazz_01/features/shop/categories/view/screen/categories_listview.dart';
+import 'package:tree_blazz_01/features/shop/search/controller/search_controller.dart';
+import 'package:tree_blazz_01/features/shop/search/widget/seached_store.dart';
+import 'package:tree_blazz_01/features/shop/search/widget/search_featured_products.dart';
+import 'package:tree_blazz_01/features/shop/search/widget/search_headline_widget.dart';
 import 'package:tree_blazz_01/features/shop/search/widget/search_textfeild.dart';
-import 'package:tree_blazz_01/features/shop/search/widget/near_by_product_card.dart';
-import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/features/shop/search/widget/searched_products.dart';
+import 'package:tree_blazz_01/features/shop/stores/view/widgets/featured_store.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
-import 'package:tree_blazz_01/utils/extensions/extensions.dart';
-
-import '../../../../utils/constant/app_images.dart';
-import '../../../../utils/comman/my_text.dart';
-import '../../product/view/screen/products_collection_screen.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 class SearchScreen extends StatelessWidget {
   static const String routeName = '/search';
@@ -20,100 +19,42 @@ class SearchScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    TextEditingController controller = TextEditingController();
-    List<String> categoriesName = [
-      "Flowers",
-      "Pre-rolls",
-      "Edibles",
-      "Cartridges",
-      "Smoking",
-      "Vaping",
-      "Hemp CBD",
-      "View All"
-    ];
-    List<String> images = [
-      AppImages.organicCBDFlower,
-      AppImages.preRolls,
-      AppImages.edibles,
-      AppImages.cartridges,
-      AppImages.bong,
-      AppImages.vap,
-      AppImages.hempCBD,
-      AppImages.preRolls,
-    ];
+    final controller = Get.put(SearchBarController());
+    final spacing = Container(
+      height: height * 0.02,
+      color: AppColor.scaffoldBg,
+    );
     return Scaffold(
-      appBar: const MyAppBar(text: "Product Near You"),
+      appBar: const MyAppBar(text: "Search"),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(
             vertical: height * 0.01,
-            horizontal: width * 0.045,
+            horizontal: width * 0.035,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SearchTextFeild(controller: controller),
-              SizedBox(height: height * 0.03),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  MyTextSansPro(
-                    text: "Categories",
-                    fontSize: width * 0.055,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  // MyTextPoppines(
-                  //   text: "See All",
-                  //   fontSize: width * 0.04,
-                  // ),
-                ],
+              SearchTextFeild(
+                controller: controller.searchController,
+                borderColor: AppColor.transparent,
+                heading: "Search By Products, Stores And Categories",
+                onChanged: (query) => controller.searchQuery.value = query,
               ),
-              SizedBox(height: height * 0.025),
-              SizedBox(
-                width: width,
-                height: height * 0.15,
-                child: ListView.builder(
-                  padding: EdgeInsets.zero,
-                  physics: const BouncingScrollPhysics(),
-                  itemCount: categoriesName.length,
-                  scrollDirection: Axis.horizontal,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: EdgeInsets.only(left: width * 0.035),
-                      child: CategoryCard(
-                        categoriesName: categoriesName[index],
-                        image: images[index],
-                        onTap: () {
-                          Navigator.of(context).pushScreen(
-                            ProductsCollectionScreen(
-                              categorieName: categoriesName[index],
-                              //  categorieImg: images[index],
-                            ),
-                          );
-                        },
-                      ),
-                    );
-                  },
-                ),
-              ),
-              SizedBox(height: height * 0.015),
-              MyTextSansPro(
-                text: "Near By",
-                fontSize: width * 0.065,
-                fontWeight: FontWeight.w600,
-                color: AppColor.darkBlue,
-              ),
+              const SearchHeadline(),
+              const ShowSearchProducts(),
+              const ShowSearchStores(),
+              spacing,
+              const SearchFeaturedProducts(),
+              spacing,
+              const FeaturedStoreListView(),
               SizedBox(height: height * 0.02),
-              SizedBox(
-                height: height * 0.435,
-                child: ListView.builder(
-                  itemCount: 4,
-                  scrollDirection: Axis.horizontal,
-                  itemBuilder: (context, index) {
-                    return const NearByProductCard();
-                  },
-                ),
-              )
+              spacing,
+              SizedBox(height: height * 0.02),
+              const CategoriesListView(),
+              SizedBox(height: height * 0.02),
+              spacing,
+              SizedBox(height: height * 0.02),
             ],
           ),
         ),

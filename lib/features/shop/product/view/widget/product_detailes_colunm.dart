@@ -42,7 +42,7 @@ class ProductDetaileColumn extends StatelessWidget {
             SizedBox(width: width * 0.01),
             MyTextPoppines(
               text: Utils.calculateAverageRating(product.ratingReview!)
-                  .toString(),
+                  .toStringAsFixed(1),
               fontSize: width * 0.045,
               color: AppColor.black,
               fontWeight: FontWeight.w600,

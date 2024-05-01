@@ -34,6 +34,9 @@ class AppColor {
   static const Color errorColor = Color(0xFFB00020); // Red
   static const Color successColor = Color(0xFF008000); // Green
 
+  // SearchBarBg
+  static const Color searchBarBg = Color.fromARGB(255, 244, 245, 247);
+
   // Convernt [NewOrderStatus] Emnu into Colors acc to Enum
   static Color getOrderStatusColor(NewOrderStatus status) {
     switch (status) {

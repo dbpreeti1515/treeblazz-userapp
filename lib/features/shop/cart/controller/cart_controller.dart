@@ -162,8 +162,11 @@ class CartController extends GetxController {
 
   // Add one item to the cart
   void addOneToCart(CartItemModel item) {
+    final productQuantityInCart = getProductQuantityInCart(item.product.id);
+    final availableQuantity = item.product.availableQuantity;
+
     // Check the available quantity of the product
-    if (item.quantity >= item.product.availableQuantity) {
+    if (productQuantityInCart >= availableQuantity) {
       _debouncer.run(() {
         MySnackBar.showWarning(
           title: "Out of Stock",
@@ -177,8 +180,10 @@ class CartController extends GetxController {
     final index = cartItems
         .indexWhere((element) => element.product.id == item.product.id);
     if (index >= 0) {
+      // Increment quantity if the item is already in the cart
       cartItems[index].quantity += 1;
     } else {
+      // Otherwise, add the item to the cart
       cartItems.add(item);
     }
     updateCart();

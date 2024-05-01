@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/features/shop/product/view/widget/expanded_desc_widget.dart';
 import 'package:tree_blazz_01/features/shop/product/view/widget/product_detaile_bottomBar.dart';
@@ -19,7 +20,10 @@ class ProductDetailsScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller = ProductController.instance;
     return Scaffold(
-      appBar: const MyAppBar(text: "Product Details"),
+      appBar: MyAppBar(
+        text: "Product Details",
+        onBack: () => Get.offAll(() => Get.back()),
+      ),
       body: SingleChildScrollView(
         child: SafeArea(
           child: Column(

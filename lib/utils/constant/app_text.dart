@@ -32,4 +32,8 @@ class AppText {
       "Stay informed and never miss an update by managing your notification preferences. Choose the type of notifications you want to receive and how you want to receive them.";
   static const String storeVerificationHeading =
       "Explore the Milestones of Your Store's Verification Process: A Comprehensive Status Overview from Pending to Verified";
+
+// -- Search
+  static const searchHeading =
+      "Find what you're looking for! Search by product name, product category or store name to discover exactly what you need. Can't find it? Let us know, and we'll help you out!";
 }

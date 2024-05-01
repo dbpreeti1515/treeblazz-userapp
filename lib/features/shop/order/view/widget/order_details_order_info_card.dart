@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/data/models/order_model.dart';
 import 'package:tree_blazz_01/features/personalization/edit%20profile/view/screen/edit_profile_screen.dart';
+import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
 
 class OrderDetailsOrderInfoCard extends StatelessWidget {
-  final OrderModel order;
-  const OrderDetailsOrderInfoCard({super.key, required this.order});
+  const OrderDetailsOrderInfoCard({super.key});
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final orderController = OrderController.instance;
+    final order = orderController.selectedOrder.value;
     return Padding(
       padding: EdgeInsets.symmetric(
         vertical: height * 0.01,
@@ -26,7 +29,7 @@ class OrderDetailsOrderInfoCard extends StatelessWidget {
         children: [
           SizedBox(height: height * 0.01),
           MyTextPoppines(
-            text: "Order Information",
+            text: "Order Details",
             fontSize: width * 0.04,
             fontWeight: FontWeight.w600,
           ),
@@ -46,12 +49,16 @@ class OrderDetailsOrderInfoCard extends StatelessWidget {
             value: Utils.formatDateTime(order.placedAt),
             icon: Iconsax.calendar_copy,
           ),
-          ProfileMenu(
-            onTap: () {},
-            title: "Order Status",
-            value: Utils.getOrderStatusString(order.statusHistory.first.status),
-            icon: Iconsax.status_copy,
-          ),
+          Obx(() {
+            final status =
+                orderController.selectedOrder.value.statusHistory.first.status;
+            return ProfileMenu(
+              onTap: () {},
+              title: "Order Status",
+              value: Utils.getOrderStatusString(status),
+              icon: Iconsax.status_copy,
+            );
+          }),
           ProfileMenu(
             onTap: () {},
             title: "Order Items",

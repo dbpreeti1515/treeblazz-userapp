@@ -40,10 +40,10 @@ class NavigationMenuController extends GetxController {
   // Update the current page when Tapped
   void onItemTapped(int index) {
     selectedIndex.value = index;
-    pageController.animateToPage(
+    pageController.jumpToPage(
       index,
-      duration: const Duration(milliseconds: 200),
-      curve: Curves.easeInOut,
+      // duration: const Duration(milliseconds: 200),
+      // curve: Curves.easeInOut,
     );
   }
 

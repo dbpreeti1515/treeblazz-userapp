@@ -25,47 +25,56 @@ class OrdersScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: const MyAppBarWithoutButton(text: "Your Orders"),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.045),
-          child: Obx(
-            () => Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // -- Loading State
-                if (orderController.isOrderFetchingLoading.value)
-                  ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: 8,
-                    itemBuilder: (context, index) {
-                      return Padding(
-                        padding: EdgeInsets.symmetric(vertical: height * 0.01),
-                        child: AppShimerEffect(
-                          width: width,
-                          height: height * 0.12,
-                        ),
-                      );
-                    },
-                  )
-                // -- Orders List
-                else if (orderController.orders.isNotEmpty)
-                  ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: orderController.orders.length,
-                    physics: const BouncingScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      final order = orderController.orders[index];
-                      return NewOrderCard(order: order);
-                    },
-                  )
-                // -- No Orders Found
-                else
-                  NoItemsFound(
-                    title: "No Orders Found",
-                    subTitle: "You have not placed any orders yet.",
-                    imgSize: width * 0.6,
-                  ),
-              ],
+      body: RefreshIndicator(
+        color: Colors.black,
+        backgroundColor: AppColor.lightPink,
+        onRefresh: () async {
+          await Future.delayed(const Duration(seconds: 1));
+          orderController.fetchOrders();
+        },
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: width * 0.045),
+            child: Obx(
+              () => Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // -- Loading State
+                  if (orderController.isOrderFetchingLoading.value)
+                    ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: 8,
+                      itemBuilder: (context, index) {
+                        return Padding(
+                          padding:
+                              EdgeInsets.symmetric(vertical: height * 0.01),
+                          child: AppShimerEffect(
+                            width: width,
+                            height: height * 0.12,
+                          ),
+                        );
+                      },
+                    )
+                  // -- Orders List
+                  else if (orderController.orders.isNotEmpty)
+                    ListView.builder(
+                      shrinkWrap: true,
+                      itemCount: orderController.orders.length,
+                      physics: const BouncingScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        final order = orderController.orders[index];
+                        return NewOrderCard(order: order);
+                      },
+                    )
+                  // -- No Orders Found
+                  else
+                    NoItemsFound(
+                      title: "No Orders Found",
+                      subTitle: "You have not placed any orders yet.",
+                      imgSize: width * 0.6,
+                    ),
+                ],
+              ),
             ),
           ),
         ),

@@ -12,7 +12,7 @@ class ProductImageController extends GetxController {
   // -- Variables
   RxString selectedProductImage = ''.obs;
 
-  Set<String> _images = {};
+  final RxList<String> _images = <String>[].obs;
 
   // -- Get All Images from product
   List<String> getAllProductImages(NewProductModel product) {
@@ -29,8 +29,9 @@ class ProductImageController extends GetxController {
       _images.addAll(product.imgs.map((e) => e.toString()).toList());
     }
 
+    _images.refresh();
     // Return the list of images
-    return _images.toList();
+    return _images;
   }
 
   // -- Show Image Popup

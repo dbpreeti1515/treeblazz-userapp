@@ -153,6 +153,7 @@ class StoreProfileDetaileCard extends StatelessWidget {
       width: width,
       height: height * 0.54,
       decoration: BoxDecoration(
+        color: AppColor.greyColor.withOpacity(0.2),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(width * 0.08),
           bottomRight: Radius.circular(width * 0.08),
@@ -196,11 +197,34 @@ class StoreProfileDetaileCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                CircleAvatar(
-                  radius: width * 0.07,
-                  backgroundColor: AppColor.greyColor,
-                  backgroundImage: NetworkImage(store.profilePicture),
+                Container(
+                  width: width * 0.14,
+                  height: width * 0.14,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColor.white,
+                    border: Border.all(
+                      width: 3,
+                      color: AppColor.white,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColor.white.withOpacity(0.8),
+                        spreadRadius: 5,
+                        blurRadius: 20,
+                      ),
+                    ],
+                  ),
+                  child: AppCircularImage(
+                    image: store.profilePicture,
+                    isNetworkImage: store.profilePicture.isNotEmpty,
+                  ),
                 ),
+                // CircleAvatar(
+                //   radius: width * 0.07,
+                //   backgroundColor: AppColor.greyColor,
+                //   backgroundImage: NetworkImage(store.profilePicture),
+                // ),
                 CircleAvatar(
                   radius: width * 0.05,
                   backgroundColor: AppColor.transparent,

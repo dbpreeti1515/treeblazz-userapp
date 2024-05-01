@@ -61,13 +61,6 @@ class OrderRepository extends GetxController {
       if (userId.isEmpty) {
         throw 'User not found';
       }
-      // final result = await _db
-      //     .collection("Orders")
-      //     .where("cart.userId", isEqualTo: userId)
-      //     .get();
-      // for (var doc in result.docs) {
-      //   await doc.reference.delete();
-      // }
       final result = await _db.collection("Orders").doc(orderId).get();
       await result.reference.delete();
       await _db.collection("Users").doc(userId).update({

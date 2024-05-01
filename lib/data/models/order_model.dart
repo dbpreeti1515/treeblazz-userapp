@@ -15,9 +15,8 @@ class OrderModel {
   final AddressModel pickupAddress;
   final RatingReviewModel? productReview; // Remove
   final RatingReviewModel? driverReview;
-
   final DateTime placedAt;
-  final List<OrderStatusHistory> statusHistory;
+  List<OrderStatusHistory> statusHistory;
 
   OrderModel({
     required this.id,

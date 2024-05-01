@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
+import 'package:tree_blazz_01/features/shop/product/view/widget/product_horizontal_card.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
@@ -24,7 +25,7 @@ class ProductsCollectionScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
 
     return Scaffold(
-      backgroundColor: AppColor.scaffoldBg,
+      //backgroundColor: AppColor.scaffoldBg,
       appBar: MyAppBar(text: categorieName),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: width * 0.065),
@@ -32,24 +33,35 @@ class ProductsCollectionScreen extends StatelessWidget {
           children: [
             products != null
                 ? Expanded(
-                    child: GridView.builder(
-                      padding: EdgeInsets.zero,
+                    child: ListView.builder(
+                      shrinkWrap: true,
                       physics: const BouncingScrollPhysics(),
                       itemCount: products!.length,
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: width * 0.04,
-                        mainAxisSpacing: height * 0.015,
-                        mainAxisExtent: width * 0.58,
-                        //   childAspectRatio: width * 0.38 / 210,
-                      ),
                       itemBuilder: (context, index) {
-                        width * 0.4;
-                        return ProductsCollectionProductCard(
+                        return HorizontalProductCard(
                           product: products![index],
                         );
                       },
                     ),
+
+                    //  GridView.builder(
+                    //   padding: EdgeInsets.zero,
+                    //   physics: const BouncingScrollPhysics(),
+                    //   itemCount: products!.length,
+                    //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    //     crossAxisCount: 2,
+                    //     crossAxisSpacing: width * 0.04,
+                    //     mainAxisSpacing: height * 0.015,
+                    //     mainAxisExtent: width * 0.58,
+                    //     //   childAspectRatio: width * 0.38 / 210,
+                    //   ),
+                    //   itemBuilder: (context, index) {
+                    //     width * 0.4;
+                    //     return ProductsCollectionProductCard(
+                    //       product: products![index],
+                    //     );
+                    //   },
+                    // ),
                   )
                 : const NoItemsFound(),
           ],

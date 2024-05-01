@@ -154,219 +154,229 @@ class NewOrderCard extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller = OrderController.instance;
 
-    return Container(
-      //height: height * 0.35,
-      margin: EdgeInsets.symmetric(vertical: height * 0.02),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        color: AppColor.white,
-        // Box shadow
-        boxShadow: [
-          BoxShadow(
-            color: AppColor.greyColor.withOpacity(0.2),
-            blurRadius: 15,
-            spreadRadius: 2,
-            offset: const Offset(0, 3),
+    return GestureDetector(
+      onTap: () {
+        controller.setSelectedOrder(order);
+        Get.to(() => const OrderDetailScreen());
+      },
+      child: Container(
+        //height: height * 0.35,
+        margin: EdgeInsets.symmetric(vertical: height * 0.02),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: AppColor.white,
+          border: Border.all(
+            color: AppColor.greyColor.withOpacity(0.8),
+            width: 1,
           ),
-        ],
-      ),
-      child: Column(
-        children: [
-          // -- Order Image and Details
-          Container(
-            width: width,
-            decoration: const BoxDecoration(
-              color: AppColor.lightBlue,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(10),
-                topRight: Radius.circular(10),
+          // Box shadow
+          boxShadow: [
+            BoxShadow(
+              color: AppColor.greyColor.withOpacity(0.2),
+              blurRadius: 15,
+              spreadRadius: 2,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Column(
+          children: [
+            // -- Order Image and Details
+            Container(
+              width: width,
+              decoration: const BoxDecoration(
+                color: AppColor.lightBlue,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(10),
+                  topRight: Radius.circular(10),
+                ),
+              ),
+              padding: EdgeInsets.symmetric(
+                vertical: height * 0.016,
+                horizontal: width * 0.035,
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Order Image
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(width * 0.02),
+                        child: AppCacheImage(
+                          width: width * 0.15,
+                          height: height * 0.08,
+                          image: order.cart.items.isNotEmpty
+                              ? order.cart.items.first.product.thumbnailImg
+                              : 'fallback_image_url',
+                          isNetworkImage: true,
+                        ),
+                      ),
+                      SizedBox(width: width * 0.03),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Order Id
+                          SizedBox(
+                            width: width * 0.4,
+                            child: MyTextPoppines(
+                              text: order.cart.items.first.product.storeName,
+                              fontSize: width * 0.035,
+                              fontWeight: FontWeight.w600,
+                              maxLines: 1,
+                            ),
+                          ),
+                          SizedBox(height: height * 0.005),
+                          SizedBox(
+                            width: width * 0.4,
+                            child: MyTextPoppines(
+                              text:
+                                  "${order.pickupAddress.city}, ${order.pickupAddress.state}",
+                              fontSize: width * 0.03,
+                              fontWeight: FontWeight.w500,
+                              color: AppColor.black.withOpacity(0.6),
+                              maxLines: 1,
+                            ),
+                          ),
+                          SizedBox(height: height * 0.005),
+                          SizedBox(
+                            width: width * 0.4,
+                            child: MyTextPoppines(
+                              text: "Order Id : ${order.id.substring(0, 5)}",
+                              fontSize: width * 0.03,
+                              fontWeight: FontWeight.w500,
+                              color: AppColor.black.withOpacity(0.6),
+                              maxLines: 1,
+                            ),
+                          ),
+                          SizedBox(height: height * 0.005),
+                        ],
+                      ),
+                    ],
+                  ),
+                  // Order Total Amount
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      vertical: height * 0.006,
+                      horizontal: width * 0.03,
+                    ),
+                    decoration: BoxDecoration(
+                        color: AppColor.greyColor.withOpacity(0.2)),
+                    child: MyTextPoppines(
+                      text: Utils.getOrderStatusString(
+                              order.statusHistory.first.status)
+                          .toUpperCase(),
+                      fontSize: width * 0.028,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.black.withOpacity(0.6),
+                    ),
+                  ),
+                ],
               ),
             ),
-            padding: EdgeInsets.symmetric(
-              vertical: height * 0.016,
-              horizontal: width * 0.035,
+            Divider(
+              thickness: 1,
+              color: AppColor.greyColor.withOpacity(0.5),
+              height: 0,
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            // -- Items
+            ListView.builder(
+              shrinkWrap: true,
+              padding: EdgeInsets.symmetric(
+                vertical: height * 0.02,
+                horizontal: width * 0.04,
+              ),
+              itemCount: order.cart.items.length,
+              itemBuilder: (context, index) {
+                final item = order.cart.items[index];
+                return Row(
                   children: [
-                    // Order Image
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(width * 0.02),
-                      child: AppCacheImage(
-                        width: width * 0.15,
-                        height: height * 0.08,
-                        image: order.cart.items.isNotEmpty
-                            ? order.cart.items.first.product.thumbnailImg
-                            : 'fallback_image_url',
-                        isNetworkImage: true,
-                      ),
+                    MyTextPoppines(
+                      text: "${item.quantity}  X  ",
+                      fontSize: width * 0.035,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.black.withOpacity(0.6),
                     ),
-                    SizedBox(width: width * 0.03),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Order Id
-                        SizedBox(
-                          width: width * 0.4,
-                          child: MyTextPoppines(
-                            text: order.cart.items.first.product.storeName,
-                            fontSize: width * 0.035,
-                            fontWeight: FontWeight.w600,
-                            maxLines: 1,
-                          ),
-                        ),
-                        SizedBox(height: height * 0.005),
-                        SizedBox(
-                          width: width * 0.4,
-                          child: MyTextPoppines(
-                            text:
-                                "${order.pickupAddress.city}, ${order.pickupAddress.state}",
-                            fontSize: width * 0.03,
-                            fontWeight: FontWeight.w500,
-                            color: AppColor.black.withOpacity(0.6),
-                            maxLines: 1,
-                          ),
-                        ),
-                        SizedBox(height: height * 0.005),
-                        SizedBox(
-                          width: width * 0.4,
-                          child: MyTextPoppines(
-                            text: "Order Id : ${order.id.substring(0, 5)}",
-                            fontSize: width * 0.03,
-                            fontWeight: FontWeight.w500,
-                            color: AppColor.black.withOpacity(0.6),
-                            maxLines: 1,
-                          ),
-                        ),
-                        SizedBox(height: height * 0.005),
-                      ],
+                    MyTextPoppines(
+                      text: item.product.name,
+                      fontSize: width * 0.035,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.black,
                     ),
                   ],
-                ),
-                // Order Total Amount
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    vertical: height * 0.006,
-                    horizontal: width * 0.03,
-                  ),
-                  decoration:
-                      BoxDecoration(color: AppColor.greyColor.withOpacity(0.2)),
-                  child: MyTextPoppines(
-                    text: Utils.getOrderStatusString(
-                            order.statusHistory.first.status)
-                        .toUpperCase(),
-                    fontSize: width * 0.028,
-                    fontWeight: FontWeight.w600,
-                    color: AppColor.black.withOpacity(0.6),
-                  ),
-                ),
-              ],
+                );
+              },
             ),
-          ),
-          Divider(
-            thickness: 1,
-            color: AppColor.greyColor.withOpacity(0.5),
-            height: 0,
-          ),
-          // -- Items
-          ListView.builder(
-            shrinkWrap: true,
-            padding: EdgeInsets.symmetric(
-              vertical: height * 0.02,
-              horizontal: width * 0.04,
+            Divider(
+              thickness: 1,
+              color: AppColor.greyColor.withOpacity(0.5),
+              height: 0,
             ),
-            itemCount: order.cart.items.length,
-            itemBuilder: (context, index) {
-              final item = order.cart.items[index];
-              return Row(
+            // -- Time and Date of Order + Price
+            Padding(
+              padding: EdgeInsets.symmetric(
+                vertical: height * 0.015,
+                horizontal: width * 0.04,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   MyTextPoppines(
-                    text: "${item.quantity}  X  ",
-                    fontSize: width * 0.035,
+                    text: Utils.formatDateTime(order.placedAt),
+                    fontSize: width * 0.032,
                     fontWeight: FontWeight.w500,
                     color: AppColor.black.withOpacity(0.6),
                   ),
                   MyTextPoppines(
-                    text: item.product.name,
-                    fontSize: width * 0.035,
-                    fontWeight: FontWeight.w600,
-                    color: AppColor.black,
+                    text: "Total : \$${order.cart.total.toStringAsFixed(2)}",
+                    fontSize: width * 0.032,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.black.withOpacity(0.6),
                   ),
                 ],
-              );
-            },
-          ),
-          Divider(
-            thickness: 1,
-            color: AppColor.greyColor.withOpacity(0.5),
-            height: 0,
-          ),
-          // -- Time and Date of Order + Price
-          Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: height * 0.015,
-              horizontal: width * 0.04,
+              ),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                MyTextPoppines(
-                  text: Utils.formatDateTime(order.placedAt),
-                  fontSize: width * 0.032,
-                  fontWeight: FontWeight.w500,
-                  color: AppColor.black.withOpacity(0.6),
-                ),
-                MyTextPoppines(
-                  text: "Total : \$${order.cart.total.toStringAsFixed(2)}",
-                  fontSize: width * 0.032,
-                  fontWeight: FontWeight.w500,
-                  color: AppColor.black.withOpacity(0.6),
-                ),
-              ],
-            ),
-          ),
-          Divider(
-            thickness: 1,
-            color: AppColor.greyColor.withOpacity(0.5),
-            height: 0,
-          ),
-          // -- View Order and ReOrder buttons
-          Padding(
-            padding: EdgeInsets.symmetric(
-              vertical: height * 0.015,
-              horizontal: width * 0.04,
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                // View Order
-                CustomButton(
-                  vspacing: height * 0.01,
-                  text: "View Order",
-                  hspacing: width * 0.05,
-                  fontSize: width * 0.035,
-                  onTap: () {
-                    controller.setSelectedOrder(order);
-                    Get.to(() => const OrderDetailScreen());
-                  },
-                ),
-                // SizedBox(width: width * 0.04),
-                // // ReOrder
-                // CustomButton(
-                //   vspacing: height * 0.01,
-                //   text: "ReOrder",
-                //   hspacing: width * 0.05,
-                //   fontSize: width * 0.035,
-                //   onTap: () {},
-                // )
-              ],
-            ),
-          ),
-        ],
+            // Divider(
+            //   thickness: 1,
+            //   color: AppColor.greyColor.withOpacity(0.5),
+            //   height: 0,
+            // ),
+            // -- View Order and ReOrder buttons
+            // Padding(
+            //   padding: EdgeInsets.symmetric(
+            //     vertical: height * 0.015,
+            //     horizontal: width * 0.04,
+            //   ),
+            //   child: Row(
+            //     mainAxisAlignment: MainAxisAlignment.end,
+            //     children: [
+            //       // View Order
+            //       CustomButton(
+            //         vspacing: height * 0.01,
+            //         text: "View Order",
+            //         hspacing: width * 0.05,
+            //         fontSize: width * 0.035,
+            //         onTap: () {
+            //           controller.setSelectedOrder(order);
+            //           Get.to(() => const OrderDetailScreen());
+            //         },
+            //       ),
+            //       // SizedBox(width: width * 0.04),
+            //       // // ReOrder
+            //       // CustomButton(
+            //       //   vspacing: height * 0.01,
+            //       //   text: "ReOrder",
+            //       //   hspacing: width * 0.05,
+            //       //   fontSize: width * 0.035,
+            //       //   onTap: () {},
+            //       // )
+            //     ],
+            //   ),
+            // ),
+          ],
+        ),
       ),
     );
   }

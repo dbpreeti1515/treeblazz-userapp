@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/shop/checkout/view/widgets/order_detail_price_detail_card.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
+import 'package:tree_blazz_01/features/shop/order/view/screens/cancle_order_screen.dart';
 import 'package:tree_blazz_01/features/shop/order/view/screens/track_order_screen.dart';
 import 'package:tree_blazz_01/features/shop/order/view/widget/delivery_patner_review_card.dart';
 import 'package:tree_blazz_01/features/shop/order/view/widget/order_detail_address_card.dart';
@@ -12,6 +14,7 @@ import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
+import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
 
 class OrderDetailScreen extends StatelessWidget {
   static const String routeName = '/orderDetail';
@@ -28,13 +31,13 @@ class OrderDetailScreen extends StatelessWidget {
       color: AppColor.scaffoldBg,
     );
     return Scaffold(
-      appBar: const MyAppBar(text: "Order Details"),
+      appBar: const MyAppBar(text: "Order"),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Order Details
-            OrderDetailsOrderInfoCard(order: order),
+            OrderDetailsOrderInfoCard(),
             // Order Review
             Obx(
               () => Visibility(
@@ -75,6 +78,24 @@ class OrderDetailScreen extends StatelessWidget {
             spacing,
             OrderDetailPriceDetailsCard(cart: order.cart),
             spacing,
+            Visibility(
+              visible: order.statusHistory.length == 1,
+              child: Column(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: width * 0.045,
+                    ),
+                    child: CustomBorderButton(
+                      text: "Cancle Order",
+                      onTap: () =>
+                          Get.to(() => CancleOrderScreen(order: order)),
+                    ),
+                  ),
+                  spacing,
+                ],
+              ),
+            ),
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: width * 0.045,

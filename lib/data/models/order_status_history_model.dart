@@ -29,7 +29,7 @@ class OrderStatusHistory {
       status: NewOrderStatus.values.firstWhere(
           (e) => e.toString() == 'NewOrderStatus.${data['status']}'),
       startDate: data['startDate'].toDate(),
-      endDate: data['endDate'],
+      endDate: data['endDate']?.toDate(),
       reason: data['reason'],
     );
   }

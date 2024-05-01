@@ -25,7 +25,7 @@ class ProductController extends GetxController {
   final Rx<int> _currentProductPhotoIndex = 0.obs;
   final Rx<int> _productInitialQuantity = 1.obs;
   Rx<bool> isLoading = false.obs;
-  final RxList<NewProductModel> _product = <NewProductModel>[].obs;
+  final RxList<NewProductModel> _products = <NewProductModel>[].obs;
   final RxList<NewProductModel> _fetauredProduct = <NewProductModel>[].obs;
   final RxList<NewProductModel> _popularProduct = <NewProductModel>[].obs;
   final Rx<NewProductModel> _productDetail = NewProductModel.empty().obs;
@@ -33,7 +33,7 @@ class ProductController extends GetxController {
   // getters
   int get currentProductPhotoIndex => _currentProductPhotoIndex.value;
   int get productInitialQuantity => _productInitialQuantity.value;
-  List<NewProductModel> get product => _product;
+  List<NewProductModel> get products => _products;
   List<NewProductModel> get fetauredProduct => _fetauredProduct;
   List<NewProductModel> get popularProduct => _popularProduct;
   NewProductModel get productDetail => _productDetail.value;
@@ -78,7 +78,7 @@ class ProductController extends GetxController {
       // products.toString().log("Fetched Products : Product Controller");
 
       // Assign data to variable
-      _product.assignAll(products);
+      _products.assignAll(products);
     } catch (e) {
       MySnackBar.showError(title: "Oh Snap!", message: e.toString());
     } finally {

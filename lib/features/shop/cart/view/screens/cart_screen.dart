@@ -63,6 +63,7 @@ class CartScreen extends StatelessWidget {
                     shrinkWrap: true,
                     padding: EdgeInsets.symmetric(horizontal: width * 0.055),
                     itemCount: controller.cartItems.length,
+                    physics: const BouncingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return CartItemsCard(cartItem: cart[index]);
                     },

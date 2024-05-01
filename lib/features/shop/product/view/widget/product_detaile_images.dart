@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
@@ -20,7 +21,6 @@ class ProductImageSlider extends StatelessWidget {
     final controller = Get.put(ProductImageController());
     final productDetail = ProductController.instance.productDetail;
     final images = controller.getAllProductImages(productDetail);
-    final centerImg = (width - width * 0.2 * images.length) / 2.6;
     return Stack(
       children: [
         // Main Large Image
@@ -33,13 +33,10 @@ class ProductImageSlider extends StatelessWidget {
             child: Obx(
               () => Padding(
                 padding: EdgeInsets.symmetric(horizontal: width * 0.0),
-                child: ClipRRect(
-                  //  borderRadius: BorderRadius.circular(width * 0.04),
-                  child: AppCacheImage(
-                    width: width,
-                    image: controller.selectedProductImage.value,
-                    isNetworkImage: true,
-                  ),
+                child: AppCacheImage(
+                  width: width,
+                  image: controller.selectedProductImage.value,
+                  isNetworkImage: true,
                 ),
               ),
             ),
