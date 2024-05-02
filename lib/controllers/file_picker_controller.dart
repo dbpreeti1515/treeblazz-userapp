@@ -1,6 +1,8 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
+import 'package:tree_blazz_01/utils/helper/check_permission.dart';
 
 class FilePickerController extends GetxController {
   static FilePickerController get instance => Get.find();
@@ -36,6 +38,11 @@ class FilePickerController extends GetxController {
 
   // Pick multiple images from gallery
   Future<void> pickStoreImages() async {
+    bool hasPermission = await PermissionManager.checkStoragePermission();
+    if (!hasPermission) {
+      MySnackBar.customToast(message: "Permission denied");
+      return;
+    }
     final List<XFile>? pickedImages = await _picker.pickMultiImage();
     if (pickedImages != null) {
       _images.addAll(pickedImages);
@@ -68,8 +75,6 @@ class FilePickerController extends GetxController {
 
   // Remove
   void removeImage() {
-    print("-----------------");
-    print(_image.value);
     _image.value = null;
     update();
   }

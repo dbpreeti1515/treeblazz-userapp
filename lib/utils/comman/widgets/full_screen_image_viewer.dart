@@ -33,18 +33,13 @@ class _FullScreenImageViewState extends State<FullScreenImageView> {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height;
-    final width = MediaQuery.of(context).size.width;
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.black,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           color: Colors.white,
-          onPressed: () {
-            Navigator.pop(context);
-          },
+          onPressed: () => Navigator.pop(context),
         ),
       ),
       backgroundColor: Colors.black,
@@ -65,7 +60,7 @@ class _FullScreenImageViewState extends State<FullScreenImageView> {
           final image = widget.images[index];
           return InteractiveViewer(
             // boundary of image
-            boundaryMargin: const EdgeInsets.all(20),
+            boundaryMargin: const EdgeInsets.all(50),
             minScale: 0.05,
             maxScale: 10,
             child: CachedNetworkImage(
@@ -82,17 +77,19 @@ class _FullScreenImageViewState extends State<FullScreenImageView> {
           );
         },
       ),
-      bottomNavigationBar: Container(
-        color: AppColor.white.withOpacity(0.3),
-        margin: const EdgeInsets.symmetric(horizontal: 50, vertical: 30),
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
-        child: MyTextPoppines(
-          text: "${activeIndex + 1}/${widget.images.length}",
-          color: AppColor.white,
-          fontWeight: FontWeight.w600,
-          textAlign: TextAlign.center,
-        ),
-      ),
+      bottomNavigationBar: widget.images.length != 1
+          ? Container(
+              color: AppColor.white.withOpacity(0.3),
+              margin: const EdgeInsets.symmetric(horizontal: 50, vertical: 30),
+              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
+              child: MyTextPoppines(
+                text: "${activeIndex + 1}/${widget.images.length}",
+                color: AppColor.white,
+                fontWeight: FontWeight.w600,
+                textAlign: TextAlign.center,
+              ),
+            )
+          : const SizedBox(),
     );
   }
 }

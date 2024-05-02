@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/features/personalization/address/view/screens/add_address_screen.dart';
 import 'package:tree_blazz_01/features/personalization/address/view/screens/add_new_address_screen.dart';
 import 'package:tree_blazz_01/features/personalization/address/view/screens/my_address_screen.dart';
+import 'package:tree_blazz_01/features/personalization/verification/screen/user_verification_screen.dart';
 import 'package:tree_blazz_01/features/shop/stores/view/screens/all_store_screen.dart';
 import 'package:tree_blazz_01/features/authentication/view/screen/signin_screen.dart';
 import 'package:tree_blazz_01/features/authentication/view/screen/signup_screen.dart';
 import 'package:tree_blazz_01/features/shop/checkout/view/screens/checkout_screen.dart';
 import 'package:tree_blazz_01/features/shop/checkout/view/screens/order_placed_screen.dart';
-import 'package:tree_blazz_01/features/personalization/edit%20profile/view/screen/edit_profile_screen.dart';
+import 'package:tree_blazz_01/features/personalization/user%20profile/view/screens/edit_profile_screen.dart';
 import 'package:tree_blazz_01/features/shop/notification/screen/set_notification_screen.dart';
 import 'package:tree_blazz_01/features/static/faq/screens/faq_screen.dart';
 import 'package:tree_blazz_01/features/shop/home/view/screens/home_screen.dart';
@@ -164,7 +165,11 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
         settings: routeSettings,
         builder: (_) => const OnboardingScreen(),
       );
-
+    case UserVerificationScreen.routeName:
+      return MaterialPageRoute(
+        settings: routeSettings,
+        builder: (_) => const UserVerificationScreen(),
+      );
     default:
       return MaterialPageRoute(
         settings: routeSettings,

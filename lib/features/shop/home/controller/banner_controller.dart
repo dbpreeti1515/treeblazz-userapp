@@ -41,7 +41,7 @@ class BannerController extends GetxController {
       final banners = await bannerRepo.fetchBanners();
 
       // Log fetched data
-      banners.toString().log("Fetched Banners : Banner Controller");
+      // banners.toString().log("Fetched Banners : Banner Controller");
 
       // Assign data to variable
       this.banners.assignAll(banners);

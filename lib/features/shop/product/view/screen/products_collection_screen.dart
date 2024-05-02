@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
-import 'package:tree_blazz_01/features/shop/product/view/widget/product_horizontal_card.dart';
+import 'package:tree_blazz_01/utils/comman/product%20card/horizontal_product_card.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';

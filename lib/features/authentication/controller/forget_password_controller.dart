@@ -5,6 +5,7 @@ import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/features/authentication/view/screen/reset_password_screen.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 
 class ForgetPasswordController extends GetxController {
@@ -28,9 +29,8 @@ class ForgetPasswordController extends GetxController {
       if (!isConnected) {
         // Remove Loader
         FullScreenLoader.stopLoading();
-        MySnackBar.showError(
-          title: "No Internet Connection",
-          message: "Connect to a network for making this request",
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
         );
         return;
       }
@@ -77,9 +77,8 @@ class ForgetPasswordController extends GetxController {
       if (!isConnected) {
         // Remove Loader
         FullScreenLoader.stopLoading();
-        MySnackBar.showError(
-          title: "No Internet Connection",
-          message: "Connect to a network for making this request",
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
         );
         return;
       }

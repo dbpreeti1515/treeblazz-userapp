@@ -3,17 +3,14 @@ import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
+import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/app_circular_image.dart';
-import 'package:tree_blazz_01/utils/constant/appList.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
-import 'package:tree_blazz_01/utils/constant/app_images.dart';
-import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
 
 import '../../../../../utils/comman/my_text.dart';
-import '../widgets/profile_card_widget.dart';
 
 class ProfileScreen extends StatelessWidget {
   static const String routeName = '/profile';
@@ -136,12 +133,12 @@ class ProfileScreen extends StatelessWidget {
                 icon: Iconsax.safe_home_copy,
                 onTap: () => context.pushNamedRoute("/myAddress"),
               ),
-              // SettingMenuTile(
-              //   title: "Verification",
-              //   subTitle: "Verify your account to access all features",
-              //   icon: Iconsax.verify_copy,
-              //   onTap: () => context.pushNamedRoute("/store-verification"),
-              // ),
+              SettingMenuTile(
+                title: "Verification",
+                subTitle: "Verify your account to access all features",
+                icon: Iconsax.verify_copy,
+                onTap: () => context.pushNamedRoute("/user-verification"),
+              ),
               SettingMenuTile(
                 title: "Change Password",
                 subTitle: "Change your account password",
@@ -163,7 +160,7 @@ class ProfileScreen extends StatelessWidget {
               SettingMenuTile(
                 title: "Help",
                 subTitle: "Set all kind of notifications messages",
-                icon: Iconsax.headphone_copy,
+                icon: Icons.headset_mic_outlined,
                 onTap: () => context.pushNamedRoute("/support"),
               ),
               SettingMenuTile(
@@ -222,7 +219,7 @@ class SettingMenuTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    return GestureDetector(
+    return InkWell(
       onTap: onTap,
       child: Padding(
         padding: EdgeInsets.symmetric(

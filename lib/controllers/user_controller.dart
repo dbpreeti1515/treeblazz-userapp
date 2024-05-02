@@ -13,6 +13,7 @@ import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 
@@ -21,12 +22,6 @@ class UserController extends GetxController {
 
   final userRepository = Get.put(UserRepository());
   final filePicker = Get.put(FilePickerController());
-
-  // @override
-  // onInit() {
-  //   super.onInit();
-  //   fetchUserData();
-  // }
 
   // -- Variables
   final Rx<UserModel> user = UserModel.empty().obs;
@@ -40,6 +35,13 @@ class UserController extends GetxController {
   Future<void> fetchUserData() async {
     try {
       userLoading.value = true;
+
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        MySnackBar.customToast(message: AppText.noInternetMessage);
+        return;
+      }
+
       final user = await userRepository.fetchUserDetails();
       user.toString().log("User Data : User Controller");
       this.user(user);
@@ -131,9 +133,8 @@ class UserController extends GetxController {
       // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
-        MySnackBar.showError(
-          title: "No Internet Connection",
-          message: "Connect to a network for making this request",
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
         );
         FullScreenLoader.stopLoading(); // Remove Loader
         return;
@@ -173,9 +174,8 @@ class UserController extends GetxController {
       // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
-        MySnackBar.showError(
-          title: "No Internet Connection",
-          message: "Connect to a network for making this request",
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
         );
         FullScreenLoader.stopLoading(); // Remove Loader
         return;
@@ -201,7 +201,7 @@ class UserController extends GetxController {
         title: "User Deleted Successfully",
         message: "Your account has been deleted successfully.",
       );
-      Get.offAll(() => SignInScreen());
+      Get.offAll(() => const SignInScreen());
     } catch (e) {
       FullScreenLoader.stopLoading(); // Remove Loader
       MySnackBar.showWarning(title: e.toString());
@@ -218,9 +218,8 @@ class UserController extends GetxController {
       if (!isConnected) {
         // Stop Loading
         updateProfilePictureLoading.value = false;
-        MySnackBar.showError(
-          title: "No Internet Connection",
-          message: "Connect to a network for making this request",
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
         );
         return;
       }

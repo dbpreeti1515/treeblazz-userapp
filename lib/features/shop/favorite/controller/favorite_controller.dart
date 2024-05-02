@@ -5,12 +5,15 @@ import 'package:tree_blazz_01/data/datasources/local/storage_utility.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/features/shop/product/repositories/product_repositories.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
+import 'package:tree_blazz_01/utils/helper/debouncing.dart';
 
 class FavoriteController extends GetxController {
   static FavoriteController get instance => Get.find();
 
   // -- Variables
   final favorites = <String, bool>{}.obs;
+  // Debounce duration
+  final _debouncer = AppDebouncer(milliseconds: 1000);
 
   @override
   void onInit() {
@@ -38,12 +41,17 @@ class FavoriteController extends GetxController {
     if (favorites.containsKey(productId)) {
       AppLocalStorage.instance().removeData(productId);
       favorites.remove(productId);
-      MySnackBar.customToast(
-          message: "Product has been removed from the Wishlist.");
+      _debouncer.run(() {
+        MySnackBar.customToast(
+          message: "Product has been removed from the Wishlist.",
+        );
+      });
     } else {
       favorites[productId] = true;
-      MySnackBar.customToast(
-          message: "Product has been added to the Wishlist.");
+      _debouncer.run(() {
+        MySnackBar.customToast(
+            message: "Product has been added to the Wishlist.");
+      });
     }
     saveFavorites();
     favorites.refresh();

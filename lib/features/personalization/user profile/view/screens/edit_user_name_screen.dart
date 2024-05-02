@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:tree_blazz_01/features/personalization/edit%20profile/controller/edit_username_controller.dart';
+import 'package:tree_blazz_01/features/personalization/user%20profile/controller/edit_username_controller.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';

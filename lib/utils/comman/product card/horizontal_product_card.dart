@@ -12,7 +12,7 @@ import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
-import '../../../../../utils/comman/my_text.dart';
+import '../my_text.dart';
 
 class HorizontalProductCard extends StatelessWidget {
   final NewProductModel product;

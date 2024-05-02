@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tree_blazz_01/features/shop/product/view/widget/product_horizontal_card.dart';
 import 'package:tree_blazz_01/features/shop/stores/controller/store_tabbar_controller.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/comman/product%20card/horizontal_product_card.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
-import 'package:tree_blazz_01/utils/constant/app_images.dart';
-
-import 'store_product_card_widget.dart';
+import 'package:tree_blazz_01/utils/helper/fading_listview.dart';
 
 class StoreTabBar extends StatelessWidget {
   const StoreTabBar({super.key});
@@ -90,57 +89,45 @@ class StoreTabBar extends StatelessWidget {
               );
             }
             // -- Empty State
-            if (controller.filteredProducts.isEmpty) {
+            else if (controller.filteredProducts.isEmpty) {
               return Column(
                 children: [
+                  NoItemsFound(
+                    spacing: height * 0.1,
+                    imgSize: height * 0.2,
+                    title: "No Products found in this category",
+                    subTitle: "Please check back later for more products",
+                  ),
                   SizedBox(height: height * 0.15),
-                  Image.asset(
-                    AppImages.emptyBox,
-                    height: height * 0.2,
-                    width: width,
-                  ),
-                  SizedBox(height: height * 0.005),
-                  MyTextPoppines(
-                    text: "No Products found in this category",
-                    fontSize: width * 0.032,
-                    fontWeight: FontWeight.w600,
-                    color: AppColor.black,
-                  ),
-                  SizedBox(height: height * 0.005),
-                  MyTextPoppines(
-                    text: "Please check back later for more products",
-                    fontSize: width * 0.028,
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.black.withOpacity(0.6),
-                  ),
                 ],
               );
             }
             // -- Product List
-            return SizedBox(
-              height: height * 0.8,
-              child: PageView.builder(
-                itemCount: controller.categories.length,
-                controller: controller.pageController,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: controller.filteredProducts.length,
-                    itemBuilder: (context, index) {
-                      return Column(
-                        children: [
-                          HorizontalProductCard(
+            else {
+              return SizedBox(
+                height: height * 0.8,
+                child: PageView.builder(
+                  itemCount: controller.categories.length,
+                  controller: controller.pageController,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return FadingListView(
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: controller.filteredProducts.length,
+                        physics: const BouncingScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          return HorizontalProductCard(
                             backgorundColor: AppColor.white,
                             product: controller.filteredProducts[index],
-                          ),
-                        ],
-                      );
-                    },
-                  );
-                },
-              ),
-            );
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
+              );
+            }
           }),
         ],
       ),

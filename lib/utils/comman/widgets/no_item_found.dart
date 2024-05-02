@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 
@@ -7,6 +8,7 @@ import '../../../../../../utils/comman/my_text.dart';
 class NoItemsFound extends StatelessWidget {
   final String? title, subTitle, image;
   final double? spacing, imgSize, spacingBWItems;
+  final VoidCallback? onTap;
   const NoItemsFound({
     super.key,
     this.title,
@@ -15,6 +17,7 @@ class NoItemsFound extends StatelessWidget {
     this.spacing,
     this.imgSize,
     this.spacingBWItems,
+    this.onTap,
   });
 
   @override
@@ -46,6 +49,18 @@ class NoItemsFound extends StatelessWidget {
           textAlign: TextAlign.center,
           height: 1.5,
         ),
+        onTap != null
+            ? SizedBox(
+                width: width * 0.3,
+                child: CustomButton(
+                  borderRadiuss: 200,
+                  vspacing: height * 0.01,
+                  fontSize: width * 0.03,
+                  text: "Try Again",
+                  onTap: onTap ?? () {},
+                ),
+              )
+            : const SizedBox()
       ],
     );
   }

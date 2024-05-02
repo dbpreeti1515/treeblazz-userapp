@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/shop/home/view/widgets/home_featured_deals_widget.dart';
 import 'package:tree_blazz_01/features/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/comman/product%20card/vertical_product_card.dart';
 
 class SearchFeaturedProducts extends StatelessWidget {
   const SearchFeaturedProducts({super.key});
@@ -34,7 +35,7 @@ class SearchFeaturedProducts extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 itemBuilder: (context, index) {
                   final product = controller.fetauredProduct[index];
-                  return FeatureDealProductCard(product: product);
+                  return VerticalProductCard(product: product);
                 },
               ),
             );

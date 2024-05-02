@@ -11,6 +11,8 @@ import 'package:tree_blazz_01/utils/comman/shimmer/app_shimmer_effect.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/helper/fading_listview.dart';
+import 'package:tree_blazz_01/utils/loaders/shimmer/order_card_shimmer.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
 
 class OrdersScreen extends StatelessWidget {
@@ -27,7 +29,7 @@ class OrdersScreen extends StatelessWidget {
       appBar: const MyAppBarWithoutButton(text: "Your Orders"),
       body: RefreshIndicator(
         color: Colors.black,
-        backgroundColor: AppColor.lightPink,
+        backgroundColor: AppColor.white,
         onRefresh: () async {
           await Future.delayed(const Duration(seconds: 1));
           orderController.fetchOrders();
@@ -43,28 +45,22 @@ class OrdersScreen extends StatelessWidget {
                   if (orderController.isOrderFetchingLoading.value)
                     ListView.builder(
                       shrinkWrap: true,
-                      itemCount: 8,
-                      itemBuilder: (context, index) {
-                        return Padding(
-                          padding:
-                              EdgeInsets.symmetric(vertical: height * 0.01),
-                          child: AppShimerEffect(
-                            width: width,
-                            height: height * 0.12,
-                          ),
-                        );
-                      },
+                      itemCount: 4,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemBuilder: (_, __) => const NewOrderCardShimmer(),
                     )
                   // -- Orders List
                   else if (orderController.orders.isNotEmpty)
-                    ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: orderController.orders.length,
-                      physics: const BouncingScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        final order = orderController.orders[index];
-                        return NewOrderCard(order: order);
-                      },
+                    FadingListView(
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: orderController.orders.length,
+                        physics: const BouncingScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          final order = orderController.orders[index];
+                          return NewOrderCard(order: order);
+                        },
+                      ),
                     )
                   // -- No Orders Found
                   else

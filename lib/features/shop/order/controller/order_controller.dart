@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_rx/get_rx.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
@@ -16,6 +17,7 @@ import 'package:tree_blazz_01/features/shop/product/repositories/product_reposit
 import 'package:tree_blazz_01/features/shop/stores/controller/store_controller.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/helper/random_orderId_generator.dart';
@@ -105,6 +107,15 @@ class OrderController extends GetxController {
   // -- Place Order
   Future placeOrder() async {
     try {
+      // Check Internet connectivity
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
+        );
+        return;
+      }
+
       if (cartController.cartItems.isEmpty) {
         MySnackBar.showWarning(
             title: "Cart is Empty",
@@ -133,14 +144,6 @@ class OrderController extends GetxController {
         "Processing Order...",
         AppImages.loadingAnimation,
       );
-
-      // Check Internet connectivity
-      final isConnected = await NetworkManager.instance.isConnected();
-      if (!isConnected) {
-        // Remove Loader
-        FullScreenLoader.stopLoading();
-        return;
-      }
 
       // -- Fetch store address
       final pickupAddress = await fetchStoreAddress(
@@ -207,6 +210,15 @@ class OrderController extends GetxController {
   // -- Fetch Orders
   Future<void> fetchOrders() async {
     try {
+      // Check Internet connectivity
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
+        );
+        return;
+      }
+
       isOrderFetchingLoading.value = true;
       orders.value = await orderRepo.fetchOrders().onError((error, stackTrace) {
         return throw stackTrace;
@@ -217,6 +229,4 @@ class OrderController extends GetxController {
       isOrderFetchingLoading.value = false;
     }
   }
-
-  // -- Cancel Order
 }

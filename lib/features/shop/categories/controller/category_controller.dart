@@ -54,7 +54,7 @@ class CategoryController extends GetxController {
       final products = await productRepo.fetchProductsByCategory(category);
 
       // Log fetched data
-      print(products);
+      // print(products);
 
       return products;
     } catch (e) {

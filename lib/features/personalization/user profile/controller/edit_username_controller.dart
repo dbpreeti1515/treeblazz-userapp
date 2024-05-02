@@ -5,6 +5,7 @@ import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/repositories/user_repository.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 
 class EditUsernameController extends GetxController {
@@ -33,10 +34,7 @@ class EditUsernameController extends GetxController {
       // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
-        MySnackBar.showError(
-          title: "No Internet Connection",
-          message: "Connect to a network for making this request",
-        );
+        MySnackBar.customToast(message: AppText.noInternetMessage);
         FullScreenLoader.stopLoading(); // Remove Loader
         return;
       }

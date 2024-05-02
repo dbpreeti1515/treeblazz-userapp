@@ -17,6 +17,7 @@ import 'package:tree_blazz_01/features/personalization/address/view/screens/edit
 import 'package:tree_blazz_01/utils/auto%20address/auto_complete_address.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
@@ -145,6 +146,13 @@ class AddressController extends GetxController {
   // Add Address
   void addAddress() async {
     try {
+      // Check Internet connectivity
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        MySnackBar.customToast(message: AppText.noInternetMessage);
+        return;
+      }
+
       // Validate form
       if (!(formKey.currentState as FormState).validate()) return;
 
@@ -162,17 +170,6 @@ class AddressController extends GetxController {
         "Processing...",
         AppImages.loadingAnimation,
       );
-
-      // Check Internet connectivity
-      final isConnected = await NetworkManager.instance.isConnected();
-      if (!isConnected) {
-        MySnackBar.showError(
-          title: "No Internet Connection",
-          message: "Connect to a network for making this request",
-        );
-        FullScreenLoader.stopLoading(); // Remove Loader
-        return;
-      }
 
       // Get Address Cordinates from the Address
       final coordinates = await getAddressCordinates();
@@ -249,6 +246,13 @@ class AddressController extends GetxController {
   // Update Address
   void updateAddress() async {
     try {
+      // Check Internet connectivity
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        MySnackBar.customToast(message: AppText.noInternetMessage);
+        return;
+      }
+
       // Validate form
       if (!(formKey.currentState as FormState).validate()) return;
 
@@ -280,17 +284,6 @@ class AddressController extends GetxController {
         "Updating Address...",
         AppImages.loadingAnimation,
       );
-
-      // Check Internet connectivity
-      final isConnected = await NetworkManager.instance.isConnected();
-      if (!isConnected) {
-        MySnackBar.showError(
-          title: "No Internet Connection",
-          message: "Connect to a network for making this request",
-        );
-        FullScreenLoader.stopLoading(); // Remove Loader
-        return;
-      }
 
       // Get Address Cordinates from the Address
       final coordinates = await getAddressCordinates();
@@ -372,6 +365,13 @@ class AddressController extends GetxController {
   // Delete Address
   void deleteAddress() async {
     try {
+      // Check Internet connectivity
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        MySnackBar.customToast(message: AppText.noInternetMessage);
+        return;
+      }
+
       // Check the length of the address list
       if (userController.user.value.address.length == 1) {
         MySnackBar.showWarning(
@@ -386,17 +386,6 @@ class AddressController extends GetxController {
         "Deleting Address...",
         AppImages.loadingAnimation,
       );
-
-      // Check Internet connectivity
-      final isConnected = await NetworkManager.instance.isConnected();
-      if (!isConnected) {
-        MySnackBar.showError(
-          title: "No Internet Connection",
-          message: "Connect to a network for making this request",
-        );
-        FullScreenLoader.stopLoading(); // Remove Loader
-        return;
-      }
 
       // Update the address in the user's address list
       // Find and remove the specific address from the user's address list

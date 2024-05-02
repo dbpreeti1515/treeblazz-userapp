@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
@@ -10,10 +11,12 @@ import 'package:tree_blazz_01/features/shop/cart/view/widgets/cart_product_card_
 import 'package:tree_blazz_01/features/shop/favorite/view/widgets/app_favorite_icon.dart';
 import 'package:tree_blazz_01/features/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/features/shop/product/view/widget/product_collections_product_card_widget.dart';
-import 'package:tree_blazz_01/features/shop/product/view/widget/product_horizontal_card.dart';
+import 'package:tree_blazz_01/utils/comman/product%20card/horizontal_product_card.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
+import 'package:tree_blazz_01/utils/loaders/shimmer/horizontal_product_card_shimmer.dart';
 
 import '../../../../../utils/comman/my_text.dart';
 import '../../../product/view/screen/products_collection_screen.dart';
@@ -32,9 +35,9 @@ class HomePopularProducts extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            MyTextPoppines(
+            MyTextSansPro(
               text: "Popular Products",
-              fontSize: width * 0.052,
+              fontSize: width * 0.045,
               fontWeight: FontWeight.w600,
             ),
             GestureDetector(
@@ -48,24 +51,46 @@ class HomePopularProducts extends StatelessWidget {
               },
               child: MyTextPoppines(
                 text: "See All",
-                fontSize: width * 0.04,
+                fontSize: width * 0.03,
               ),
             ),
           ],
         ),
-        SizedBox(height: height * 0.02),
+        SizedBox(height: height * 0.01),
         Obx(
           () {
-            return ListView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: controller.popularProduct.length,
-              itemBuilder: (context, index) {
-                return HorizontalProductCard(
-                  product: controller.popularProduct[index],
-                );
-              },
-            );
+            if (controller.isPopularProductLoading) {
+              return ListView.builder(
+                shrinkWrap: true,
+                padding: EdgeInsets.zero,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: 3,
+                itemBuilder: (context, index) {
+                  return const HorizontalProductCardShimmer();
+                },
+              );
+            } else if (controller.popularProduct.isEmpty) {
+              return NoItemsFound(
+                spacing: height * 0.02,
+                imgSize: width * 0.2,
+                spacingBWItems: height * 0.02,
+                title: "No Featured Deals Found",
+                subTitle: "",
+                onTap: () => controller.fetchPopularProducts(),
+              );
+            } else {
+              return ListView.builder(
+                padding: EdgeInsets.zero,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: controller.popularProduct.length,
+                itemBuilder: (context, index) {
+                  return HorizontalProductCard(
+                    product: controller.popularProduct[index],
+                  );
+                },
+              );
+            }
           },
         )
       ],

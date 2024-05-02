@@ -26,6 +26,7 @@ class HomePromoBanners extends StatelessWidget {
               return AppShimerEffect(
                 width: width,
                 height: height * 0.25,
+                color: AppColor.white,
               );
             } else if (controller.isNavigating.value) {
               return SizedBox(

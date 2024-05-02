@@ -11,6 +11,7 @@ import 'package:tree_blazz_01/features/shop/order/repositories/order_repository.
 import 'package:tree_blazz_01/features/shop/product/repositories/product_repositories.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 
@@ -42,6 +43,15 @@ class RatingReviewController extends GetxController {
   // Post Review For Product
   Future<void> postReviews(OrderModel order) async {
     try {
+      // Check Internet connectivity
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
+        );
+
+        return;
+      }
       // -- Check if all the cartitem has rated or not and not equall to 0.0
       if (order.cart.items.any((element) => element.rating == 0.0)) {
         MySnackBar.showWarning(
@@ -61,13 +71,6 @@ class RatingReviewController extends GetxController {
         "We are processing your information...",
         AppImages.loadingAnimation,
       );
-
-      // -- Check Internet connectivity
-      final isConnected = await NetworkManager.instance.isConnected();
-      if (!isConnected) {
-        FullScreenLoader.stopLoading();
-        return;
-      }
 
       // -- Loop through the ProductIds and Fetch the Product and Add Review to it
       await addReviewToProduct(order);

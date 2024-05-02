@@ -8,6 +8,7 @@ import 'package:tree_blazz_01/features/authentication/view/screen/verify_email_s
 import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 
 import '../../../utils/popups/full_screen_loader.dart';
 
@@ -41,6 +42,9 @@ class SigninController extends GetxController {
       // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
+        );
         // Remove Loader
         FullScreenLoader.stopLoading();
         return;
@@ -112,6 +116,9 @@ class SigninController extends GetxController {
       // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
+        );
         // Remove Loader
         FullScreenLoader.stopLoading();
         return;

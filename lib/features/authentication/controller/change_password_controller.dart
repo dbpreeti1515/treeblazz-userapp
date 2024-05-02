@@ -4,6 +4,7 @@ import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 
 class ChangePasswordController extends GetxController {
@@ -19,6 +20,13 @@ class ChangePasswordController extends GetxController {
   // Send Reset Password Email
   changePassword() async {
     try {
+      // Check Internet connectivity
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        MySnackBar.customToast(message: AppText.noInternetMessage);
+        return;
+      }
+
       // Verify Password is Changed or not
       if (oldPassword.text.trim() == newPassword.text.trim()) {
         MySnackBar.showError(
@@ -32,17 +40,6 @@ class ChangePasswordController extends GetxController {
         "Processing your request...",
         AppImages.loadingAnimation,
       );
-
-      // Check Internet connectivity
-      final isConnected = await NetworkManager.instance.isConnected();
-      if (!isConnected) {
-        FullScreenLoader.stopLoading();
-        MySnackBar.showError(
-          title: "No Internet Connection",
-          message: "Connect to a network for making this request",
-        );
-        return;
-      }
 
       if (!changepasswordFromKey.currentState!.validate()) {
         FullScreenLoader.stopLoading();

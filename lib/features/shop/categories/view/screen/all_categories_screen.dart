@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:tree_blazz_01/features/personalization/edit%20profile/controller/edit_username_controller.dart';
+import 'package:tree_blazz_01/features/personalization/user%20profile/controller/edit_username_controller.dart';
 import 'package:tree_blazz_01/features/shop/categories/controller/category_controller.dart';
 import 'package:tree_blazz_01/features/shop/categories/view/widget/category_card_widget.dart';
 import 'package:tree_blazz_01/features/shop/product/view/screen/products_collection_screen.dart';

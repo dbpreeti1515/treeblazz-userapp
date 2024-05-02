@@ -36,4 +36,11 @@ class AppText {
 // -- Search
   static const searchHeading =
       "Find what you're looking for! Search by product name, product category or store name to discover exactly what you need. Can't find it? Let us know, and we'll help you out!";
+
+// -- Internet
+  static const String noInternetMessage =
+      "You are currently offline. Please check your internet connection and try again.";
+  static const String noInternetTitle = "No Internet Connection";
+  static const String noInternetSubTitle =
+      "You are currently offline. Please check your internet connection and try again.";
 }

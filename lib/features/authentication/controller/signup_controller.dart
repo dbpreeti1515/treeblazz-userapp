@@ -14,6 +14,7 @@ import 'package:tree_blazz_01/features/personalization/address/controller/addres
 import 'package:tree_blazz_01/features/authentication/view/screen/verify_email_screen.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
@@ -34,7 +35,6 @@ class SignupController extends GetxController {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController confrimPasswordController = TextEditingController();
-  // TextEditingController addressController = TextEditingController();
   final signUpFormKey = GlobalKey<FormState>();
   FocusNode nameNode = FocusNode();
   FocusNode phoneNode = FocusNode();
@@ -61,6 +61,9 @@ class SignupController extends GetxController {
       // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
+        );
         // Remove Loader
         FullScreenLoader.stopLoading();
         return;

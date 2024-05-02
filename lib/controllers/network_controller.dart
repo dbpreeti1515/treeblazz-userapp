@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
@@ -24,8 +25,18 @@ class NetworkManager extends GetxController {
   Future<void> _updateConnectionStatus(ConnectivityResult result) async {
     _connectionStatus.value = result;
     if (_connectionStatus.value == ConnectivityResult.none) {
-      MySnackBar.showError(title: "No internet Connection");
+      MySnackBar.customToastWithIcon(
+        message: "You are currently offline.",
+        icon: Icons.wifi_off_outlined,
+      );
+      // show cupertino dialog
     }
+    // else {
+    //   MySnackBar.customToastWithIcon(
+    //     message: "You are now connected.",
+    //     icon: Icons.wifi_outlined,
+    //   );
+    // }
   }
 
   // Check the internet connection status

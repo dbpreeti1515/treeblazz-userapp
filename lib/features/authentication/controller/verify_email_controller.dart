@@ -33,24 +33,6 @@ class VerifyEmailController extends GetxController {
   }
 
   // Timer to automatically redirect on Email Verification
-  //? -- Pervoious Timer Code
-  // setTimerForAutoRedirect() {
-  //   Timer.periodic(const Duration(seconds: 1), (timer) async {
-  //     await FirebaseAuth.instance.currentUser?.reload();
-  //     final user = FirebaseAuth.instance.currentUser;
-  //     if (user?.emailVerified ?? false) {
-  //       timer.cancel();
-  //       Get.off(() => SuccessScreen(
-  //             image: AppImages.successAnimation,
-  //             title: AppText.yourAccountCreatedTitle,
-  //             subtitle: AppText.yourAccountCreatedSubTitle,
-  //             onTap: () => AuthRepository.instance.screenRedirect(),
-  //           ));
-  //     }
-  //   });
-  // }
-
-  // Timer to automatically redirect on Email Verification
   //? -- New Timer Code
   setTimerForAutoRedirect() {
     Timer.periodic(const Duration(seconds: 4), (timer) {

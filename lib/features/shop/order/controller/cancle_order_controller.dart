@@ -6,6 +6,7 @@ import 'package:tree_blazz_01/data/models/order_status_history_model.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
 import 'package:tree_blazz_01/features/shop/order/repositories/order_repository.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:tree_blazz_01/utils/constant/app_text.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 
@@ -43,13 +44,16 @@ class CancellationOrderController extends GetxController {
         AppImages.loadingAnimation,
       );
 
-      // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
+        );
         // Remove Loader
         FullScreenLoader.stopLoading();
         return;
       }
+
       final orderStatus = order.statusHistory;
       final reason = cancellationReasons[selectedReasonIndex.value];
       orderStatus.insert(

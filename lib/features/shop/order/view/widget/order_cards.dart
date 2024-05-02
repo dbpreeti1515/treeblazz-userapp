@@ -184,9 +184,11 @@ class NewOrderCard extends StatelessWidget {
             // -- Order Image and Details
             Container(
               width: width,
-              decoration: const BoxDecoration(
-                color: AppColor.lightBlue,
-                borderRadius: BorderRadius.only(
+              decoration: BoxDecoration(
+                color: AppColor.getOrderStatusColor(
+                        order.statusHistory.first.status)
+                    .withOpacity(0.1),
+                borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(10),
                   topRight: Radius.circular(10),
                 ),
@@ -293,6 +295,7 @@ class NewOrderCard extends StatelessWidget {
                 final item = order.cart.items[index];
                 return Row(
                   children: [
+                    // Icon(Icons.l)
                     MyTextPoppines(
                       text: "${item.quantity}  X  ",
                       fontSize: width * 0.035,

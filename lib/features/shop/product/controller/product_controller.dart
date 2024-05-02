@@ -13,7 +13,6 @@ class ProductController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // fetchProducts();
     fetchFeaturedProducts();
     fetchPopularProducts();
   }
@@ -25,6 +24,9 @@ class ProductController extends GetxController {
   final Rx<int> _currentProductPhotoIndex = 0.obs;
   final Rx<int> _productInitialQuantity = 1.obs;
   Rx<bool> isLoading = false.obs;
+  final Rx<bool> _isFeatureProductLoading = false.obs;
+  final Rx<bool> _isPopularProductLoading = false.obs;
+
   final RxList<NewProductModel> _products = <NewProductModel>[].obs;
   final RxList<NewProductModel> _fetauredProduct = <NewProductModel>[].obs;
   final RxList<NewProductModel> _popularProduct = <NewProductModel>[].obs;
@@ -37,6 +39,8 @@ class ProductController extends GetxController {
   List<NewProductModel> get fetauredProduct => _fetauredProduct;
   List<NewProductModel> get popularProduct => _popularProduct;
   NewProductModel get productDetail => _productDetail.value;
+  bool get isFeatureProductLoading => _isFeatureProductLoading.value;
+  bool get isPopularProductLoading => _isPopularProductLoading.value;
 
   // methods
   void onPhotoChanged(int index, CarouselPageChangedReason reason) {
@@ -90,7 +94,7 @@ class ProductController extends GetxController {
   Future<void> fetchFeaturedProducts() async {
     try {
       // Show Loader while fetching data
-      isLoading(true);
+      _isFeatureProductLoading(true);
 
       // fetch products
       final productRepo = Get.put(ProductRepositories());
@@ -104,7 +108,7 @@ class ProductController extends GetxController {
     } catch (e) {
       MySnackBar.showError(title: "Oh Snap!", message: e.toString());
     } finally {
-      isLoading(false);
+      _isFeatureProductLoading(false);
     }
   }
 
@@ -112,7 +116,7 @@ class ProductController extends GetxController {
   Future<void> fetchPopularProducts() async {
     try {
       // Show Loader while fetching data
-      isLoading(true);
+      _isPopularProductLoading(true);
 
       // fetch products
       final productRepo = Get.put(ProductRepositories());
@@ -126,7 +130,7 @@ class ProductController extends GetxController {
     } catch (e) {
       MySnackBar.showError(title: "Oh Snap!", message: e.toString());
     } finally {
-      isLoading(false);
+      _isPopularProductLoading(false);
     }
   }
 
