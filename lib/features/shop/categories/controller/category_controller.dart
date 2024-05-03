@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/models/categories_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/features/shop/categories/repositories/categories_repositories.dart';
+import 'package:tree_blazz_01/features/shop/categories/view/screen/categories_products_screen.dart';
 import 'package:tree_blazz_01/features/shop/product/repositories/product_repositories.dart';
 import 'package:tree_blazz_01/features/shop/product/view/screen/products_collection_screen.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
@@ -22,6 +23,7 @@ class CategoryController extends GetxController {
   final Rx<int> _activeIndex = 0.obs;
   final RxList<CategoryModel> categories = <CategoryModel>[].obs;
   final RxList<NewProductModel> products = <NewProductModel>[].obs;
+  final RxList<NewProductModel> categoryProducts = <NewProductModel>[].obs;
 
   // -- Getter
   int get activeIndex => _activeIndex.value;
@@ -31,11 +33,9 @@ class CategoryController extends GetxController {
     try {
       _activeIndex.value = index;
       final category = categories[index];
-      final products = await fetchProductsBasedOnCategory(category.name);
-      Get.to(() => ProductsCollectionScreen(
-            categorieName: category.name,
-            products: products,
-          ));
+      Get.to(
+          () => CategoryProductCollectionScreen(categorieName: category.name));
+      await fetchProductsBasedOnCategory(category.name);
     } catch (e) {
       MySnackBar.showError(title: "Oh Snap!", message: e.toString());
     }
@@ -43,23 +43,22 @@ class CategoryController extends GetxController {
 
   // -- Fetch Product Based on Category
   // Get Product Based on Category
-  Future<List<NewProductModel>> fetchProductsBasedOnCategory(
-      String category) async {
+  Future<void> fetchProductsBasedOnCategory(
+    String category,
+  ) async {
     try {
       // Show Loader while fetching data
       isLoading(true);
-
       // fetch products
       final productRepo = ProductRepositories.instance;
       final products = await productRepo.fetchProductsByCategory(category);
+      categoryProducts.assignAll(products);
+      categoryProducts.refresh();
 
       // Log fetched data
       // print(products);
-
-      return products;
     } catch (e) {
       MySnackBar.showError(title: "Oh Snap!", message: e.toString());
-      return [];
     } finally {
       isLoading(false);
     }

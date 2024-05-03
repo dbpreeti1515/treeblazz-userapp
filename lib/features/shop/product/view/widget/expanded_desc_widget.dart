@@ -40,7 +40,6 @@ class _ExpandedDescriptionState extends State<ExpandableTextWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Container(
       child: secondHalf.isEmpty
@@ -48,7 +47,7 @@ class _ExpandedDescriptionState extends State<ExpandableTextWidget> {
               alignment: Alignment.topLeft,
               child: MyTextPoppines(
                 text: widget.text,
-                color: AppColor.greyColor,
+                color: AppColor.black.withOpacity(0.6),
                 height: 1.4,
                 fontSize: width * 0.032,
                 maxLines: 10,
@@ -62,7 +61,7 @@ class _ExpandedDescriptionState extends State<ExpandableTextWidget> {
                   text: hiddenText
                       ? ("$firstHalf . . . .")
                       : (firstHalf + secondHalf),
-                  color: AppColor.greyColor,
+                  color: AppColor.black.withOpacity(0.6),
                   height: 2.0,
                   fontSize: width * 0.032,
                   maxLines: 100,

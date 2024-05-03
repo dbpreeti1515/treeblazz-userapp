@@ -7,6 +7,7 @@ import 'package:tree_blazz_01/features/shop/categories/view/screen/all_categorie
 import 'package:tree_blazz_01/features/shop/categories/view/widget/category_card_widget.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
+import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/loaders/shimmer/category_card_shimmer.dart';
 
 class HomeCategories extends StatelessWidget {
@@ -72,10 +73,42 @@ class HomeCategories extends StatelessWidget {
                     final isLoading = controller.activeIndex == index &&
                         controller.isLoading.value;
                     if (index == 7) {
-                      return CategoryCard(
-                        categoriesName: "View All",
-                        image: "",
+                      // -- View All Categories
+                      return GestureDetector(
                         onTap: () => Get.to(() => const AllCategoriesScreen()),
+                        child: Column(
+                          children: [
+                            Container(
+                              width: width * 0.18,
+                              height: height * 0.085,
+                              padding: EdgeInsets.all(width * 0.045),
+                              decoration: BoxDecoration(
+                                borderRadius:
+                                    BorderRadius.circular(width * 0.02),
+                                border: Border.all(
+                                  width: 0.1,
+                                  color: AppColor.black.withOpacity(0.8),
+                                ),
+                              ),
+                              child: Icon(
+                                Icons.more_horiz,
+                                size: width * 0.1,
+                                color: AppColor.black,
+                              ),
+                            ),
+                            SizedBox(height: height * 0.01),
+                            SizedBox(
+                              width: width * 0.2,
+                              child: MyTextSansPro(
+                                text: "View All",
+                                fontSize: width * 0.035,
+                                fontWeight: FontWeight.w700,
+                                maxLines: 1,
+                                textAlign: TextAlign.center,
+                              ),
+                            )
+                          ],
+                        ),
                       );
                     }
                     return CategoryCard(

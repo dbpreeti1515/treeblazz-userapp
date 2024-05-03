@@ -1,18 +1,9 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
-import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
-import 'package:tree_blazz_01/features/shop/cart/controller/cart_controller.dart';
-import 'package:tree_blazz_01/features/shop/cart/view/widgets/cart_product_card_widget.dart';
-import 'package:tree_blazz_01/features/shop/favorite/view/widgets/app_favorite_icon.dart';
 import 'package:tree_blazz_01/features/shop/product/controller/product_controller.dart';
-import 'package:tree_blazz_01/features/shop/product/view/widget/product_collections_product_card_widget.dart';
-import 'package:tree_blazz_01/utils/comman/product%20card/horizontal_product_card.dart';
 import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
+import 'package:tree_blazz_01/utils/comman/product%20card/horizontal_product_card.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
@@ -83,7 +74,9 @@ class HomePopularProducts extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount: controller.popularProduct.length,
+                itemCount: controller.popularProduct.length < 5
+                    ? controller.popularProduct.length
+                    : 5,
                 itemBuilder: (context, index) {
                   return HorizontalProductCard(
                     product: controller.popularProduct[index],

@@ -38,7 +38,7 @@ class ProductDetailsScreen extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    ProductDetaileColumn(product: controller.productDetail),
+                    const ProductDetaileColumn(),
                     SizedBox(height: height * 0.02),
                     Align(
                       alignment: Alignment.centerLeft,

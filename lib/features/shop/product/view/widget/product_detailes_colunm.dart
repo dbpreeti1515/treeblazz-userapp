@@ -8,17 +8,16 @@ import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
 
 class ProductDetaileColumn extends StatelessWidget {
-  final NewProductModel product;
-
-  const ProductDetaileColumn({
-    super.key,
-    required this.product,
-  });
+  const ProductDetaileColumn({super.key});
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final controller = ProductController.instance;
+    final product = controller.productDetail;
+    print(product.price);
+    print(product.salePrice);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -62,7 +61,7 @@ class ProductDetaileColumn extends StatelessWidget {
           children: [
             // Price of Product
             MyTextPoppines(
-              text: "\$${product.price}",
+              text: "\$${product.salePrice.toStringAsFixed(1)}",
               fontSize: width * 0.1,
               color: AppColor.redColor,
               fontWeight: FontWeight.w600,

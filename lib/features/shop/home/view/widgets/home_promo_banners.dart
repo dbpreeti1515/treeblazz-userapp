@@ -26,7 +26,7 @@ class HomePromoBanners extends StatelessWidget {
               return AppShimerEffect(
                 width: width,
                 height: height * 0.25,
-                color: AppColor.white,
+                color: AppColor.greyColor.withOpacity(0.8),
               );
             } else if (controller.isNavigating.value) {
               return SizedBox(
@@ -61,7 +61,7 @@ class HomePromoBanners extends StatelessWidget {
                       image: bannerImg,
                       isNetworkImage: bannerImg.isNotEmpty,
                       width: width,
-                      fit: BoxFit.cover,
+                      fit: BoxFit.fill,
                     ),
                   ),
                 );

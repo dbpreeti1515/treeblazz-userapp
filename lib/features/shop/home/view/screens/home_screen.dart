@@ -35,6 +35,7 @@ class HomeScreen extends StatelessWidget {
           child: SingleChildScrollView(
             child: Column(
               children: [
+                SizedBox(height: height * 0.02),
                 // search bar
                 InkWell(
                   onTap: () => context.pushNamedRoute("/search"),

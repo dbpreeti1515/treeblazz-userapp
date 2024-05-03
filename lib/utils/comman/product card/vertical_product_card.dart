@@ -118,7 +118,7 @@ class VerticalProductCard extends StatelessWidget {
             Row(
               children: [
                 MyTextPoppines(
-                  text: "\$${product.salePrice.toStringAsFixed(0)}",
+                  text: "\$${product.price.toStringAsFixed(0)}",
                   fontSize: width * 0.032,
                   fontWeight: FontWeight.w500,
                   color: AppColor.greyColor.withOpacity(0.6),
@@ -126,7 +126,7 @@ class VerticalProductCard extends StatelessWidget {
                 ),
                 SizedBox(width: width * 0.03),
                 MyTextPoppines(
-                  text: "\$${product.price.toStringAsFixed(0)}",
+                  text: "\$${product.salePrice.toStringAsFixed(0)}",
                   fontSize: width * 0.036,
                   fontWeight: FontWeight.w600,
                   color: AppColor.redColor,

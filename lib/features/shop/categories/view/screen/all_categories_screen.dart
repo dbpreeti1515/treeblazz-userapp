@@ -1,18 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:tree_blazz_01/features/personalization/user%20profile/controller/edit_username_controller.dart';
 import 'package:tree_blazz_01/features/shop/categories/controller/category_controller.dart';
 import 'package:tree_blazz_01/features/shop/categories/view/widget/category_card_widget.dart';
-import 'package:tree_blazz_01/features/shop/product/view/screen/products_collection_screen.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
-import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
-import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
-import 'package:tree_blazz_01/utils/constant/app_text.dart';
-import 'package:tree_blazz_01/utils/extensions/extensions.dart';
-import 'package:tree_blazz_01/utils/validators/validators.dart';
 
 class AllCategoriesScreen extends StatelessWidget {
   const AllCategoriesScreen({super.key});

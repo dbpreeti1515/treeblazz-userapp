@@ -59,7 +59,8 @@ class CartPaymentDetailsBottomCard extends StatelessWidget {
           // SizedBox(height: height * 0.015),
           Obx(
             () => CustomButton(
-              text: "Checkout  \$${controller.totalCartAmount}",
+              text:
+                  "Checkout  \$${controller.totalCartAmount.toStringAsFixed(2)}",
               onTap: () => context.pushNamedRoute("/checkout"),
               fontSize: width * 0.043,
               vspacing: height * 0.02,
