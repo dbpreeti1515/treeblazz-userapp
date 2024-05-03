@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/shop/categories/controller/category_controller.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
+import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 class CategoriesListView extends StatelessWidget {

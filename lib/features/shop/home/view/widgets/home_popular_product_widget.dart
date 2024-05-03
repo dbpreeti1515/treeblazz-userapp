@@ -12,7 +12,7 @@ import 'package:tree_blazz_01/features/shop/favorite/view/widgets/app_favorite_i
 import 'package:tree_blazz_01/features/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/features/shop/product/view/widget/product_collections_product_card_widget.dart';
 import 'package:tree_blazz_01/utils/comman/product%20card/horizontal_product_card.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
+import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';

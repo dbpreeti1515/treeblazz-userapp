@@ -13,7 +13,7 @@ import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
 
 class CartController extends GetxController {
   static CartController get instance => Get.find<CartController>();
-  final productController = ProductController.instance;
+  final productController = Get.put(ProductController());
 
   CartController() {
     loadCartItems();

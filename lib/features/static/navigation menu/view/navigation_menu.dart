@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:tree_blazz_01/features/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/features/static/navigation%20menu/controller/navigation_menu_controller.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/comman/widgets/badge_icon.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
 
@@ -19,6 +22,7 @@ class NavigationMenu extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller =
         Get.put(NavigationMenuController(preferredIndex: selectedIndex));
+    final cartController = Get.put(CartController());
 
     return Scaffold(
       body: PageView(
@@ -75,9 +79,24 @@ class NavigationMenu extends StatelessWidget {
                 ),
                 BottomNavigationBarItem(
                   backgroundColor: AppColor.white,
-                  icon: Icon(
-                    Iconsax.shopping_cart_copy,
-                    color: _getColor(3, controller.selectedIndex.value),
+                  icon:
+                      //  Icon(
+                      //   Iconsax.shopping_cart_copy,
+                      //   color: _getColor(3, controller.selectedIndex.value),
+                      // ),
+
+                      Obx(
+                    () => cartController.cartItems.isNotEmpty
+                        ? BadgeIcon(
+                            text: cartController.cartItems.length.toString(),
+                            icon: Iconsax.shopping_cart_copy,
+                            iconColor:
+                                _getColor(3, controller.selectedIndex.value),
+                          )
+                        : Icon(
+                            Iconsax.shopping_cart_copy,
+                            color: _getColor(3, controller.selectedIndex.value),
+                          ),
                   ),
                   label: 'Cart',
                 ),

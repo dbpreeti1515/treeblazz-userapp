@@ -7,8 +7,8 @@ import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/features/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/features/shop/product/controller/product_image_controller.dart';
 import 'package:tree_blazz_01/features/shop/favorite/view/widgets/app_favorite_icon.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/full_screen_image_viewer.dart';
+import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
+import 'package:tree_blazz_01/utils/comman/image/full_screen_image_viewer.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 class ProductImageSlider extends StatelessWidget {

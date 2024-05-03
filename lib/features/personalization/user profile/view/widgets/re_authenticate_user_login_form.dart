@@ -18,7 +18,7 @@ class ReAuthLoginForm extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
-      appBar: MyAppBar(text: "Re-Authenticate User"),
+      appBar: const MyAppBar(text: "Re-Authenticate User"),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(

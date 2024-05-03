@@ -3,7 +3,7 @@ import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/features/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/features/shop/favorite/view/widgets/app_favorite_icon.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
+import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 import '../../../../../utils/comman/my_text.dart';

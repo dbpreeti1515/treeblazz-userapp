@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/data/models/store_model.dart';
 import 'package:tree_blazz_01/features/personalization/address/controller/address_controller.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_circular_image.dart';
+import 'package:tree_blazz_01/utils/comman/image/app_circular_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 

@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:tree_blazz_01/features/shop/home/controller/banner_controller.dart';
 import 'package:tree_blazz_01/utils/comman/shimmer/app_shimmer_effect.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
+import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';

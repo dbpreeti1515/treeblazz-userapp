@@ -5,7 +5,7 @@ import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_circular_image.dart';
+import 'package:tree_blazz_01/utils/comman/image/app_circular_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/warning_popup.dart';

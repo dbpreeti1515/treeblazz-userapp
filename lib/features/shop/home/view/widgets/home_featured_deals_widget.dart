@@ -5,7 +5,7 @@ import 'package:tree_blazz_01/features/shop/product/controller/product_controlle
 import 'package:tree_blazz_01/features/shop/product/view/screen/products_collection_screen.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/comman/product%20card/vertical_product_card.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
+import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';

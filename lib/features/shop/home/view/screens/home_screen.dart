@@ -22,8 +22,7 @@ class HomeScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final spacing = SizedBox(height: height * 0.035);
-    Get.put(ProductController());
-    Get.put(CartController());
+
     return Scaffold(
       body: NestedScrollView(
         floatHeaderSlivers: true,

@@ -192,6 +192,17 @@ class UserController extends GetxController {
         verifyEmail.text.trim(),
         verifyPassword.text.trim(),
       );
+
+      final user = UserController.instance.user.value;
+
+      // Remove User Profile Image and Documents form Firebase Storage
+      // -- Profile Image
+      await userRepository.deleteImage(user.profilePicture);
+      // -- Document
+      for (final image in user.userDocuments) {
+        await userRepository.deleteImage(image.downloadUrl);
+      }
+
       // Delete Account
       await AuthRepository.instance.deleteAccount();
 

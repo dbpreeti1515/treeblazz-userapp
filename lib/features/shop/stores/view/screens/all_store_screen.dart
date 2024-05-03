@@ -8,7 +8,7 @@ import 'package:tree_blazz_01/features/shop/search/widget/search_textfeild.dart'
 import 'package:tree_blazz_01/features/shop/stores/controller/store_controller.dart';
 import 'package:tree_blazz_01/features/shop/stores/view/screens/store_screen.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/app_cache_image.dart';
+import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
