@@ -35,14 +35,17 @@ class StoreTabBarController extends GetxController {
   // -- Change Tab Index
   void changeTabIndex(int index) {
     tabIndex.value = index;
-    if (_products.isNotEmpty) {
+    // Filter products based on the selected category.
+    filterProductsByCategory(categories[index].name);
+
+    // Animate to the new page only if the controller has attached scroll views.
+    if (pageController.hasClients) {
       pageController.animateToPage(
-        tabIndex.value,
+        index,
         duration: const Duration(milliseconds: 200),
         curve: Curves.ease,
       );
     }
-    filterProductsByCategory(categories[tabIndex.value].name);
   }
 
   // -- Fetch Categories at Start And Add All Category

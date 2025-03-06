@@ -182,15 +182,13 @@ class SignupController extends GetxController {
       newUser.toString().log("User Model -> onSignup");
 
       // Save Authenticated user data in the Firebase Firestore
-      await userRepository.saveUserRecord(newUser)
-          // .onError(
-          //   (error, stackTrace) {
-          //     // Remove Loader
-          //     FullScreenLoader.stopLoading();
-          //     throw stackTrace;
-          //   },
-          // )
-          ;
+      await userRepository.saveUserRecord(newUser).onError(
+        (error, stackTrace) {
+          // Remove Loader
+          FullScreenLoader.stopLoading();
+          throw stackTrace;
+        },
+      );
 
       // Remove Loader
       FullScreenLoader.stopLoading();

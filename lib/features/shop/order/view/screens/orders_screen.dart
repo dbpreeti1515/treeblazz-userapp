@@ -1,19 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tree_blazz_01/data/models/order_model.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
-import 'package:tree_blazz_01/features/shop/order/view/screens/order_detail_screen.dart';
 import 'package:tree_blazz_01/features/shop/order/view/widget/order_cards.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
-import 'package:tree_blazz_01/utils/comman/my_button.dart';
-import 'package:tree_blazz_01/utils/comman/my_text.dart';
-import 'package:tree_blazz_01/utils/comman/shimmer/app_shimmer_effect.dart';
-import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/helper/fading_listview.dart';
 import 'package:tree_blazz_01/utils/loaders/shimmer/order_card_shimmer.dart';
-import 'package:tree_blazz_01/utils/utils.dart';
 
 class OrdersScreen extends StatelessWidget {
   static const String routeName = '/orders';
@@ -35,6 +28,7 @@ class OrdersScreen extends StatelessWidget {
           orderController.fetchOrders();
         },
         child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(), // Add this
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: width * 0.045),
             child: Obx(

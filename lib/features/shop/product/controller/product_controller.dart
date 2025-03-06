@@ -5,7 +5,6 @@ import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/features/shop/product/repositories/product_repositories.dart';
 import 'package:tree_blazz_01/features/shop/product/view/screen/product_details_screen.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
-import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 class ProductController extends GetxController {
   static ProductController get instance => Get.find();
@@ -18,7 +17,7 @@ class ProductController extends GetxController {
   }
 
   // controllers
-  CarouselController carouselController = CarouselController();
+  CarouselSliderController carouselController = CarouselSliderController();
 
   // variables
   final Rx<int> _currentProductPhotoIndex = 0.obs;

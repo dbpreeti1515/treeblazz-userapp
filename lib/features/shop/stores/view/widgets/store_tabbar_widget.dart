@@ -16,9 +16,7 @@ class StoreTabBar extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(StoreTabBarController());
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: width * 0.02,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: width * 0.02),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -77,6 +75,7 @@ class StoreTabBar extends StatelessWidget {
           ),
           // -- Product Lising
           Obx(() {
+            final pageController = controller.pageController;
             // -- Loading State
             if (controller.isProductLoading.value) {
               return const Center(
@@ -108,7 +107,7 @@ class StoreTabBar extends StatelessWidget {
                 height: height * 0.8,
                 child: PageView.builder(
                   itemCount: controller.categories.length,
-                  controller: controller.pageController,
+                  controller: pageController,
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     return FadingListView(

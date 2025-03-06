@@ -58,24 +58,24 @@ class AppImages {
 
   // -- Animations
 
-  static const String productsIllustration =
-      "assets/img/animations/sammy-line-workout.gif";
-  static const String productsSaleIllustration =
-      "assets/img/animations/sammy-line-sale.png";
-  static const String staticSuccessIllustration =
-      "assets/img/animations/sammy-line-success.png";
-  static const String deliveredInPlaneIllustration =
-      "assets/img/animations/sammy-line-come-back-later.png";
+  // static const String productsIllustration =
+  //     "assets/img/animations/sammy-line-workout.gif";
+  // static const String productsSaleIllustration =
+  //     "assets/img/animations/sammy-line-sale.png";
+  // static const String staticSuccessIllustration =
+  //     "assets/img/animations/sammy-line-success.png";
+  // static const String deliveredInPlaneIllustration =
+  //     "assets/img/animations/sammy-line-come-back-later.png";
   static const String deliveredEmailIllustration =
       "assets/img/animations/sammy-line-man-receives-a-mail.png";
-  static const String verifyIllustration =
-      "assets/img/animations/sammy-line-travel-backpack-with-passport-and-air-ticket.gif";
+  // static const String verifyIllustration =
+  //     "assets/img/animations/sammy-line-travel-backpack-with-passport-and-air-ticket.gif";
   static const String successAnimation =
       'assets/img/animations/success-animation.json';
   static const String loadingAnimation =
       "assets/img/animations/loading-animation.json";
-  static const String verificationAnimation =
-      "assets/img/animations/verified_store.json";
+  // static const String verificationAnimation =
+  //     "assets/img/animations/verified_store.json";
 
   // Add the animation from assests folder and create a path here
   static const String emptyFileAnimation =
