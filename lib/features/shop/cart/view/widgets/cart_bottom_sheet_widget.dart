@@ -61,6 +61,7 @@ class CartPaymentDetailsBottomCard extends StatelessWidget {
             () => CustomButton(
               text:
                   "Checkout  \$${controller.totalCartAmount.toStringAsFixed(2)}",
+              // onTap: () => controller.goToCheckoutScreen(context),
               onTap: () => context.pushNamedRoute("/checkout"),
               fontSize: width * 0.043,
               vspacing: height * 0.02,

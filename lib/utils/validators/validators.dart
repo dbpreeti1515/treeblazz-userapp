@@ -55,4 +55,27 @@ class Validator {
     }
     return null;
   }
+
+  static String? validateCancellationMessage(String? message) {
+    if (message!.trim().isEmpty) {
+      return "Message cannot be empty";
+    } else if (message == " ") {
+      return "Message cannot be a single space";
+    } else if (message.trim().length < 10) {
+      return "Message must be at least 10 characters";
+    }
+    return null;
+  }
+
+  // VALIDATE NAME -- No Special Characters Allowed, No Numbers Allowed, Min 2 Characters
+  static String? validateName(String? value) {
+    if (value == null || value.isEmpty) {
+      return "Name is required";
+    } else if (value.length < 4 || value.length > 20) {
+      return "Name must be between 4 and 20 characters long";
+    } else if (!RegExp(r'^[a-zA-Z][a-zA-Z ]+$').hasMatch(value)) {
+      return "Unvalid Name";
+    }
+    return null;
+  }
 }

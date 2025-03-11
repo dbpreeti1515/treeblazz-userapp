@@ -5,12 +5,13 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
-import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen.dart';
 import 'package:tree_blazz_01/firebase_options.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/constant/app_sizer.dart';
 
 import 'utils/routing/router.dart';
 
@@ -48,18 +49,30 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      initialBinding: InitialBinding(),
-      //  debugShowCheckedModeBanner: false,
-      title: 'TB User',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        useMaterial3: true,
-        scaffoldBackgroundColor: AppColor.white,
+    AppRes.init(context);
+    return GlobalLoaderOverlay(
+      duration: Durations.medium4,
+      reverseDuration: Durations.medium4,
+      overlayColor: Colors.grey.withOpacity(0.6),
+      overlayWidgetBuilder: (_) {
+        //ignored progress for the moment
+        return const Center(
+          child: CircularProgressIndicator(color: AppColor.redColor),
+        );
+      },
+      child: GetMaterialApp(
+        initialBinding: InitialBinding(),
+        //  debugShowCheckedModeBanner: false,
+        title: 'TB User',
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          useMaterial3: true,
+          scaffoldBackgroundColor: AppColor.white,
+        ),
+        home: const SplashScreen(),
+        navigatorKey: navigatorKey,
+        onGenerateRoute: (settings) => generateRoute(settings),
       ),
-      home: const SplashScreen(),
-      navigatorKey: navigatorKey,
-      onGenerateRoute: (settings) => generateRoute(settings),
     );
   }
 }

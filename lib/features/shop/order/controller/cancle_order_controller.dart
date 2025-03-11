@@ -8,6 +8,7 @@ import 'package:tree_blazz_01/features/shop/order/repositories/order_repository.
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/constant/app_text.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 
 import '../../../../utils/comman/app_snackbar.dart';
@@ -71,8 +72,12 @@ class CancellationOrderController extends GetxController {
       };
 
       await orderRepo.updateSingleField(order.id, data);
-      orderController.selectedOrder.value.statusHistory = orderStatus;
+      orderController.selectedOrder.value =
+          order.copyWith(statusHistory: orderStatus);
+      orderController.selectedOrder.log("Updated Order Status");
       orderController.selectedOrder.refresh();
+      // orderController.selectedOrder.value.statusHistory = orderStatus;
+      // orderController.selectedOrder.refresh();
 
       // Remove Loader
       FullScreenLoader.stopLoading();

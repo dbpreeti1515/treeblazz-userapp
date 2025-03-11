@@ -9,6 +9,7 @@ import 'package:tree_blazz_01/data/models/rating_review_model.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 class Utils {
   // Private constructor
@@ -173,5 +174,12 @@ class Utils {
       default:
         return "Unknown";
     }
+  }
+
+  static void onErrorHandler(
+    Object? error,
+    StackTrace stackTrace,
+  ) {
+    ("$error $stackTrace").log();
   }
 }

@@ -24,7 +24,6 @@ class OrdersScreen extends StatelessWidget {
         color: Colors.black,
         backgroundColor: AppColor.white,
         onRefresh: () async {
-          await Future.delayed(const Duration(seconds: 1));
           orderController.fetchOrders();
         },
         child: SingleChildScrollView(

@@ -80,23 +80,26 @@ class HomePromoBanners extends StatelessWidget {
     );
   }
 
-  //Dot indicator
   Widget buildIndicator(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
-    final width = MediaQuery.sizeOf(context).width;
+    final size = MediaQuery.maybeOf(context)?.size ?? Size.zero;
+    final height = size.height > 0 ? size.height : 1;
+    final width = size.width > 0 ? size.width : 1;
     final controller = BannerController.instance;
+
     return Obx(
-      () => AnimatedSmoothIndicator(
-        activeIndex: controller.activeIndex,
-        count: controller.banners.length,
-        effect: ExpandingDotsEffect(
-          dotHeight: height * 0.007,
-          dotWidth: width * 0.02,
-          dotColor: Colors.grey,
-          activeDotColor: Colors.white,
-          spacing: width * 0.01,
-        ),
-      ),
+      () => controller.banners.isNotEmpty
+          ? AnimatedSmoothIndicator(
+              activeIndex: controller.activeIndex,
+              count: controller.banners.length,
+              effect: ExpandingDotsEffect(
+                dotHeight: height * 0.007,
+                dotWidth: width * 0.02,
+                dotColor: Colors.grey,
+                activeDotColor: Colors.white,
+                spacing: width * 0.01,
+              ),
+            )
+          : SizedBox(), // Return an empty widget if no banners
     );
   }
 }

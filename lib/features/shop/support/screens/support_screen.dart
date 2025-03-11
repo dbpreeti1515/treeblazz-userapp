@@ -1,12 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:tree_blazz_01/features/shop/support/controllers/support_controller.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
 import 'package:tree_blazz_01/utils/constant/app_text.dart';
+import 'package:tree_blazz_01/utils/validators/validators.dart';
 
 import '../../../../utils/comman/my_button.dart';
 
@@ -18,9 +21,7 @@ class SupportScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    TextEditingController nameController = TextEditingController();
-    TextEditingController emailController = TextEditingController();
-    TextEditingController messageController = TextEditingController();
+    final controller = Get.put(SupportController());
     return Scaffold(
       appBar: const MyAppBar(text: "App Support"),
       body: SingleChildScrollView(
@@ -66,21 +67,31 @@ class SupportScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: Colors.black,
               ),
-              MyTextFeild(
-                controller: nameController,
-                headingText: "Name",
-                hintText: "Enter your name",
-              ),
-              MyTextFeild(
-                controller: emailController,
-                headingText: "Email",
-                hintText: "Enter your email",
-              ),
-              MyTextFeild(
-                controller: messageController,
-                headingText: "Query",
-                hintText: "Enter your query here",
-                maxLines: 4,
+              Form(
+                key: controller.formKey,
+                child: Column(
+                  children: [
+                    MyTextFeild(
+                      controller: controller.nameController,
+                      headingText: "Name",
+                      hintText: "Enter your name",
+                      validator: Validator.validateName,
+                    ),
+                    MyTextFeild(
+                      controller: controller.emailController,
+                      headingText: "Email",
+                      hintText: "Enter your email",
+                      validator: Validator.validateEmail,
+                    ),
+                    MyTextFeild(
+                      controller: controller.messageController,
+                      headingText: "Query",
+                      hintText: "Enter your query here",
+                      maxLines: 4,
+                      validator: Validator.validateCancellationMessage,
+                    ),
+                  ],
+                ),
               ),
               SizedBox(height: height * 0.03),
             ],
@@ -96,7 +107,8 @@ class SupportScreen extends StatelessWidget {
           height: height * 0.07,
           child: CustomButton(
             text: "Send",
-            onTap: () => Navigator.of(context).pop(),
+            onTap: () => controller.submitQuery(context),
+            //     onTap: () => Navigator.of(context).pop(),
           ),
         ),
       ),

@@ -8,20 +8,6 @@ import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:tree_blazz_01/data/models/order_model.dart';
-import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
-import 'package:tree_blazz_01/features/shop/order/view/screens/order_detail_screen.dart';
-import 'package:tree_blazz_01/features/shop/order/view/widget/order_cards.dart';
-import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
-import 'package:tree_blazz_01/utils/comman/my_button.dart';
-import 'package:tree_blazz_01/utils/comman/my_text.dart';
-import 'package:tree_blazz_01/utils/comman/shimmer/app_shimmer_effect.dart';
-import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
-import 'package:tree_blazz_01/utils/constant/app_colors.dart';
-import 'package:tree_blazz_01/utils/utils.dart';
 
 class OrderCard extends StatelessWidget {
   final OrderModel order;
@@ -39,7 +25,7 @@ class OrderCard extends StatelessWidget {
     return InkWell(
       onTap: () {
         controller.setSelectedOrder(order);
-        Get.to(() => OrderDetailScreen());
+        Get.to(() => const OrderDetailScreen());
       },
       child: Container(
         padding: EdgeInsets.symmetric(
@@ -341,43 +327,6 @@ class NewOrderCard extends StatelessWidget {
                 ],
               ),
             ),
-            // Divider(
-            //   thickness: 1,
-            //   color: AppColor.greyColor.withOpacity(0.5),
-            //   height: 0,
-            // ),
-            // -- View Order and ReOrder buttons
-            // Padding(
-            //   padding: EdgeInsets.symmetric(
-            //     vertical: height * 0.015,
-            //     horizontal: width * 0.04,
-            //   ),
-            //   child: Row(
-            //     mainAxisAlignment: MainAxisAlignment.end,
-            //     children: [
-            //       // View Order
-            //       CustomButton(
-            //         vspacing: height * 0.01,
-            //         text: "View Order",
-            //         hspacing: width * 0.05,
-            //         fontSize: width * 0.035,
-            //         onTap: () {
-            //           controller.setSelectedOrder(order);
-            //           Get.to(() => const OrderDetailScreen());
-            //         },
-            //       ),
-            //       // SizedBox(width: width * 0.04),
-            //       // // ReOrder
-            //       // CustomButton(
-            //       //   vspacing: height * 0.01,
-            //       //   text: "ReOrder",
-            //       //   hspacing: width * 0.05,
-            //       //   fontSize: width * 0.035,
-            //       //   onTap: () {},
-            //       // )
-            //     ],
-            //   ),
-            // ),
           ],
         ),
       ),

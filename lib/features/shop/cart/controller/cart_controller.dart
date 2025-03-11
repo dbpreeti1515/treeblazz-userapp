@@ -2,12 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/datasources/local/storage_utility.dart';
 import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/data/models/rating_review_model.dart';
 import 'package:tree_blazz_01/features/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/helper/debouncing.dart';
 import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
 
@@ -279,6 +281,23 @@ class CartController extends GetxController {
     orderDiscount.value = discount;
     orderTotal.value = total;
     isPromoCodeApplied.value = false;
+  }
+
+  // -- Move to Checkout screen but check user doc status
+  void goToCheckoutScreen(BuildContext context) {
+    final user = UserController.instance.user.value;
+    final docStatus = user.userDocuments.first.verificationStatus.name;
+
+    if (docStatus == "pending" || docStatus == "rejected") {
+      MySnackBar.showSnackbar(
+        context: context,
+        type: SnackbarType.warning,
+        title: "Document Verification",
+        message: "docunent verification is pending or rejected.",
+      );
+    } else {
+      context.pushNamedRoute("/checkout");
+    }
   }
 
   // Apply promo code to the order

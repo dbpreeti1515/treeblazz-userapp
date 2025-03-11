@@ -16,14 +16,14 @@ import 'package:tree_blazz_01/features/shop/notification/screen/notification_scr
 import 'package:tree_blazz_01/features/shop/order/view/screens/orders_screen.dart';
 import 'package:tree_blazz_01/features/personalization/edit%20password/screen/change_password_screen.dart';
 import 'package:tree_blazz_01/features/static/onboarding/view/screen/on_boarding_screen.dart';
-import 'package:tree_blazz_01/features/static/privacy%20and%20policy/privacy_policy_screen.dart';
+import 'package:tree_blazz_01/features/static/pages/screens/privacy_policy_screen.dart';
 import 'package:tree_blazz_01/features/shop/product/view/screen/product_details_screen.dart';
 import 'package:tree_blazz_01/features/shop/rider%20review/screen/rider_review_screen.dart';
 import 'package:tree_blazz_01/features/shop/search/screens/search_screen.dart';
 import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen.dart';
 import 'package:tree_blazz_01/features/shop/stores/view/screens/store_screen.dart';
 import 'package:tree_blazz_01/features/shop/support/screens/support_screen.dart';
-import 'package:tree_blazz_01/features/static/t&c/screens/terms_and_conditions_screen.dart';
+import 'package:tree_blazz_01/features/static/pages/screens/terms_and_conditions_screen.dart';
 import 'package:tree_blazz_01/features/shop/order/view/screens/track_order_screen.dart';
 import 'package:tree_blazz_01/features/shop/favorite/view/screens/wishlist_screen.dart';
 import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';

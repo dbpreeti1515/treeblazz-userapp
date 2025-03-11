@@ -51,6 +51,27 @@ class CancleOrderScreen extends StatelessWidget {
                 value: Utils.formatDateTime(order.placedAt),
                 icon: Iconsax.calendar_copy,
               ),
+              SizedBox(height: height * 0.02),
+              Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: width * 0.045,
+                  vertical: height * 0.015,
+                ),
+                decoration: BoxDecoration(
+                  color: AppColor.scaffoldBg,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: MyTextPoppines(
+                  text:
+                      "You can cancel your order within 24 hours of placing it. After 24 hours, you can only cancel the order if the store has not started preparing it. Once the store starts preparing the order, you cannot cancel it. ",
+                  fontSize: width * 0.026,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.black.withOpacity(0.6),
+                  height: 1.55,
+                  maxLines: 4,
+                ),
+              ),
+              SizedBox(height: height * 0.03),
               // SizedBox(height: height * 0.02),
               // MyTextPoppines(
               //   text:
@@ -61,7 +82,6 @@ class CancleOrderScreen extends StatelessWidget {
               //   height: 1.55,
               //   maxLines: 4,
               // ),
-              SizedBox(height: height * 0.03),
               MyTextPoppines(
                 text: "Why do you want to cancel this order?",
                 fontSize: width * 0.036,
@@ -101,45 +121,51 @@ class CancleOrderScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: height * 0.03),
-              CustomButton(
-                text: "Cancle Order",
-                fontSize: width * 0.04,
-                borderRadiuss: 0,
-                onTap: () => showDialog(
-                  context: context,
-                  builder: (BuildContext context) {
-                    return WarningPopup(
-                      title: "Cancel Order",
-                      message: "Are you sure you want to cancel this order?",
-                      onConfirm: () => controller.cancelOrder(order),
-                    );
-                  },
-                ),
-              ),
-              SizedBox(height: height * 0.02),
-              Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: width * 0.045,
-                  vertical: height * 0.015,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColor.scaffoldBg,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: MyTextPoppines(
-                  text:
-                      "You can cancel your order within 24 hours of placing it. After 24 hours, you can only cancel the order if the store has not started preparing it. Once the store starts preparing the order, you cannot cancel it. ",
-                  fontSize: width * 0.026,
-                  fontWeight: FontWeight.w500,
-                  color: AppColor.black.withOpacity(0.6),
-                  height: 1.55,
-                  maxLines: 4,
-                ),
-              ),
-              SizedBox(height: height * 0.08),
+              // CustomButton(
+              //   text: "Cancle Order",
+              //   fontSize: width * 0.04,
+              //   borderRadiuss: 0,
+              //   onTap: () => showDialog(
+              //     context: context,
+              //     builder: (BuildContext context) {
+              //       return WarningPopup(
+              //         title: "Cancel Order",
+              //         message: "Are you sure you want to cancel this order?",
+              //         onConfirm: () => controller.cancelOrder(order),
+              //       );
+              //     },
+              //   ),
+              // ),
+              // SizedBox(height: height * 0.02),
             ],
           ),
         ),
+      ),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: width * 0.045,
+              vertical: height * 0.01,
+            ),
+            child: CustomButton(
+              text: "Cancle Order",
+              fontSize: width * 0.04,
+              borderRadiuss: 0,
+              onTap: () => showDialog(
+                context: context,
+                builder: (BuildContext context) {
+                  return WarningPopup(
+                    title: "Cancel Order",
+                    message: "Are you sure you want to cancel this order?",
+                    onConfirm: () => controller.cancelOrder(order),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

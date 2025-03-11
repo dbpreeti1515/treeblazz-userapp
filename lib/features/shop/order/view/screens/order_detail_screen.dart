@@ -24,111 +24,101 @@ class OrderDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final orderController = OrderController.instance;
-    final order = orderController.selectedOrder.value;
+
     final spacing = Container(
       height: height * 0.02,
       color: AppColor.scaffoldBg,
     );
-    return Scaffold(
-      appBar: const MyAppBar(text: "Order"),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Order Details
-            OrderDetailsOrderInfoCard(),
-            // Order Review
-            Obx(
-              () => Visibility(
-                visible: orderController.selectedOrder.value.statusHistory
-                    .map((e) => e.status == NewOrderStatus.delivered)
-                    .contains(true),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    spacing,
-                    const OrderReviewCard(),
-                  ],
-                ),
-              ),
-            ),
-            // Patner Review
-            Obx(
-              () => Visibility(
-                visible: orderController.selectedOrder.value.statusHistory
-                    .map((e) => e.status == NewOrderStatus.delivered)
-                    .contains(true),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    spacing,
-                    DeliveryPatnerReviewCard(order: order),
-                  ],
-                ),
-              ),
-            ),
-            spacing,
-            // Delivery Address
-            OrderDetailAddressCard(deliveryAddress: order.deliveryAddress),
-            // Shopping list
-            spacing,
-            OrderDetaileProductsList(products: order.cart.items),
-            // Price Details
-            spacing,
-            OrderDetailPriceDetailsCard(cart: order.cart),
-            spacing,
-            Visibility(
-              visible: order.statusHistory.length == 1,
-              child: Column(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.045,
-                    ),
-                    child: CustomBorderButton(
-                      text: "Cancle Order",
-                      onTap: () =>
-                          Get.to(() => CancleOrderScreen(order: order)),
-                    ),
+    return Obx(() {
+      final orderController = OrderController.instance;
+      final order = orderController.selectedOrder.value;
+      return Scaffold(
+        appBar: const MyAppBar(text: "Order"),
+        body: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Order Details
+              const OrderDetailsOrderInfoCard(),
+              // Order Review
+              Obx(
+                () => Visibility(
+                  visible: orderController.selectedOrder.value.statusHistory
+                      .map((e) => e.status == NewOrderStatus.delivered)
+                      .contains(true),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      spacing,
+                      const OrderReviewCard(),
+                    ],
                   ),
-                  spacing,
-                ],
+                ),
               ),
-            ),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: width * 0.045,
+              // Patner Review
+              Obx(
+                () => Visibility(
+                  visible: orderController.selectedOrder.value.statusHistory
+                      .map((e) => e.status == NewOrderStatus.delivered)
+                      .contains(true),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      spacing,
+                      DeliveryPatnerReviewCard(order: order),
+                    ],
+                  ),
+                ),
               ),
-              child: CustomButton(
-                text: "Track Order",
-                onTap: () {
-                  Get.to(
-                    () => TrackOrderScreen(
-                      orderStatus: order.statusHistory.first.status,
-                      orderId: order.id,
+              spacing,
+              // Delivery Address
+              OrderDetailAddressCard(deliveryAddress: order.deliveryAddress),
+              // Shopping list
+              spacing,
+              OrderDetaileProductsList(products: order.cart.items),
+              // Price Details
+              spacing,
+              OrderDetailPriceDetailsCard(cart: order.cart),
+              spacing,
+              Visibility(
+                visible: order.statusHistory.length == 1,
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: width * 0.045,
+                      ),
+                      child: CustomBorderButton(
+                        text: "Cancle Order",
+                        onTap: () =>
+                            Get.to(() => CancleOrderScreen(order: order)),
+                      ),
                     ),
-                  );
-                },
+                    spacing,
+                  ],
+                ),
               ),
-            ),
-            spacing,
-          ],
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: width * 0.045,
+                ),
+                child: CustomButton(
+                  text: "Track Order",
+                  onTap: () {
+                    Get.to(
+                      () => TrackOrderScreen(
+                        orderStatus: order.statusHistory.first.status,
+                        orderId: order.id,
+                      ),
+                    );
+                  },
+                ),
+              ),
+              spacing,
+            ],
+          ),
         ),
-      ),
-      // bottomNavigationBar: Padding(
-      //   padding: EdgeInsets.symmetric(
-      //     horizontal: width * 0.05,
-      //     vertical: height * 0.01,
-      //   ),
-      //   child: SizedBox(
-      //     height: height * 0.065,
-      //     child: CustomButton(
-      //       text: "Track Order",
-      //       onTap: () {},
-      //     ),
-      //   ),
-      // ),
-    );
+      );
+    });
   }
 }
