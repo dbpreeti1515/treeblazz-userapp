@@ -26,10 +26,10 @@ class TrackOrderScreen extends StatelessWidget {
 
     List<TextDto> orderList = [TextDto("Your order has been placed")];
     List<TextDto> shippedList = [
-      TextDto("Your order has been ready for pickup")
+      TextDto("Your order has been driver assigned")
     ];
     List<TextDto> outOfDeliveryList = [
-      TextDto("Your order is out for delivery")
+      TextDto("Your order is picked up and out for delivery")
     ];
     List<TextDto> deliveredList = [TextDto("Your order has been delivered")];
 
@@ -40,18 +40,9 @@ class TrackOrderScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // SizedBox(height: height * 0.035),
-            // MyTextPoppines(
-            //   text: "Track Your Order Here !",
-            //   fontSize: width * 0.032,
-            //   fontWeight: FontWeight.w600,
-            //   color: AppColor.black.withOpacity(0.7),
-            // ),
             SizedBox(height: height * 0.025),
             Container(
-              padding: EdgeInsets.symmetric(
-                vertical: height * 0.02,
-              ),
+              padding: EdgeInsets.symmetric(vertical: height * 0.02),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(width * 0.03),
                 border: Border.all(color: AppColor.greyColor.withOpacity(0.2)),

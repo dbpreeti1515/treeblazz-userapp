@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_rx/get_rx.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/models/address_model.dart';
@@ -8,7 +6,6 @@ import 'package:tree_blazz_01/data/models/cart_model.dart';
 import 'package:tree_blazz_01/data/models/delivery_options_model.dart';
 import 'package:tree_blazz_01/data/models/order_model.dart';
 import 'package:tree_blazz_01/data/models/order_status_history_model.dart';
-import 'package:tree_blazz_01/data/models/rating_review_model.dart';
 import 'package:tree_blazz_01/features/personalization/address/controller/address_controller.dart';
 import 'package:tree_blazz_01/features/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/features/shop/checkout/view/screens/order_placed_screen.dart';
@@ -22,8 +19,6 @@ import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/helper/random_orderId_generator.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
-import 'package:uuid/uuid.dart';
-
 import '../../checkout/controller/checkout_controller.dart';
 
 class OrderController extends GetxController {
@@ -48,7 +43,7 @@ class OrderController extends GetxController {
   Rx<OrderModel> selectedOrder = OrderModel.empty().obs;
 
   // -- Getters
-  //OrderModel get selectedOrder => _selectedOrder.value;
+  // OrderModel get selectedOrder => _selectedOrder.value;
 
   // -- Set Selected Order
   void setSelectedOrder(OrderModel order) {
@@ -89,6 +84,9 @@ class OrderController extends GetxController {
           : DeliveryOption.now,
       deliveryTime: checkoutController.isScheduleVisible.value
           ? "${checkoutController.date.value} ${checkoutController.time.value}"
+          : DateTime.now().toString(),
+      deliveryDate: checkoutController.isScheduleVisible.value
+          ? checkoutController.date.value
           : DateTime.now().toString(),
     );
     return deliveryOption;

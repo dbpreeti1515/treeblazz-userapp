@@ -3,16 +3,19 @@ import 'package:tree_blazz_01/utils/constant/enum.dart';
 class DeliveryOptionModel {
   final DeliveryOption deliveryOption;
   final String deliveryTime;
+  final String deliveryDate;
 
   DeliveryOptionModel({
     required this.deliveryOption,
     required this.deliveryTime,
+    required this.deliveryDate,
   });
 
   // Empty Delivery Option Model
   static DeliveryOptionModel empty() => DeliveryOptionModel(
         deliveryOption: DeliveryOption.now,
         deliveryTime: '',
+        deliveryDate: '',
       );
 
   // toJson
@@ -21,6 +24,7 @@ class DeliveryOptionModel {
       'deliveryOption':
           deliveryOption == DeliveryOption.now ? 'now' : 'schedule',
       'deliveryTime': deliveryTime,
+      'deliveryDate': deliveryDate,
     };
   }
 
@@ -31,11 +35,13 @@ class DeliveryOptionModel {
           ? DeliveryOption.now
           : DeliveryOption.schedule,
       deliveryTime: data['deliveryTime'],
+      deliveryDate: data['deliveryDate'],
     );
   }
+
   // toString
   @override
   String toString() {
-    return 'DeliveryOptionModel( deliveryOption: $deliveryOption, deliveryTime: $deliveryTime)';
+    return 'DeliveryOptionModel( deliveryOption: $deliveryOption, deliveryTime: $deliveryTime, deliveryDate: $deliveryDate)';
   }
 }

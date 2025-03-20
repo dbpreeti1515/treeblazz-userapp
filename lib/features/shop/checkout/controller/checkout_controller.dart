@@ -41,8 +41,8 @@ class CheckoutCotroller extends GetxController {
       context: context,
       // helpText: 'Your Date of Birth',
       initialDate: DateTime.now(),
-      firstDate: DateTime(2000),
-      lastDate: DateTime(2050),
+      firstDate: DateTime.now(),
+      lastDate: DateTime.now().add(const Duration(days: 3)),
       builder: (BuildContext context, Widget? child) {
         return Theme(
           data: ThemeData.light().copyWith(

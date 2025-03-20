@@ -63,37 +63,37 @@ enum ProductTags {
 //   rate
 // }
 
-enum NewOrderStatus {
-  /// Order placed
-  /// [0]
-  placed,
+// enum NewOrderStatus {
+//   /// Order placed
+//   /// [0]
+//   placed,
 
-  /// Order perparing by seller
-  /// Order is ready to pickup by driver
-  /// [1]
-  readyForPickup,
+//   /// Order perparing by seller
+//   /// Order is ready to pickup by driver
+//   /// [1]
+//   readyForPickup,
 
-  /// order is accepted by driver
-  /// driver is on the way to pick order
-  /// [2]
-  outForPickup,
+//   /// order is accepted by driver
+//   /// driver is on the way to pick order
+//   /// [2]
+//   outForPickup,
 
-  /// order picked by driver form seller
-  /// [3]
-  pickedUpByDriver,
+//   /// order picked by driver form seller
+//   /// [3]
+//   pickedUpByDriver,
 
-  /// on the way to deliver the order to buyer
-  /// [4]
-  outForDelivery,
+//   /// on the way to deliver the order to buyer
+//   /// [4]
+//   outForDelivery,
 
-  /// order delivered
-  /// [5]
-  delivered,
+//   /// order delivered
+//   /// [5]
+//   delivered,
 
-  /// order cancelled by user
-  /// [6]
-  cancelled,
-}
+//   /// order cancelled by user
+//   /// [6]
+//   cancelled,
+// }
 
 enum DeliveryOption { now, schedule }
 
@@ -104,31 +104,31 @@ enum HttpMethod {
   delete,
 }
 
-// enum NewOrderStatus{
-//   /// Order placed
-//   /// [0]
-//   placed,
+enum NewOrderStatus {
+  /// Order placed
+  /// [0]
+  placed,
 
-//   /// Order assigned to driver
-//   /// [1]
-//   driverAssigned,
+  /// Order assigned to driver
+  /// [1]
+  driverAssigned,
 
-//   /// Order picked up by driver
-//   /// [2]
-//   orderPickedUp,
+  /// Order picked up by driver
+  /// [2]
+  orderPickedUp,
 
-//   /// on the way to deliver the order to buyer
-//   /// [3]
-//   outForDelivery,
+  /// on the way to deliver the order to buyer
+  /// [3]
+  outForDelivery,
 
-//   /// order delivered
-//   /// [4]
-//   delivered,
+  /// order delivered
+  /// [4]
+  delivered,
 
-//   /// order cancelled by user
-//   /// [5]
-//   cancelled,
-// }
+  /// order cancelled by user
+  /// [5]
+  cancelled,
+}
 
 // User App
 // Order placed, Driver assigned, Order picked Up, Out for delivery, Delivered, Cancelled

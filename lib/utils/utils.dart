@@ -159,14 +159,12 @@ class Utils {
     switch (status) {
       case NewOrderStatus.placed:
         return "Placed";
-      case NewOrderStatus.readyForPickup:
-        return "Ready for Pickup";
-      case NewOrderStatus.outForPickup:
-        return "Out for Pickup";
-      case NewOrderStatus.pickedUpByDriver:
-        return "Picked up by Driver";
+      case NewOrderStatus.driverAssigned:
+        return "Driver Assigned";
+      case NewOrderStatus.orderPickedUp:
+        return "Order Picked Up";
       case NewOrderStatus.outForDelivery:
-        return "Out of Delivery";
+        return "Out for Delivery";
       case NewOrderStatus.delivered:
         return "Delivered";
       case NewOrderStatus.cancelled:

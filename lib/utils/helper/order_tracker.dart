@@ -64,8 +64,8 @@ class _OrderTrackerState extends State<OrderTracker>
           }
           setState(() {});
         });
-    } else if (widget.status?.name == NewOrderStatus.readyForPickup.name ||
-        widget.status?.name == NewOrderStatus.outForPickup.name) {
+    } else if (widget.status?.name == NewOrderStatus.driverAssigned.name ||
+        widget.status?.name == NewOrderStatus.orderPickedUp.name) {
       ///initialize first controller
       controller = AnimationController(
         vsync: this,
@@ -181,9 +181,9 @@ class _OrderTrackerState extends State<OrderTracker>
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Order Shipped
+                  // Driver Assigned
                   OrderTrackerCard(
-                    title: "Ready and Out for Pickup",
+                    title: "Driver Assigned",
                     status: widget.status,
                     controller: controller2,
                     activeColor: widget.activeColor,
@@ -260,19 +260,38 @@ class _OrderTrackerCardState extends State<OrderTrackerCard> {
     final width = MediaQuery.sizeOf(context).width;
 
     Color getContainerColor() {
-      Color? contianerColor = widget.isOrder ?? false
-          ? widget.activeColor
-          : (widget.status?.name == NewOrderStatus.readyForPickup.name ||
-                      widget.status?.name == NewOrderStatus.outForPickup.name ||
-                      widget.status?.name ==
-                          NewOrderStatus.outForDelivery.name ||
-                      widget.status?.name == NewOrderStatus.delivered.name) &&
-                  (widget.isCompleted == true ||
-                      widget.status?.name == NewOrderStatus.delivered.name)
-              ? widget.activeColor ?? Colors.green
-              : Colors.grey[300];
-      return contianerColor!;
+      if (widget.isOrder ?? false) {
+        return widget.activeColor ?? Colors.green;
+      }
+
+      if (widget.status == NewOrderStatus.cancelled) {
+        return AppColor.redColor;
+      }
+
+      if (widget.status == NewOrderStatus.delivered) {
+        return widget.activeColor ?? Colors.green;
+      }
+
+      return widget.isCompleted == true
+          ? widget.activeColor ?? Colors.green
+          : Colors.grey[300]!;
     }
+
+    // Color getContainerColor() {
+    //   Color? contianerColor = widget.isOrder ?? false
+    //       ? widget.activeColor
+    //       : (widget.status?.name == NewOrderStatus.driverAssigned.name ||
+    //                   widget.status?.name ==
+    //                       NewOrderStatus.orderPickedUp.name ||
+    //                   widget.status?.name ==
+    //                       NewOrderStatus.outForDelivery.name ||
+    //                   widget.status?.name == NewOrderStatus.delivered.name) &&
+    //               (widget.isCompleted == true ||
+    //                   widget.status?.name == NewOrderStatus.delivered.name)
+    //           ? widget.activeColor ?? Colors.green
+    //           : Colors.grey[300];
+    //   return contianerColor!;
+    // }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -354,3 +373,315 @@ class TextDto {
   String? title;
   TextDto(this.title);
 }
+
+// -----------------------------------------------------
+
+// import 'package:flutter/cupertino.dart';
+// import 'package:flutter/material.dart';
+// import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+// import 'package:tree_blazz_01/utils/comman/my_text.dart';
+
+// import '../constant/enum.dart';
+
+// class OrderTracker extends StatefulWidget {
+//   final NewOrderStatus? status;
+//   final List<TextDto>? orderTitleAndDateList;
+//   final List<TextDto>? shippedTitleAndDateList;
+//   final List<TextDto>? outOfDeliveryTitleAndDateList;
+//   final List<TextDto>? deliveredTitleAndDateList;
+//   final Color? activeColor;
+//   final Color? inActiveColor;
+//   final TextStyle? headingTitleStyle;
+//   final TextStyle? headingDateTextStyle;
+//   final TextStyle? subTitleTextStyle;
+//   final TextStyle? subDateTextStyle;
+
+//   const OrderTracker({
+//     super.key,
+//     required this.status,
+//     this.orderTitleAndDateList,
+//     this.shippedTitleAndDateList,
+//     this.outOfDeliveryTitleAndDateList,
+//     this.deliveredTitleAndDateList,
+//     this.activeColor,
+//     this.inActiveColor,
+//     this.headingTitleStyle,
+//     this.headingDateTextStyle,
+//     this.subTitleTextStyle,
+//     this.subDateTextStyle,
+//   });
+
+//   @override
+//   State<OrderTracker> createState() => _OrderTrackerState();
+// }
+
+// class _OrderTrackerState extends State<OrderTracker>
+//     with TickerProviderStateMixin {
+//   // Animation Controllers
+//   AnimationController? controller;
+//   AnimationController? controller2;
+//   AnimationController? controller3;
+
+//   // Conditional variables to check progress
+//   bool isFirst = false;
+//   bool isSecond = false;
+//   bool isThird = false;
+//   bool isCancelled = false;
+
+//   @override
+//   void initState() {
+//     super.initState();
+//     _initializeAnimations();
+//   }
+
+//   void _initializeAnimations() {
+//     // If order is cancelled, we don’t need to animate further.
+//     if (widget.status == NewOrderStatus.cancelled) {
+//       isCancelled = true;
+//       return;
+//     }
+
+//     // Initialize controllers
+//     controller = AnimationController(
+//       vsync: this,
+//       duration: const Duration(seconds: 2),
+//     );
+//     controller2 = AnimationController(
+//       vsync: this,
+//       duration: const Duration(seconds: 2),
+//     );
+//     controller3 = AnimationController(
+//       vsync: this,
+//       duration: const Duration(seconds: 2),
+//     );
+
+//     // Trigger animations based on the status using a switch-case.
+//     switch (widget.status) {
+//       case NewOrderStatus.placed:
+//         controller?.forward();
+//         break;
+//       case NewOrderStatus.driverAssigned:
+//       case NewOrderStatus.orderPickedUp:
+//         controller?.forward().then((_) {
+//           setState(() => isFirst = true);
+//           controller2?.forward();
+//         });
+//         break;
+//       case NewOrderStatus.outForDelivery:
+//       case NewOrderStatus.delivered:
+//         controller?.forward().then((_) {
+//           setState(() => isFirst = true);
+//           controller2?.forward().then((_) {
+//             setState(() => isSecond = true);
+//             controller3?.forward().then((_) {
+//               setState(() => isThird = true);
+//             });
+//           });
+//         });
+//         break;
+//       default:
+//         break;
+//     }
+//   }
+
+//   @override
+//   void dispose() {
+//     controller?.dispose();
+//     controller2?.dispose();
+//     controller3?.dispose();
+//     super.dispose();
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Column(
+//       children: [
+//         // Order Placed card
+//         OrderTrackerCard(
+//           title: "Order Confirmed",
+//           isOrder: true,
+//           status: widget.status,
+//           controller: controller,
+//           activeColor: widget.activeColor,
+//           isCompleted: isFirst,
+//           itemTitleAndDateList: widget.orderTitleAndDateList,
+//         ),
+//         // If cancelled, show only the Cancelled card.
+//         widget.status == NewOrderStatus.cancelled
+//             ? OrderTrackerCard(
+//                 title: "Cancelled",
+//                 status: widget.status,
+//                 activeColor: AppColor.golden,
+//                 iconColor: AppColor.redColor,
+//                 icon: CupertinoIcons.xmark.codePoint,
+//                 isRateUs: true,
+//                 itemTitleAndDateList: [
+//                   TextDto("Your order has been cancelled.")
+//                 ],
+//               )
+//             : Column(
+//                 crossAxisAlignment: CrossAxisAlignment.start,
+//                 children: [
+//                   // Driver Assigned card
+//                   OrderTrackerCard(
+//                     title: "Driver Assigned",
+//                     status: widget.status,
+//                     controller: controller2,
+//                     activeColor: widget.activeColor,
+//                     isCompleted: isSecond,
+//                     itemTitleAndDateList: widget.shippedTitleAndDateList,
+//                   ),
+//                   // Delivery in Progress card
+//                   OrderTrackerCard(
+//                     title: "Delivery in Progress",
+//                     status: widget.status,
+//                     controller: controller3,
+//                     activeColor: widget.activeColor,
+//                     isCompleted: isThird,
+//                     itemTitleAndDateList: widget.outOfDeliveryTitleAndDateList,
+//                   ),
+//                   // Delivered card
+//                   OrderTrackerCard(
+//                     title: "Delivered",
+//                     status: widget.status,
+//                     activeColor: widget.activeColor,
+//                     itemTitleAndDateList: widget.deliveredTitleAndDateList,
+//                     isRateUs: true,
+//                   ),
+//                 ],
+//               ),
+//       ],
+//     );
+//   }
+// }
+
+// class OrderTrackerCard extends StatefulWidget {
+//   final NewOrderStatus? status;
+//   final bool? isCompleted;
+//   final bool? isOrder;
+//   final String title;
+//   final List<TextDto>? itemTitleAndDateList;
+//   final Color? activeColor;
+//   final AnimationController? controller;
+//   final bool? isRateUs;
+//   final int? icon;
+//   final Color? iconColor;
+
+//   const OrderTrackerCard({
+//     super.key,
+//     this.itemTitleAndDateList,
+//     this.activeColor,
+//     this.controller,
+//     required this.title,
+//     this.isRateUs,
+//     this.status,
+//     this.isCompleted,
+//     this.isOrder,
+//     this.icon,
+//     this.iconColor,
+//   });
+
+//   @override
+//   State<OrderTrackerCard> createState() => _OrderTrackerCardState();
+// }
+
+// class _OrderTrackerCardState extends State<OrderTrackerCard> {
+//   @override
+//   Widget build(BuildContext context) {
+//     final width = MediaQuery.sizeOf(context).width;
+
+//     // Adjust container color based on order step and cancellation.
+//     Color getContainerColor() {
+//       if (widget.isOrder ?? false) {
+//         return widget.activeColor ?? Colors.green;
+//       }
+//       if (widget.status == NewOrderStatus.cancelled) {
+//         return widget.iconColor ?? Colors.red;
+//       }
+//       // For delivered orders, always show the active color.
+//       if (widget.status == NewOrderStatus.delivered) {
+//         return widget.activeColor ?? Colors.green;
+//       }
+//       // Check if this step is completed.
+//       return (widget.isCompleted == true)
+//           ? widget.activeColor ?? Colors.green
+//           : Colors.grey[300]!;
+//     }
+
+//     return Column(
+//       crossAxisAlignment: CrossAxisAlignment.start,
+//       children: [
+//         Row(
+//           children: [
+//             // Status icon container
+//             Container(
+//               padding: EdgeInsets.all(width * 0.027),
+//               decoration: BoxDecoration(
+//                 color: getContainerColor(),
+//                 shape: BoxShape.circle,
+//               ),
+//               child: Center(
+//                 child: Text(
+//                   String.fromCharCode(
+//                       widget.icon ?? CupertinoIcons.check_mark.codePoint),
+//                   style: TextStyle(
+//                     inherit: false,
+//                     color: widget.iconColor ?? AppColor.white,
+//                     fontSize: width * 0.035,
+//                     fontWeight: FontWeight.bold,
+//                     fontFamily: CupertinoIcons.check_mark.fontFamily,
+//                     package: CupertinoIcons.check_mark.fontPackage,
+//                   ),
+//                 ),
+//               ),
+//             ),
+//             SizedBox(width: width * 0.04),
+//             // Title and date
+//             Column(
+//               crossAxisAlignment: CrossAxisAlignment.start,
+//               children: [
+//                 MyTextPoppines(
+//                   text: widget.title,
+//                   fontSize: width * 0.033,
+//                   fontWeight: FontWeight.w500,
+//                 ),
+//                 MyTextSansPro(
+//                   text: widget.itemTitleAndDateList?.first.title ?? "",
+//                   fontSize: width * 0.033,
+//                   fontWeight: FontWeight.w500,
+//                   color: AppColor.black.withOpacity(0.5),
+//                 ),
+//               ],
+//             ),
+//           ],
+//         ),
+//         // Progress line (if not a Rate Us card)
+//         widget.isRateUs ?? false
+//             ? const SizedBox()
+//             : Padding(
+//                 padding: EdgeInsets.only(left: width * 0.036),
+//                 child: SizedBox(
+//                   width: width * 0.005,
+//                   height: widget.itemTitleAndDateList != null &&
+//                           widget.itemTitleAndDateList!.isNotEmpty
+//                       ? widget.itemTitleAndDateList!.length * 35
+//                       : 60,
+//                   child: RotatedBox(
+//                     quarterTurns: 1,
+//                     child: LinearProgressIndicator(
+//                       value: widget.controller?.value ?? 0.0,
+//                       backgroundColor: AppColor.greyColor.withOpacity(0.8),
+//                       color: widget.activeColor ?? Colors.green,
+//                     ),
+//                   ),
+//                 ),
+//               ),
+//       ],
+//     );
+//   }
+// }
+
+// class TextDto {
+//   String? title;
+//   TextDto(this.title);
+// }
