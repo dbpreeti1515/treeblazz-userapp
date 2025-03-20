@@ -1,15 +1,3 @@
-// enum ProductCategory {
-//   flower,
-//   preroll,
-//   bong,
-//   pipe,
-//   vap,
-//   grinders,
-//   cartridges,
-//   edibles,
-//   smoking,
-// }
-
 enum PaymentMode { paySwifter }
 
 // -- Address Type Enum
@@ -115,3 +103,41 @@ enum HttpMethod {
   put,
   delete,
 }
+
+// enum NewOrderStatus{
+//   /// Order placed
+//   /// [0]
+//   placed,
+
+//   /// Order assigned to driver
+//   /// [1]
+//   driverAssigned,
+
+//   /// Order picked up by driver
+//   /// [2]
+//   orderPickedUp,
+
+//   /// on the way to deliver the order to buyer
+//   /// [3]
+//   outForDelivery,
+
+//   /// order delivered
+//   /// [4]
+//   delivered,
+
+//   /// order cancelled by user
+//   /// [5]
+//   cancelled,
+// }
+
+// User App
+// Order placed, Driver assigned, Order picked Up, Out for delivery, Delivered, Cancelled
+
+// Seller App
+// new order recived, awaiting pickup, order picked up, out for delivery, completed, cancelled.
+
+// Delivery Company
+//  Waiting for Driver Assignment, Driver Assigned, Order Picked up, out for delivery, completed.
+
+// Driver 
+// new order, order picked up, On the Way, Delivered. 

@@ -27,7 +27,6 @@ class AppPagesController extends GetxController {
   Future<void> fetchTnc() async {
     try {
       isTncLoading.value = true;
-      Get.context!.loaderOverlay.show();
       final tncData = await AppPagesRepo().fetchTnc();
       tnc.value = tncData.content;
     } catch (error, stackTrace) {
@@ -41,14 +40,12 @@ class AppPagesController extends GetxController {
       Utils.onErrorHandler(error, stackTrace);
     } finally {
       isTncLoading.value = false;
-      Get.context!.loaderOverlay.hide();
     }
   }
 
   Future<void> fetchPrivacyPolicy() async {
     try {
       isPrivacyPolicyLoading.value = true;
-      Get.context!.loaderOverlay.show();
       final privacyPolicyData = await AppPagesRepo().fetchPrivacyPolicy();
       privacyPolicy.value = privacyPolicyData.content;
     } catch (error, stackTrace) {
@@ -62,7 +59,6 @@ class AppPagesController extends GetxController {
       Utils.onErrorHandler(error, stackTrace);
     } finally {
       isPrivacyPolicyLoading.value = false;
-      Get.context!.loaderOverlay.hide();
     }
   }
 }
