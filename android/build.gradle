@@ -13,6 +13,9 @@ allprojects {
                     }
                 }
             }
+            if (it.name == "flutter_inappwebview_android") {
+            it.android.buildTypes.release.minifyEnabled = false
+        }
         }
     }
 }

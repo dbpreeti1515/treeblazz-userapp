@@ -85,21 +85,13 @@ class InitialBinding extends Bindings {
 }
 
 //-- TODO
-/* 16-04 -> Stores + Filter + Featured Products
-   17-04 -> Popular Products + Product Details
-   18-04 -> Categories Products Based on Categories for Catoegories Screen and Store Screen + WishList
-   19-04 -> Cart
-   22-04 -> Cart + Checkout
-   23-04 -> Orders History + Rating Review Product + Driver
-   24-04 -> Search Products + Review All Fetaures
- */
-
-//-- TODO
-/* 16-04 -> Featured Products + Popular Products + Product Details -- Done
-   17-04 -> Product Details + Filter Store + Show Product Based on Category (Store Screen + Categories Screen) -- Done
-   18-04 -> WishList + Cart -- Done
-   19-04 -> Cart ( Show added Products in Cart + Show Empty state if no product added in cart ) -- Done
-   22-04 -> Checkout ( Add Bottom Sheet for Checkout + Payment Page + Place Order Firebase + Show Order )
-   23-04 -> Orders History + Rating Review Product + Driver ( OrderHistory UI + Order Details UI + Integration + Rate Product + Rate Driver + Track Order )
-   24-04 -> Search Products + Review All Fetaures
- */
+/// 1. Product Review UI work 
+/// 2. Product details CHD And THD percentage show 
+/// 3. Remove store rating 
+/// 4. Check/Handle Schedule Later logic
+/// 5. Coupon pending
+/// 6. Tip for driver
+/// 7. Driver Rating
+/// 8. In order details add driver details 
+/// 9. Order status confirmation (OTP)
+/// 10. Notification
