@@ -31,8 +31,8 @@ class OrderController extends GetxController {
   final orderRepo = Get.put(OrderRepository());
 
   @override
-  void onInit() {
-    fetchOrders();
+  void onInit() async {
+    await fetchOrders();
     super.onInit();
   }
 
@@ -62,7 +62,10 @@ class OrderController extends GetxController {
   CartModel setCart() {
     final cart = CartModel(
       userId: userController.user.value.id,
-      storeId: cartController.cartItems.first.product.storeId,
+      storeId: cartController.cartItems
+          .map((item) => item.product.storeId)
+          .toSet()
+          .toList(),
       items: cartController.cartItems,
       subTotal: cartController.totalCartAmount.value,
       tax: cartController.orderTax.value,
@@ -197,9 +200,10 @@ class OrderController extends GetxController {
 
       // Navigate to Order Placed Screen
       Get.to(() => const OrderPlacedScreen());
-    } catch (e) {
+    } catch (e, stackTrace) {
       // Remove Loader
       FullScreenLoader.stopLoading();
+      print('Error placing order: $e and stack trace: $stackTrace');
       // Show some Generic Error to the user'
       MySnackBar.showError(title: "Oh snap!", message: e.toString());
     }
@@ -208,6 +212,7 @@ class OrderController extends GetxController {
   // -- Fetch Orders
   Future<void> fetchOrders() async {
     try {
+      print('1');
       // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
@@ -216,9 +221,14 @@ class OrderController extends GetxController {
         );
         return;
       }
+      print('2');
 
       isOrderFetchingLoading.value = true;
+
       orders.value = await orderRepo.fetchOrders().onError((error, stackTrace) {
+
+        print(
+            '------here are the orders ${orders.length} $error and $stackTrace');
         return throw stackTrace;
       });
     } catch (e) {

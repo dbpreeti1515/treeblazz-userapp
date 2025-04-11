@@ -1,3 +1,4 @@
+
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 
 class DeliveryOptionModel {
@@ -13,35 +14,37 @@ class DeliveryOptionModel {
 
   // Empty Delivery Option Model
   static DeliveryOptionModel empty() => DeliveryOptionModel(
-        deliveryOption: DeliveryOption.now,
-        deliveryTime: '',
-        deliveryDate: '',
-      );
+    deliveryOption: DeliveryOption.now,
+    deliveryTime: '',
+    deliveryDate: '',
+  );
 
   // toJson
   Map<String, dynamic> toJson() {
     return {
       'deliveryOption':
-          deliveryOption == DeliveryOption.now ? 'now' : 'schedule',
+      deliveryOption == DeliveryOption.now ? 'now' : 'schedule',
       'deliveryTime': deliveryTime,
       'deliveryDate': deliveryDate,
     };
   }
 
-  // fromJson
-  factory DeliveryOptionModel.fromJson(Map<String, dynamic> data) {
+  // fromJson with null-safety
+  factory DeliveryOptionModel.fromJson(Map<String, dynamic>? data) {
+    if (data == null) return DeliveryOptionModel.empty();
+
     return DeliveryOptionModel(
-      deliveryOption: data['deliveryOption'] == 'now'
-          ? DeliveryOption.now
-          : DeliveryOption.schedule,
-      deliveryTime: data['deliveryTime'],
-      deliveryDate: data['deliveryDate'],
+      deliveryOption: data['deliveryOption'] == 'schedule'
+          ? DeliveryOption.schedule
+          : DeliveryOption.now,
+      deliveryTime: data['deliveryTime']?.toString() ?? '',
+      deliveryDate: data['deliveryDate']?.toString() ?? '',
     );
   }
 
   // toString
   @override
   String toString() {
-    return 'DeliveryOptionModel( deliveryOption: $deliveryOption, deliveryTime: $deliveryTime, deliveryDate: $deliveryDate)';
+    return 'DeliveryOptionModel(deliveryOption: $deliveryOption, deliveryTime: $deliveryTime, deliveryDate: $deliveryDate)';
   }
 }

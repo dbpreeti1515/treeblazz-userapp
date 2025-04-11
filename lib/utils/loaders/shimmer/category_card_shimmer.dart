@@ -12,7 +12,7 @@ class CategoryCardShimmer extends StatelessWidget {
       children: [
         Container(
           width: width * 0.22,
-          height: height * 0.11,
+          height: height * 0.10,
           padding: EdgeInsets.all(width * 0.025),
           child: Shimmer.fromColors(
             baseColor: Colors.grey[300]!,

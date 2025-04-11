@@ -62,7 +62,7 @@ class MyApp extends StatelessWidget {
       },
       child: GetMaterialApp(
         initialBinding: InitialBinding(),
-        //  debugShowCheckedModeBanner: false,
+         debugShowCheckedModeBanner: false,
         title: 'TB User',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
@@ -84,14 +84,3 @@ class InitialBinding extends Bindings {
   }
 }
 
-//-- TODO
-/// 1. Product Review UI work 
-/// 2. Product details CHD And THD percentage show 
-/// 3. Remove store rating 
-/// 4. Check/Handle Schedule Later logic
-/// 5. Coupon pending
-/// 6. Tip for driver
-/// 7. Driver Rating
-/// 8. In order details add driver details 
-/// 9. Order status confirmation (OTP)
-/// 10. Notification

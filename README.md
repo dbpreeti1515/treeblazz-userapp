@@ -14,3 +14,15 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+//-- TODO
+/// 1. Product Review UI work
+/// 2. Product details CHD And THD percentage show
+/// 3. Remove store rating
+/// 4. Check/Handle Schedule Later logic
+/// 5. Coupon pending
+/// 6. Tip for driver
+/// 7. Driver Rating
+/// 8. In order details add driver details
+/// 9. Order status confirmation (OTP)
+/// 10. Notification

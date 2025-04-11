@@ -19,10 +19,12 @@ class OrderRepository extends GetxController {
   // Fetch Products
   Future<List<OrderModel>> fetchOrders() async {
     try {
+      print('User ID: $userId');
       final result = await _db
           .collection("Orders")
-          .where("cart.userId", isEqualTo: userId)
+          .where("cart.userId", arrayContains: userId)
           .get();
+      print('Fetched Orders: ${result.docs.length}');
       return result.docs.map((e) => OrderModel.fromSnapshot(e)).toList();
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
@@ -30,9 +32,15 @@ class OrderRepository extends GetxController {
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
-    } catch (e) {
-      rethrow;
-      //throw 'Something went wrong. Please try again';
+    } catch (e,stackTrace) {
+      // Handle error gracefully
+      // You can log the error or show a message to the user
+      // For example, you can use a logging package or print the error
+      // print('Error: $e');
+       print('Stack trace: $stackTrace');
+     // rethrow;
+      print (e);
+      throw 'Something went wrong. Please try again';
     }
   }
 

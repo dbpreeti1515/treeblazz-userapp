@@ -52,7 +52,10 @@ class UserRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
+
+
       throw 'Something wen wrong. Please try again';
+
     }
   }
 

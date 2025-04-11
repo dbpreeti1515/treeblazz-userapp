@@ -129,6 +129,26 @@ enum NewOrderStatus {
   /// [5]
   cancelled,
 }
+enum Role {
+  user,
+  admin,
+  driver,
+  partner,
+  deliveryCompany,
+}
+
+// Extension to convert enum to string and vice versa
+extension RoleExtension on Role {
+  String get name => this.toString().split('.').last;
+
+  static Role fromString(String roleString) {
+    return Role.values.firstWhere(
+          (role) => role.name == roleString,
+      orElse: () => Role.user, // Default to 'user' if no match is found
+    );
+  }
+}
+
 
 // User App
 // Order placed, Driver assigned, Order picked Up, Out for delivery, Delivered, Cancelled

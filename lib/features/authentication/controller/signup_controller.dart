@@ -174,6 +174,7 @@ class SignupController extends GetxController {
         isEmailVerified: false,
         isPhoneVerified: false,
         isBlocked: false,
+        role: Role.user,
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
       );
@@ -205,12 +206,17 @@ class SignupController extends GetxController {
 
       // Move to Verify Email Screen
       // Get.to(() => VerifyEmailScreen(email: emailController.text.trim()));
-    } catch (e) {
+    } catch (e,stackTrace) {
       // Remove Loader
       FullScreenLoader.stopLoading();
       // Show some Generic Error to the user'
       MySnackBar.showWarning(title: e.toString());
+      FullScreenLoader.stopLoading();
+      MySnackBar.showWarning(title: e.toString());
+      debugPrintStack(label: "SIGNUP ERROR", stackTrace: stackTrace);
+      rethrow; // <- Let it go to Crashlytics with full context
+    }
       throw Exception();
     }
-  }
+
 }

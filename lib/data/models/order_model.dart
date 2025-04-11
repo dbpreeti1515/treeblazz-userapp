@@ -66,21 +66,30 @@ class OrderModel {
     if (json.data() == null) return OrderModel.empty();
 
     final data = json.data()!;
+
     return OrderModel(
       id: json.id,
-      cart: CartModel.fromJson(json['cart']),
-      deliveryOption: DeliveryOptionModel.fromJson(json['deliveryOption']),
+      cart: CartModel.fromJson(data['cart'] ?? {}),
+      deliveryOption: data['deliveryOption'] != null
+          ? DeliveryOptionModel.fromJson(data['deliveryOption'])
+          : DeliveryOptionModel.empty(),
+
       paymentId: data['paymentId'] ?? '',
-      deliveryAddress: AddressModel.fromJson(json['deliveryAddress']),
-      pickupAddress: AddressModel.fromJson(json['pickupAddress']),
-      productReview: RatingReviewModel.fromJson(json['productReview'] ?? {}),
-      driverReview: RatingReviewModel.fromJson(json['driverReview'] ?? {}),
-      placedAt: data['placedAt'].toDate(),
-      statusHistory: (data['statusHistory'] as List)
+      deliveryAddress: AddressModel.fromJson(data['deliveryAddress'] ?? {}),
+      pickupAddress: AddressModel.fromJson(data['pickupAddress'] ?? {}),
+      productReview: data['productReview'] != null
+          ? RatingReviewModel.fromJson(data['productReview'])
+          : null,
+      driverReview: data['driverReview'] != null
+          ? RatingReviewModel.fromJson(data['driverReview'])
+          : null,
+      placedAt: (data['placedAt'] as Timestamp).toDate(),
+      statusHistory: (data['statusHistory'] as List? ?? [])
           .map((item) => OrderStatusHistory.fromJson(item))
           .toList(),
     );
   }
+
 
   // copy with
   OrderModel copyWith({
