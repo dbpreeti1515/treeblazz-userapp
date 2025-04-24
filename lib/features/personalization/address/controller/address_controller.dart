@@ -109,7 +109,7 @@ class AddressController extends GetxController {
   // Get Address Cordinates
   Future getAddressCordinates() async {
     if (_selectedAddress.value.isNotEmpty) {
-      var addresses = await Utils.getCordinates(_selectedAddress.value);
+      var addresses = await Utils.getCoordinates(_selectedAddress.value);
       final coordinates = addresses.first;
       // _cordinates.value.toString().log("Cordinates");
       return coordinates;

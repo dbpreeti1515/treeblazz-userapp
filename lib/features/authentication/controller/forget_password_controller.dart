@@ -16,14 +16,16 @@ class ForgetPasswordController extends GetxController {
   GlobalKey<FormState> forgetpasswordFromKey = GlobalKey<FormState>();
 
   // Send Reset Password Email
-  sendPasswordResetEmail() async {
+  void sendPasswordResetEmail() async {
     try {
+      print("Send Reset Password Email");
       // Start Loading
       FullScreenLoader.openLoadingDialog(
         "Processing your request...",
         AppImages.loadingAnimation,
       );
 
+      print("Send Reset Password Email 2");
       // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
@@ -34,18 +36,19 @@ class ForgetPasswordController extends GetxController {
         );
         return;
       }
-
+print("Send Reset Password Email 3");
       // Form Validation
       if (!forgetpasswordFromKey.currentState!.validate()) {
         // Remove Loader
         FullScreenLoader.stopLoading();
         return;
       }
-
+print("Send Reset Password Email 4");
       // Send Email to Reset Password
       await AuthRepository.instance.sendPasswordResetEmail(email.text.trim());
 
       // Remove Loader
+      print("Send Reset Password Email 5");
       FullScreenLoader.stopLoading();
 
       // Show Success Message
@@ -56,9 +59,10 @@ class ForgetPasswordController extends GetxController {
 
       // Redirecting
       Get.to(() => ResetPasswordScreen(email: email.text.trim()));
-    } catch (e) {
+    } catch (e,stack) {
       // Remove Loader
       FullScreenLoader.stopLoading();
+      print('error thrown: $e and $stack');
       MySnackBar.showError(title: "Oh Snap", message: e.toString());
     }
   }

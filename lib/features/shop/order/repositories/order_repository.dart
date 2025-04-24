@@ -19,12 +19,12 @@ class OrderRepository extends GetxController {
   // Fetch Products
   Future<List<OrderModel>> fetchOrders() async {
     try {
-      print('User ID: $userId');
+
       final result = await _db
           .collection("Orders")
-          .where("cart.userId", arrayContains: userId)
+          .where("cart.userId", isEqualTo: userId)
           .get();
-      print('Fetched Orders: ${result.docs.length}');
+
       return result.docs.map((e) => OrderModel.fromSnapshot(e)).toList();
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;

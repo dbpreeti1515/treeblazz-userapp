@@ -4,7 +4,274 @@ import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 
 import '../constant/enum.dart';
-
+//
+// class OrderTracker extends StatefulWidget {
+//   final NewOrderStatus? status;
+//   final List<TextDto>? orderTitleAndDateList;
+//   final List<TextDto>? shippedTitleAndDateList;
+//   final List<TextDto>? outOfDeliveryTitleAndDateList;
+//   final List<TextDto>? deliveredTitleAndDateList;
+//   final Color? activeColor;
+//   final Color? inActiveColor;
+//   final TextStyle? headingTitleStyle;
+//   final TextStyle? headingDateTextStyle;
+//   final TextStyle? subTitleTextStyle;
+//   final TextStyle? subDateTextStyle;
+//
+//   const OrderTracker({
+//     super.key,
+//     required this.status,
+//     this.orderTitleAndDateList,
+//     this.shippedTitleAndDateList,
+//     this.outOfDeliveryTitleAndDateList,
+//     this.deliveredTitleAndDateList,
+//     this.activeColor,
+//     this.inActiveColor,
+//     this.headingTitleStyle,
+//     this.headingDateTextStyle,
+//     this.subTitleTextStyle,
+//     this.subDateTextStyle,
+//   });
+//
+//   @override
+//   State<OrderTracker> createState() => _OrderTrackerState();
+// }
+//
+// class _OrderTrackerState extends State<OrderTracker>
+//     with TickerProviderStateMixin {
+//   // Animation Controllers
+//   AnimationController? controller;
+//   AnimationController? controller2;
+//   AnimationController? controller3;
+//   AnimationController? controller4;
+//
+//   ///This is conditional variable.
+//   bool isFirst = false;
+//   bool isSecond = false;
+//   bool isThird = false;
+//   bool isFourth = false;
+//   bool isCancelled = false;
+//
+//   @override
+//   void initState() {
+//     if (widget.status?.name == NewOrderStatus.placed.name ||
+//         widget.status?.name == NewOrderStatus.cancelled.name) {
+//       ///initialize first controller
+//       controller = AnimationController(
+//         vsync: this,
+//         duration: const Duration(seconds: 2),
+//       )..addListener(() {
+//           if (controller?.value != null && controller!.value > 0.99) {
+//             controller?.stop();
+//           }
+//           setState(() {});
+//         });
+//     }
+//
+//
+//     else if (widget.status?.name == NewOrderStatus.preparing.name) {
+//       ///initialize preparing controller
+//       controller = AnimationController(
+//         vsync: this,
+//         duration: const Duration(seconds: 2),
+//       )..addListener(() {
+//         if (controller?.value != null && controller!.value > 0.99) {
+//           controller?.stop();
+//           controller2?.stop();
+//           isFirst = true;
+//          // controller2?.forward(from: 0.0);
+//         }
+//         setState(() {});
+//       });
+//     }
+//
+//
+//     else if (widget.status?.name == NewOrderStatus.driverAssigned.name ||
+//         widget.status?.name == NewOrderStatus.orderPickedUp.name) {
+//       ///initialize first controller
+//       controller = AnimationController(
+//         vsync: this,
+//         duration: const Duration(seconds: 2),
+//       )..addListener(() {
+//           if (controller?.value != null && controller!.value > 0.99) {
+//             controller?.stop();
+//             controller2?.stop();
+//             isFirst = true;
+//             controller2?.forward(from: 0.0);
+//           }
+//           setState(() {});
+//         });
+//
+//       ///initialize second controller
+//       controller2 = AnimationController(
+//         vsync: this,
+//         duration: const Duration(seconds: 2),
+//       )..addListener(() {
+//           if (controller2?.value != null && controller2!.value > 0.99) {
+//             controller2?.stop();
+//             controller3?.stop();
+//             isSecond = true;
+//             controller3?.forward(from: 0.0);
+//           }
+//           setState(() {});
+//         });
+//     }
+//     else if (widget.status?.name == NewOrderStatus.outForDelivery.name ||
+//         widget.status?.name == NewOrderStatus.delivered.name) {
+//       ///initialize first controller
+//       controller = AnimationController(
+//         vsync: this,
+//         duration: const Duration(seconds: 2),
+//       )..addListener(() {
+//           if (controller?.value != null && controller!.value > 0.99) {
+//             controller?.stop();
+//             controller2?.stop();
+//             controller3?.stop();
+//             isFirst = true;
+//             controller2?.forward(from: 0.0);
+//           }
+//           setState(() {});
+//         });} else if (widget.status?.name == NewOrderStatus.outForDelivery.name ||
+//         widget.status?.name == NewOrderStatus.delivered.name) {
+//       ///initialize first controller
+//       controller = AnimationController(
+//         vsync: this,
+//         duration: const Duration(seconds: 2),
+//       )..addListener(() {
+//           if (controller?.value != null && controller!.value > 0.99) {
+//             controller?.stop();
+//             controller2?.stop();
+//             controller3?.stop();
+//             isFirst = true;
+//             controller2?.forward(from: 0.0);
+//           }
+//           setState(() {});
+//         });
+//
+//       ///initialize second controller
+//       controller2 = AnimationController(
+//         vsync: this,
+//         duration: const Duration(seconds: 2),
+//       )..addListener(() {
+//           if (controller2?.value != null && controller2!.value > 0.99) {
+//             controller2?.stop();
+//             controller3?.stop();
+//             isSecond = true;
+//             controller3?.forward(from: 0.0);
+//           }
+//           setState(() {});
+//         });
+//
+//       ///initialize third controller
+//       controller3 = AnimationController(
+//         vsync: this,
+//         duration: const Duration(seconds: 2),
+//       )..addListener(() {
+//           if (controller3?.value != null && controller3!.value > 0.99) {
+//             controller3?.stop();
+//             isThird = true;
+//           }
+//           setState(() {});
+//         });
+//     }
+//
+//     controller?.repeat(reverse: false);
+//     controller2?.repeat(reverse: false);
+//     controller3?.repeat(reverse: false);
+//     super.initState();
+//   }
+//
+//   @override
+//   void dispose() {
+//     controller?.dispose();
+//     controller2?.dispose();
+//     controller3?.dispose();
+//     controller4?.dispose();
+//     super.dispose();
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Column(
+//       children: [
+//         // Order Placed
+//         OrderTrackerCard(
+//           title: "Order Placed",
+//           isOrder: true,
+//           status: widget.status,
+//           controller: controller,
+//           activeColor: widget.activeColor,
+//           isCompleted: isFirst,
+//           itemTitleAndDateList: widget.orderTitleAndDateList,
+//         ),
+//         // Add Cancelled status card if order has been cancelled
+//         widget.status == NewOrderStatus.cancelled
+//             ? OrderTrackerCard(
+//                 title: "Cancelled",
+//                 status: widget.status,
+//                 activeColor: AppColor.golden,
+//                 iconColor: AppColor.redColor,
+//                 icon: CupertinoIcons.xmark.codePoint,
+//                 isRateUs: true,
+//                 itemTitleAndDateList: [
+//                   TextDto("Your order has been cancelled."),
+//                 ],
+//               )
+//             : Column(
+//                 crossAxisAlignment: CrossAxisAlignment.start,
+//                 children: [
+//                   OrderTrackerCard(
+//                     title: "Order Prepared",
+//                     status: widget.status,
+//                     activeColor: widget.activeColor,
+//                     controller: controller2,
+//
+//                     itemTitleAndDateList: [
+//                       TextDto("Your order is being prepared.")
+//                     ],
+//                   ),
+//                   // Driver Assigned
+//                   OrderTrackerCard(
+//                     title: "Driver Assigned",
+//                     status: widget.status,
+//                     controller: controller3,
+//                     activeColor: widget.activeColor,
+//                     isCompleted: isSecond,
+//                     itemTitleAndDateList: widget.shippedTitleAndDateList,
+//                   ),
+//                   // Out for delivery
+//                   OrderTrackerCard(
+//                     title: "Delivery in Progress",
+//                     status: widget.status,
+//                     controller: controller4,
+//                     activeColor: widget.activeColor,
+//                     isCompleted: isThird,
+//                     itemTitleAndDateList: widget.outOfDeliveryTitleAndDateList,
+//                   ),
+//                   // Order is Delivered
+//                   OrderTrackerCard(
+//                     title: "Delivered",
+//                     status: widget.status,
+//                     activeColor: widget.activeColor,
+//                     itemTitleAndDateList: widget.deliveredTitleAndDateList,
+//                     isRateUs: true,
+//                   ),
+//                   // Rate Us
+//                   // OrderTrackerCard(
+//                   //   title: "Rate Us",
+//                   //   status: widget.status,
+//                   //   activeColor: widget.inActiveColor,
+//                   //   itemTitleAndDateList: [
+//                   //     TextDto("Help us to improve our services by rating"),
+//                   //   ],
+//                   //   isRateUs: true,
+//                   // ),
+//                 ],
+//               ),
+//       ],
+//     );
+//   }
+// }
 class OrderTracker extends StatefulWidget {
   final NewOrderStatus? status;
   final List<TextDto>? orderTitleAndDateList;
@@ -37,110 +304,172 @@ class OrderTracker extends StatefulWidget {
   State<OrderTracker> createState() => _OrderTrackerState();
 }
 
-class _OrderTrackerState extends State<OrderTracker>
-    with TickerProviderStateMixin {
+class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMixin {
   // Animation Controllers
   AnimationController? controller;
   AnimationController? controller2;
   AnimationController? controller3;
+  AnimationController? controller4;  // For "Order Prepared"
 
-  ///This is conditional variable.
+  /// These are conditional variables for tracking each stage
   bool isFirst = false;
   bool isSecond = false;
   bool isThird = false;
+  bool isPrepared = false;  // For "Order Prepared"
   bool isCancelled = false;
 
   @override
   void initState() {
+    super.initState();
+
+    // "Order Confirmed" animation controller
     if (widget.status?.name == NewOrderStatus.placed.name ||
         widget.status?.name == NewOrderStatus.cancelled.name) {
-      ///initialize first controller
       controller = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 2),
       )..addListener(() {
-          if (controller?.value != null && controller!.value > 0.99) {
-            controller?.stop();
-          }
-          setState(() {});
-        });
-    } else if (widget.status?.name == NewOrderStatus.driverAssigned.name ||
-        widget.status?.name == NewOrderStatus.orderPickedUp.name) {
-      ///initialize first controller
-      controller = AnimationController(
-        vsync: this,
-        duration: const Duration(seconds: 2),
-      )..addListener(() {
-          if (controller?.value != null && controller!.value > 0.99) {
-            controller?.stop();
-            controller2?.stop();
-            isFirst = true;
-            controller2?.forward(from: 0.0);
-          }
-          setState(() {});
-        });
+        if (controller?.value != null && controller!.value > 0.99) {
+          controller?.stop();
+        }
+        setState(() {});
+      });
+    }
 
-      ///initialize second controller
-      controller2 = AnimationController(
+    // "Order Prepared" animation controller
+    if (widget.status?.name == NewOrderStatus.preparing.name) {
+      controller = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 2),
       )..addListener(() {
-          if (controller2?.value != null && controller2!.value > 0.99) {
-            controller2?.stop();
-            controller3?.stop();
-            isSecond = true;
-            controller3?.forward(from: 0.0);
-          }
-          setState(() {});
-        });
-    } else if (widget.status?.name == NewOrderStatus.outForDelivery.name ||
+        if (controller?.value != null && controller!.value > 0.99) {
+          controller?.stop();
+
+          isFirst = true;
+          controller4?.forward(from: 0.0);
+        }
+        setState(() {});
+      });
+      controller4 = AnimationController(
+        vsync: this,
+        duration: const Duration(seconds: 2),
+      )..addListener(() {
+        if (controller4?.value != null && controller4!.value > 0.99) {
+          controller4?.stop();
+          controller?.stop();
+
+          isPrepared = true;
+          controller2?.forward(from: 0.0);
+        }
+        setState(() {});
+      });
+    }
+
+    // "Driver Assigned" and "Order Picked Up" controllers
+    if (widget.status?.name == NewOrderStatus.driverAssigned.name ||
+        widget.status?.name == NewOrderStatus.orderPickedUp.name||
+        widget.status?.name == NewOrderStatus.readyForPickup.name) {
+      controller = AnimationController(
+        vsync: this,
+        duration: const Duration(seconds: 2),
+      )..addListener(() {
+        if (controller?.value != null && controller!.value > 0.99) {
+          controller?.stop();
+          controller2?.stop();
+          isFirst = true;
+          controller4?.forward(from: 0.0);
+        }
+        setState(() {});
+      });
+
+      // controller2 = AnimationController(
+      //   vsync: this,
+      //   duration: const Duration(seconds: 2),
+      // )..addListener(() {
+      //   if (controller2?.value != null && controller2!.value > 0.99) {
+      //     controller2?.stop();
+      //     controller4?.stop();
+      //     controller3?.stop();
+      //     isSecond = true;
+      //     controller3?.forward(from: 0.0);
+      //   }
+      //   setState(() {});
+      // });
+      controller4 = AnimationController(
+        vsync: this,
+        duration: const Duration(seconds: 2),
+      )..addListener(() {
+        if (controller4?.value != null && controller4!.value > 0.99) {
+          controller2?.stop();
+
+          controller4?.stop();
+          isPrepared = true;
+          controller2?.forward(from: 0.0);
+        }
+        setState(() {});
+      });
+    }
+
+    // "Out for Delivery" and "Delivered" controllers
+    if (widget.status?.name == NewOrderStatus.outForDelivery.name ||
         widget.status?.name == NewOrderStatus.delivered.name) {
-      ///initialize first controller
       controller = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 2),
       )..addListener(() {
-          if (controller?.value != null && controller!.value > 0.99) {
-            controller?.stop();
-            controller2?.stop();
-            controller3?.stop();
-            isFirst = true;
-            controller2?.forward(from: 0.0);
-          }
-          setState(() {});
-        });
+        if (controller?.value != null && controller!.value > 0.99) {
+          controller?.stop();
+          controller2?.stop();
+          controller3?.stop();
+          isFirst = true;
+          controller2?.forward(from: 0.0);
+        }
+        setState(() {});
+      });
 
-      ///initialize second controller
       controller2 = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 2),
       )..addListener(() {
-          if (controller2?.value != null && controller2!.value > 0.99) {
-            controller2?.stop();
-            controller3?.stop();
-            isSecond = true;
-            controller3?.forward(from: 0.0);
-          }
-          setState(() {});
-        });
+        if (controller2?.value != null && controller2!.value > 0.99) {
+          controller2?.stop();
+          controller3?.stop();
+          isSecond = true;
+          controller3?.forward(from: 0.0);
+        }
+        setState(() {});
+      });
 
-      ///initialize third controller
       controller3 = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 2),
       )..addListener(() {
-          if (controller3?.value != null && controller3!.value > 0.99) {
-            controller3?.stop();
-            isThird = true;
-          }
-          setState(() {});
-        });
+        if (controller3?.value != null && controller3!.value > 0.99) {
+          controller3?.stop();
+          isThird = true;
+        }
+        setState(() {});
+      });
+            controller4 = AnimationController(
+        vsync: this,
+        duration: const Duration(seconds: 2),
+      )..addListener(() {
+        if (controller4?.value != null && controller4!.value > 0.99) {
+          controller3?.stop();
+          controller4?.stop();
+
+          isPrepared = true;
+        }
+        setState(() {});
+      });
+
     }
 
+    // Repeat animation controllers
     controller?.repeat(reverse: false);
     controller2?.repeat(reverse: false);
     controller3?.repeat(reverse: false);
-    super.initState();
+    controller4?.repeat(reverse: false); // For "Order Prepared"
   }
 
   @override
@@ -148,6 +477,7 @@ class _OrderTrackerState extends State<OrderTracker>
     controller?.dispose();
     controller2?.dispose();
     controller3?.dispose();
+    controller4?.dispose();  // Dispose "Order Prepared" controller
     super.dispose();
   }
 
@@ -157,72 +487,75 @@ class _OrderTrackerState extends State<OrderTracker>
       children: [
         // Order Placed
         OrderTrackerCard(
-          title: "Order Confirmed",
+          title: "Order Placed",
           isOrder: true,
           status: widget.status,
+
           controller: controller,
           activeColor: widget.activeColor,
           isCompleted: isFirst,
           itemTitleAndDateList: widget.orderTitleAndDateList,
         ),
-        // Add Cancelled status card if order has been cancelled
+        // Order Prepared
+
         widget.status == NewOrderStatus.cancelled
             ? OrderTrackerCard(
-                title: "Cancelled",
-                status: widget.status,
-                activeColor: AppColor.golden,
-                iconColor: AppColor.redColor,
-                icon: CupertinoIcons.xmark.codePoint,
-                isRateUs: true,
-                itemTitleAndDateList: [
-                  TextDto("Your order has been cancelled."),
-                ],
-              )
+          title: "Cancelled",
+          status: widget.status,
+          activeColor: AppColor.golden,
+          iconColor: AppColor.redColor,
+          icon: CupertinoIcons.xmark.codePoint,
+          isRateUs: true,
+          itemTitleAndDateList: [
+            TextDto("Your order has been cancelled."),
+          ],
+        )
             : Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Driver Assigned
-                  OrderTrackerCard(
-                    title: "Driver Assigned",
-                    status: widget.status,
-                    controller: controller2,
-                    activeColor: widget.activeColor,
-                    isCompleted: isSecond,
-                    itemTitleAndDateList: widget.shippedTitleAndDateList,
-                  ),
-                  // Out for delivery
-                  OrderTrackerCard(
-                    title: "Delivery in Progress",
-                    status: widget.status,
-                    controller: controller3,
-                    activeColor: widget.activeColor,
-                    isCompleted: isThird,
-                    itemTitleAndDateList: widget.outOfDeliveryTitleAndDateList,
-                  ),
-                  // Order is Delivered
-                  OrderTrackerCard(
-                    title: "Delivered",
-                    status: widget.status,
-                    activeColor: widget.activeColor,
-                    itemTitleAndDateList: widget.deliveredTitleAndDateList,
-                    isRateUs: true,
-                  ),
-                  // Rate Us
-                  // OrderTrackerCard(
-                  //   title: "Rate Us",
-                  //   status: widget.status,
-                  //   activeColor: widget.inActiveColor,
-                  //   itemTitleAndDateList: [
-                  //     TextDto("Help us to improve our services by rating"),
-                  //   ],
-                  //   isRateUs: true,
-                  // ),
-                ],
-              ),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            OrderTrackerCard(
+              title: "Order Prepared",
+              status: widget.status,
+              controller: controller4,
+              activeColor: widget.activeColor,
+              isCompleted: isPrepared,
+              itemTitleAndDateList: [
+                TextDto("Your order is being prepared."),
+              ],
+            ),
+
+            OrderTrackerCard(
+              title: "Driver Assigned",
+              status: widget.status,
+              controller: controller2,
+              activeColor: widget.activeColor,
+              isCompleted: isSecond,
+              itemTitleAndDateList: widget.shippedTitleAndDateList,
+            ),
+            // Out for delivery
+            OrderTrackerCard(
+              title: "Delivery in Progress",
+              status: widget.status,
+              controller: controller3,
+              activeColor: widget.activeColor,
+              isCompleted: isThird,
+              itemTitleAndDateList: widget.outOfDeliveryTitleAndDateList,
+            ),
+            // Order is Delivered
+            OrderTrackerCard(
+              title: "Delivered",
+              status: widget.status,
+              activeColor: widget.activeColor,
+              itemTitleAndDateList: widget.deliveredTitleAndDateList,
+              isRateUs: true,
+            ),
+          ],
+        ),
       ],
     );
   }
 }
+
 
 class OrderTrackerCard extends StatefulWidget {
   final NewOrderStatus? status;

@@ -1,7 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
     <application
         android:label="tree_blazz_01"
         android:name="${applicationName}"
+        android:value="2"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"

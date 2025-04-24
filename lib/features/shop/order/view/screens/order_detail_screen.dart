@@ -89,7 +89,7 @@ class OrderDetailScreen extends StatelessWidget {
                         horizontal: width * 0.045,
                       ),
                       child: CustomBorderButton(
-                        text: "Cancle Order",
+                        text: "Cancel Order",
                         onTap: () =>
                             Get.to(() => CancleOrderScreen(order: order)),
                       ),
@@ -107,7 +107,7 @@ class OrderDetailScreen extends StatelessWidget {
                   onTap: () {
                     Get.to(
                       () => TrackOrderScreen(
-                        orderStatus: order.statusHistory.first.status,
+                        orderStatus: order.statusHistory.last.status,
                         orderId: order.id,
                       ),
                     );
@@ -122,3 +122,113 @@ class OrderDetailScreen extends StatelessWidget {
     });
   }
 }
+// @override
+// void initState() {
+//   if (widget.status?.name == NewOrderStatus.placed.name ||
+//       widget.status?.name == NewOrderStatus.cancelled.name) {
+//     ///initialize first controller
+//     controller = AnimationController(
+//       vsync: this,
+//       duration: const Duration(seconds: 2),
+//     )..addListener(() {
+//       if (controller?.value != null && controller!.value > 0.99) {
+//         controller?.stop();
+//       }
+//       setState(() {});
+//     });
+//   }
+//
+//
+//   else if (widget.status?.name == NewOrderStatus.preparing.name) {
+//     ///initialize preparing controller
+//     controller = AnimationController(
+//       vsync: this,
+//       duration: const Duration(seconds: 2),
+//     )..addListener(() {
+//       if (controller?.value != null && controller!.value > 0.99) {
+//         controller?.stop();
+//         isFirst = true;
+//       }
+//       setState(() {});
+//     });
+//   }
+//
+//
+//   else if (widget.status?.name == NewOrderStatus.driverAssigned.name ||
+//       widget.status?.name == NewOrderStatus.orderPickedUp.name) {
+//     ///initialize first controller
+//     controller = AnimationController(
+//       vsync: this,
+//       duration: const Duration(seconds: 2),
+//     )..addListener(() {
+//       if (controller?.value != null && controller!.value > 0.99) {
+//         controller?.stop();
+//         controller2?.stop();
+//         isFirst = true;
+//         controller2?.forward(from: 0.0);
+//       }
+//       setState(() {});
+//     });
+//
+//     ///initialize second controller
+//     controller2 = AnimationController(
+//       vsync: this,
+//       duration: const Duration(seconds: 2),
+//     )..addListener(() {
+//       if (controller2?.value != null && controller2!.value > 0.99) {
+//         controller2?.stop();
+//         controller3?.stop();
+//         isSecond = true;
+//         controller3?.forward(from: 0.0);
+//       }
+//       setState(() {});
+//     });
+//   } else if (widget.status?.name == NewOrderStatus.outForDelivery.name ||
+//       widget.status?.name == NewOrderStatus.delivered.name) {
+//     ///initialize first controller
+//     controller = AnimationController(
+//       vsync: this,
+//       duration: const Duration(seconds: 2),
+//     )..addListener(() {
+//       if (controller?.value != null && controller!.value > 0.99) {
+//         controller?.stop();
+//         controller2?.stop();
+//         controller3?.stop();
+//         isFirst = true;
+//         controller2?.forward(from: 0.0);
+//       }
+//       setState(() {});
+//     });
+//
+//     ///initialize second controller
+//     controller2 = AnimationController(
+//       vsync: this,
+//       duration: const Duration(seconds: 2),
+//     )..addListener(() {
+//       if (controller2?.value != null && controller2!.value > 0.99) {
+//         controller2?.stop();
+//         controller3?.stop();
+//         isSecond = true;
+//         controller3?.forward(from: 0.0);
+//       }
+//       setState(() {});
+//     });
+//
+//     ///initialize third controller
+//     controller3 = AnimationController(
+//       vsync: this,
+//       duration: const Duration(seconds: 2),
+//     )..addListener(() {
+//       if (controller3?.value != null && controller3!.value > 0.99) {
+//         controller3?.stop();
+//         isThird = true;
+//       }
+//       setState(() {});
+//     });
+//   }
+//
+//   controller?.repeat(reverse: false);
+//   controller2?.repeat(reverse: false);
+//   controller3?.repeat(reverse: false);
+//   super.initState();
+// }

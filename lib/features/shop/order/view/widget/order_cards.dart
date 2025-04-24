@@ -167,7 +167,7 @@ class NewOrderCard extends StatelessWidget {
         ),
         child: Column(
           children: [
-            // -- Order Image and Details
+
             Container(
               width: width,
               decoration: BoxDecoration(
@@ -246,6 +246,7 @@ class NewOrderCard extends StatelessWidget {
                   ),
                   // Order Total Amount
                   Container(
+                    width: width * 0.25,
                     padding: EdgeInsets.symmetric(
                       vertical: height * 0.006,
                       horizontal: width * 0.03,
@@ -254,10 +255,13 @@ class NewOrderCard extends StatelessWidget {
                         color: AppColor.greyColor.withOpacity(0.2)),
                     child: MyTextPoppines(
                       text: Utils.getOrderStatusString(
-                              order.statusHistory.first.status)
+                              order.statusHistory.last.status)
                           .toUpperCase(),
                       fontSize: width * 0.028,
                       fontWeight: FontWeight.w600,
+                      maxLines: 1,
+                      textAlign: TextAlign.center,
+
                       color: AppColor.black.withOpacity(0.6),
                     ),
                   ),

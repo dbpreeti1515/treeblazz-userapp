@@ -64,7 +64,7 @@ class Utils {
   }
 
   // Getting the lat and long form address
-  static Future<List<Location>> getCordinates(String address) async {
+  static Future<List<Location>> getCoordinates(String address) async {
     return await locationFromAddress(address);
   }
 
@@ -159,10 +159,10 @@ class Utils {
     switch (status) {
       case NewOrderStatus.placed:
         return "Placed";
-      case NewOrderStatus.driverAssigned:
-        return "Driver Assigned";
-      case NewOrderStatus.orderPickedUp:
-        return "Order Picked Up";
+      case NewOrderStatus.driverAssigned || NewOrderStatus.readyForPickup:
+        return "Ready for Pickup";
+      case NewOrderStatus.preparing:
+        return "Prepared";
       case NewOrderStatus.outForDelivery:
         return "Out for Delivery";
       case NewOrderStatus.delivered:

@@ -108,14 +108,18 @@ enum NewOrderStatus {
   /// Order placed
   /// [0]
   placed,
+  preparing,
 
   /// Order assigned to driver
   /// [1]
   driverAssigned,
+  readyForPickup,
 
   /// Order picked up by driver
   /// [2]
   orderPickedUp,
+
+
 
   /// on the way to deliver the order to buyer
   /// [3]

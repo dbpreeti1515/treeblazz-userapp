@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:firebase_app_check/firebase_app_check.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
@@ -18,13 +20,21 @@ import 'utils/routing/router.dart';
 void main() async {
   /// Widget binding
   WidgetsFlutterBinding.ensureInitialized();
-
-  /// -- GetX Local Storage
-  await GetStorage.init();
-
-  /// -- Initialize Firebase & Autheantication Repository
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
       .then((FirebaseApp value) => Get.put(AuthRepository()));
+  /// -- GetX Local Storage
+  await GetStorage.init();
+  /// -- Initialize Firebase & Autheantication Repository
+
+  await FirebaseAppCheck.instance.activate(
+    androidProvider: AndroidProvider.playIntegrity,
+
+
+    appleProvider: AppleProvider.appAttest,
+    webProvider: ReCaptchaV3Provider('your-recaptcha-site-key'),
+  );
+
+
 
   /// -- Initialize Crashlytics
   // Pass all uncaught "fatal" errors from the framework to Crashlytics

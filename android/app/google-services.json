@@ -14,11 +14,27 @@
       },
       "oauth_client": [
         {
+          "client_id": "170460970342-85rvrggvi9b2sk12gf0s7e9dol13njm1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.tree_blazz_01",
+            "certificate_hash": "a12dd220fb732696f78c58d07dbcfa4dd46c65d0"
+          }
+        },
+        {
           "client_id": "170460970342-b59celscpmo810lklsvgc95h6lathrm3.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.tree_blazz_01",
             "certificate_hash": "d1252f4855e2774a24b2c8077b50264d0892658d"
+          }
+        },
+        {
+          "client_id": "170460970342-ck438k44378a9m5bb1cmrvddqm8r3vt5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.tree_blazz_01",
+            "certificate_hash": "50704ade958056d9655617478c083e0b5ceb3b15"
           }
         },
         {

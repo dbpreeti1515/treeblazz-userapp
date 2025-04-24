@@ -1,3 +1,4 @@
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -19,6 +20,7 @@ import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen
 class AuthRepository extends GetxController {
   static AuthRepository get instance => Get.find();
   final userController = Get.put(UserController());
+
   // -- Variables
   final deviceStorage = GetStorage();
   final _auth = FirebaseAuth.instance;
@@ -147,10 +149,15 @@ class AuthRepository extends GetxController {
   // [Email Authentication] - FORGET PASSWORD
   Future<void> sendPasswordResetEmail(String email) async {
     try {
-      await _auth.sendPasswordResetEmail(email: email);
+
+
+      await _auth.sendPasswordResetEmail(email: email,
+     );
+
     } on FirebaseAuthException catch (e) {
       throw AppFirebaseAuthException(e.code).message;
-    } on FirebaseException catch (e) {
+    } on FirebaseException catch (e,stackTrace) {
+      print("FirebaseException: $e and $stackTrace");
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
       throw const FormatExceptionHandler();

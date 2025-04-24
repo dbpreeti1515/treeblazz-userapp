@@ -119,6 +119,8 @@ class SignupController extends GetxController {
         addressController.selectedAddress.value,
       );
 
+
+
       // Register user in the Firebase Authentication & Save user data in the Firebase
       final userCredential =
           await AuthRepository.instance.registerWithEmailAndPassword(

@@ -42,9 +42,9 @@ class AppColor {
     switch (status) {
       case NewOrderStatus.placed:
         return const Color(0xFF29AE61);
-      case NewOrderStatus.driverAssigned:
+      case NewOrderStatus.driverAssigned && NewOrderStatus.readyForPickup:
         return Colors.blue; // Example color
-      case NewOrderStatus.orderPickedUp:
+      case NewOrderStatus.preparing:
         return Colors.orange; // Example color
       // case NewOrderStatus.outForDelivery:
       //   return Colors.yellow; // Example color

@@ -10,6 +10,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_inappwebview_android: ^1.1.3
+
+  # Core Packages
 
   # Utility Packages
   http: ^1.1.0
@@ -18,7 +21,7 @@ dependencies:
   url_launcher: ^6.1.12
   smooth_page_indicator: ^1.1.0
   connectivity_plus: ^5.0.2
-  permission_handler: ^10.2.0
+  permission_handler: ^12.0.0+1
   loader_overlay: ^4.0.3
 
   # Icons
@@ -44,12 +47,13 @@ dependencies:
   geocoding: ^2.1.0
 
   # Firebase
-  firebase_core: ^2.32.0
-  firebase_auth: ^4.20.0
-  firebase_storage: ^11.7.7
-  cloud_firestore: ^4.17.5
+  firebase_core: ^3.13.0
+  firebase_auth: ^5.5.2
+  firebase_storage: ^12.4.5
+  cloud_firestore: ^5.6.6
   google_sign_in: ^6.2.1
-  firebase_crashlytics: ^3.5.7
+  firebase_crashlytics: ^4.3.5
+  firebase_app_check: ^0.3.2+5
 
   # File Picker
   image_picker: ^0.8.7+4
@@ -63,6 +67,7 @@ dependencies:
   flutter_html: ^3.0.0-beta.2
   flutter_svg: ^2.0.17
 
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -70,11 +75,11 @@ dev_dependencies:
   flutter_lints: ^3.0.0
 
 dependency_overrides:
-  flutter_inappwebview_android:
-    git:
-      url: https://github.com/holzgeist/flutter_inappwebview
-      path: flutter_inappwebview_android
-      ref: d89b1d32638b49dfc58c4b7c84153be0c269d057
+#  flutter_inappwebview_android:
+#    git:
+#      url: https://github.com/holzgeist/flutter_inappwebview
+#      path: flutter_inappwebview_android
+#      ref: d89b1d32638b49dfc58c4b7c84153be0c269d057
 
 flutter:
   uses-material-design: true
