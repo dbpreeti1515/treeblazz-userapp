@@ -39,6 +39,7 @@ class AuthRepository extends GetxController {
   screenRedirect() async {
     final user = _auth.currentUser;
     if (user != null) {
+      print("User is logged in ${user.email} and ${user.uid}");
       // If the user is logged in
       if (user.emailVerified) {
         userController.fetchUserData();

@@ -207,6 +207,8 @@ class NewOrderCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Order Id
+                          if(order.cart.items.isNotEmpty)
+
                           SizedBox(
                             width: width * 0.4,
                             child: MyTextPoppines(

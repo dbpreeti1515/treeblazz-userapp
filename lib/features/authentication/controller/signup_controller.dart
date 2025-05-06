@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/utils/utils.dart';
@@ -119,7 +121,25 @@ class SignupController extends GetxController {
         addressController.selectedAddress.value,
       );
 
+      // Check if the user is already registered in Firestore with a different role
+      // Check if the user already exists in Firestore
+      final userDoc = await FirebaseFirestore.instance
+          .collection('Users')
+          .doc(FirebaseAuth.instance.currentUser!.uid)
+          .get();
+      final userData = userDoc.data();
 
+      if (userData != null &&
+          userData['roles'] != null &&
+          userData['roles'].contains('user')) {
+        MySnackBar.showWarning(
+            title: "Already Registered",
+            message: "You have already created a user account.");
+        FullScreenLoader.stopLoading();
+        return;
+      }
+
+      // Register the user (Firebase Authentication)
 
       // Register user in the Firebase Authentication & Save user data in the Firebase
       final userCredential =
@@ -208,7 +228,7 @@ class SignupController extends GetxController {
 
       // Move to Verify Email Screen
       // Get.to(() => VerifyEmailScreen(email: emailController.text.trim()));
-    } catch (e,stackTrace) {
+    } catch (e, stackTrace) {
       // Remove Loader
       FullScreenLoader.stopLoading();
       // Show some Generic Error to the user'
@@ -218,7 +238,6 @@ class SignupController extends GetxController {
       debugPrintStack(label: "SIGNUP ERROR", stackTrace: stackTrace);
       rethrow; // <- Let it go to Crashlytics with full context
     }
-      throw Exception();
-    }
-
+    throw Exception();
+  }
 }

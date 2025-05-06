@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
@@ -19,6 +20,7 @@ import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/helper/random_orderId_generator.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
+import '../../../../data/tax/state_tax.dart';
 import '../../checkout/controller/checkout_controller.dart';
 
 class OrderController extends GetxController {
@@ -209,6 +211,9 @@ class OrderController extends GetxController {
     }
   }
 
+
+
+
   // -- Fetch Orders
   Future<void> fetchOrders() async {
     try {
@@ -237,4 +242,28 @@ class OrderController extends GetxController {
       isOrderFetchingLoading.value = false;
     }
   }
+
+
+
+  Future<void> uploadTaxData() async {
+    try {
+
+
+      // Get reference to the Firestore collection
+      final firestore = FirebaseFirestore.instance;
+
+      // Loop through each state and upload to Firestore
+      for (var state in StateTax.taxData.keys) {
+        await firestore.collection('StateTaxRates').doc(state).set(StateTax.taxData[state]!, SetOptions(merge: true));
+      }
+
+      print('Tax data uploaded successfully!');
+    } catch (e) {
+      print('Error uploading tax data: $e');
+    }
+  }
+
+
 }
+
+

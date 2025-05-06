@@ -312,11 +312,15 @@ class StoreProfileDetaileCard extends StatelessWidget {
                           color: AppColor.greyColor,
                         ),
                         SizedBox(width: width * 0.02),
-                        MyTextPoppines(
-                          text: store.email,
-                          fontSize: width * 0.03,
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.greyColor,
+                        SizedBox(
+                          width: width * 0.45,
+                          child: MyTextPoppines(
+                            text: store.email,
+                            fontSize: width * 0.03,
+                            fontWeight: FontWeight.w500,
+                            color: AppColor.greyColor,
+                            maxLines: 1,
+                          ),
                         ),
                       ],
                     ),

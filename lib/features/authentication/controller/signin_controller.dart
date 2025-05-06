@@ -1,6 +1,8 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
@@ -10,6 +12,9 @@ import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/constant/app_text.dart';
 
+import '../../../data/datasources/local/storage_utility.dart';
+import '../../../data/repositories/user_repository.dart';
+import '../../../utils/constant/enum.dart';
 import '../../../utils/popups/full_screen_loader.dart';
 
 class SigninController extends GetxController {
@@ -22,6 +27,8 @@ class SigninController extends GetxController {
   final signInFormKey = GlobalKey<FormState>();
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
+  final userController = Get.put(UserController());
+  final userRepository = Get.put(UserRepository());
 
   // @override
   // void onInit() {
@@ -30,7 +37,6 @@ class SigninController extends GetxController {
   //   super.onInit();
   // }
 
-  // -- Email and Password Signin
   Future<void> emailAndPasswordSignIn() async {
     try {
       // Start Loading
@@ -42,17 +48,13 @@ class SigninController extends GetxController {
       // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
-        MySnackBar.customToast(
-          message: AppText.noInternetMessage,
-        );
-        // Remove Loader
+        MySnackBar.customToast(message: AppText.noInternetMessage);
         FullScreenLoader.stopLoading();
         return;
       }
 
       // Form Validation
       if (!signInFormKey.currentState!.validate()) {
-        // Remove Loader
         FullScreenLoader.stopLoading();
         return;
       }
@@ -60,48 +62,171 @@ class SigninController extends GetxController {
       // Save Data if Remember Me is selected
       if (rememberMe.value) {
         localStorage.write("REMEMBER_ME_EMAIL", emailController.text.trim());
-        localStorage.write(
-            "REMEMBER_ME_PASSWORD", passwordController.text.trim());
+        localStorage.write("REMEMBER_ME_PASSWORD", passwordController.text.trim());
       }
 
-      // Signin user using Email & Password Authenticaton
-      await AuthRepository.instance.signinWithEmailAndPassword(
+      // Signin user using Email & Password Authentication
+      final userCredential = await AuthRepository.instance.signinWithEmailAndPassword(
         emailController.text.trim(),
         passwordController.text.trim(),
       );
 
-      // Remove Loader
-      FullScreenLoader.stopLoading();
-      // final authUser = AuthRepository.instance.authUser;
+      // Print out the user credentials for debugging
+      print("UserCredential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}");
 
-      // Check if the user's email is verified
-      AuthRepository.instance.screenRedirect();
-      // if (authUser!.emailVerified) {
-      //   // Fetch User Data
-      //   await userController.fetchUserData();
-      //   // If the user's email is verified, navigate to the Navigation Menu
-      //   Get.offAll(() => const NavigationMenu());
-      //   // Show Success Message
-      //   MySnackBar.showSuccess(
-      //     title: 'Congratulations',
-      //     message: 'You have successfully logged in.',
-      //   );
-      // } else {
-      //   // If the user's email is not verified, navigate to the VerifyEmailScreen
-      //   Get.offAll(() => VerifyEmailScreen(email: authUser.email));
-      //   // Show Warning Message
-      //   MySnackBar.showWarning(
-      //     title: 'Verification Required',
-      //     message: 'Please verify your email address.',
-      //   );
-      // }
-    } catch (e) {
-      // Remove Loader
+      // Fetch user data from Firestore (check if user exists)
+      final user = await userRepository.fetchUserDetails();
+
+      // If the user does not exist or the user document is empty, show error
+      if (user.id.isEmpty) {
+
+        await GoogleSignIn().signOut();
+        // Remove the user data from the local storage
+      //  await AppLocalStorage.reset();
+        await FirebaseAuth.instance.signOut();
+        print("User not found");
+
+        MySnackBar.showError(title: 'User not found.', message: 'Please create an account.');
+        FullScreenLoader.stopLoading();
+        return;
+      }
+
+      // Print out user data
+      print("User: $user and ${user.email} and ${user.role}");
+
+      // Role-based validation: Check user's role
+      if (user.role == Role.user) {
+          AuthRepository.instance.screenRedirect();
+          MySnackBar.showSuccess(
+            title: 'Logged in successfully',
+            message: 'Welcome ${user.userName}',
+          );
+      }  else {
+        await AuthRepository.instance.logout();
+        MySnackBar.showError(
+          title: 'Role mismatch',
+          message: 'Please create an account with the correct role.',
+        );      }
+
+      // Remove loader and clear the input fields
       FullScreenLoader.stopLoading();
-      // Show some Generic Error to the user
+      emailController.clear();
+      passwordController.clear();
+
+      // Show success message
+
+
+    } on FirebaseAuthException catch (e, stackTrace) {
+      FullScreenLoader.stopLoading();
+      if (e.code == 'user-not-found') {
+        MySnackBar.showError(title: 'No user found for that email.');
+      } else if (e.code == 'wrong-password') {
+        MySnackBar.showError(title: 'Wrong password provided.');
+      } else {
+        print('Stack trace: $stackTrace and error: $e');
+        MySnackBar.showError(title: e.message ?? 'Something went wrong.');
+      }
+    } catch (e) {
+      FullScreenLoader.stopLoading();
       MySnackBar.showError(title: e.toString());
     }
   }
+
+
+  // -- Email and Password Signin
+  // Future<void> emailAndPasswordSignIn() async {
+  //   try {
+  //     // Start Loading
+  //     FullScreenLoader.openLoadingDialog(
+  //       "Logging you in...",
+  //       AppImages.loadingAnimation,
+  //     );
+  //
+  //     // Check Internet connectivity
+  //     final isConnected = await NetworkManager.instance.isConnected();
+  //     if (!isConnected) {
+  //       MySnackBar.customToast(
+  //         message: AppText.noInternetMessage,
+  //       );
+  //       // Remove Loader
+  //       FullScreenLoader.stopLoading();
+  //       return;
+  //     }
+  //
+  //     // Form Validation
+  //     if (!signInFormKey.currentState!.validate()) {
+  //       // Remove Loader
+  //       FullScreenLoader.stopLoading();
+  //       return;
+  //     }
+  //
+  //     // Save Data if Remember Me is selected
+  //     if (rememberMe.value) {
+  //       localStorage.write("REMEMBER_ME_EMAIL", emailController.text.trim());
+  //       localStorage.write(
+  //           "REMEMBER_ME_PASSWORD", passwordController.text.trim());
+  //     }
+  //     print("Signin");
+  //     // Signin user using Email & Password Authenticaton
+  //     await AuthRepository.instance.signinWithEmailAndPassword(
+  //       emailController.text.trim(),
+  //       passwordController.text.trim(),
+  //     );
+  //
+  //     // Remove Loader
+  //     final authUser = AuthRepository.instance.authUser;
+  //     if (authUser == null) {
+  //       FullScreenLoader.stopLoading();
+  //       MySnackBar.showError(title: 'Authentication failed.');
+  //       return;
+  //     }
+  //
+  //     // Fetch user data from Firestore
+  //     final user = await userRepository.fetchUserDetails();
+  //
+  //     if (user == null) {
+  //       FullScreenLoader.stopLoading();
+  //       MySnackBar.showError(title: 'User record not found.');
+  //       return;
+  //     }
+  //
+  //     FullScreenLoader.stopLoading();
+  //     emailController.clear();
+  //     passwordController.clear();
+  //
+  //     print(
+  //         'Role:  user: ${user.role} and ${Role.user} email is ${user.email}');
+  //
+  //     // Navigate based on role
+  //     // if (role == Role.user) {
+  //     //   AuthRepository.instance.screenRedirect();
+  //     //
+  //     //     MySnackBar.showSuccess(
+  //     //       title: 'Congratulations',
+  //     //       message: 'You have successfully logged in.',
+  //     //     );// Normal user
+  //     // } else  {
+  //     //   MySnackBar.showError(title: 'User not found.');
+  //     // }
+  //
+  //     // Optionally: show success toast
+  //   } on FirebaseAuthException catch (e, stackTrace) {
+  //     FullScreenLoader.stopLoading();
+  //     if (e.code == 'user-not-found') {
+  //       MySnackBar.showError(title: 'No user found for that email.');
+  //     } else if (e.code == 'wrong-password') {
+  //       MySnackBar.showError(title: 'Wrong password provided.');
+  //     } else {
+  //       print('Stack trace: $stackTrace and error: $e');
+  //       MySnackBar.showError(title: e.message ?? 'Something went wrong.');
+  //     }
+  //   } catch (e) {
+  //     // Remove Loader
+  //     FullScreenLoader.stopLoading();
+  //     // Show some Generic Error to the user
+  //     MySnackBar.showError(title: e.toString());
+  //   }
+  // }
 
   // -- Google SignIn Authentication
   Future<void> googleSignIn() async {

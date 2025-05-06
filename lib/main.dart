@@ -27,7 +27,8 @@ void main() async {
   /// -- Initialize Firebase & Autheantication Repository
 
   await FirebaseAppCheck.instance.activate(
-    androidProvider: AndroidProvider.playIntegrity,
+   // androidProvider: AndroidProvider.playIntegrity,
+    androidProvider: AndroidProvider.debug,
 
 
     appleProvider: AppleProvider.appAttest,

@@ -21,7 +21,10 @@ class UserRepository extends GetxController {
   // Function to store user data in Firestore.
   Future<void> saveUserRecord(UserModel user) async {
     try {
-      await _db.collection("Users").doc(user.id).set(user.toJson());
+      //await _db.collection("Users").doc(user.id).set(user.toJson());
+      await FirebaseFirestore.instance.collection('Users').doc(user.id).update({
+        'roles': FieldValue.arrayUnion(['user']),
+      });
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {

@@ -63,12 +63,17 @@ class GoogleAutoCompleteAddressWidget extends StatelessWidget {
               itemBuilder: (context, index) {
                 final address =
                     addressController.addressList[index]['description'];
-                return AddressCard(
-                  address: address,
-                  onTap: () {
-                    addressController.selectGoogleAddress(address);
-                  },
-                );
+                if (addressController.isAddressFromUS(address)) {
+                  return AddressCard(
+                    address: address,
+                    onTap: () {
+                      addressController.selectGoogleAddress(address);
+                    },
+                  );
+                } else {
+                  // If the address is not from the US, return an empty container
+                  return Container();
+                }
               },
             ),
           ),

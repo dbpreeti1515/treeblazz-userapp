@@ -67,7 +67,9 @@ class AddNewAddresScreen extends StatelessWidget {
 
               SizedBox(height: height * 0.03),
               // -- Address Information
-              const GoogleAutoCompleteAddressWidget(),
+              const GoogleAutoCompleteAddressWidget(
+
+              ),
               SizedBox(height: height * 0.02),
               // -- Set As Default Address
               Obx(

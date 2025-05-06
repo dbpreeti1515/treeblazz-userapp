@@ -55,7 +55,29 @@ class ProductDetaileColumn extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: height * 0.02),
+        SizedBox(height: height * 0.005),       Row(
+          children: [
+            SizedBox(width: width * 0.01),
+
+
+            MyTextPoppines(
+              text: "CBD: ${product.cbdPercentage}%",
+              fontSize: width * 0.041,
+              color: AppColor.black,
+              fontWeight: FontWeight.w500,
+            )  ,
+            SizedBox(width: width * 0.025),
+
+
+            MyTextPoppines(
+              text: "THC: ${product.thcPercentage}%",
+              fontSize: width * 0.041,
+              color: AppColor.black,
+              fontWeight: FontWeight.w500,
+            ),
+          ],
+        ),
+        SizedBox(height: height * 0.008),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

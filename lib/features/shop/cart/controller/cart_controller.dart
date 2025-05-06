@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
@@ -37,6 +38,65 @@ class CartController extends GetxController {
   // Debounce duration
   final _debouncer = AppDebouncer(milliseconds: 1000);
 
+
+  Future<void> fetchAndApplyTaxForAddress(String fullAddress) async {
+    print("Full address: $fullAddress");
+    String state = extractStateFromAddress(fullAddress);
+    print("Extracted state: $state");
+    if (state.isNotEmpty) {
+      await fetchAndApplyTax(state); // Fetch and apply tax based on the state
+    } else {
+      // Handle case where the state could not be extracted
+      print("State not found in the address.");
+    }
+  }
+
+  Future<void> fetchAndApplyTax(String state) async {
+    // Your existing fetch logic for state tax rate
+    try {
+      final taxSnapshot = await FirebaseFirestore.instance
+          .collection('StateTaxRates')
+          .doc(state)
+          .get();
+
+      if (taxSnapshot.exists) {
+        final taxData = taxSnapshot.data();
+        double taxRate = taxData?['taxRate'] ?? 0.0;
+        applyTaxToTotal(taxRate); // Apply the fetched tax rate
+
+        print("Tax rate for $state: $taxRate");
+      } else {
+        applyTaxToTotal(0.0); // Apply default tax rate if state not found
+      }
+    } catch (e) {
+      print('Error fetching tax data: $e');
+      applyTaxToTotal(0.0); // Apply default tax rate in case of error
+    }
+  }
+
+
+
+  String extractStateFromAddress(String fullAddress) {
+    // Split the address into parts using commas as the delimiter
+    List<String> addressParts = fullAddress.split(',');
+
+    // If the address has more than 2 parts, the second-to-last part is the state
+    if (addressParts.length > 2) {
+      // Trim leading and trailing spaces, and return the second-to-last item
+      return addressParts[addressParts.length - 2].trim();
+    } else {
+      // Return an empty string or some error message if the address doesn't match expected format
+      return '';
+    }
+  }
+
+  void applyTaxToTotal(double taxRate) {
+    double calculatedTax = totalCartAmount.value * (taxRate / 100);
+    orderTax.value = calculatedTax;
+    orderTotal.value = totalCartAmount.value + orderTax.value;
+  }
+
+
   // Conver Product To CartItemProduct
   CartItemProduct convertProductToCartItemProduct(NewProductModel product) {
     return CartItemProduct(
@@ -72,6 +132,19 @@ class CartController extends GetxController {
     cartItems.refresh();
   }
 
+  // void updateCartTotal() {
+  //   double calculatedTotalAmount = 0.0;
+  //   int calculatedTotalItems = 0;
+  //
+  //   for (var item in cartItems) {
+  //     calculatedTotalAmount += (item.product.price) * item.quantity.toDouble();
+  //     calculatedTotalItems += item.quantity;
+  //   }
+  //
+  //   totalCartAmount.value = calculatedTotalAmount;
+  //   noOfCartItems.value = calculatedTotalItems;
+  // }
+
   void updateCartTotal() {
     double calculatedTotalAmount = 0.0;
     int calculatedTotalItems = 0;
@@ -83,6 +156,11 @@ class CartController extends GetxController {
 
     totalCartAmount.value = calculatedTotalAmount;
     noOfCartItems.value = calculatedTotalItems;
+  }
+
+  void calculateOrderAmount() {
+    final totalAmount = totalCartAmount.value;
+    orderTotal.value = totalAmount + orderTax.value;
   }
 
   void saveCartItems() {
@@ -269,19 +347,19 @@ class CartController extends GetxController {
 
   // -- Calculate Total Amount, Discount, Shipping, Tax and Total
   // Tax is 5% of the total amount and Shipping is 10% of the total amount and Discount is 10% of the total amount and sum of all of them is total order amount
-  void calculateOrderAmount() {
-    final totalAmount = totalCartAmount.value;
-    final tax = totalAmount * 0.05;
-    final shipping = totalAmount * 0.1;
-    const discount = 0.0;
-    final total = totalAmount + tax + shipping - discount;
-
-    orderTax.value = tax;
-    orderShipping.value = shipping;
-    orderDiscount.value = discount;
-    orderTotal.value = total;
-    isPromoCodeApplied.value = false;
-  }
+  // void calculateOrderAmount() {
+  //   final totalAmount = totalCartAmount.value;
+  //   final tax = totalAmount * 0.05;
+  //   final shipping = totalAmount * 0.1;
+  //   const discount = 0.0;
+  //   final total = totalAmount + tax + shipping - discount;
+  //
+  //   orderTax.value = tax;
+  //   orderShipping.value = shipping;
+  //   orderDiscount.value = discount;
+  //   orderTotal.value = total;
+  //   isPromoCodeApplied.value = false;
+  // }
 
   // -- Move to Checkout screen but check user doc status
   void goToCheckoutScreen(BuildContext context) {

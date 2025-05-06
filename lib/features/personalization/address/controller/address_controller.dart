@@ -82,6 +82,12 @@ class AddressController extends GetxController {
       addressController.text,
       _sessionToken,
     );
+
+
+    // Filter only US addresses from the list
+    _addressList.value = _addressList.value.where((address) {
+      return isAddressFromUS(address['description']);
+    }).toList();
     // _addressList.first.toString().log("Address List");
   }
 
@@ -97,8 +103,19 @@ class AddressController extends GetxController {
 
   // Set Selected Address for Signup
   void selectGoogleAddress(String address) {
-    _selectedAddress.value = address;
-    addressController.text = address;
+    if (isAddressFromUS(address)) {
+      _selectedAddress.value = address;
+      addressController.text = address;
+    } else {
+      MySnackBar.showWarning(
+        title: "Invalid Address",
+        message: "Only US addresses are allowed.",
+      );
+    }
+  }
+  bool isAddressFromUS(String address) {
+    // Check if the address contains "USA" or "United States"
+    return address.contains('USA') || address.contains('United States');
   }
 
   void setSelectedIndex(int index) {

@@ -63,7 +63,8 @@ class CheckoutScreen extends StatelessWidget {
           child: CustomButton(
             text: "Place Order",
             onTap: () {
-              orderController.placeOrder();
+             orderController.placeOrder();
+
             },
             // onTap: () => context.pushNamedRoute("/orderPlaced"),
           ),
