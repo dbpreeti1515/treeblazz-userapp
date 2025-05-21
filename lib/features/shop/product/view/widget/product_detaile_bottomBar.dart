@@ -22,7 +22,10 @@ class ProductDetaileBottomBar extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = CartController.instance;
-    controller.updateAlreadtAddedProductCount(product);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.updateAlreadtAddedProductCount(product);
+    });
+
     return Container(
       width: width,
       height: height * 0.09,

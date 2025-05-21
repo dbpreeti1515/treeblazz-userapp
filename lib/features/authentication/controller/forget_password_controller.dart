@@ -36,14 +36,14 @@ class ForgetPasswordController extends GetxController {
         );
         return;
       }
-print("Send Reset Password Email 3");
+      print("Send Reset Password Email 3");
       // Form Validation
       if (!forgetpasswordFromKey.currentState!.validate()) {
         // Remove Loader
         FullScreenLoader.stopLoading();
         return;
       }
-print("Send Reset Password Email 4");
+      print("Send Reset Password Email 4");
       // Send Email to Reset Password
       await AuthRepository.instance.sendPasswordResetEmail(email.text.trim());
 
@@ -59,7 +59,7 @@ print("Send Reset Password Email 4");
 
       // Redirecting
       Get.to(() => ResetPasswordScreen(email: email.text.trim()));
-    } catch (e,stack) {
+    } catch (e, stack) {
       // Remove Loader
       FullScreenLoader.stopLoading();
       print('error thrown: $e and $stack');

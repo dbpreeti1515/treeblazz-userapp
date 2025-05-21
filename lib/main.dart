@@ -22,20 +22,19 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
       .then((FirebaseApp value) => Get.put(AuthRepository()));
+
   /// -- GetX Local Storage
   await GetStorage.init();
+
   /// -- Initialize Firebase & Autheantication Repository
 
   await FirebaseAppCheck.instance.activate(
-   // androidProvider: AndroidProvider.playIntegrity,
+    // androidProvider: AndroidProvider.playIntegrity,
     androidProvider: AndroidProvider.debug,
-
 
     appleProvider: AppleProvider.appAttest,
     webProvider: ReCaptchaV3Provider('your-recaptcha-site-key'),
   );
-
-
 
   /// -- Initialize Crashlytics
   // Pass all uncaught "fatal" errors from the framework to Crashlytics
@@ -73,7 +72,7 @@ class MyApp extends StatelessWidget {
       },
       child: GetMaterialApp(
         initialBinding: InitialBinding(),
-         debugShowCheckedModeBanner: false,
+        debugShowCheckedModeBanner: false,
         title: 'TB User',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
@@ -94,4 +93,3 @@ class InitialBinding extends Bindings {
     Get.put(NetworkManager());
   }
 }
-

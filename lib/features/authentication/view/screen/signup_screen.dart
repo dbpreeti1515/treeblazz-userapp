@@ -9,13 +9,16 @@ import 'package:tree_blazz_01/features/authentication/controller/signup_controll
 import 'package:tree_blazz_01/features/authentication/view/widgets/passwordTextFeild.dart';
 import 'package:tree_blazz_01/features/authentication/view/widgets/signup_upload_identity_widget.dart';
 import 'package:tree_blazz_01/features/shop/search/widget/search_textfeild.dart';
+import 'package:tree_blazz_01/features/static/pages/screens/terms_and_conditions_screen.dart';
 import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../../../../utils/comman/my_button.dart';
 import '../../../../utils/comman/my_text.dart';
 import '../../../../utils/utils.dart';
 import '../../../../utils/validators/validators.dart';
+import '../../../static/pages/screens/privacy_policy_screen.dart';
 import '../widgets/custom_checkbox_widget.dart';
 import '../widgets/login_with_socail_widget.dart';
 import '../widgets/signinup_heading_widget.dart';
@@ -209,7 +212,9 @@ class SignUpScreen extends StatelessWidget {
                                 )
                               ],
                             ),
-                            recognizer: TapGestureRecognizer()..onTap = () {},
+                            recognizer: TapGestureRecognizer()..onTap = () {
+                              Get.toNamed(PrivacyAndPolicyScreen.routeName);
+                            },
                           ),
                           TextSpan(
                             text: '  and  ',
@@ -240,7 +245,9 @@ class SignUpScreen extends StatelessWidget {
                                 )
                               ],
                             ),
-                            recognizer: TapGestureRecognizer()..onTap = () {},
+                            recognizer: TapGestureRecognizer()..onTap = () {
+                              Get.toNamed(TermsAndConditionsScreen.routeName);
+                            },
                           ),
                         ],
                       ),

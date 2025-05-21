@@ -22,9 +22,10 @@ class UserRepository extends GetxController {
   Future<void> saveUserRecord(UserModel user) async {
     try {
       //await _db.collection("Users").doc(user.id).set(user.toJson());
-      await FirebaseFirestore.instance.collection('Users').doc(user.id).update({
-        'roles': FieldValue.arrayUnion(['user']),
-      });
+      await FirebaseFirestore.instance
+          .collection('Users')
+          .doc(user.id)
+          .set(user.toJson(), SetOptions(merge: true));
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
@@ -55,10 +56,7 @@ class UserRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-
-
       throw 'Something wen wrong. Please try again';
-
     }
   }
 

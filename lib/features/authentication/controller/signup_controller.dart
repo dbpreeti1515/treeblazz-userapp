@@ -123,21 +123,21 @@ class SignupController extends GetxController {
 
       // Check if the user is already registered in Firestore with a different role
       // Check if the user already exists in Firestore
-      final userDoc = await FirebaseFirestore.instance
-          .collection('Users')
-          .doc(FirebaseAuth.instance.currentUser!.uid)
-          .get();
-      final userData = userDoc.data();
-
-      if (userData != null &&
-          userData['roles'] != null &&
-          userData['roles'].contains('user')) {
-        MySnackBar.showWarning(
-            title: "Already Registered",
-            message: "You have already created a user account.");
-        FullScreenLoader.stopLoading();
-        return;
-      }
+      // final userDoc = await FirebaseFirestore.instance
+      //     .collection('Users')
+      //     .doc(FirebaseAuth.instance.currentUser!.uid)
+      //     .get();
+      // final userData = userDoc.data();
+      //
+      // if (userData != null &&
+      //     userData['roles'] != null &&
+      //     userData['roles'].contains('user')) {
+      //   MySnackBar.showWarning(
+      //       title: "Already Registered",
+      //       message: "You have already created a user account.");
+      //   FullScreenLoader.stopLoading();
+      //   return;
+      // }
 
       // Register the user (Firebase Authentication)
 
@@ -146,15 +146,7 @@ class SignupController extends GetxController {
           await AuthRepository.instance.registerWithEmailAndPassword(
         emailController.text.trim(),
         passwordController.text.trim(),
-      )
-          //     .onError(
-          //   (error, stackTrace) {
-          //     // Remove Loader
-          //     FullScreenLoader.stopLoading();
-          //     throw stackTrace;
-          //   },
-          // )
-          ;
+      );
 
       // Upload Documents
       String documentUrl = await userRepository.uploadImage(
@@ -205,22 +197,16 @@ class SignupController extends GetxController {
       newUser.toString().log("User Model -> onSignup");
 
       // Save Authenticated user data in the Firebase Firestore
-      await userRepository.saveUserRecord(newUser).onError(
-        (error, stackTrace) {
-          // Remove Loader
-          FullScreenLoader.stopLoading();
-          throw stackTrace;
-        },
-      );
+      await userRepository.saveUserRecord(newUser);
 
       // Remove Loader
       FullScreenLoader.stopLoading();
-
       // Show Success Message
       MySnackBar.showSuccess(
         title: 'Congratulations',
         message: 'Your account has been created! Verify email to continue.',
       );
+
 
       filepickerController.clearAll(); // Clear All Images
 
