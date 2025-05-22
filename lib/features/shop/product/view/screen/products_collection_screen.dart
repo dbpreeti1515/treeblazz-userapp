@@ -22,7 +22,7 @@ class ProductsCollectionScreen extends StatelessWidget {
       //backgroundColor: AppColor.scaffoldBg,
       appBar: MyAppBar(text: categorieName),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: width * 0.065),
+        padding: EdgeInsets.symmetric(horizontal: width * 0.06),
         child: Column(
           children: [
             products != null

@@ -136,12 +136,12 @@ class HorizontalProductCard extends StatelessWidget {
                           children: [
                             MyTextPoppines(
                               text: "\$${product.price.toStringAsFixed(0)}",
-                              fontSize: width * 0.036,
+                              fontSize: width * 0.031,
                               fontWeight: FontWeight.w500,
                               color: AppColor.greyColor.withOpacity(0.6),
                               textDecoration: TextDecoration.lineThrough,
                             ),
-                            SizedBox(width: width * 0.02),
+                            SizedBox(width: width * 0.015),
                             MyTextPoppines(
                               text: "\$${product.salePrice.toStringAsFixed(0)}",
                               fontSize: width * 0.04,
@@ -157,7 +157,7 @@ class HorizontalProductCard extends StatelessWidget {
                             if (product.availableQuantity == 0) {
                               return Container(
                                 padding: EdgeInsets.symmetric(
-                                  horizontal: width * 0.03,
+                                  horizontal: width * 0.02,
                                   vertical: height * 0.01,
                                 ),
                                 color: const Color.fromARGB(255, 22, 22, 22),
@@ -214,7 +214,7 @@ class HorizontalProductCard extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(width: width * 0.04),
+            SizedBox(width: width * 0.03),
           ],
         ),
       ),

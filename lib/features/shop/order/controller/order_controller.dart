@@ -25,7 +25,7 @@ import '../../checkout/controller/checkout_controller.dart';
 
 class OrderController extends GetxController {
   static OrderController get instance => Get.find<OrderController>();
-  final cartController = CartController.instance;
+  final cartController = Get.put(CartController());
   final addressController = Get.put(AddressController());
   final checkoutController = Get.put(CheckoutCotroller());
   final userController = UserController.instance;

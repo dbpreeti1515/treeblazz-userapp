@@ -199,27 +199,42 @@ class UserModel {
 
   //
   factory UserModel.fromFirestore(DocumentSnapshot doc) {
+    final rawData = doc.data();
+    if (rawData == null) {
+      // Return empty user or throw, depending on your logic
+      return UserModel.empty();
+    }
+
+
     Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+    final addressList = (data['address'] as List<dynamic>?) ?? [];
+    final userDocumentsList = (data['userDocuments'] as List<dynamic>?) ?? [];
+    final ordersIdList = (data['ordersId'] as List<dynamic>?) ?? [];
     return UserModel(
       id: doc.id,
       userName: data['userName'] ?? '',
       email: data['email'] ?? '',
       phone: data['phone'] ?? '',
       profilePicture: data['profilePicture'] ?? '',
-      address: (data['address'] as List)
-          .map((item) => AddressModel.fromJson(item))
-          .toList(),
-      userDocuments: (data['userDocuments'] as List)
-          .map((item) => DocumentStatus.fromJson(item))
-          .toList(),
-      cart: CartModel.fromJson(data['cart']),
-      ordersId:
-      (data['ordersId'] as List).map((item) => item.toString()).toList(),
+      address: addressList.map((item) => AddressModel.fromJson(item)).toList(),
+      userDocuments:
+      userDocumentsList.map((item) => DocumentStatus.fromJson(item)).toList(),
+      cart: data['cart'] != null
+          ? CartModel.fromJson(data['cart'])
+          : CartModel.empty(),
+
+      ordersId: ordersIdList.map((item) => item.toString()).toList(),
+
       isEmailVerified: data['isEmailVerified'] ?? false,
       isPhoneVerified: data['isPhoneVerified'] ?? false,
       isBlocked: data['isBlocked'] ?? false,
-      createdAt: (data['createdAt'] as Timestamp).toDate(),
-      updatedAt: (data['updatedAt'] as Timestamp).toDate(),
+      createdAt: data['createdAt'] != null
+          ? (data['createdAt'] as Timestamp).toDate()
+          : DateTime.now(),
+
+      updatedAt: data['updatedAt'] != null
+          ? (data['updatedAt'] as Timestamp).toDate()
+          : DateTime.now(),
       role: RoleExtension.fromString(data['role'] ?? 'user'), // Convert string to Role enum
     );
   }
@@ -246,21 +261,22 @@ class UserModel {
 
   // fromJson
   factory UserModel.fromJson(Map<String, dynamic> data) {
+    final addressList = (data['address'] as List<dynamic>?) ?? [];
+    final userDocumentsList = (data['userDocuments'] as List<dynamic>?) ?? [];
+    final ordersIdList = (data['ordersId'] as List<dynamic>?) ?? [];
     return UserModel(
       id: data['id'] ?? '',
       userName: data['userName'] ?? '',
       email: data['email'] ?? '',
       phone: data['phone'] ?? '',
       profilePicture: data['profilePicture'] ?? '',
-      address: (data['address'] as List)
-          .map((item) => AddressModel.fromJson(item))
-          .toList(),
-      userDocuments: (data['userDocuments'] as List)
-          .map((item) => DocumentStatus.fromJson(item))
-          .toList(),
+      address: addressList.map((item) => AddressModel.fromJson(item)).toList(),
+
+      userDocuments: userDocumentsList.map((item) => DocumentStatus.fromJson(item)).toList(),
+
       cart: CartModel.fromJson(data['cart']),
-      ordersId:
-      (data['ordersId'] as List).map((item) => item.toString()).toList(),
+      ordersId: ordersIdList.map((item) => item.toString()).toList(),
+
       isEmailVerified: data['isEmailVerified'] ?? false,
       isPhoneVerified: data['isPhoneVerified'] ?? false,
       isBlocked: data['isBlocked'] ?? false,

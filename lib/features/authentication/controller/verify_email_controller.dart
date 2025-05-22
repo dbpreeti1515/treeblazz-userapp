@@ -4,6 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/features/authentication/view/screen/success_screen.dart';
+import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/constant/app_text.dart';
@@ -11,11 +12,13 @@ import 'package:tree_blazz_01/utils/constant/app_text.dart';
 class VerifyEmailController extends GetxController {
   static VerifyEmailController get instance => Get.find();
 
+
   // Send Email Whenever Verify Screen appears & Set Timer for auto redirect.
   @override
   void onInit() {
     sendEmailVerification();
     setTimerForAutoRedirect();
+
     super.onInit();
   }
 
@@ -41,6 +44,8 @@ class VerifyEmailController extends GetxController {
         currentUser.reload().then((_) {
           if (currentUser.emailVerified) {
             timer.cancel();
+
+
             Get.off(() => SuccessScreen(
                   image: AppImages.successAnimation,
                   title: AppText.yourAccountCreatedTitle,

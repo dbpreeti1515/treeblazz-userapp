@@ -106,11 +106,13 @@ class SigninController extends GetxController {
             message: 'Welcome ${user.userName}',
           );
       }  else {
-        await AuthRepository.instance.logout();
-        MySnackBar.showError(
-          title: 'Role mismatch',
-          message: 'Please create an account with the correct role.',
-        );      }
+
+        GoogleSignIn().signOut();
+        // Remove the user data from the local storage
+        // await AppLocalStorage.reset();
+        await FirebaseAuth.instance.signOut();
+
+        MySnackBar.showError(title: 'User not found.', message: 'Please create an account.');    }
 
       // Remove loader and clear the input fields
       FullScreenLoader.stopLoading();
@@ -130,7 +132,8 @@ class SigninController extends GetxController {
         print('Stack trace: $stackTrace and error: $e');
         MySnackBar.showError(title: e.message ?? 'Something went wrong.');
       }
-    } catch (e) {
+    } catch (e,stackTrace) {
+      print('Stack trace: $stackTrace and error: $e');
       FullScreenLoader.stopLoading();
       MySnackBar.showError(title: e.toString());
     }

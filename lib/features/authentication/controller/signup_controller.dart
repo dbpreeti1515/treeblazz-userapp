@@ -218,8 +218,8 @@ class SignupController extends GetxController {
       // Remove Loader
       FullScreenLoader.stopLoading();
       // Show some Generic Error to the user'
-      MySnackBar.showWarning(title: e.toString());
-      FullScreenLoader.stopLoading();
+
+
       MySnackBar.showWarning(title: e.toString());
       debugPrintStack(label: "SIGNUP ERROR", stackTrace: stackTrace);
       rethrow; // <- Let it go to Crashlytics with full context

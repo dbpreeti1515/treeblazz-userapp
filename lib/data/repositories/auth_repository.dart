@@ -48,6 +48,8 @@ class AuthRepository extends GetxController {
         // If the user's email is verified, navigate to the Navigation Menu
         Get.offAll(() => const NavigationMenu());
       } else {
+        // userController.fetchUserData();
+        // await AppLocalStorage.init(user.uid);
         // If the user's email is not verified, navigate to the VerifyEmailScreen
         Get.offAll(() => VerifyEmailScreen(email: _auth.currentUser?.email));
       }

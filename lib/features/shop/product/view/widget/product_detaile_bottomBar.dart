@@ -48,6 +48,8 @@ class ProductDetaileBottomBar extends StatelessWidget {
                   controller.productQuantityInCart.value < 1
                       ? null
                       : controller.productQuantityInCart.value -= 1;
+                  final cartItem = controller.convertProductToCartItem(product, 1);
+                  controller.removeOneFromCart(cartItem);
                 },
               ),
               SizedBox(width: width * 0.018),
@@ -69,6 +71,8 @@ class ProductDetaileBottomBar extends StatelessWidget {
                 icon: Icons.add,
                 onTap: () {
                   controller.productQuantityInCart.value += 1;
+                  final cartItem = controller.convertProductToCartItem(product, 1);
+                  controller.addOneToCart(cartItem);
                 },
               ),
             ],

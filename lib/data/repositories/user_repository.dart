@@ -39,26 +39,33 @@ class UserRepository extends GetxController {
 
   // Function to fetch store data based on id,
   Future<UserModel> fetchUserDetails() async {
+    final uid = AuthRepository.instance.authUser?.uid;
+    if (uid == null || uid.isEmpty) {
+      throw Exception('User is not logged in or UID is missing');
+    }
     try {
-      final documentSnapshot = await _db
-          .collection("Users")
-          .doc(AuthRepository.instance.authUser?.uid)
-          .get();
-      if (documentSnapshot.exists) {
-        return UserModel.fromFirestore(documentSnapshot);
-      } else {
+      final documentSnapshot = await _db.collection("Users").doc(uid).get();
+      // if (documentSnapshot.exists) {
+      //   return UserModel.fromFirestore(documentSnapshot);
+      // } else {
+      //   return UserModel.empty();
+      // }
+      if (!documentSnapshot.exists || documentSnapshot.data() == null) {
         return UserModel.empty();
       }
+      return UserModel.fromFirestore(documentSnapshot);
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
-    } catch (e) {
-      throw 'Something wen wrong. Please try again';
+    } catch (e,stackTrace) {
+      print('fetchUserDetails unexpected error: $e and stackTrace: $stackTrace');
+      throw 'Something went wrong. Please try again';
     }
   }
+
 
   // Function to update store data in Firestore.
   Future<void> updateUserDetails(UserModel updatedUser) async {
