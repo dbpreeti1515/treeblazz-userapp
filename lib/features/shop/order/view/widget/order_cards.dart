@@ -168,6 +168,7 @@ class NewOrderCard extends StatelessWidget {
         child: Column(
           children: [
 
+
             Container(
               width: width,
               decoration: BoxDecoration(

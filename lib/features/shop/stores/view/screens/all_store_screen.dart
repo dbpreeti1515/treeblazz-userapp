@@ -27,136 +27,143 @@ class AllStoreScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColor.white,
       appBar: const MyAppBarWithoutButton(text: "All Stores"),
-      body: Column(
-        children: [
-          // Stack(
-          //   children: [
-          //     Container(
-          //       width: width,
-          //       height: height * 0.15,
-          //       color: const Color.fromARGB(255, 241, 54, 76),
-          //     ),
-          //     Positioned(
-          //       bottom: 20,
-          //       right: 140,
-          //       child: MyTextPoppines(
-          //         text: "All Store",
-          //         fontSize: width * 0.07,
-          //         color: AppColor.white,
-          //         fontWeight: FontWeight.w600,
-          //       ),
-          //     ),
-          //     Positioned(
-          //       top: 35,
-          //       right: 20,
-          //       child: PopupMenuButton(
-          //         icon: Icon(
-          //           Icons.more_vert,
-          //           size: width * 0.06,
-          //           color: AppColor.white,
-          //         ),
-          //         itemBuilder: (BuildContext context) {
-          //           return <PopupMenuEntry>[
-          //             const PopupMenuItem(
-          //               value: 'filter',
-          //               child: Text('Filter Stores'),
-          //             ),
-          //             const PopupMenuItem(
-          //               value: 'distance',
-          //               child: Text('By Distance'),
-          //             ),
-          //             const PopupMenuItem(
-          //               value: 'rating',
-          //               child: Text('By Rating'),
-          //             ),
-          //           ];
-          //         },
-          //         onSelected: (value) {
-          //           if (value == 'filter') {
-          //             // Handle filter action here
-          //             // For example, show a dialog or navigate to a filter screen
-          //             // For now, let's just print a message
-          //             //print('Filter Stores');
-          //           }
-          //         },
-          //       ),
-          //     ),
-          //   ],
-          // ),
+      body: RefreshIndicator(
+        color: Colors.black,
+        backgroundColor: AppColor.white,
+        onRefresh: () async {
+          controller.fetchStores();
+        },
+        child: Column(
+          children: [
+            // Stack(
+            //   children: [
+            //     Container(
+            //       width: width,
+            //       height: height * 0.15,
+            //       color: const Color.fromARGB(255, 241, 54, 76),
+            //     ),
+            //     Positioned(
+            //       bottom: 20,
+            //       right: 140,
+            //       child: MyTextPoppines(
+            //         text: "All Store",
+            //         fontSize: width * 0.07,
+            //         color: AppColor.white,
+            //         fontWeight: FontWeight.w600,
+            //       ),
+            //     ),
+            //     Positioned(
+            //       top: 35,
+            //       right: 20,
+            //       child: PopupMenuButton(
+            //         icon: Icon(
+            //           Icons.more_vert,
+            //           size: width * 0.06,
+            //           color: AppColor.white,
+            //         ),
+            //         itemBuilder: (BuildContext context) {
+            //           return <PopupMenuEntry>[
+            //             const PopupMenuItem(
+            //               value: 'filter',
+            //               child: Text('Filter Stores'),
+            //             ),
+            //             const PopupMenuItem(
+            //               value: 'distance',
+            //               child: Text('By Distance'),
+            //             ),
+            //             const PopupMenuItem(
+            //               value: 'rating',
+            //               child: Text('By Rating'),
+            //             ),
+            //           ];
+            //         },
+            //         onSelected: (value) {
+            //           if (value == 'filter') {
+            //             // Handle filter action here
+            //             // For example, show a dialog or navigate to a filter screen
+            //             // For now, let's just print a message
+            //             //print('Filter Stores');
+            //           }
+            //         },
+            //       ),
+            //     ),
+            //   ],
+            // ),
 
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: width * 0.045,
-              vertical: height * 0.02,
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: width * 0.045,
+                vertical: height * 0.02,
+              ),
+              child: SearchTextFeild(
+                controller: storeController,
+                heading: "Search Store",
+                onChanged: (value) {
+                  controller.searchStoresByName(value);
+                },
+                borderColor: Colors.transparent,
+              ),
             ),
-            child: SearchTextFeild(
-              controller: storeController,
-              heading: "Search Store",
-              onChanged: (value) {
-                controller.searchStoresByName(value);
-              },
-              borderColor: Colors.transparent,
-            ),
-          ),
-          Obx(
-            () {
-              if (controller.isLoading.value) {
-                return const Center(child: CircularProgressIndicator());
-              } else {
-                if (controller.filteredStores.isEmpty) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SizedBox(height: height * 0.16),
-                        Image.asset(
-                          AppImages.emptyStore,
-                          height: height * 0.12,
-                          width: width,
-                        ),
-                        SizedBox(height: height * 0.02),
-                        MyTextPoppines(
-                          text: "No Store Found",
-                          fontSize: width * 0.032,
-                          fontWeight: FontWeight.w600,
-                          color: AppColor.black,
-                        ),
-                        SizedBox(height: height * 0.008),
-                        SizedBox(
-                          width: width * 0.8,
-                          child: MyTextPoppines(
-                            text:
-                                "At the moment there are no stores found. Please check back later.",
-                            fontSize: width * 0.028,
-                            fontWeight: FontWeight.w500,
-                            color: AppColor.black.withOpacity(0.6),
-                            textAlign: TextAlign.center,
-                            height: 1.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
+            Obx(
+              () {
+                if (controller.isLoading.value) {
+                  return const Center(child: CircularProgressIndicator());
                 } else {
-                  return Expanded(
-                    child: ListView.builder(
-                      padding: EdgeInsets.zero,
-                      itemCount: controller.filteredStores.length,
-                      itemBuilder: (context, index) {
-                        return StoreCard(
-                          store: controller.filteredStores[index],
-                          onTap: () => controller.showStoreDetails(
-                            controller.filteredStores[index],
+                  if (controller.filteredStores.isEmpty) {
+                    return Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SizedBox(height: height * 0.16),
+                          Image.asset(
+                            AppImages.emptyStore,
+                            height: height * 0.12,
+                            width: width,
                           ),
-                        );
-                      },
-                    ),
-                  );
+                          SizedBox(height: height * 0.02),
+                          MyTextPoppines(
+                            text: "No Store Found",
+                            fontSize: width * 0.032,
+                            fontWeight: FontWeight.w600,
+                            color: AppColor.black,
+                          ),
+                          SizedBox(height: height * 0.008),
+                          SizedBox(
+                            width: width * 0.8,
+                            child: MyTextPoppines(
+                              text:
+                                  "At the moment there are no stores found. Please check back later.",
+                              fontSize: width * 0.028,
+                              fontWeight: FontWeight.w500,
+                              color: AppColor.black.withOpacity(0.6),
+                              textAlign: TextAlign.center,
+                              height: 1.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  } else {
+                    return Expanded(
+                      child: ListView.builder(
+                        padding: EdgeInsets.zero,
+                        itemCount: controller.filteredStores.length,
+                        itemBuilder: (context, index) {
+                          return StoreCard(
+                            store: controller.filteredStores[index],
+                            onTap: () => controller.showStoreDetails(
+                              controller.filteredStores[index],
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  }
                 }
-              }
-            },
-          )
-        ],
+              },
+            )
+          ],
+        ),
       ),
     );
   }

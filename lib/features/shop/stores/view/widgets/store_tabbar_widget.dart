@@ -31,7 +31,10 @@ class StoreTabBar extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
                   itemCount: controller.categories.length,
+
+
                   itemBuilder: (_, index) {
+
                     return Column(
                       children: [
                         GestureDetector(

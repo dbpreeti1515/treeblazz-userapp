@@ -139,15 +139,53 @@ class SignUpScreen extends StatelessWidget {
                 controller: addressController.addressController,
                 heading: "Search for store address",
               ),
-              SizedBox(height: height * 0.015),
+              SizedBox(height: height * 0.01),
               Obx(
-                () => MyTextPoppines(
-                  text: addressController.addressList.isNotEmpty
-                      ? "Suggested Address"
-                      : "No Address Found",
-                  fontSize: width * 0.028,
-                  fontWeight: FontWeight.w500,
-                  color: AppColor.greyColor,
+                () => Row(
+                  children: [
+                    MyTextPoppines(
+                      text: addressController.addressList.isNotEmpty
+                          ? "Suggested Address"
+                          : "No Address Found",
+                      fontSize: width * 0.028,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.greyColor,
+                    ),
+                    const Spacer(),
+                   TextButton(
+
+
+                      style: TextButton.styleFrom(
+
+                        fixedSize: Size(width * 0.2, height * 0.03),
+                        maximumSize: Size(width * 0.2, height * 0.03),
+                        minimumSize: Size(width * 0.2, height * 0.03),
+
+                        padding: EdgeInsets.symmetric(
+                          horizontal: width * 0.04,
+                          vertical: 0,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
+
+                      onPressed: () {
+                        if (addressController.addressList.isNotEmpty) {
+                          addressController.addressList.clear();
+                        }
+
+                        Get.back();
+
+                      },
+                      child: MyTextPoppines(
+                        text: "Done",
+                        fontSize: width * 0.036,
+                        fontWeight: FontWeight.w500,
+                        color: AppColor.redColor,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               SizedBox(height: height * 0.01),

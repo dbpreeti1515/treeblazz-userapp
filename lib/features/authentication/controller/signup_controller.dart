@@ -81,9 +81,9 @@ class SignupController extends GetxController {
       // Document Validation
       if (filepickerController.document == null) {
         MySnackBar.showWarning(
-          title: "Store Document Missing",
+          title: "Document Missing",
           message:
-              "before making request please add documents for store verification",
+              "before creating account, please upload your document for verification.",
         );
         // Remove Loader
         FullScreenLoader.stopLoading();
@@ -106,7 +106,7 @@ class SignupController extends GetxController {
         // Remove Loader
         FullScreenLoader.stopLoading();
         MySnackBar.showWarning(
-          title: "Accept Privacy Policy",
+          title: "Accept Privacy Policy & Terms of Use",
           message:
               "In order to create account, you must have to read and accept the Privacy Policy & Terms of Use.",
         );

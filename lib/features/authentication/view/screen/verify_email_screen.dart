@@ -98,13 +98,22 @@ class VerifyEmailScreen extends StatelessWidget {
               //   onTap: () => controller.checkEmailVerificationStatus(),
               // ),
               // const SizedBox(height: TSizes.spaceBtwItems),
-              CustomButton(
-                text: "Resend Email",
-                fontSize: width * 0.035,
-                //fontColor: AppColor.redColor,
-                //  buttonColor: AppColor.white,
-                onTap: () => controller.sendEmailVerification(),
-              ),
+
+              // Timer
+
+              Obx((){
+                final isEnabled = controller.canResend.value;
+                final seconds = controller.remainingSeconds.value;
+                return CustomButton(
+
+                    text: isEnabled ? "Resend Email" : "Resend in $seconds seconds",
+                    fontSize: width * 0.035,
+                    onTap: controller.canResend.value ?
+                        () => controller.sendEmailVerification() : (){}  // Disable button if not allowed to resend
+                  //  buttonColor: AppColor.white,
+                );
+              })
+
             ],
           ),
         ),

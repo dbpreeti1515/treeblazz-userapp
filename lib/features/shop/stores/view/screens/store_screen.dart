@@ -10,6 +10,7 @@ import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 
 import '../../../../../utils/comman/my_text.dart';
+import '../../controller/store_tabbar_controller.dart';
 import '../widgets/store_tabbar_widget.dart';
 
 class StoreDetailScreen extends StatelessWidget {
@@ -22,37 +23,51 @@ class StoreDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final storeTabBarController = Get.put(StoreTabBarController());
+
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
     ));
 
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            // -- Store Details
-            StoreProfileDetaileCard(store: store),
-            SizedBox(height: height * 0.03),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Flexible(flex: 1, child: Divider()),
-                Flexible(
-                  flex: 3,
-                  child: MyTextPoppines(
-                    text: "    MENU    ",
-                    fontSize: width * 0.03,
-                    color: Colors.black.withOpacity(0.8),
-                    fontWeight: FontWeight.w600,
+      body: RefreshIndicator(
+        color: Colors.black,
+        backgroundColor: AppColor.white,
+        onRefresh: () async {
+          storeTabBarController.fetchProducts();
+          storeTabBarController.fetchCategories();
+          storeTabBarController.filterProductsByCategory("All");
+          storeTabBarController.changeTabIndex(0);
+
+
+        },
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              // -- Store Details
+              StoreProfileDetaileCard(store: store),
+              SizedBox(height: height * 0.03),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Flexible(flex: 1, child: Divider()),
+                  Flexible(
+                    flex: 3,
+                    child: MyTextPoppines(
+                      text: "    MENU    ",
+                      fontSize: width * 0.03,
+                      color: Colors.black.withOpacity(0.8),
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-                const Flexible(flex: 1, child: Divider()),
-              ],
-            ),
-            SizedBox(height: height * 0.02),
-            const StoreTabBar(),
-          ],
+                  const Flexible(flex: 1, child: Divider()),
+                ],
+              ),
+              SizedBox(height: height * 0.02),
+              const StoreTabBar(),
+            ],
+          ),
         ),
       ),
     );

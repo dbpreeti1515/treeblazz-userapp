@@ -11,7 +11,9 @@ import 'package:tree_blazz_01/utils/constant/app_text.dart';
 
 class VerifyEmailController extends GetxController {
   static VerifyEmailController get instance => Get.find();
-
+  final RxBool canResend = true.obs;
+  Rx<Timer> resendTimer =Timer(const Duration(seconds: 0), () {}).obs;
+  final RxInt remainingSeconds = 0.obs;
 
   // Send Email Whenever Verify Screen appears & Set Timer for auto redirect.
   @override
@@ -22,18 +24,54 @@ class VerifyEmailController extends GetxController {
     super.onInit();
   }
 
+  @override
+  void onClose() {
+    resendTimer?.value.cancel();
+    super.onClose();
+  }
+
   // Send Email Verification Link
-  sendEmailVerification() async {
+  Future<void> sendEmailVerification() async {
+    if (!canResend.value) {
+      MySnackBar.showWarning(
+        title: "Please wait",
+        message: "You can resend verification email after cooldown.",
+      );
+      return;
+    }
+
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      MySnackBar.showError(title: "Error", message: "No user logged in.");
+      return;
+    }
     try {
-      await AuthRepository.instance.sendEmailVerification();
+      await user.sendEmailVerification(
+
+      );
       MySnackBar.showSuccess(
         title: "Email Sent",
-        message: "Please Check your inbox and verify your email.",
+        message: "Please check your inbox and verify your email.",
       );
-    } catch (e) {
-      MySnackBar.showError(title: "Oh Snap!", message: e.toString());
+      canResend.value = false;
+      remainingSeconds.value = 30;
+      resendTimer?.value.cancel();
+      resendTimer.value = Timer.periodic(const Duration(seconds: 1), (timer) {
+        if (remainingSeconds.value == 0) {
+          canResend.value = true;
+          timer.cancel();
+        } else {
+          remainingSeconds.value--;
+        }
+      });
+
+
+    } catch (e, stackTrace) {
+      print("Error sending email verification: $e and $stackTrace");
+      MySnackBar.showError(title: "Error", message: e.toString());
     }
   }
+
 
   // Timer to automatically redirect on Email Verification
   //? -- New Timer Code

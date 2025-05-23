@@ -66,31 +66,34 @@ class SigninController extends GetxController {
       // Save Data if Remember Me is selected
       if (rememberMe.value) {
         localStorage.write("REMEMBER_ME_EMAIL", emailController.text.trim());
-        localStorage.write("REMEMBER_ME_PASSWORD", passwordController.text.trim());
+        localStorage.write(
+            "REMEMBER_ME_PASSWORD", passwordController.text.trim());
       }
 
       // Signin user using Email & Password Authentication
-      final userCredential = await AuthRepository.instance.signinWithEmailAndPassword(
+      final userCredential =
+          await AuthRepository.instance.signinWithEmailAndPassword(
         emailController.text.trim(),
         passwordController.text.trim(),
       );
 
       // Print out the user credentials for debugging
-      print("UserCredential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}");
+      print(
+          "UserCredential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}");
 
       // Fetch user data from Firestore (check if user exists)
       final user = await userRepository.fetchUserDetails();
 
       // If the user does not exist or the user document is empty, show error
       if (user.id.isEmpty) {
-
         await GoogleSignIn().signOut();
         // Remove the user data from the local storage
-      //  await AppLocalStorage.reset();
+        //  await AppLocalStorage.reset();
         await FirebaseAuth.instance.signOut();
         print("User not found");
 
-        MySnackBar.showError(title: 'User not found.', message: 'Please create an account.');
+        MySnackBar.showError(
+            title: 'User not found.', message: 'Please create an account.');
         FullScreenLoader.stopLoading();
         return;
       }
@@ -100,19 +103,20 @@ class SigninController extends GetxController {
 
       // Role-based validation: Check user's role
       if (user.role == Role.user) {
-          AuthRepository.instance.screenRedirect();
-          MySnackBar.showSuccess(
-            title: 'Logged in successfully',
-            message: 'Welcome ${user.userName}',
-          );
-      }  else {
-
+        AuthRepository.instance.screenRedirect();
+        MySnackBar.showSuccess(
+          title: 'Logged in successfully',
+          message: 'Welcome ${user.userName}',
+        );
+      } else {
         GoogleSignIn().signOut();
         // Remove the user data from the local storage
         // await AppLocalStorage.reset();
         await FirebaseAuth.instance.signOut();
 
-        MySnackBar.showError(title: 'User not found.', message: 'Please create an account.');    }
+        MySnackBar.showError(
+            title: 'User not found.', message: 'Please create an account.');
+      }
 
       // Remove loader and clear the input fields
       FullScreenLoader.stopLoading();
@@ -120,8 +124,6 @@ class SigninController extends GetxController {
       passwordController.clear();
 
       // Show success message
-
-
     } on FirebaseAuthException catch (e, stackTrace) {
       FullScreenLoader.stopLoading();
       if (e.code == 'user-not-found') {
@@ -132,13 +134,12 @@ class SigninController extends GetxController {
         print('Stack trace: $stackTrace and error: $e');
         MySnackBar.showError(title: e.message ?? 'Something went wrong.');
       }
-    } catch (e,stackTrace) {
+    } catch (e, stackTrace) {
       print('Stack trace: $stackTrace and error: $e');
       FullScreenLoader.stopLoading();
       MySnackBar.showError(title: e.toString());
     }
   }
-
 
   // -- Email and Password Signin
   // Future<void> emailAndPasswordSignIn() async {
@@ -259,83 +260,71 @@ class SigninController extends GetxController {
       // Google Authentication
       final userCredential = await AuthRepository.instance.signInWIthGoogle();
       if (userCredential != null) {
-       print('User Credential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}');
+        print(
+            'User Credential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}');
         // Fetch user data from Firestore (check if user exists)
         final user = await userRepository.fetchUserDetails();
 
         // If the user does not exist or the user document is empty, show error
         if (user.id.isEmpty) {
-          await GoogleSignIn().signOut();
-          // Remove the user data from the local storage
-          await AppLocalStorage.reset();
-          await FirebaseAuth.instance.signOut();
-          print("User not found");
+          final newUser = UserModel(
+            id: userCredential!.user!.uid,
+            userName: userCredential.user!.displayName ?? '',
+            email: userCredential.user!.email ?? '',
+            phone: userCredential.user!.phoneNumber ?? '',
+            profilePicture: userCredential.user!.photoURL ?? '',
+            address: [],
+            userDocuments: [],
+            cart: CartModel.empty(),
+            ordersId: [],
+            isEmailVerified: true,
+            isPhoneVerified: false,
+            isBlocked: false,
+            role: Role.user,
+            createdAt: DateTime.now(),
+            updatedAt: DateTime.now(),
+          );
 
-          MySnackBar.showError(title: 'User not found.', message: 'Please create an account.');
+          // Log User Model
+
+          // Save Authenticated user data in the Firebase Firestore
+          await userRepository.saveUserRecord(newUser);
+
+          // Remove Loader
           FullScreenLoader.stopLoading();
-          return;
-        }
+          // Show Success Message
+          MySnackBar.showSuccess(
+            title: 'Congratulations',
+            message: 'Your account has been created! Verify email to continue.',
+          );
+          FullScreenLoader.stopLoading();
 
-        // Print out user data
-        print("User: $user and ${user.email} and ${user.role}");
+          // Redirect
+          AuthRepository.instance.screenRedirect();
+        } else {
+          // Print out user data
+          print("User: $user and ${user.email} and ${user.role}");
 
-        // Role-based validation: Check user's role
-        if (user.role == Role.user) {
+          // Role-based validation: Check user's role
+          if (user.role == Role.user) {
             AuthRepository.instance.screenRedirect();
             MySnackBar.showSuccess(
               title: 'Logged in successfully',
               message: 'Welcome ${user.userName}',
             );
-        }  else {
-          await AuthRepository.instance.logout();
-          MySnackBar.showError(
-            title: 'Role mismatch',
-            message: 'Please create an account with the correct role.',
-          );      }
+          } else {
+            await GoogleSignIn().signOut();
+            FirebaseAuth.instance.signOut();
+            MySnackBar.showError(
+              title: 'User not found.',
+              message: 'Please create an account with the correct role.',
+            );
+          }
 
-
-
-        FullScreenLoader.stopLoading();
-        return;
-      }else{
-        final newUser = UserModel(
-          id: userCredential!.user!.uid,
-          userName: userCredential.user!.displayName ?? '',
-          email: emailController.text.trim(),
-          phone: userCredential.user!.phoneNumber ?? '',
-          profilePicture: userCredential.user!.photoURL ?? '',
-          address: [],
-          userDocuments: [],
-          cart: CartModel.empty(),
-          ordersId: [],
-          isEmailVerified: true,
-          isPhoneVerified: false,
-          isBlocked: false,
-          role: Role.user,
-          createdAt: DateTime.now(),
-          updatedAt: DateTime.now(),
-        );
-
-        // Log User Model
-
-
-        // Save Authenticated user data in the Firebase Firestore
-        await userRepository.saveUserRecord(newUser);
-
-        // Remove Loader
-        FullScreenLoader.stopLoading();
-        // Show Success Message
-        MySnackBar.showSuccess(
-          title: 'Congratulations',
-          message: 'Your account has been created! Verify email to continue.',
-        );
-        FullScreenLoader.stopLoading();
-
-        // Redirect
-        AuthRepository.instance.screenRedirect();
-
-
-      }
+          FullScreenLoader.stopLoading();
+          return;
+        }
+      } else {}
       // Store User Record
       // await userController.saveUserRecord(userCredential);
 
@@ -343,7 +332,6 @@ class SigninController extends GetxController {
       // await userController.fetchUserData();
 
       // Remove Loader
-
     } catch (e, stackTrace) {
       // Remove Loader
       FullScreenLoader.stopLoading();

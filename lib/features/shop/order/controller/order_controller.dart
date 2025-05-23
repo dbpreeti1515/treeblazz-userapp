@@ -236,6 +236,7 @@ class OrderController extends GetxController {
             '------here are the orders ${orders.length} $error and $stackTrace');
         return throw stackTrace;
       });
+      print('+++++++++ here is orders ${orders.length} and ${orders}');
     } catch (e) {
       MySnackBar.showError(title: "Oh snap!", message: e.toString());
     } finally {
