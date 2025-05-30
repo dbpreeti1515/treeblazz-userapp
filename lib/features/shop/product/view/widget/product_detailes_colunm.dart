@@ -55,20 +55,17 @@ class ProductDetaileColumn extends StatelessWidget {
             ),
           ],
         ),
-        SizedBox(height: height * 0.005),       Row(
+        SizedBox(height: height * 0.005),
+        Row (
           children: [
             SizedBox(width: width * 0.01),
-
-
             MyTextPoppines(
               text: "CBD: ${product.cbdPercentage}%",
               fontSize: width * 0.041,
               color: AppColor.black,
               fontWeight: FontWeight.w500,
-            )  ,
+            ),
             SizedBox(width: width * 0.025),
-
-
             MyTextPoppines(
               text: "THC: ${product.thcPercentage}%",
               fontSize: width * 0.041,
@@ -78,20 +75,40 @@ class ProductDetaileColumn extends StatelessWidget {
           ],
         ),
         SizedBox(height: height * 0.008),
+
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
           children: [
-            // Price of Product
-            MyTextPoppines(
-              text: "\$${product.salePrice.toStringAsFixed(1)}",
-              fontSize: width * 0.1,
-              color: AppColor.redColor,
-              fontWeight: FontWeight.w600,
+            // Sale Price
+            Baseline(
+              baseline: width * 0.1, // match font size of MyTextPoppines
+              baselineType: TextBaseline.alphabetic,
+              child: MyTextPoppines(
+                text: "\$${product.salePrice.toStringAsFixed(1)}",
+                fontSize: width * 0.1,
+                color: AppColor.redColor,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-            // Qunatity Inc Dec Button
-            // const ProductQuantityIncDecButton()
+            SizedBox(width: width * 0.02),
+            // Original Price
+            Baseline(
+              baseline: width * 0.041,
+              baselineType: TextBaseline.alphabetic,
+              child: Text(
+                "\$${product.price.toStringAsFixed(1)}",
+                style: TextStyle(
+                  fontSize: width * 0.041,
+                  color: AppColor.greyColor,
+                  fontWeight: FontWeight.w600,
+                  decoration: TextDecoration.lineThrough,
+                ),
+              ),
+            ),
           ],
         ),
+
       ],
     );
   }

@@ -295,13 +295,14 @@ class SigninController extends GetxController {
           // Show Success Message
           MySnackBar.showSuccess(
             title: 'Congratulations',
-            message: 'Your account has been created! Verify email to continue.',
+            message: 'Your account has been created.',
           );
           FullScreenLoader.stopLoading();
 
           // Redirect
           AuthRepository.instance.screenRedirect();
-        } else {
+        }
+        else {
           // Print out user data
           print("User: $user and ${user.email} and ${user.role}");
 

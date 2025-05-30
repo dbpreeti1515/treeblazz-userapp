@@ -203,7 +203,7 @@ class NewOrderCard extends StatelessWidget {
                           isNetworkImage: true,
                         ),
                       ),
-                      SizedBox(width: width * 0.03),
+                      SizedBox(width: width * 0.02),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -221,14 +221,14 @@ class NewOrderCard extends StatelessWidget {
                           ),
                           SizedBox(height: height * 0.005),
                           SizedBox(
-                            width: width * 0.4,
+                            width: width * 0.35,
                             child: MyTextPoppines(
                               text:
                                   "${order.pickupAddress.city}, ${order.pickupAddress.state}",
                               fontSize: width * 0.03,
                               fontWeight: FontWeight.w500,
                               color: AppColor.black.withOpacity(0.6),
-                              maxLines: 1,
+                              maxLines: 2,
                             ),
                           ),
                           SizedBox(height: height * 0.005),

@@ -46,7 +46,7 @@ class ChangePasswordScreen extends StatelessWidget {
               SizedBox(height: height * 0.01),
               // From Fields
               Form(
-                key: controller.changepasswordFromKey,
+                key: controller.changePasswordFromKey,
                 autovalidateMode: AutovalidateMode.always,
                 child: Column(
                   children: [
@@ -64,7 +64,7 @@ class ChangePasswordScreen extends StatelessWidget {
                       validator: Validator.validatePassword,
                     ),
                     PasswordTextFeild(
-                      controller: controller.confrimPassword,
+                      controller: controller.confirmPassword,
                       headingText: "Confirm Password",
                       hintText: "Enter confirm password",
                       prefixIcon: Iconsax.security_safe_copy,

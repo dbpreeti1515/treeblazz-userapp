@@ -13,9 +13,9 @@ class ChangePasswordController extends GetxController {
   // Variables
   final oldPassword = TextEditingController();
   final newPassword = TextEditingController();
-  final confrimPassword = TextEditingController();
+  final confirmPassword = TextEditingController();
 
-  GlobalKey<FormState> changepasswordFromKey = GlobalKey<FormState>();
+  GlobalKey<FormState> changePasswordFromKey = GlobalKey<FormState>();
 
   // Send Reset Password Email
   changePassword() async {
@@ -41,7 +41,7 @@ class ChangePasswordController extends GetxController {
         AppImages.loadingAnimation,
       );
 
-      if (!changepasswordFromKey.currentState!.validate()) {
+      if (!changePasswordFromKey.currentState!.validate()) {
         FullScreenLoader.stopLoading();
         return;
       }
@@ -49,7 +49,7 @@ class ChangePasswordController extends GetxController {
       // Send Email to Reset Password
       await AuthRepository.instance.changePassword(
         oldPassword.text.trim(),
-        confrimPassword.text.trim(),
+        confirmPassword.text.trim(),
       );
 
       FullScreenLoader.stopLoading();
@@ -62,7 +62,7 @@ class ChangePasswordController extends GetxController {
       // Clearing Fields
       newPassword.clear();
       oldPassword.clear();
-      confrimPassword.clear();
+      confirmPassword.clear();
 
       // Redirecting
       // fROM AUTHREPOSITORY

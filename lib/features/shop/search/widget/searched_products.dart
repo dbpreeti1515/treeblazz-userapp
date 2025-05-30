@@ -41,62 +41,66 @@ class ShowSearchProducts extends StatelessWidget {
                 itemCount: products.length,
                 itemBuilder: (context, index) {
                   final product = products[index];
-                  return Padding(
-                    padding: EdgeInsets.only(bottom: height * 0.02),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          flex: 1,
-                          child: Container(
-                            width: width * 0.12,
-                            height: width * 0.12,
-                            padding: EdgeInsets.all(width * 0.03),
-                            decoration: const BoxDecoration(
-                              color: AppColor.searchBarBg,
-                              shape: BoxShape.circle,
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(100),
-                              child: AppCacheImage(
-                                image: product.thumbnailImg,
-                                isNetworkImage: true,
+                  return InkWell(
+                    onTap: () =>
+                        productController.goToProductDetail(product),
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: height * 0.02),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            flex: 1,
+                            child: Container(
+                              width: width * 0.12,
+                              height: width * 0.12,
+                              padding: EdgeInsets.all(width * 0.03),
+                              decoration: const BoxDecoration(
+                                color: AppColor.searchBarBg,
+                                shape: BoxShape.circle,
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(100),
+                                child: AppCacheImage(
+                                  image: product.thumbnailImg,
+                                  isNetworkImage: true,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        SizedBox(width: width * 0.04),
-                        Expanded(
-                          flex: 5,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              MyTextPoppines(
-                                text: product.name,
-                                fontSize: width * 0.032,
-                                fontWeight: FontWeight.w600,
-                              ),
-                              SizedBox(height: height * 0.006),
-                              MyTextPoppines(
-                                text: product.category.name,
-                                fontSize: width * 0.024,
-                                fontWeight: FontWeight.w500,
-                                color: AppColor.redColor,
-                              ),
-                            ],
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: IconButton(
-                            onPressed: () =>
-                                productController.goToProductDetail(product),
-                            icon: Icon(
-                              CupertinoIcons.arrow_up_right,
-                              size: width * 0.05,
+                          SizedBox(width: width * 0.04),
+                          Expanded(
+                            flex: 5,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                MyTextPoppines(
+                                  text: product.name,
+                                  fontSize: width * 0.032,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                SizedBox(height: height * 0.006),
+                                MyTextPoppines(
+                                  text: product.category.name,
+                                  fontSize: width * 0.024,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColor.redColor,
+                                ),
+                              ],
                             ),
                           ),
-                        )
-                      ],
+                          Expanded(
+                            flex: 2,
+                            child: IconButton(
+                              onPressed: () =>
+                                  productController.goToProductDetail(product),
+                              icon: Icon(
+                                CupertinoIcons.arrow_up_right,
+                                size: width * 0.05,
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   );
                 },
