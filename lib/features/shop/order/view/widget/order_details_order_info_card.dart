@@ -10,6 +10,17 @@ import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
 
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:iconsax_flutter/iconsax_flutter.dart';
+import 'package:tree_blazz_01/data/models/order_model.dart';
+import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
+import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
+import 'package:tree_blazz_01/utils/comman/my_text.dart';
+import 'package:tree_blazz_01/utils/constant/enum.dart';
+import 'package:tree_blazz_01/utils/utils.dart';
+
 class OrderDetailsOrderInfoCard extends StatelessWidget {
   const OrderDetailsOrderInfoCard({super.key});
 
@@ -19,6 +30,18 @@ class OrderDetailsOrderInfoCard extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final orderController = OrderController.instance;
     final order = orderController.selectedOrder.value;
+
+    // Flatten all items from subOrders
+    final allItems = order.subOrders.expand((s) => s.items).toList();
+
+    // Use first subOrder for delivery option and store info (adjust if needed)
+    final firstSubOrder = order.subOrders.isNotEmpty ? order.subOrders.first : null;
+
+    final deliveryOption = firstSubOrder?.deliveryOption;
+    final storeName = firstSubOrder?.items.isNotEmpty == true
+        ? firstSubOrder!.items.first.product.storeName
+        : '';
+
     return Padding(
       padding: EdgeInsets.symmetric(
         vertical: height * 0.01,
@@ -51,7 +74,9 @@ class OrderDetailsOrderInfoCard extends StatelessWidget {
           ),
           Obx(() {
             final status =
-                orderController.selectedOrder.value.statusHistory.first.status;
+            orderController.selectedOrder.value.statusHistory.isNotEmpty
+                ? orderController.selectedOrder.value.statusHistory.first.status
+                : NewOrderStatus.placed;
             return ProfileMenu(
               onTap: () {},
               title: "Order Status",
@@ -62,34 +87,33 @@ class OrderDetailsOrderInfoCard extends StatelessWidget {
           ProfileMenu(
             onTap: () {},
             title: "Order Items",
-            value: order.cart.items.length.toString(),
+            value: allItems.length.toString(),
             icon: Iconsax.box_copy,
           ),
           ProfileMenu(
             onTap: () {},
             title: "Delivery Type",
-            value:
-                order.deliveryOption.deliveryOption == DeliveryOption.schedule
-                    ? "Scheduled Delivery"
-                    : "Fast Delivery",
+            value: deliveryOption != null
+                ? (deliveryOption.deliveryOption == DeliveryOption.schedule
+                ? "Scheduled Delivery"
+                : "Fast Delivery")
+                : "Unknown",
             icon: Icons.delivery_dining_outlined,
           ),
           ProfileMenu(
             onTap: () {},
             title: "Delivery Time",
-            value:
-                order.deliveryOption.deliveryOption == DeliveryOption.schedule
-                    ? Utils.formatDateTimeFromString(
-                        order.deliveryOption.deliveryTime)
-                    : "1 Hour Delivery",
+            value: deliveryOption != null
+                ? (deliveryOption.deliveryOption == DeliveryOption.schedule
+                ? Utils.formatDateTimeFromString(deliveryOption.deliveryTime)
+                : "1 Hour Delivery")
+                : "Unknown",
             icon: Icons.timeline,
           ),
           ProfileMenu(
             onTap: () {},
             title: "Store Name",
-            value: order.cart.items.isNotEmpty
-                ? order.cart.items.first.product.storeName
-                : "",
+            value: storeName,
             icon: Iconsax.shop_copy,
           ),
         ],
@@ -97,3 +121,4 @@ class OrderDetailsOrderInfoCard extends StatelessWidget {
     );
   }
 }
+

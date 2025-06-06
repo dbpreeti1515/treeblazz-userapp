@@ -14,6 +14,9 @@ import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/validators/validators.dart';
 
+import '../../../../../data/models/order_item_model.dart';
+import '../../../../../data/models/rating_review_model.dart';
+
 class OrderReviewCard extends StatelessWidget {
   const OrderReviewCard({super.key});
 
@@ -21,15 +24,20 @@ class OrderReviewCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    Get.put(RatingReviewController());
+    final ratingController = Get.put(RatingReviewController());
     final orderController = OrderController.instance;
     final order = orderController.selectedOrder.value;
 
-    bool allItemsRated(OrderModel order) {
-      for (var item in order.cart.items) {
-        if (item.product.ratingReview!.orderId != order.id) return false;
-      }
-      return true; // If all items are rated, return true
+    // Flatten all items from sub-orders
+    final allOrderItems = order.subOrders
+        .expand((subOrder) => subOrder.items)
+        .toList();
+
+    // Check if all products are reviewed (ratingReview with matching orderId exists)
+    bool allItemsReviewed() {
+      return allOrderItems.every((item) =>
+      item.product.ratingReview != null &&
+          item.product.ratingReview!.orderId == order.id);
     }
 
     return Padding(
@@ -41,29 +49,19 @@ class OrderReviewCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(height: height * 0.01),
-          Obx(
-            () => MyTextPoppines(
-              text: orderController.selectedOrder.value.cart.items.any(
-                (element) => element.product.ratingReview!.orderId == order.id,
-              )
-                  ? "Order Reviewed"
-                  : "Review Your Order",
+          Obx(() {
+            return MyTextPoppines(
+              text: allItemsReviewed() ? "Order Reviewed" : "Review Your Order",
               fontSize: width * 0.04,
               fontWeight: FontWeight.w600,
-            ),
-          ),
+            );
+          }),
           SizedBox(height: height * 0.02),
-          Obx(
-            () {
-              if (orderController.selectedOrder.value.cart.items.any(
-                (element) => element.product.ratingReview!.orderId != order.id,
-              )) {
-                return PostReviewOrderCard();
-              } else {
-                return ShowOrderReviewCard();
-              }
-            },
-          ),
+          Obx(() {
+            return allItemsReviewed()
+                ? ShowOrderReviewCard(orderItems: allOrderItems, orderId: order.id)
+                : PostReviewOrderCard(orderItems: allOrderItems, orderId: order.id);
+          }),
         ],
       ),
     );
@@ -71,20 +69,24 @@ class OrderReviewCard extends StatelessWidget {
 }
 
 class PostReviewOrderCard extends StatelessWidget {
-  const PostReviewOrderCard({super.key});
+  final List<OrderItemModel> orderItems;
+  final String orderId;
+
+  const PostReviewOrderCard({
+    super.key,
+    required this.orderItems,
+    required this.orderId,
+  });
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final controller = RatingReviewController.instance;
-    final orderController = OrderController.instance;
-    final order = orderController.selectedOrder.value;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Subheading for review your order
         MyTextPoppines(
           text: "Review your ordered Products",
           fontSize: width * 0.028,
@@ -92,29 +94,29 @@ class PostReviewOrderCard extends StatelessWidget {
           fontWeight: FontWeight.w500,
         ),
         SizedBox(height: height * 0.015),
-        // Rating Review
         ListView.builder(
           shrinkWrap: true,
-          itemCount: order.cart.items.length,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: orderItems.length,
           itemBuilder: (context, index) {
+            final item = orderItems[index];
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SizedBox(width: width * 0.02),
-                // Product Name
                 Expanded(
                   flex: 2,
                   child: MyTextPoppines(
-                    text:
-                        "${order.cart.items[index].quantity} X ${order.cart.items[index].product.name}",
+                    text: "${item.quantity} X ${item.product.name}",
                     fontSize: width * 0.032,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                // Rating Bar
                 Expanded(
                   child: RatingBar.builder(
-                    initialRating: 0,
+                    initialRating: item.product.ratingReview?.rating != null
+                        ? double.tryParse(item.product.ratingReview!.rating) ?? 0
+                        : 0,
                     minRating: 1,
                     itemSize: width * 0.05,
                     direction: Axis.horizontal,
@@ -130,7 +132,13 @@ class PostReviewOrderCard extends StatelessWidget {
                       ),
                     ),
                     onRatingUpdate: (rating) {
-                      order.cart.items[index].rating = rating;
+                      item.product.ratingReview ??= RatingReviewModel.empty();
+                      item.product.ratingReview =
+                          item.product.ratingReview!.copyWith(
+                            rating: rating.toString(),
+                            orderId: orderId,
+                          );
+                      item.rating = rating;
                     },
                   ),
                 ),
@@ -138,7 +146,6 @@ class PostReviewOrderCard extends StatelessWidget {
             );
           },
         ),
-        // Review Text Field
         Form(
           key: controller.formKey,
           child: MyTextFeild(
@@ -149,14 +156,13 @@ class PostReviewOrderCard extends StatelessWidget {
           ),
         ),
         SizedBox(height: height * 0.02),
-        // Submit Button
         CustomBorderButton(
           fontSize: width * 0.032,
           vspacing: height * 0.014,
           fontWeight: FontWeight.w500,
           text: "Submit",
           borderColor: AppColor.redColor,
-          onTap: () => controller.postReviews(order),
+          onTap: () => controller.postReviews(orderItems, orderId),
         ),
         SizedBox(height: height * 0.01),
       ],
@@ -165,14 +171,19 @@ class PostReviewOrderCard extends StatelessWidget {
 }
 
 class ShowOrderReviewCard extends StatelessWidget {
-  const ShowOrderReviewCard({super.key});
+  final List<OrderItemModel> orderItems;
+  final String orderId;
+
+  const ShowOrderReviewCard({
+    super.key,
+    required this.orderItems,
+    required this.orderId,
+  });
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final orderController = OrderController.instance;
-    final order = orderController.selectedOrder.value;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,28 +195,26 @@ class ShowOrderReviewCard extends StatelessWidget {
           fontWeight: FontWeight.w500,
         ),
         SizedBox(height: height * 0.015),
-        // Rating Review
         ListView.builder(
           shrinkWrap: true,
-          itemCount: order.cart.items.length,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: orderItems.length,
           itemBuilder: (context, index) {
+            final item = orderItems[index];
             return Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Product Name
                 Expanded(
                   flex: 2,
                   child: MyTextPoppines(
-                    text:
-                        "${order.cart.items[index].quantity} X ${order.cart.items[index].product.name}",
+                    text: "${item.quantity} X ${item.product.name}",
                     fontSize: width * 0.032,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                // Rating Bar
                 Expanded(
                   child: RatingBarIndicator(
-                    rating: order.cart.items[index].rating,
+                    rating: double.tryParse(item.product.ratingReview?.rating ?? '0') ?? 0,
                     itemSize: width * 0.05,
                     unratedColor: AppColor.greyColor,
                     itemBuilder: (context, _) => Padding(
@@ -222,10 +231,9 @@ class ShowOrderReviewCard extends StatelessWidget {
           },
         ),
         SizedBox(height: height * 0.01),
-        // Review Text
         MyTextPoppines(
-          text: order.cart.items.isNotEmpty
-              ? order.cart.items[0].product.ratingReview!.review.toUpperCase()
+          text: orderItems.isNotEmpty
+              ? orderItems[0].product.ratingReview?.review.toUpperCase() ?? "No review available"
               : "Something went wrong",
           fontSize: width * 0.032,
           fontWeight: FontWeight.w500,
@@ -235,3 +243,6 @@ class ShowOrderReviewCard extends StatelessWidget {
     );
   }
 }
+
+
+

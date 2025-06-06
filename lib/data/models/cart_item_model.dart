@@ -151,8 +151,7 @@ class CartItemProduct {
   }
 
   // Map Json oriented document snapshot from Firesbase to CategoryModel
-  factory CartItemProduct.fromSnapshot(
-      DocumentSnapshot<Map<String, dynamic>> json) {
+  factory CartItemProduct.fromSnapshot(DocumentSnapshot<Map<String, dynamic>> json) {
     if (json.data() == null) return CartItemProduct.empty();
 
     final data = json.data()!;
@@ -160,32 +159,38 @@ class CartItemProduct {
     return CartItemProduct(
       id: json.id,
       name: data['name'] ?? "",
-      price: data['price'] ?? 0.0,
+      price: (data['price'] as num?)?.toDouble() ?? 0.0,
       availableQuantity: data['availableQuantity'] ?? 0,
       thumbnailImg: data['thumbnailImg'] ?? "",
-      thcPercentage: data['thcPercentage'] ?? 0.0,
-      cbdPercentage: data['cbdPercentage'] ?? 0.0,
+      thcPercentage: (data['thcPercentage'] as num?)?.toDouble() ?? 0.0,
+      cbdPercentage: (data['cbdPercentage'] as num?)?.toDouble() ?? 0.0,
       storeId: data['storeId'] ?? "",
       storeName: data['storeName'] ?? "",
-      ratingReview: RatingReviewModel.fromJson(data['ratingReview']),
+      ratingReview: data['ratingReview'] != null
+          ? RatingReviewModel.fromJson(data['ratingReview'])
+          : RatingReviewModel.empty(),
     );
   }
+
 
   // from Json
   factory CartItemProduct.fromJson(Map<String, dynamic> data) {
     return CartItemProduct(
       id: data['id'] ?? '',
       name: data['name'] ?? '',
-      price: data['price'] ?? 0.0,
+      price: (data['price'] as num?)?.toDouble() ?? 0.0,
       availableQuantity: data['availableQuantity'] ?? 0,
       thumbnailImg: data['thumbnailImg'] ?? '',
-      thcPercentage: data['thcPercentage'] ?? 0.0,
-      cbdPercentage: data['cbdPercentage'] ?? 0.0,
+      thcPercentage: (data['thcPercentage'] as num?)?.toDouble() ?? 0.0,
+      cbdPercentage: (data['cbdPercentage'] as num?)?.toDouble() ?? 0.0,
       storeId: data['storeId'] ?? '',
       storeName: data['storeName'] ?? '',
-      ratingReview: RatingReviewModel.fromJson(data['ratingReview']),
+      ratingReview: data['ratingReview'] != null
+          ? RatingReviewModel.fromJson(data['ratingReview'])
+          : RatingReviewModel.empty(),
     );
   }
+
 
   // toString Method
   @override

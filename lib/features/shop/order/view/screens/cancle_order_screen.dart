@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/data/models/order_model.dart';
+import 'package:tree_blazz_01/data/models/sub_order_model.dart';
 import 'package:tree_blazz_01/features/personalization/user%20profile/view/screens/edit_profile_screen.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/cancle_order_controller.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
@@ -14,11 +15,12 @@ import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
 
-class CancleOrderScreen extends StatelessWidget {
-  final OrderModel order;
+class CancelOrderScreen extends StatelessWidget {
+  final SubOrderModel subOrder;
+  final String? orderId;
   static const String routeName = '/cancleOrder';
 
-  const CancleOrderScreen({super.key, required this.order});
+  const CancelOrderScreen({super.key, required this.subOrder, this.orderId});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +28,7 @@ class CancleOrderScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final controller = Get.put(CancellationOrderController());
     return Scaffold(
-      appBar: MyAppBar(text: order.id.substring(0, 10)),
+      appBar: MyAppBar(text: subOrder.id.substring(0, 10)),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(
@@ -38,19 +40,19 @@ class CancleOrderScreen extends StatelessWidget {
             children: [
               ProfileMenu(
                 onTap: () {
-                  Clipboard.setData(ClipboardData(text: order.id));
+                  Clipboard.setData(ClipboardData(text: subOrder.id));
                   MySnackBar.customToast(message: "Order Id Copied");
                 },
                 title: "Order Id",
-                value: order.id.substring(0, 10),
+                value: subOrder.id.substring(0, 10),
                 icon: Iconsax.copy_copy,
               ),
-              ProfileMenu(
-                onTap: () {},
-                title: "Ordered At",
-                value: Utils.formatDateTime(order.placedAt),
-                icon: Iconsax.calendar_copy,
-              ),
+              // ProfileMenu(
+              //   onTap: () {},
+              //   title: "Ordered At",
+              //   value: Utils.formatDateTime(order.placedAt),
+              //   icon: Iconsax.calendar_copy,
+              // ),
               SizedBox(height: height * 0.02),
               Container(
                 padding: EdgeInsets.symmetric(
@@ -141,31 +143,37 @@ class CancleOrderScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: width * 0.045,
-              vertical: height * 0.01,
-            ),
-            child: CustomButton(
-              text: "Cancle Order",
-              fontSize: width * 0.04,
-              borderRadiuss: 0,
-              onTap: () => showDialog(
-                context: context,
-                builder: (BuildContext context) {
-                  return WarningPopup(
-                    title: "Cancel Order",
-                    message: "Are you sure you want to cancel this order?",
-                    onConfirm: () => controller.cancelOrder(order),
-                  );
-                },
+      bottomNavigationBar: SafeArea(
+        child:
+
+        Container(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: width * 0.045,
+                  vertical: height * 0.01,
+                ),
+                child: CustomButton(
+                  text: "Cancel Order",
+                  fontSize: width * 0.04,
+                  borderRadiuss: 10,
+                  onTap: () => showDialog(
+                    context: context,
+                    builder: (BuildContext context) {
+                      return WarningPopup(
+                        title: "Cancel Order",
+                        message: "Are you sure you want to cancel this order?",
+                        onConfirm: () => controller.cancelSubOrder(orderId,  subOrder),
+                      );
+                    },
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

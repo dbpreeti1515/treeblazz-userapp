@@ -19,10 +19,9 @@ class OrderRepository extends GetxController {
   // Fetch Products
   Future<List<OrderModel>> fetchOrders() async {
     try {
-
       final result = await _db
           .collection("Orders")
-          .where("cart.userId", isEqualTo: userId)
+          .where("userId", isEqualTo: AuthRepository.instance.authUser!.uid)  // Changed from "cart.userId" to "userId"
           .get();
 
       return result.docs.map((e) => OrderModel.fromSnapshot(e)).toList();
@@ -32,17 +31,13 @@ class OrderRepository extends GetxController {
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
-    } catch (e,stackTrace) {
-      // Handle error gracefully
-      // You can log the error or show a message to the user
-      // For example, you can use a logging package or print the error
-      // print('Error: $e');
-       print('Stack trace: $stackTrace');
-     // rethrow;
-      print (e);
+    } catch (e, stackTrace) {
+      print('Stack trace: $stackTrace');
+      print(e);
       throw 'Something went wrong. Please try again';
     }
   }
+
 
   // Fetch Featured Products
   Future<void> placeOrder(OrderModel order) async {
@@ -88,7 +83,7 @@ class OrderRepository extends GetxController {
   }
 
   // Fetch Product based on Id
-  Future<OrderModel> fetchOrderById(String id) async {
+  Future<OrderModel> fetchOrderById(String? id) async {
     try {
       final result = await _db.collection("Orders").doc(id).get();
       return OrderModel.fromSnapshot(result);
@@ -118,43 +113,43 @@ class OrderRepository extends GetxController {
       throw 'Something wen wrong. Please try again';
     }
   }
-
   Future<void> createOrderAndUpdateStock(OrderModel order) async {
     try {
-      print(order.cart.items.length);
-      // Run a transaction
-      _db.runTransaction((transaction) async {
+      await _db.runTransaction((transaction) async {
         // Create a new order document
         DocumentReference newOrderRef = _db.collection("Orders").doc(order.id);
         transaction.set(newOrderRef, order.toJson());
 
-        for (CartItemModel item in order.cart.items) {
-          DocumentReference<Map<String, dynamic>> productRef =
-              _db.collection('Products').doc(item.product.id);
+        // Loop through all sub-orders and their items
+        for (final subOrder in order.subOrders) {
+          for (final item in subOrder.items) {
+            DocumentReference<Map<String, dynamic>> productRef =
+            _db.collection('Products').doc(item.product.id);
 
-          // Fetch the current product data
-          DocumentSnapshot<Map<String, dynamic>> productSnapshot =
-              await transaction.get(productRef);
-          Map<String, dynamic>? productData = productSnapshot.data();
+            // Get current product snapshot within the transaction
+            DocumentSnapshot<Map<String, dynamic>> productSnapshot =
+            await transaction.get(productRef);
 
-          if (productData != null) {
-            // Calculate the new available quantity for the product
+            final productData = productSnapshot.data();
+            if (productData == null) {
+              throw Exception('Product not found: ${item.product.id}');
+            }
+
             int currentQuantity = productData['availableQuantity'] ?? 0;
             int newQuantity = currentQuantity - item.quantity;
 
-            // Update the available quantity in the product document
+            if (newQuantity < 0) {
+              throw Exception(
+                  'Insufficient stock for product ${item.product.name}');
+            }
+
+            // Update product stock
             transaction.update(productRef, {'availableQuantity': newQuantity});
-          } else {
-            print('Product data not found for ID: ${item.product.id}');
-            // Handle the case where product data is not found
           }
         }
-      }).then((_) {
-        print('Transaction successfully committed.');
-      }).catchError((error) {
-        print('Transaction failed: $error');
-        // Handle error gracefully
       });
+
+      print('Transaction successfully committed.');
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {
@@ -162,7 +157,55 @@ class OrderRepository extends GetxController {
     } on PlatformException catch (e) {
       throw PlatformExceptionHandler(e.code).message;
     } catch (e) {
-      throw 'Something wen wrong. Please try again';
+      throw 'Something went wrong. Please try again: $e';
     }
   }
+
+
+// Future<void> createOrderAndUpdateStock(OrderModel order) async {
+  //   try {
+  //     print(order.cart.items.length);
+  //     // Run a transaction
+  //     _db.runTransaction((transaction) async {
+  //       // Create a new order document
+  //       DocumentReference newOrderRef = _db.collection("Orders").doc(order.id);
+  //       transaction.set(newOrderRef, order.toJson());
+  //
+  //       for (CartItemModel item in order.cart.items) {
+  //         DocumentReference<Map<String, dynamic>> productRef =
+  //             _db.collection('Products').doc(item.product.id);
+  //
+  //         // Fetch the current product data
+  //         DocumentSnapshot<Map<String, dynamic>> productSnapshot =
+  //             await transaction.get(productRef);
+  //         Map<String, dynamic>? productData = productSnapshot.data();
+  //
+  //         if (productData != null) {
+  //           // Calculate the new available quantity for the product
+  //           int currentQuantity = productData['availableQuantity'] ?? 0;
+  //           int newQuantity = currentQuantity - item.quantity;
+  //
+  //           // Update the available quantity in the product document
+  //           transaction.update(productRef, {'availableQuantity': newQuantity});
+  //         } else {
+  //           print('Product data not found for ID: ${item.product.id}');
+  //           // Handle the case where product data is not found
+  //         }
+  //       }
+  //     }).then((_) {
+  //       print('Transaction successfully committed.');
+  //     }).catchError((error) {
+  //       print('Transaction failed: $error');
+  //       // Handle error gracefully
+  //     });
+  //   } on FirebaseException catch (e) {
+  //     throw AppFirebaseException(e.code).message;
+  //   } on FormatException catch (_) {
+  //     throw const FormatExceptionHandler();
+  //   } on PlatformException catch (e) {
+  //     throw PlatformExceptionHandler(e.code).message;
+  //   } catch (e) {
+  //     throw 'Something wen wrong. Please try again';
+  //   }
+  // }
 }

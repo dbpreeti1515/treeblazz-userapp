@@ -51,14 +51,11 @@ class TrackOrderScreen extends StatelessWidget {
                   color: Colors.black,
                   backgroundColor: AppColor.white,
                   onRefresh: () async {
-                    OrderModel order = await orderRepository.fetchOrderById(orderId?? "");
+                    OrderModel order =
+                        await orderRepository.fetchOrderById(orderId ?? "");
                     orderController.isOrderFetchingLoading.value = true;
                     orderController.fetchOrders();
-                    orderController.setSelectedOrder(
-
-                         order
-
-                    );
+                    orderController.setSelectedOrder(order);
                     orderController.isOrderFetchingLoading.value = false;
                   },
                   child: SingleChildScrollView(

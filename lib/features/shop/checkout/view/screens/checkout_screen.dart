@@ -10,6 +10,7 @@ import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
+import '../../../cart/controller/cart_controller.dart';
 import '../widgets/checkout_delivery_address_card.dart';
 import '../widgets/checkout_payment_method_card.dart';
 import '../widgets/checkout_price_details_card.dart';
@@ -24,52 +25,61 @@ class CheckoutScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final orderController = Get.put(OrderController());
+    final cartController = Get.put(CartController());
+
     Get.put(CheckoutCotroller());
     final spacing = Container(
       height: height * 0.02,
       color: AppColor.scaffoldBg,
     );
-    return Scaffold(
-      // backgroundColor: AppColor.scaffoldBg,
-      appBar: const MyAppBar(text: "Order Summary"),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Delivery Address
-            const CheckoutDeliveryAddressCard(),
-            // Shopping list
-            spacing,
-            const CheckoutDeliveryShoppingListCard(),
-            // Delivery option
-            spacing,
-            const CheckoutDeliveryDeliveryOptionsCard(),
-            spacing,
-            // Payment Mode
-            // const CheckoutPaymentMethodCard(),
-            // spacing,
-            const CheckoutPriceDetailsCard(),
-            spacing,
-          ],
-        ),
-      ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.01,
-        ),
-        child: SizedBox(
-          height: height * 0.065,
-          child: CustomButton(
-            text: "Place Order",
-            onTap: () {
-             orderController.placeOrder();
-
-            },
-            // onTap: () => context.pushNamedRoute("/orderPlaced"),
+    return Obx((){
+      return Scaffold(
+        // backgroundColor: AppColor.scaffoldBg,
+        appBar: const MyAppBar(text: "Order Summary"),
+        body: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Delivery Address
+              const CheckoutDeliveryAddressCard(),
+              // Shopping list
+              spacing,
+              const CheckoutDeliveryShoppingListCard(),
+              // Delivery option
+              spacing,
+              const CheckoutDeliveryDeliveryOptionsCard(),
+              spacing,
+              // Payment Mode
+              // const CheckoutPaymentMethodCard(),
+              // spacing,
+              const CheckoutPriceDetailsCard(),
+              spacing,
+            ],
           ),
         ),
-      ),
-    );
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: width * 0.05,
+              vertical: height * 0.01,
+            ),
+            child: SizedBox(
+              height: height * 0.065,
+              child: CustomButton(
+                text: "Place Order ${cartController.cartItems.isNotEmpty ? "(${cartController.cartItems.length})" : ""}",
+                onTap: () {
+                  cartController.updateCart();
+                  cartController.cartItems.refresh();
+                  cartController.loadCartItems();
+                  orderController.placeOrder();
+
+                },
+                // onTap: () => context.pushNamedRoute("/orderPlaced"),
+              ),
+            ),
+          ),
+        ),
+      );
+    });
   }
 }

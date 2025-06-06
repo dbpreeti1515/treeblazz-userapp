@@ -1,7 +1,7 @@
 enum PaymentMode { paySwifter }
 
 // -- Address Type Enum
-enum AddressType { home, work }
+enum AddressType { home, work, other }
 
 enum ProductCategories {
   cannabis,
@@ -105,33 +105,16 @@ enum HttpMethod {
 }
 
 enum NewOrderStatus {
-  /// Order placed
-  /// [0]
   placed,
-  preparing,
-
-  /// Order assigned to driver
-  /// [1]
-  driverAssigned,
-  readyForPickup,
-
-  /// Order picked up by driver
-  /// [2]
-  orderPickedUp,
-
-
-
-  /// on the way to deliver the order to buyer
-  /// [3]
+  processed,
+  packed,
+  shipped,
   outForDelivery,
-
-  /// order delivered
-  /// [4]
   delivered,
-
-  /// order cancelled by user
-  /// [5]
-  cancelled,
+  cancelledByUser,
+  cancelledBySeller,
+  returned,
+  refunded,
 }
 enum Role {
   user,

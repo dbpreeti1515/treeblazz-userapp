@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/shop/checkout/view/widgets/order_detail_price_detail_card.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
@@ -14,7 +13,9 @@ import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
-import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
+
+import '../../../../../data/models/cart_item_model.dart';
+import '../../../../../data/models/cart_model.dart';
 
 class OrderDetailScreen extends StatelessWidget {
   static const String routeName = '/orderDetail';
@@ -29,9 +30,40 @@ class OrderDetailScreen extends StatelessWidget {
       height: height * 0.02,
       color: AppColor.scaffoldBg,
     );
+
     return Obx(() {
       final orderController = OrderController.instance;
       final order = orderController.selectedOrder.value;
+
+      // Flatten all items from subOrders
+      final allItems = order.subOrders.expand((s) => s.items).toList();
+
+      // Decide which delivery address to show, e.g. first subOrder's delivery address
+      final deliveryAddress = order.subOrders.isNotEmpty
+          ? order.subOrders.first.deliveryAddress
+          : null;
+
+      // Decide cart model if needed (some widgets require cart model, adapt or create fake)
+      // For now, create a simple aggregated cart model for price details and product list
+      final aggregatedCart = CartModel(
+        userId: order.userId,
+        storeId: order.subOrders.map((s) => s.storeId).toList(),
+        items: allItems.map((item) {
+          // Map OrderItemModel to CartItemModel if required by widgets
+          return CartItemModel(
+            product: item.product,
+            quantity: item.quantity,
+            rating: item.rating,
+          );
+        }).toList(),
+        promoCode: null,
+        subTotal: 0,
+        tax: 0,
+        discount: 0,
+        shipping: 0,
+        total: 0,
+      );
+
       return Scaffold(
         appBar: const MyAppBar(text: "Order"),
         body: SingleChildScrollView(
@@ -40,80 +72,91 @@ class OrderDetailScreen extends StatelessWidget {
             children: [
               // Order Details
               const OrderDetailsOrderInfoCard(),
-              // Order Review
-              Obx(
-                () => Visibility(
-                  visible: orderController.selectedOrder.value.statusHistory
-                      .map((e) => e.status == NewOrderStatus.delivered)
-                      .contains(true),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      spacing,
-                      const OrderReviewCard(),
-                    ],
-                  ),
-                ),
-              ),
-              // Patner Review
-              Obx(
-                () => Visibility(
-                  visible: orderController.selectedOrder.value.statusHistory
-                      .map((e) => e.status == NewOrderStatus.delivered)
-                      .contains(true),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      spacing,
-                      DeliveryPatnerReviewCard(order: order),
-                    ],
-                  ),
-                ),
-              ),
-              spacing,
-              // Delivery Address
-              OrderDetailAddressCard(deliveryAddress: order.deliveryAddress),
-              // Shopping list
-              spacing,
-              OrderDetaileProductsList(products: order.cart.items),
-              // Price Details
-              spacing,
-              OrderDetailPriceDetailsCard(cart: order.cart),
-              spacing,
+
+              // Order Review (show only if delivered)
+              // Obx(
+              //       () =>
               Visibility(
-                visible: order.statusHistory.length == 1,
+                visible: order.statusHistory
+                    .any((e) => e.status == NewOrderStatus.delivered),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.045,
-                      ),
-                      child: CustomBorderButton(
-                        text: "Cancel Order",
-                        onTap: () =>
-                            Get.to(() => CancleOrderScreen(order: order)),
-                      ),
-                    ),
                     spacing,
+                    const OrderReviewCard(),
                   ],
                 ),
               ),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: width * 0.045,
-                ),
-                child: CustomButton(
-                  text: "Track Order",
-                  onTap: () {
-                    Get.to(
-                      () => TrackOrderScreen(
-                        orderStatus: order.statusHistory.last.status,
-                        orderId: order.id,
-                      ),
-                    );
-                  },
+              // ),
+
+              // Partner Review (show only if delivered)
+              // Obx(
+              //       () =>
+
+              Visibility(
+                visible: order.statusHistory
+                    .any((e) => e.status == NewOrderStatus.delivered),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    spacing,
+                    DeliveryPatnerReviewCard(order: order),
+                  ],
                 ),
               ),
+              // ),
+
+              spacing,
+
+              // Delivery Address (from first suborder or null check)
+              if (deliveryAddress != null)
+                OrderDetailAddressCard(deliveryAddress: deliveryAddress),
+
+              spacing,
+
+              // Product List (pass aggregated cart items)
+              OrderDetailProductsList(suborders: order.subOrders,orderId: order.id,),
+
+              spacing,
+
+              // Price Details (pass aggregated cart, consider calculating actual totals)
+              OrderDetailPriceDetailsCard(cart: aggregatedCart),
+
+              spacing,
+
+              // Cancel Order button shown only if exactly one status history record (usually placed)
+              // if (order.statusHistory.length == 1)
+              //   Column(
+              //     children: [
+              //       Padding(
+              //         padding: EdgeInsets.symmetric(horizontal: width * 0.045),
+              //         child: CustomBorderButton(
+              //           text: "Cancel Order",
+              //           onTap: () =>
+              //               Get.to(() => CancelOrderScreen(orderId: order)),
+              //         ),
+              //       ),
+              //       spacing,
+              //     ],
+              //   ),
+              //
+              // Padding(
+              //   padding: EdgeInsets.symmetric(horizontal: width * 0.045),
+              //   child: CustomButton(
+              //     text: "Track Order",
+              //     onTap: () {
+              //       Get.to(
+              //         () => TrackOrderScreen(
+              //           orderStatus: order.statusHistory.isNotEmpty
+              //               ? order.statusHistory.last.status
+              //               : NewOrderStatus.placed,
+              //           orderId: order.id,
+              //         ),
+              //       );
+              //     },
+              //   ),
+              // ),
+
               spacing,
             ],
           ),
@@ -122,113 +165,3 @@ class OrderDetailScreen extends StatelessWidget {
     });
   }
 }
-// @override
-// void initState() {
-//   if (widget.status?.name == NewOrderStatus.placed.name ||
-//       widget.status?.name == NewOrderStatus.cancelled.name) {
-//     ///initialize first controller
-//     controller = AnimationController(
-//       vsync: this,
-//       duration: const Duration(seconds: 2),
-//     )..addListener(() {
-//       if (controller?.value != null && controller!.value > 0.99) {
-//         controller?.stop();
-//       }
-//       setState(() {});
-//     });
-//   }
-//
-//
-//   else if (widget.status?.name == NewOrderStatus.preparing.name) {
-//     ///initialize preparing controller
-//     controller = AnimationController(
-//       vsync: this,
-//       duration: const Duration(seconds: 2),
-//     )..addListener(() {
-//       if (controller?.value != null && controller!.value > 0.99) {
-//         controller?.stop();
-//         isFirst = true;
-//       }
-//       setState(() {});
-//     });
-//   }
-//
-//
-//   else if (widget.status?.name == NewOrderStatus.driverAssigned.name ||
-//       widget.status?.name == NewOrderStatus.orderPickedUp.name) {
-//     ///initialize first controller
-//     controller = AnimationController(
-//       vsync: this,
-//       duration: const Duration(seconds: 2),
-//     )..addListener(() {
-//       if (controller?.value != null && controller!.value > 0.99) {
-//         controller?.stop();
-//         controller2?.stop();
-//         isFirst = true;
-//         controller2?.forward(from: 0.0);
-//       }
-//       setState(() {});
-//     });
-//
-//     ///initialize second controller
-//     controller2 = AnimationController(
-//       vsync: this,
-//       duration: const Duration(seconds: 2),
-//     )..addListener(() {
-//       if (controller2?.value != null && controller2!.value > 0.99) {
-//         controller2?.stop();
-//         controller3?.stop();
-//         isSecond = true;
-//         controller3?.forward(from: 0.0);
-//       }
-//       setState(() {});
-//     });
-//   } else if (widget.status?.name == NewOrderStatus.outForDelivery.name ||
-//       widget.status?.name == NewOrderStatus.delivered.name) {
-//     ///initialize first controller
-//     controller = AnimationController(
-//       vsync: this,
-//       duration: const Duration(seconds: 2),
-//     )..addListener(() {
-//       if (controller?.value != null && controller!.value > 0.99) {
-//         controller?.stop();
-//         controller2?.stop();
-//         controller3?.stop();
-//         isFirst = true;
-//         controller2?.forward(from: 0.0);
-//       }
-//       setState(() {});
-//     });
-//
-//     ///initialize second controller
-//     controller2 = AnimationController(
-//       vsync: this,
-//       duration: const Duration(seconds: 2),
-//     )..addListener(() {
-//       if (controller2?.value != null && controller2!.value > 0.99) {
-//         controller2?.stop();
-//         controller3?.stop();
-//         isSecond = true;
-//         controller3?.forward(from: 0.0);
-//       }
-//       setState(() {});
-//     });
-//
-//     ///initialize third controller
-//     controller3 = AnimationController(
-//       vsync: this,
-//       duration: const Duration(seconds: 2),
-//     )..addListener(() {
-//       if (controller3?.value != null && controller3!.value > 0.99) {
-//         controller3?.stop();
-//         isThird = true;
-//       }
-//       setState(() {});
-//     });
-//   }
-//
-//   controller?.repeat(reverse: false);
-//   controller2?.repeat(reverse: false);
-//   controller3?.repeat(reverse: false);
-//   super.initState();
-// }

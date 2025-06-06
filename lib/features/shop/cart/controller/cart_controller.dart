@@ -428,4 +428,5 @@ class CartController extends GetxController {
         totalCartAmount.value + orderTax.value + orderShipping.value;
     MySnackBar.customToast(message: "Promo code removed successfully.");
   }
+
 }

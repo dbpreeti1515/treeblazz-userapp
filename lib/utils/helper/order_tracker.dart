@@ -324,7 +324,8 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
 
     // "Order Confirmed" animation controller
     if (widget.status?.name == NewOrderStatus.placed.name ||
-        widget.status?.name == NewOrderStatus.cancelled.name) {
+        widget.status?.name == NewOrderStatus.cancelledByUser.name||
+        widget.status?.name == NewOrderStatus.cancelledBySeller.name) {
       controller = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 2),
@@ -337,7 +338,7 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
     }
 
     // "Order Prepared" animation controller
-    if (widget.status?.name == NewOrderStatus.preparing.name) {
+    if (widget.status?.name == NewOrderStatus.processed.name) {
       controller = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 2),
@@ -366,9 +367,9 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
     }
 
     // "Driver Assigned" and "Order Picked Up" controllers
-    if (widget.status?.name == NewOrderStatus.driverAssigned.name ||
-        widget.status?.name == NewOrderStatus.orderPickedUp.name||
-        widget.status?.name == NewOrderStatus.readyForPickup.name) {
+    if (widget.status?.name == NewOrderStatus.outForDelivery.name ||
+        widget.status?.name == NewOrderStatus.packed.name||
+        widget.status?.name == NewOrderStatus.packed.name) {
       controller = AnimationController(
         vsync: this,
         duration: const Duration(seconds: 2),
@@ -498,7 +499,8 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
         ),
         // Order Prepared
 
-        widget.status == NewOrderStatus.cancelled
+        widget.status == NewOrderStatus.cancelledBySeller||
+            widget.status == NewOrderStatus.cancelledByUser
             ? OrderTrackerCard(
           title: "Cancelled",
           status: widget.status,
@@ -597,7 +599,8 @@ class _OrderTrackerCardState extends State<OrderTrackerCard> {
         return widget.activeColor ?? Colors.green;
       }
 
-      if (widget.status == NewOrderStatus.cancelled) {
+      if (widget.status == NewOrderStatus.cancelledByUser ||
+          widget.status == NewOrderStatus.cancelledBySeller) {
         return AppColor.redColor;
       }
 
