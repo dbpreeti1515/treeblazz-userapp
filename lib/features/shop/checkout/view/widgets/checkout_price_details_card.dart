@@ -7,6 +7,7 @@ import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 import '../../../../../controllers/user_controller.dart';
+import '../../../../../data/models/address_model.dart';
 import '../../../../../utils/comman/my_button.dart';
 
 class CheckoutPriceDetailsCard extends StatelessWidget {
@@ -17,11 +18,18 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final cartController = CartController.instance;
-    final userState = UserController.instance.user.value.address.first;
-    final address = cartController.fetchAndApplyTaxForAddress(userState.address);
+    AddressModel userState = UserController.instance.user.value.address
+        .firstWhere((address) => address.isDefault == true,
+      orElse: () => UserController.instance.user.value.address.isNotEmpty?UserController.instance.user.value.address.first:
+      AddressModel.empty()
+
+      );
 
 
-    print('here is the address: ${userState.address} and ${address}');
+    final address = cartController.fetchAndApplyTax(userState.state);
+
+    print(
+        'here is the address:  [38;5;246m${userState.state} [0m and ${address}');
     return Container(
       width: width,
       color: AppColor.white,

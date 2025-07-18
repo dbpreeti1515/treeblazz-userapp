@@ -21,8 +21,8 @@ import '../../../data/repositories/user_repository.dart';
 import '../../../utils/constant/enum.dart';
 import '../../../utils/popups/full_screen_loader.dart';
 
-class SigninController extends GetxController {
-  static SigninController get instance => Get.find();
+class SignInController extends GetxController {
+  static SignInController get instance => Get.find();
 
   /// Variables
   final rememberMe = false.obs;

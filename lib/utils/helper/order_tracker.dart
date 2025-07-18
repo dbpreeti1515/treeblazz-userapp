@@ -536,7 +536,7 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
             ),
             // Out for delivery
             OrderTrackerCard(
-              title: "Delivery in Progress",
+              title: "Out for Delivery",
               status: widget.status,
               controller: controller3,
               activeColor: widget.activeColor,

@@ -13,7 +13,7 @@ class LoginWithSocialWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final signinController = Get.put(SigninController());
+    final signinController = Get.put(SignInController());
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: width * 0.05),
       child: Column(

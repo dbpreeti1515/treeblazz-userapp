@@ -38,47 +38,104 @@ class CartController extends GetxController {
   // Debounce duration
   final _debouncer = AppDebouncer(milliseconds: 1000);
 
+  // Future<void> fetchAndApplyTaxForAddress(String fullAddress) async {
+  //   print("Full address: $fullAddress");
+  //   String state = extractStateFromAddress(fullAddress);
+  //   print("Extracted state: $state and full address: ${fullAddress}");
+  //   if (state.isNotEmpty) {
+  //     await fetchAndApplyTax(state); // Fetch and apply tax based on the state
+  //   } else {
+  //     // Handle case where the state could not be extracted
+  //     print("State not found in the address.");
+  //   }
+  // }
 
-  Future<void> fetchAndApplyTaxForAddress(String fullAddress) async {
-    print("Full address: $fullAddress");
-    String state = extractStateFromAddress(fullAddress);
-    print("Extracted state: $state");
-    if (state.isNotEmpty) {
-      await fetchAndApplyTax(state); // Fetch and apply tax based on the state
-    } else {
-      // Handle case where the state could not be extracted
-      print("State not found in the address.");
-    }
+  // Future<void> fetchAndApplyTax(String state) async {
+  //   // Your existing fetch logic for state tax rate
+  //   try {
+  //     print("State: $state");
+  //     final taxSnapshot = await FirebaseFirestore.instance
+  //         .collection('StateTaxRates')
+  //         .doc(state)
+  //         .get();
+  //
+  //     if (taxSnapshot.exists) {
+  //       final taxData = taxSnapshot.data();
+  //       double taxRate = taxData?['taxRate'] ?? 0.0;
+  //       applyTaxToTotal(taxRate); // Apply the fetched tax rate
+  //
+  //       print("Tax rate for $state: $taxRate ${taxData}");
+  //     } else {
+  //       applyTaxToTotal(0.0); // Apply default tax rate if state not found
+  //     }
+  //   } catch (e) {
+  //     print('Error fetching tax data: $e');
+  //     applyTaxToTotal(0.0); // Apply default tax rate in case of error
+  //   }
+  // }
+
+  @override
+  void onInit() {
+    super.onInit();
+
+
   }
 
-  Future<void> fetchAndApplyTax(String state) async {
-    // Your existing fetch logic for state tax rate
+  Future<void> fetchAndApplyTax(String stateInput) async {
+    final firestore = FirebaseFirestore.instance;
+    final normalizedState = _normalizeStateName(stateInput.trim());
+
+    print("🔍 Checking Firestore for state: '$normalizedState'");
+
     try {
-      final taxSnapshot = await FirebaseFirestore.instance
+      // Try to match by document ID (full name)
+      final docSnapshot = await firestore
           .collection('StateTaxRates')
-          .doc(state)
+          .doc(normalizedState)
           .get();
 
-      if (taxSnapshot.exists) {
-        final taxData = taxSnapshot.data();
-        double taxRate = taxData?['taxRate'] ?? 0.0;
-        applyTaxToTotal(taxRate); // Apply the fetched tax rate
-
-        print("Tax rate for $state: $taxRate");
-      } else {
-        applyTaxToTotal(0.0); // Apply default tax rate if state not found
+      if (docSnapshot.exists) {
+        final data = docSnapshot.data()!;
+        final taxRate = (data['taxRate'] ?? 0.0).toDouble();
+        print("✅ Matched by document ID. Rate: $taxRate");
+        applyTaxToTotal(taxRate);
+        return;
       }
+
+      // Fallback: try matching by 'stateCode'
+      final querySnapshot = await firestore
+          .collection('StateTaxRates')
+          .where('stateCode', isEqualTo: normalizedState.toUpperCase())
+          .limit(1)
+          .get();
+
+      if (querySnapshot.docs.isNotEmpty) {
+        final data = querySnapshot.docs.first.data();
+        final taxRate = (data['taxRate'] ?? 0.0).toDouble();
+        print("✅ Matched by 'stateCode'. Rate: $taxRate");
+        applyTaxToTotal(taxRate);
+        return;
+      }
+
+      // No match found
+      print("❌ No tax data found for: $normalizedState");
+      applyTaxToTotal(0.0);
     } catch (e) {
-      print('Error fetching tax data: $e');
-      applyTaxToTotal(0.0); // Apply default tax rate in case of error
+      print('🚨 Error fetching tax data: $e');
+      applyTaxToTotal(0.0);
     }
   }
 
-
+  /// Removes suffixes like "(a)" from state names
+  String _normalizeStateName(String name) {
+    return name.replaceAll(RegExp(r'\s*\(.*?\)'), '').trim();
+  }
 
   String extractStateFromAddress(String fullAddress) {
     // Split the address into parts using commas as the delimiter
     List<String> addressParts = fullAddress.split(',');
+
+    print("Address parts: ${fullAddress.length} amd addressParts.length");
 
     // If the address has more than 2 parts, the second-to-last part is the state
     if (addressParts.length > 2) {
@@ -95,7 +152,6 @@ class CartController extends GetxController {
     orderTax.value = calculatedTax;
     orderTotal.value = totalCartAmount.value + orderTax.value;
   }
-
 
   // Conver Product To CartItemProduct
   CartItemProduct convertProductToCartItemProduct(NewProductModel product) {
@@ -428,5 +484,4 @@ class CartController extends GetxController {
         totalCartAmount.value + orderTax.value + orderShipping.value;
     MySnackBar.customToast(message: "Promo code removed successfully.");
   }
-
 }

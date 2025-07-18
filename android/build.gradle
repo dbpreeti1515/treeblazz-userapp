@@ -1,4 +1,18 @@
-ext.kotlin_version = '2.1.0'
+
+
+buildscript {
+    ext.kotlin_version = '2.1.0'
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.2.1'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+        classpath 'com.google.gms:google-services:4.3.8'
+    }
+}
 
 allprojects {
     repositories {
@@ -16,16 +30,18 @@ allprojects {
                 }
             }
             if (it.name == "flutter_inappwebview_android") {
-            it.android.buildTypes.release.minifyEnabled = false
-        }
+                it.android.buildTypes.release.minifyEnabled = false
+            }
         }
     }
 }
 
 rootProject.buildDir = '../build'
+
 subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
+
 subprojects {
     project.evaluationDependsOn(':app')
 }

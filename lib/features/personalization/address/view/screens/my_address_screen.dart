@@ -26,7 +26,7 @@ class MyAddressScreen extends StatelessWidget {
     final addressController = Get.put(AddressController());
     final userController = UserController.instance;
     return Scaffold(
-      appBar: const MyAppBar(text: "Manage addresses"),
+      appBar: const MyAppBar(text: "Manage Addresses"),
       body: Padding(
         padding: EdgeInsets.symmetric(
           vertical: height * 0.01,

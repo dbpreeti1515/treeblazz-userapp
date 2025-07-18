@@ -66,6 +66,7 @@ class OrderController extends GetxController {
 
 
     await fetchOrders();
+
     super.onInit();
   }
 
@@ -143,8 +144,10 @@ class OrderController extends GetxController {
 
       subOrders.add(SubOrderModel(
         id: generateOrderID(
+
           userController.user.value.id,
             storeId, items.first.product.id),
+        userId: userController.user.value.id,
         paymentId: '', // Assuming paymentId is not used here
         statusHistory: buildStatusHistory(),
         assignedDriverId: '', // Assuming no driver assigned yet
@@ -154,7 +157,12 @@ class OrderController extends GetxController {
        // pickupAddress: storeAddress,
         deliveryOption: deliveryOption,
         items: orderItems,
+        pickUpAddress: storeAddress
       ));
+     subOrders.forEach((subOrder) {
+       print("SubOrder ID: ${subOrder.pickUpAddress.toJson()}");
+
+      });
     }
 
     return subOrders;
@@ -209,6 +217,7 @@ class OrderController extends GetxController {
 
       // Build suborders
       final subOrders = await buildSubOrdersFromCart();
+      print('Suborders:--- $subOrders');
 
       // Create order model with new subOrders list and other info
       final orderModel = OrderModel(
@@ -240,8 +249,8 @@ class OrderController extends GetxController {
       );
 
       // Add new order at the start of orders list
-      orders.insert(0, orderModel);
-      orders.refresh();
+    orders.insert(0, orderModel);
+    orders.refresh();
 
       // Navigate to OrderPlacedScreen
       Get.to(() => const OrderPlacedScreen());
@@ -277,21 +286,101 @@ class OrderController extends GetxController {
   }
 
   // Upload tax data (unchanged)
-  Future<void> uploadTaxData() async {
-    try {
-      final firestore = FirebaseFirestore.instance;
-      for (var state in StateTax.taxData.keys) {
-        await firestore
-            .collection('StateTaxRates')
-            .doc(state)
-            .set(StateTax.taxData[state]!, SetOptions(merge: true));
-      }
-      print('Tax data uploaded successfully!');
-    } catch (e) {
-      print('Error uploading tax data: $e');
-    }
-  }
+  // Future<void> uploadTaxData() async {
+  //   try {
+  //     final firestore = FirebaseFirestore.instance;
+  //     for (var state in StateTax.taxData.keys) {
+  //       await firestore
+  //           .collection('StateTaxRates')
+  //           .doc(state)
+  //           .set(StateTax.taxData[state]!, SetOptions(merge: true));
+  //     }
+  //     print('Tax data uploaded successfully!');
+  //   } catch (e) {
+  //     print('Error uploading tax data: $e');
+  //   }
+  // }
 }
+
+// const Map<String, String> fullToAbbreviation = {
+//   'Alabama': 'AL',
+//   'Alaska': 'AK',
+//   'Arizona': 'AZ',
+//   'Arkansas': 'AR',
+//   'California': 'CA',
+//   'Colorado': 'CO',
+//   'Connecticut': 'CT',
+//   'Delaware': 'DE',
+//   'Florida': 'FL',
+//   'Georgia': 'GA',
+//   'Hawaii': 'HI',
+//   'Idaho': 'ID',
+//   'Illinois': 'IL',
+//   'Indiana': 'IN',
+//   'Iowa': 'IA',
+//   'Kansas': 'KS',
+//   'Kentucky': 'KY',
+//   'Louisiana': 'LA',
+//   'Maine': 'ME',
+//   'Maryland': 'MD',
+//   'Massachusetts': 'MA',
+//   'Michigan': 'MI',
+//   'Minnesota': 'MN',
+//   'Mississippi': 'MS',
+//   'Missouri': 'MO',
+//   'Montana': 'MT',
+//   'Nebraska': 'NE',
+//   'Nevada': 'NV',
+//   'New Hampshire': 'NH',
+//   'New Jersey': 'NJ',
+//   'New Mexico': 'NM',
+//   'New York': 'NY',
+//   'North Carolina': 'NC',
+//   'North Dakota': 'ND',
+//   'Ohio': 'OH',
+//   'Oklahoma': 'OK',
+//   'Oregon': 'OR',
+//   'Pennsylvania': 'PA',
+//   'Rhode Island': 'RI',
+//   'South Carolina': 'SC',
+//   'South Dakota': 'SD',
+//   'Tennessee': 'TN',
+//   'Texas': 'TX',
+//   'Utah': 'UT',
+//   'Vermont': 'VT',
+//   'Virginia': 'VA',
+//   'Washington': 'WA',
+//   'West Virginia': 'WV',
+//   'Wisconsin': 'WI',
+//   'Wyoming': 'WY',
+// };
+
+// Future<void> uploadTaxData() async {
+//   try {
+//     final firestore = FirebaseFirestore.instance;
+//
+//     for (var state in StateTax.taxData.keys) {
+//       final cleanStateName = state.replaceAll(RegExp(r'\s*\(.*?\)'), '').trim();
+//       final stateCode = fullToAbbreviation[cleanStateName];
+//
+//       final data = {
+//         ...StateTax.taxData[state]!,
+//         'state': cleanStateName,
+//         'stateCode': stateCode ?? '',
+//       };
+//
+//       await firestore
+//           .collection('StateTaxRates')
+//           .doc(cleanStateName)
+//           .set(data, SetOptions(merge: true));
+//     }
+//
+//     print('Tax data uploaded successfully!');
+//   } catch (e) {
+//     print('Error uploading tax data: $e');
+//   }
+// }
+
 
 
 // class OrderController extends GetxController {
@@ -534,8 +623,8 @@ class OrderController extends GetxController {
 //       print('Error uploading tax data: $e');
 //     }
 //   }
-//
-//
-// }
-//
-//
+
+
+
+
+

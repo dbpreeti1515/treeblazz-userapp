@@ -67,9 +67,15 @@ class AddressController extends GetxController {
   // -- Initial Address Setup
   void initialAddressSetup() {
     final addresses = userController.user.value.address;
+    AddressModel userState = UserController.instance.user.value.address
+        .firstWhere((address) => address.isDefault == true,
+        orElse: () => UserController.instance.user.value.address.isNotEmpty?UserController.instance.user.value.address.first:
+        AddressModel.empty()
+
+    );
     if (addresses.isNotEmpty) {
-      _selectedAddress.value = addresses[0].address;
-      _selectedAddressModel.value = addresses[0];
+      _selectedAddress.value = userState.address;
+      _selectedAddressModel.value = userState;
     }
   }
 
@@ -92,14 +98,16 @@ class AddressController extends GetxController {
   }
 
   // Set Selected Address
-  void selectUserAddress(int index) {
-    final addresses = userController.user.value.address;
-    addresses[index].log("Selected Address");
-    _selectedIndex.value = index;
-    //  _selectedAddress.value = addresses[index].address;
-    _selectedAddressModel.value = addresses[index];
-    addressController.text = addresses[index].address;
-  }
+  // void selectUserAddress(int index) {
+  //   final addresses = userController.user.value.address;
+  //   addresses[index].log("Selected Address");
+  //   _selectedIndex.value = index;
+  //   //  _selectedAddress.value = addresses[index].address;
+  //   _selectedAddressModel.value = addresses[index];
+  //   addressController.text = addresses[index].address;
+  //
+  //
+  // }
 
   // Set Selected Address for Signup
   void selectGoogleAddress(String address) {
@@ -378,6 +386,31 @@ class AddressController extends GetxController {
       );
     }
   }
+
+  void selectUserAddress(int index) {
+    final addresses = userController.user.value.address;
+
+    // Mark all as false, only selected one as true
+    for (int i = 0; i < addresses.length; i++) {
+      addresses[i] = addresses[i].copyWith(isDefault: i == index);
+    }
+
+    // Update controller state
+    _selectedIndex.value = index;
+    _selectedAddressModel.value = addresses[index];
+    addressController.text = addresses[index].address;
+
+    // Update user model (if using Rx or GetX)
+    userController.user.update((user) {
+      user!.address = addresses;
+    });
+
+    // Push entire updated address list to Firestore
+    userRepository.updateSingleField({
+      "address": addresses.map((e) => e.toJson()).toList(),
+    });
+  }
+
 
   // Delete Address
   void deleteAddress() async {

@@ -26,13 +26,14 @@ class CheckoutScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final orderController = Get.put(OrderController());
     final cartController = Get.put(CartController());
+    
 
     Get.put(CheckoutCotroller());
     final spacing = Container(
       height: height * 0.02,
       color: AppColor.scaffoldBg,
     );
-    return Obx((){
+    return Obx(() {
       return Scaffold(
         // backgroundColor: AppColor.scaffoldBg,
         appBar: const MyAppBar(text: "Order Summary"),
@@ -66,13 +67,13 @@ class CheckoutScreen extends StatelessWidget {
             child: SizedBox(
               height: height * 0.065,
               child: CustomButton(
-                text: "Place Order ${cartController.cartItems.isNotEmpty ? "(${cartController.cartItems.length})" : ""}",
+                text:
+                    "Place Order ${cartController.cartItems.isNotEmpty ? "(${cartController.cartItems.length})" : ""}",
                 onTap: () {
                   cartController.updateCart();
                   cartController.cartItems.refresh();
                   cartController.loadCartItems();
                   orderController.placeOrder();
-
                 },
                 // onTap: () => context.pushNamedRoute("/orderPlaced"),
               ),
