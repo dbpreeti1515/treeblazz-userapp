@@ -38,6 +38,7 @@ class CartController extends GetxController {
   // Debounce duration
   final _debouncer = AppDebouncer(milliseconds: 1000);
 
+
   // Future<void> fetchAndApplyTaxForAddress(String fullAddress) async {
   //   print("Full address: $fullAddress");
   //   String state = extractStateFromAddress(fullAddress);
@@ -125,6 +126,7 @@ class CartController extends GetxController {
       applyTaxToTotal(0.0);
     }
   }
+
 
   /// Removes suffixes like "(a)" from state names
   String _normalizeStateName(String name) {

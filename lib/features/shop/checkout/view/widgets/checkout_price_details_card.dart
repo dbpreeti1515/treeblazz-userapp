@@ -18,18 +18,25 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final cartController = CartController.instance;
-    AddressModel userState = UserController.instance.user.value.address
-        .firstWhere((address) => address.isDefault == true,
-      orElse: () => UserController.instance.user.value.address.isNotEmpty?UserController.instance.user.value.address.first:
-      AddressModel.empty()
 
-      );
+    Rx<AddressModel> userState = Rx<AddressModel>(
+      UserController.instance.user.value.address
+          .firstWhere((address) => address.isDefault == true,
+          orElse: () => AddressModel.empty()),
+    );
+
+    // Listen for changes in the address and recalculate tax
+    userState.listen((address) {
+      if (address.isDefault) {
+        // Fetch and apply tax when the address changes
+        cartController.fetchAndApplyTax(address.state);
+      }
+    });
 
 
-    final address = cartController.fetchAndApplyTax(userState.state);
 
-    print(
-        'here is the address:  [38;5;246m${userState.state} [0m and ${address}');
+
+
     return Container(
       width: width,
       color: AppColor.white,
@@ -48,6 +55,7 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
           Obx(
             () {
               if (cartController.isPromoCodeApplied.value) {
+                final address = cartController.fetchAndApplyTax(userState.value.state);
                 return Container(
                   decoration: BoxDecoration(
                     color: AppColor.green,
