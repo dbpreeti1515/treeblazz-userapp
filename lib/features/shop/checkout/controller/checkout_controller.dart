@@ -8,8 +8,8 @@ import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
 
-class CheckoutCotroller extends GetxController {
-  static CheckoutCotroller get instance => Get.find<CheckoutCotroller>();
+class CheckoutController extends GetxController {
+  static CheckoutController get instance => Get.find<CheckoutController>();
   final cartController = CartController.instance;
 
   @override
@@ -28,11 +28,15 @@ class CheckoutCotroller extends GetxController {
   void changeIsScheduleVisible(bool value) {
     isDeliveryNow.value = value;
     isScheduleVisible.value = true;
+    cartController.orderShipping.value = 0.0;
+    cartController.calculateOrderAmount();
   }
 
-  void changeIsDeliveryNow(bool value) {
+  void changeIsDeliveryNow(bool value)async {
+   await cartController.fetchStores();
     isDeliveryNow.value = value;
     isScheduleVisible.value = false;
+
   }
 
   // show date picker dialog
@@ -75,7 +79,7 @@ class CheckoutCotroller extends GetxController {
 
   // show time picker dialog
   void showDialogTimePicker(BuildContext context) {
-    final controller = CheckoutCotroller.instance;
+    final controller = CheckoutController.instance;
     controller.selectedTime = showTimePicker(
       context: context,
       initialTime: TimeOfDay.now(),

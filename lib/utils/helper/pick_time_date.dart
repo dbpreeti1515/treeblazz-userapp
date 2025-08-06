@@ -10,7 +10,7 @@ class PickerDateTimeRoute extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = CheckoutCotroller.instance;
+    final controller = CheckoutController.instance;
     return Obx(
       () => Row(
         crossAxisAlignment: CrossAxisAlignment.end,

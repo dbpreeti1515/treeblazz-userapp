@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/datasources/local/storage_utility.dart';
@@ -9,10 +11,14 @@ import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/data/models/rating_review_model.dart';
 import 'package:tree_blazz_01/features/shop/product/controller/product_controller.dart';
+import 'package:tree_blazz_01/features/shop/stores/repositories/store_repositories.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/helper/debouncing.dart';
 import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
+
+import '../../../../data/models/address_model.dart';
+import '../../../../data/models/store_model.dart';
 
 class CartController extends GetxController {
   static CartController get instance => Get.find<CartController>();
@@ -29,15 +35,17 @@ class CartController extends GetxController {
   RxList<CartItemModel> cartItems = <CartItemModel>[].obs;
   RxDouble orderTax = 0.0.obs;
   RxDouble orderDiscount = 0.0.obs;
+  RxDouble serviceFee = 0.0.obs;
   RxDouble orderShipping = 0.0.obs;
   RxDouble orderTotal = 0.0.obs;
   RxBool isPromoCodeApplied = false.obs;
   RxBool isPromoCodeLoading = false.obs;
   final promoController = TextEditingController();
   final formKey = GlobalKey<FormState>();
+  final storeRepository = Get.put(StoreRepositories());
+  final userController = Get.put(UserController());
   // Debounce duration
   final _debouncer = AppDebouncer(milliseconds: 1000);
-
 
   // Future<void> fetchAndApplyTaxForAddress(String fullAddress) async {
   //   print("Full address: $fullAddress");
@@ -76,11 +84,63 @@ class CartController extends GetxController {
   // }
 
   @override
-  void onInit() {
+  void onInit() async{
     super.onInit();
-
+    Future.delayed(const Duration(seconds: 2), () async {
+      await fetchStores();
+    });
 
   }
+
+  Future<void> fetchStores() async {
+    List<StoreModel> stores = [];
+    Set<String> storeIdsSet = Set.from(cartItems.map((e) => e.product.storeId).toList());
+    List storeIds = storeIdsSet.toList();
+
+    double totalShippingFee = 0.0; // Variable to accumulate shipping fees
+
+    // Looping through store IDs and awaiting each fetchStoreById call
+    for (String storeId in storeIds) {
+      try {
+        // Fetch store by ID
+        StoreModel store = await storeRepository.fetchStoreById(storeId);
+        stores.add(store);
+
+        Rx<AddressModel> userState = Rx<AddressModel>(
+          userController.user.value.address
+              .firstWhere((address) => address.isDefault == true,
+              orElse: () => AddressModel.empty()),
+        );
+
+        print('Fetching address for store: ${store.address} and user: ${userState.value}');
+
+        // Validate the store address and delivery address before proceeding
+        if (store.address.isNotEmpty && userState.value != null && userState.value.address.isNotEmpty) {
+          // Calculate the shipping fee for this store's address and the delivery address
+          double shippingFee = await calculateShippingFee(store.address.first, userState.value);
+
+          // Add the calculated shipping fee to the total shipping fee
+          totalShippingFee += shippingFee;
+
+          print("Shipping Fee for store #${stores.length}: $shippingFee USD");
+          print("Accumulated Shipping Fee: $totalShippingFee USD");
+        } else {
+          print("Invalid address for store #${stores.length}. Skipping shipping fee calculation.");
+        }
+      } catch (e) {
+        print('Error fetching or calculating for store: $e');
+      }
+    }
+
+    // After the loop, set the total shipping fee in the cart
+    orderShipping.value = totalShippingFee;
+
+    // Recalculate the total order amount including shipping
+    calculateOrderAmount();
+  }
+
+
+
 
   Future<void> fetchAndApplyTax(String stateInput) async {
     final firestore = FirebaseFirestore.instance;
@@ -100,6 +160,7 @@ class CartController extends GetxController {
         final taxRate = (data['taxRate'] ?? 0.0).toDouble();
         print("✅ Matched by document ID. Rate: $taxRate");
         applyTaxToTotal(taxRate);
+
         return;
       }
 
@@ -127,7 +188,6 @@ class CartController extends GetxController {
     }
   }
 
-
   /// Removes suffixes like "(a)" from state names
   String _normalizeStateName(String name) {
     return name.replaceAll(RegExp(r'\s*\(.*?\)'), '').trim();
@@ -152,7 +212,20 @@ class CartController extends GetxController {
   void applyTaxToTotal(double taxRate) {
     double calculatedTax = totalCartAmount.value * (taxRate / 100);
     orderTax.value = calculatedTax;
-    orderTotal.value = totalCartAmount.value + orderTax.value;
+
+    double fee = (totalCartAmount.value * 0.10) +
+        3.75; // 10% of the total item price + $3.75
+    serviceFee.value = fee;
+    orderDiscount.value = 0.0;
+   // isPromoCodeApplied.value =false;
+    if(isPromoCodeApplied.value == true){
+      orderDiscount.value = totalCartAmount.value * 0.1;
+
+    }
+
+    // orderTotal.value =
+    //     (totalCartAmount.value + orderTax.value + serviceFee.value+ orderShipping.value) - orderDiscount.value;
+    calculateOrderAmount();
   }
 
   // Conver Product To CartItemProduct
@@ -183,10 +256,13 @@ class CartController extends GetxController {
   }
 
   // Update Cart Values
+  // Update Cart Values
   void updateCart() {
     updateCartTotal();
     saveCartItems();
     calculateOrderAmount();
+    fetchStores();
+// Recalculate service fee
     cartItems.refresh();
   }
 
@@ -218,7 +294,11 @@ class CartController extends GetxController {
 
   void calculateOrderAmount() {
     final totalAmount = totalCartAmount.value;
-    orderTotal.value = totalAmount + orderTax.value;
+    orderTotal.value = totalAmount +
+        orderTax.value +
+        orderShipping.value +
+        serviceFee.value -
+        orderDiscount.value;
   }
 
   void saveCartItems() {
@@ -436,6 +516,64 @@ class CartController extends GetxController {
     }
   }
 
+
+  Future<double> calculateShippingFee(AddressModel storeAddress, AddressModel deliveryAddress) async {
+    try {
+      // Fetch coordinates for both addresses
+      Position storePosition = await getCoordinatesFromAddress(storeAddress);
+      Position deliveryPosition = await getCoordinatesFromAddress(deliveryAddress);
+
+      // Calculate the distance between the two positions (in meters)
+      double distanceInMeters = Geolocator.distanceBetween(
+        storePosition.latitude,
+        storePosition.longitude,
+        deliveryPosition.latitude,
+        deliveryPosition.longitude,
+      );
+
+      // Convert meters to kilometers
+      double distanceInKilometers = distanceInMeters / 1000;
+      print("Distance: $distanceInKilometers km");
+
+      // Calculate the shipping fee: $3 per kilometer
+      double shippingFee = distanceInKilometers * 3;
+
+      print("Shipping Fee for this store: $shippingFee USD");
+
+      // Return the shipping fee for this store
+      return shippingFee;
+
+    } catch (e) {
+      print("Error calculating shipping fee: $e");
+      return 0.0; // Return 0 if there's an error
+    }
+  }
+
+
+// Helper method to get coordinates from an address (using Geolocator)
+// Helper method to get coordinates from an address (using Geocoding)
+  Future<Position> getCoordinatesFromAddress(AddressModel address) async {
+    try {
+      // Use Geocoding to get coordinates (latitude, longitude) for the address
+      List<Location> locations = await locationFromAddress(address.address);
+
+      if (locations.isNotEmpty) {
+        // Return the position (latitude and longitude)
+        return Position(latitude: locations.first.latitude,
+          longitude: locations.first.longitude,accuracy:0 ,altitude:0.0 ,heading:0 ,speed:0 ,speedAccuracy:0,
+          timestamp: locations.first.timestamp , altitudeAccuracy:0,
+        headingAccuracy: 0,);
+      } else {
+        throw Exception("No coordinates found for the address.");
+      }
+    } catch (e) {
+      print("Error fetching coordinates: $e");
+      rethrow;  // Rethrow error if address couldn't be geocoded
+    }
+  }
+
+
+
   // Apply promo code to the order
   void applyPromoCode() async {
     try {
@@ -451,18 +589,20 @@ class CartController extends GetxController {
 
       // Wait for few seconds
       await Future.delayed(const Duration(seconds: 2));
-      // Igonore the case of the promo code
+      // Ignore the case of the promo code
 
       if (promoController.text.toLowerCase() == "DISCOUNT10".toLowerCase()) {
         isPromoCodeApplied.value = true;
         orderDiscount.value = totalCartAmount.value * 0.1;
-        orderTax.value = totalCartAmount.value * 0.05;
-        orderShipping.value = totalCartAmount.value * 0.1;
-        orderTotal.value = totalCartAmount.value +
-            orderTax.value +
-            orderShipping.value -
-            orderDiscount.value;
+        // orderTax.value = totalCartAmount.value * 0.05;
+        // orderShipping.value = totalCartAmount.value * 0.1;
+        orderTotal.value =
+            (totalCartAmount.value + orderTax.value + serviceFee.value+ orderShipping.value) -
+                orderDiscount.value;
+        // orderShipping.value -
 
+        print(
+            "Promo code applied successfully. Order total: ${orderTotal.value}");
         MySnackBar.customToast(message: "Promo code applied successfully.");
       } else {
         MySnackBar.showWarning(
@@ -477,13 +617,20 @@ class CartController extends GetxController {
     }
   }
 
+
+
+
   // Remove promo code from the order
   void removePromoCode() {
     promoController.clear();
     isPromoCodeApplied.value = false;
     orderDiscount.value = 0.0;
-    orderTotal.value =
-        totalCartAmount.value + orderTax.value + orderShipping.value;
+    orderTotal.value = totalCartAmount.value +
+        orderTax.value +
+        orderShipping.value +
+        serviceFee.value;
     MySnackBar.customToast(message: "Promo code removed successfully.");
   }
+
+
 }

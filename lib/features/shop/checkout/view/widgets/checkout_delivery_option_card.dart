@@ -13,7 +13,7 @@ class CheckoutDeliveryDeliveryOptionsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final controller = CheckoutCotroller.instance;
+    final controller = CheckoutController.instance;
     return Padding(
       padding: EdgeInsets.symmetric(
         vertical: height * 0.015,

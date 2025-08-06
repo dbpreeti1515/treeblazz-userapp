@@ -62,6 +62,7 @@ class OrderDetailScreen extends StatelessWidget {
         discount: 0,
         shipping: 0,
         total: 0,
+
       );
 
       return Scaffold(
@@ -108,8 +109,9 @@ class OrderDetailScreen extends StatelessWidget {
 
               spacing,
 
-              // Delivery Address (from first suborder or null check)
+
               if (deliveryAddress != null)
+
                 OrderDetailAddressCard(deliveryAddress: deliveryAddress),
 
               spacing,

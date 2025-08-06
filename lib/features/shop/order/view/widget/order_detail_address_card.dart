@@ -73,7 +73,9 @@ class OrderDetailAddressCard extends StatelessWidget {
                     SizedBox(width: width * 0.03),
                     Expanded(
                       child: MyTextPoppines(
-                        text: deliveryAddress.address,
+                        text: deliveryAddress.address.isNotEmpty
+                            ? deliveryAddress.address
+                            : "${deliveryAddress.city} ${deliveryAddress.state}",
                         fontSize: width * 0.03,
                         fontWeight: FontWeight.w500,
                         color: AppColor.black,
@@ -82,25 +84,27 @@ class OrderDetailAddressCard extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: height * 0.015),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      Iconsax.call_copy,
-                      size: width * 0.04,
-                      color: AppColor.redColor,
-                    ),
-                    SizedBox(width: width * 0.03),
-                    Expanded(
-                      child: MyTextPoppines(
-                        text: deliveryAddress.phoneNumber!,
-                        fontSize: width * 0.03,
-                        fontWeight: FontWeight.w500,
-                        color: AppColor.black,
+                if (deliveryAddress.phoneNumber != null &&
+                    deliveryAddress.phoneNumber!.isNotEmpty)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Iconsax.call_copy,
+                        size: width * 0.04,
+                        color: AppColor.redColor,
                       ),
-                    ),
-                  ],
-                ),
+                      SizedBox(width: width * 0.03),
+                      Expanded(
+                        child: MyTextPoppines(
+                          text: deliveryAddress.phoneNumber!,
+                          fontSize: width * 0.03,
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.black,
+                        ),
+                      ),
+                    ],
+                  ),
                 SizedBox(height: height * 0.015),
               ],
             ),

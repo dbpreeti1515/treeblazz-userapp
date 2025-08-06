@@ -9,6 +9,7 @@ import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import '../../../../../controllers/user_controller.dart';
 import '../../../../../data/models/address_model.dart';
 import '../../../../../utils/comman/my_button.dart';
+import '../../../../personalization/address/controller/address_controller.dart';
 
 class CheckoutPriceDetailsCard extends StatelessWidget {
   const CheckoutPriceDetailsCard({super.key});
@@ -18,6 +19,7 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final cartController = CartController.instance;
+    final addressController = AddressController.instance;
 
     Rx<AddressModel> userState = Rx<AddressModel>(
       UserController.instance.user.value.address
@@ -32,6 +34,13 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
         cartController.fetchAndApplyTax(address.state);
       }
     });
+    addressController.selectedAddress.listen((address) {
+      if (address.isDefault) {
+        // Fetch and apply tax when the address changes
+        cartController.fetchAndApplyTax(address.state);
+      }
+    });
+   // cartController.calculateServiceFee();
 
 
 
@@ -169,8 +178,8 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
           Obx(
             () => buildPriceDetails(
               context: context,
-              title: "Discount",
-              amount: cartController.orderDiscount.toStringAsFixed(2),
+              title: "Service fee",
+              amount: cartController.serviceFee.toStringAsFixed(2),
             ),
           ),
           SizedBox(height: height * 0.01),
@@ -179,6 +188,14 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
               context: context,
               title: "Shipping fee",
               amount: cartController.orderShipping.toStringAsFixed(2),
+            ),
+          ),
+          SizedBox(height: height * 0.01),
+          Obx(
+                () => buildPriceDetails(
+              context: context,
+              title: "Discount",
+              amount: cartController.orderDiscount.toStringAsFixed(2),
             ),
           ),
           SizedBox(height: height * 0.01),

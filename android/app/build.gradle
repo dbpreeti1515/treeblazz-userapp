@@ -27,7 +27,7 @@ if (flutterVersionName == null) {
 android {
     namespace "com.example.tree_blazz_01"
     compileSdk 35
-    ndkVersion flutter.ndkVersion
+  ///  ndkVersion flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
@@ -72,6 +72,9 @@ flutter {
 dependencies {
     implementation("com.google.firebase:firebase-appcheck-playintegrity")
     implementation 'com.google.firebase:firebase-auth'
-    implementation(platform("com.google.firebase:firebase-bom:33.12.0"))
+    implementation(platform('com.google.firebase:firebase-bom:34.0.0'))
+
+
+
 }
 

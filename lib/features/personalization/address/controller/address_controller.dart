@@ -25,6 +25,8 @@ import 'package:tree_blazz_01/utils/utils.dart';
 
 import 'package:uuid/uuid.dart';
 
+import '../../../shop/cart/controller/cart_controller.dart';
+
 class AddressController extends GetxController {
   static AddressController get instance => Get.find();
   final userController = UserController.instance;
@@ -45,6 +47,7 @@ class AddressController extends GetxController {
   final Rx<AddressModel> _selectedAddressModel = AddressModel.empty().obs;
   final Rx _selectedAddress = ''.obs;
   final RxInt _selectedIndex = 0.obs;
+  final cartController = Get.put(CartController());
 
   // -- Getters
   RxList get addressList => _addressList;
@@ -409,6 +412,13 @@ class AddressController extends GetxController {
     userRepository.updateSingleField({
       "address": addresses.map((e) => e.toJson()).toList(),
     });
+    Rx<AddressModel> userState = Rx<AddressModel>(
+      userController.user.value.address
+          .firstWhere((address) => address.isDefault == true,
+          orElse: () => AddressModel.empty()),
+    );
+cartController.fetchAndApplyTax(userState.value.state);
+
   }
 
 

@@ -25,6 +25,7 @@ class CheckoutDeliveryAddressCard extends StatelessWidget {
       ),
       child: Obx(
         () {
+
           if (addressController.selectedAddress.value.isEmpty) {
             return Column(
               children: [

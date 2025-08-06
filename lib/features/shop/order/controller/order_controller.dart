@@ -10,6 +10,7 @@ import 'package:tree_blazz_01/data/models/order_status_history_model.dart';
 import 'package:tree_blazz_01/features/personalization/address/controller/address_controller.dart';
 import 'package:tree_blazz_01/features/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/features/shop/checkout/view/screens/order_placed_screen.dart';
+import 'package:tree_blazz_01/features/shop/order/controller/payment_controller.dart';
 import 'package:tree_blazz_01/features/shop/order/repositories/order_repository.dart';
 import 'package:tree_blazz_01/features/shop/product/repositories/product_repositories.dart';
 import 'package:tree_blazz_01/features/shop/stores/controller/store_controller.dart';
@@ -55,11 +56,11 @@ class OrderController extends GetxController {
   static OrderController get instance => Get.find<OrderController>();
   final cartController = Get.put(CartController());
   final addressController = Get.put(AddressController());
-  final checkoutController = Get.put(CheckoutCotroller());
+  final checkoutController = Get.put(CheckoutController());
   final userController = UserController.instance;
   final storeController = Get.put(StoreController());
   final orderRepo = Get.put(OrderRepository());
-
+  final paymentPage = Get.put(AeroPayServiceController());
   @override
   void onInit() async {
 
@@ -167,6 +168,12 @@ class OrderController extends GetxController {
 
     return subOrders;
   }
+  void paymentSuccess() {
+    isOrderPlacingLoading.value = true;
+    paymentPage.handlePayment(cartController.orderTotal.value);
+   // placeOrder();
+    isOrderPlacingLoading.value = true;
+  }
 
   // --- PLACE ORDER ---
   Future<void> placeOrder() async {
@@ -228,6 +235,7 @@ class OrderController extends GetxController {
         statusHistory: buildStatusHistory(),
       );
 
+
       // Place order on Firestore DB
       await orderRepo.placeOrder(orderModel).onError(
             (error, stackTrace) => throw stackTrace!,
@@ -237,6 +245,7 @@ class OrderController extends GetxController {
       await ProductRepositories.instance.updateProductStock(cartController.cartItems);
 
       orderModel.toJson().log("Order Details : Order Controller");
+
 
       // Clear cart after order placed
       cartController.clearCart();
