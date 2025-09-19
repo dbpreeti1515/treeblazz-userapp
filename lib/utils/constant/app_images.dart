@@ -86,4 +86,6 @@ class AppImages {
       "assets/img/animations/order_success.json";
   static const String orderFailedAnimation =
       "assets/img/animations/order_failed.json";
+
+  static const String aeropayLogo = "assets/img/aeropay.svg";
 }

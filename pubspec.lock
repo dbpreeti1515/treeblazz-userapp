@@ -13,10 +13,10 @@ packages:
     dependency: "direct main"
     description:
       name: aerosync_flutter_sdk
-      sha256: "079fc27674644fbee9f06506939cd7d3a3fb57abcca534cb9becc3b1acc431a3"
+      sha256: "11da061173a09c0631a26be6e5b99543a88d9fb9b8dd5029f05d88ac4cd48bee"
       url: "https://pub.dev"
     source: hosted
-    version: "1.1.0"
+    version: "1.2.1"
   archive:
     dependency: transitive
     description:

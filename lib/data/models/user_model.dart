@@ -139,6 +139,7 @@ import 'package:tree_blazz_01/data/models/cart_model.dart';
 import 'package:tree_blazz_01/data/models/document_verification_model.dart';
 
 import '../../utils/constant/enum.dart';
+import 'bank_account_details_model.dart';
 
 class UserModel {
   final String id;
@@ -155,7 +156,8 @@ class UserModel {
   bool isBlocked;
   final DateTime createdAt;
   DateTime updatedAt;
-  Role role; // Added field for role
+  Role role;
+  List<BankAccountModelDetails> accounts; // ✅ Added field
 
   UserModel({
     required this.id,
@@ -172,13 +174,12 @@ class UserModel {
     this.isBlocked = false,
     required this.createdAt,
     required this.updatedAt,
-    this.role = Role.user, // Default to 'user' role
+    this.role = Role.user,
+    this.accounts = const [], // ✅ Default empty list
   });
 
-  // Static function to split full name into first and last name.
   static List<String> nameParts(fullName) => fullName.split(' ');
 
-  // static function to create an empty user model
   static UserModel empty() => UserModel(
     id: '',
     userName: '',
@@ -194,22 +195,22 @@ class UserModel {
     isBlocked: false,
     createdAt: DateTime.now(),
     updatedAt: DateTime.now(),
-    role: Role.user, // Default empty role as 'user'
+    role: Role.user,
+    accounts: [], // ✅ Empty accounts
   );
 
-  //
   factory UserModel.fromFirestore(DocumentSnapshot doc) {
     final rawData = doc.data();
     if (rawData == null) {
-      // Return empty user or throw, depending on your logic
       return UserModel.empty();
     }
 
-
-    Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+    Map<String, dynamic> data = rawData as Map<String, dynamic>;
     final addressList = (data['address'] as List<dynamic>?) ?? [];
     final userDocumentsList = (data['userDocuments'] as List<dynamic>?) ?? [];
     final ordersIdList = (data['ordersId'] as List<dynamic>?) ?? [];
+    final accountsList = (data['accounts'] as List<dynamic>?) ?? [];
+
     return UserModel(
       id: doc.id,
       userName: data['userName'] ?? '',
@@ -222,24 +223,22 @@ class UserModel {
       cart: data['cart'] != null
           ? CartModel.fromJson(data['cart'])
           : CartModel.empty(),
-
       ordersId: ordersIdList.map((item) => item.toString()).toList(),
-
       isEmailVerified: data['isEmailVerified'] ?? false,
       isPhoneVerified: data['isPhoneVerified'] ?? false,
       isBlocked: data['isBlocked'] ?? false,
       createdAt: data['createdAt'] != null
           ? (data['createdAt'] as Timestamp).toDate()
           : DateTime.now(),
-
       updatedAt: data['updatedAt'] != null
           ? (data['updatedAt'] as Timestamp).toDate()
           : DateTime.now(),
-      role: RoleExtension.fromString(data['role'] ?? 'user'), // Convert string to Role enum
+      role: RoleExtension.fromString(data['role'] ?? 'user'),
+      accounts:
+      accountsList.map((item) => BankAccountModelDetails.fromJson(item)).toList(), // ✅
     );
   }
 
-  // toJson
   Map<String, dynamic> toJson() {
     return {
       'userName': userName,
@@ -255,15 +254,17 @@ class UserModel {
       'isBlocked': isBlocked,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
-      'role': role.name, // Convert Role enum to string
+      'role': role.name,
+      'accounts': accounts.map((item) => item.toJson()).toList(), // ✅
     };
   }
 
-  // fromJson
   factory UserModel.fromJson(Map<String, dynamic> data) {
     final addressList = (data['address'] as List<dynamic>?) ?? [];
     final userDocumentsList = (data['userDocuments'] as List<dynamic>?) ?? [];
     final ordersIdList = (data['ordersId'] as List<dynamic>?) ?? [];
+    final accountsList = (data['accounts'] as List<dynamic>?) ?? [];
+
     return UserModel(
       id: data['id'] ?? '',
       userName: data['userName'] ?? '',
@@ -271,24 +272,28 @@ class UserModel {
       phone: data['phone'] ?? '',
       profilePicture: data['profilePicture'] ?? '',
       address: addressList.map((item) => AddressModel.fromJson(item)).toList(),
-
-      userDocuments: userDocumentsList.map((item) => DocumentStatus.fromJson(item)).toList(),
-
+      userDocuments:
+      userDocumentsList.map((item) => DocumentStatus.fromJson(item)).toList(),
       cart: CartModel.fromJson(data['cart']),
       ordersId: ordersIdList.map((item) => item.toString()).toList(),
-
       isEmailVerified: data['isEmailVerified'] ?? false,
       isPhoneVerified: data['isPhoneVerified'] ?? false,
       isBlocked: data['isBlocked'] ?? false,
       createdAt: (data['createdAt'] as Timestamp).toDate(),
       updatedAt: (data['updatedAt'] as Timestamp).toDate(),
-      role: RoleExtension.fromString(data['role'] ?? 'user'), // Convert string to Role enum
+      role: RoleExtension.fromString(data['role'] ?? 'user'),
+      accounts:
+      accountsList.map((item) => BankAccountModelDetails.fromJson(item)).toList(), // ✅
     );
   }
 
-  // toString
   @override
   String toString() {
-    return 'UserModel{id: $id, userName: $userName, email: $email, phone: $phone, profilePicture: $profilePicture, address: $address, userDocuments: $userDocuments, cart: $cart, ordersId: $ordersId, isEmailVerified: $isEmailVerified, isPhoneVerified: $isPhoneVerified, isBlocked: $isBlocked, createdAt: $createdAt, updatedAt: $updatedAt, role: $role}';
+    return 'UserModel{id: $id, userName: $userName, email: $email, phone: $phone, '
+        'profilePicture: $profilePicture, address: $address, userDocuments: $userDocuments, '
+        'cart: $cart, ordersId: $ordersId, isEmailVerified: $isEmailVerified, '
+        'isPhoneVerified: $isPhoneVerified, isBlocked: $isBlocked, '
+        'createdAt: $createdAt, updatedAt: $updatedAt, role: $role, '
+        'accounts: $accounts}';
   }
 }

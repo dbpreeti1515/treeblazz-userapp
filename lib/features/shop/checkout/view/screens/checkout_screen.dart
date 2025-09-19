@@ -15,6 +15,8 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import '../../../cart/controller/cart_controller.dart';
 import '../../../order/controller/payment_controller.dart';
+import '../../../order/view/screens/confirm_payment.dart';
+import '../../../order/view/widget/payment_bottomsheet.dart';
 import '../widgets/checkout_delivery_address_card.dart';
 import '../widgets/checkout_payment_method_card.dart';
 import '../widgets/checkout_price_details_card.dart';
@@ -82,18 +84,14 @@ class CheckoutScreen extends StatelessWidget {
                 text:
                     "Place Order ${cartController.cartItems.isNotEmpty ? "(${cartController.cartItems.length})" : ""}",
                 onTap: () {
-                  // Navigator.push(
-                  //   context,
-                  //   MaterialPageRoute(
-                  //     builder: (context) => AeropayPaymentPage(),
-                  //   ),
-                  // );
 
-                   orderController.paymentSuccess();
-                  cartController.updateCart();
-                  cartController.cartItems.refresh();
-                   cartController.loadCartItems();
-                   orderController.placeOrder();
+
+
+                  //  orderController.paymentSuccess();
+                  // cartController.updateCart();
+                  // cartController.cartItems.refresh();
+                  //  cartController.loadCartItems();
+                   orderController.placeOrder(context);
                 },
               ),
             ),

@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
@@ -51,6 +54,9 @@ import 'package:tree_blazz_01/utils/helper/random_orderId_generator.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 import '../../../../data/tax/state_tax.dart';
 import '../../checkout/controller/checkout_controller.dart';
+import 'package:http/http.dart'as http;
+
+import '../view/widget/payment_bottomsheet.dart';
 
 class OrderController extends GetxController {
   static OrderController get instance => Get.find<OrderController>();
@@ -119,6 +125,7 @@ class OrderController extends GetxController {
   Future<List<SubOrderModel>> buildSubOrdersFromCart() async {
     final Map<String, List<CartItemModel>> itemsGroupedByStore = {};
 
+
     for (final item in cartController.cartItems) {
       itemsGroupedByStore.putIfAbsent(item.product.storeId, () => []);
       itemsGroupedByStore[item.product.storeId]!.add(item);
@@ -176,7 +183,7 @@ class OrderController extends GetxController {
   }
 
   // --- PLACE ORDER ---
-  Future<void> placeOrder() async {
+  Future<void> placeOrder(BuildContext context) async {
     try {
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {
@@ -210,59 +217,65 @@ class OrderController extends GetxController {
         return;
       }
 
-      FullScreenLoader.openLoadingDialog(
-        "Processing Order...",
-        AppImages.loadingAnimation,
-      );
-
-      // Generate unique order ID
-      final orderId = generateOrderID(
-        userController.user.value.id,
-        cartController.cartItems.first.product.storeId,
-        cartController.cartItems.first.product.id,
-      );
-
-      // Build suborders
-      final subOrders = await buildSubOrdersFromCart();
-      print('Suborders:--- $subOrders');
-
-      // Create order model with new subOrders list and other info
-      final orderModel = OrderModel(
-        id: orderId,
-        userId: userController.user.value.id,
-        subOrders: subOrders,
-        placedAt: DateTime.now(),
-        statusHistory: buildStatusHistory(),
+      // FullScreenLoader.openLoadingDialog(
+      //   "Processing Order...",
+      //   AppImages.loadingAnimation,
+      // );
+      showModalBottomSheet(
+        context: context,
+        isScrollControlled: true, // To adjust the height
+        builder: (context) => BankConnectBottomSheet(),
       );
 
 
-      // Place order on Firestore DB
-      await orderRepo.placeOrder(orderModel).onError(
-            (error, stackTrace) => throw stackTrace!,
-      );
-
-      // Update stock for all products in cart
-      await ProductRepositories.instance.updateProductStock(cartController.cartItems);
-
-      orderModel.toJson().log("Order Details : Order Controller");
-
-
-      // Clear cart after order placed
-      cartController.clearCart();
-
-      FullScreenLoader.stopLoading();
-
-      MySnackBar.showSuccess(
-        title: 'Congratulations',
-        message: 'Your order has been placed successfully.',
-      );
-
-      // Add new order at the start of orders list
-    orders.insert(0, orderModel);
-    orders.refresh();
-
-      // Navigate to OrderPlacedScreen
-      Get.to(() => const OrderPlacedScreen());
+    //   // Generate unique order ID
+    //   final orderId = generateOrderID(
+    //     userController.user.value.id,
+    //     cartController.cartItems.first.product.storeId,
+    //     cartController.cartItems.first.product.id,
+    //   );
+    //
+    //   // Build suborders
+    //   final subOrders = await buildSubOrdersFromCart();
+    //   print('Suborders:--- $subOrders');
+    //
+    //   // Create order model with new subOrders list and other info
+    //   final orderModel = OrderModel(
+    //     id: orderId,
+    //     userId: userController.user.value.id,
+    //     subOrders: subOrders,
+    //     placedAt: DateTime.now(),
+    //     statusHistory: buildStatusHistory(),
+    //   );
+    //
+    //
+    //   // Place order on Firestore DB
+    //   await orderRepo.placeOrder(orderModel).onError(
+    //         (error, stackTrace) => throw stackTrace!,
+    //   );
+    //
+    //   // Update stock for all products in cart
+    //   await ProductRepositories.instance.updateProductStock(cartController.cartItems);
+    //
+    //   orderModel.toJson().log("Order Details : Order Controller");
+    //
+    //
+    //   // Clear cart after order placed
+    //   cartController.clearCart();
+    //
+    //   FullScreenLoader.stopLoading();
+    //
+    //   MySnackBar.showSuccess(
+    //     title: 'Congratulations',
+    //     message: 'Your order has been placed successfully.',
+    //   );
+    //
+    //   // Add new order at the start of orders list
+    // orders.insert(0, orderModel);
+    // orders.refresh();
+    //
+    //   // Navigate to OrderPlacedScreen
+    //   Get.to(() => const OrderPlacedScreen());
     } catch (e, stackTrace) {
       FullScreenLoader.stopLoading();
       print('Error placing order: $e and stack trace: $stackTrace');
@@ -293,8 +306,99 @@ class OrderController extends GetxController {
       isOrderFetchingLoading.value = false;
     }
   }
+  Future<void> sendPayment({
+    required double totalAmount, // Total amount for the order
+    required String storeId,     // Store's user account ID
+    required String appOwnerId,  // App owner's user account ID
+    required String taxAccountId, // Tax's account ID
+    required String token,       // Authorization token for Aeropay API
+  }) async {
+    // Split the amount
+    double storeShare = totalAmount * 0.7; // 70% for store owner
+    double taxShare = totalAmount * 0.1;   // 10% for tax
+    double appShare = totalAmount * 0.2;   // 20% for app owner
 
-  // Upload tax data (unchanged)
+    // Display amounts (optional, for debugging purposes)
+    print("Store Share: \$${storeShare.toStringAsFixed(2)}");
+    print("Tax Share: \$${taxShare.toStringAsFixed(2)}");
+    print("App Owner Share: \$${appShare.toStringAsFixed(2)}");
+
+    // Send the payment to the store owner
+    await processPayment(storeShare, storeId, token, 'Store Payment');
+
+    // Send the payment to the tax account
+    await processPayment(taxShare, taxAccountId, token, 'Tax Payment');
+
+    // Send the payment to the app owner
+    await processPayment(appShare, appOwnerId, token, 'App Owner Payment');
+
+    // Optionally, store this transaction in Firestore
+    await storePaymentData(
+      totalAmount,
+      storeShare,
+      taxShare,
+      appShare,
+      storeId,
+      taxAccountId,
+      appOwnerId,
+    );
+  }
+  Future<void> processPayment(double amount, String userAccount, String token, String description) async {
+    try {
+      final url = Uri.parse('https://api.sandbox-pay.aero.inc/linkAccountFromAggregator');
+
+      final response = await http.post(
+        url,
+        headers: {
+          'Content-Type': 'application/json',
+          'accept': 'application/json',
+          'authorizationToken': 'Bearer $token', // Replace with your actual token
+        },
+        body: json.encode({
+          'amount': amount,
+          'user_account': userAccount,
+          'description': description, // Description for tracking the payment type
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        print('Payment processed successfully: \$${amount.toStringAsFixed(2)} to $userAccount');
+      } else {
+        print('Payment failed: ${response.body}');
+      }
+    } catch (e) {
+      print('Error processing payment: $e');
+    }
+  }
+
+  Future<void> storePaymentData(
+      double totalAmount,
+      double storeShare,
+      double taxShare,
+      double appShare,
+      String storeId,
+      String taxAccountId,
+      String appOwnerId,
+      ) async {
+    try {
+      await FirebaseFirestore.instance.collection('payments').add({
+        'totalAmount': totalAmount,
+        'storeShare': storeShare,
+        'taxShare': taxShare,
+        'appShare': appShare,
+        'storeId': storeId,
+        'taxAccountId': taxAccountId,
+        'appOwnerId': appOwnerId,
+        'timestamp': FieldValue.serverTimestamp(),
+      });
+      print('Payment data stored in Firestore successfully!');
+    } catch (e) {
+      print('Error storing payment data: $e');
+    }
+  }
+
+
+// Upload tax data (unchanged)
   // Future<void> uploadTaxData() async {
   //   try {
   //     final firestore = FirebaseFirestore.instance;
