@@ -21,7 +21,7 @@ import '../../../../../utils/comman/my_button.dart';
 import '../../../../../utils/comman/my_text.dart';
 import '../../../../../utils/constant/app_colors.dart';
 import '../../../../../utils/popups/full_screen_loader.dart';
-import '../../../payment/controller/payment_controller.dart';
+
 
 const String apiKey = "8e7291d8-d637-40c6-85fa-14883892e884";
 const String apiSecret = "dc4d22e3-9f8a-43c6-b8a9-c515aea28850";
@@ -42,16 +42,7 @@ class BankConnectBottomSheet extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final accounts = ["Bank of America", "Chase", "Citi"];
     final size = MediaQuery.of(context).size;
-    // if (controller.aerosyncToken.value.isEmpty) {
-    //   WidgetsBinding.instance.addPostFrameCallback((_) {
-    //     FullScreenLoader.openLoadingDialog(
-    //       "Processing Order...",
-    //       AppImages.loadingAnimation,
-    //     );
-    //   });
-    //   // Return an empty container while loading
-    //   return const SizedBox.shrink();
-    // }
+
     return
         // controller.aerosyncToken.value.isEmpty?
         // Center(child: CircularProgressIndicator(color: Colors.grey,),):
