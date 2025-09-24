@@ -386,6 +386,7 @@ class AeropayController extends GetxController {
     }
   }
 }
+
 Future<void> initiatePayment(String userUuid, String bankAccountId, String userForMerchantToken) async {
   final response = await http.post(
     Uri.parse('https://api.sandbox-pay.aero.inc/transaction'),
