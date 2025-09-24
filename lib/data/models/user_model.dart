@@ -157,7 +157,7 @@ class UserModel {
   final DateTime createdAt;
   DateTime updatedAt;
   Role role;
-  List<BankAccountModelDetails> accounts; // ✅ Added field
+  List<BankAccountModelDetails> accounts;
 
   UserModel({
     required this.id,

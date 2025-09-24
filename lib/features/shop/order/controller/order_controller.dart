@@ -224,6 +224,7 @@ class OrderController extends GetxController {
       showModalBottomSheet(
         context: context,
         isScrollControlled: true, // To adjust the height
+        backgroundColor: Colors.white,
         builder: (context) => BankConnectBottomSheet(),
       );
 
@@ -271,7 +272,7 @@ class OrderController extends GetxController {
     //   );
     //
     //   // Add new order at the start of orders list
-    // orders.insert(0, orderModel);
+     //orders.insert(0, orderModel);
     // orders.refresh();
     //
     //   // Navigate to OrderPlacedScreen
