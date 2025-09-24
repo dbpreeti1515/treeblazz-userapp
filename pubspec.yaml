@@ -101,6 +101,8 @@ flutter:
     - assets/img/background/
     - assets/img/profile/
     - assets/img/empty/
+    - assets/img/bank/
+
 
   #--------------- LOCAL FONTS ------------------#
   fonts:
