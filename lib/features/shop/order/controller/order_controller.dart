@@ -70,8 +70,6 @@ class OrderController extends GetxController {
   @override
   void onInit() async {
 
-
-
     await fetchOrders();
 
     super.onInit();
@@ -221,9 +219,11 @@ class OrderController extends GetxController {
       //   "Processing Order...",
       //   AppImages.loadingAnimation,
       // );
+
       showModalBottomSheet(
         context: context,
         isScrollControlled: true, // To adjust the height
+        backgroundColor: Colors.white,
         builder: (context) => BankConnectBottomSheet(),
       );
 
@@ -271,11 +271,14 @@ class OrderController extends GetxController {
     //   );
     //
     //   // Add new order at the start of orders list
-    // orders.insert(0, orderModel);
+     //orders.insert(0, orderModel);
     // orders.refresh();
     //
     //   // Navigate to OrderPlacedScreen
     //   Get.to(() => const OrderPlacedScreen());
+
+
+
     } catch (e, stackTrace) {
       FullScreenLoader.stopLoading();
       print('Error placing order: $e and stack trace: $stackTrace');

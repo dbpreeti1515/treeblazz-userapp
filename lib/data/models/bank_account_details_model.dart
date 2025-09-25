@@ -1,6 +1,6 @@
 class BankAccountModelDetails {
   String? appUserId;
-  String? aerosyncUserId;
+  String? bankDetailsId;
   String? consumerId;
   String? userForMerchantToken;
   String? bankAccountId;
@@ -9,7 +9,7 @@ class BankAccountModelDetails {
 
   BankAccountModelDetails({
     this.appUserId,
-    this.aerosyncUserId,
+    this.bankDetailsId,
     this.consumerId,
     this.userForMerchantToken,
     this.bankAccountId,
@@ -20,7 +20,7 @@ class BankAccountModelDetails {
   factory BankAccountModelDetails.fromJson(Map<String, dynamic> json) {
     return BankAccountModelDetails(
       appUserId: json['app_user_id'],
-      aerosyncUserId: json['aerosync_user_id'],
+      bankDetailsId: json['aerosync_user_id'],
       consumerId: json['consumer_id'],
       userForMerchantToken: json['user_for_merchant_token'],
       bankAccountId: json['bank_account_id'],
@@ -32,7 +32,7 @@ class BankAccountModelDetails {
   Map<String, dynamic> toJson() {
     return {
       'app_user_id': appUserId,
-      'aerosync_user_id': aerosyncUserId,
+      'aerosync_user_id': bankDetailsId,
       'consumer_id': consumerId,
       'user_for_merchant_token': userForMerchantToken,
       'bank_account_id': bankAccountId,

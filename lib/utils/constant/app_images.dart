@@ -56,6 +56,9 @@ class AppImages {
   static const String imageNotFound = 'assets/img/empty/imageDefault.png';
   static const String emptyAddress = 'assets/img/empty/address.png';
 
+  // -- Order
+  static const String payment_success = 'assets/img/order/payment_success.png';
+
   // -- Animations
 
   // static const String productsIllustration =
@@ -87,5 +90,9 @@ class AppImages {
   static const String orderFailedAnimation =
       "assets/img/animations/order_failed.json";
 
-  static const String aeropayLogo = "assets/img/aeropay.svg";
+  // -- Bank Logos
+  static const String aeropayLogo = "assets/img/bank/aeropay.svg";
+  static const String bankOfAmericaLogo = "assets/img/bank/bank_of_america.jpg";
+  static const String chaseLogo = "assets/img/bank/chase_logo.png";
+  static const String citiLogo = "assets/img/bank/citi_logo.png";
 }

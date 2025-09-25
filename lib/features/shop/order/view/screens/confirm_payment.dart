@@ -211,94 +211,96 @@
 //   }
 // }
 //
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:aerosync_flutter_sdk/aerosync_flutter_sdk.dart';
 
-import '../widget/payment_bottomsheet.dart';
-
-
-class AeropayPaymentScreen extends StatelessWidget {
-  final AeropayController controller = Get.put(AeropayController());
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text("Aeropay Payment")),
-      body: Obx(() {
-        if (controller.isLoading.value) {
-          return Center(child: CircularProgressIndicator());
-        }
-        return Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (controller.status.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: Text(
-                    controller.status.value,
-                    style: TextStyle(color: Colors.blueGrey, fontSize: 16),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ElevatedButton(
-                onPressed: (
-                    controller.aerosyncToken.value.isEmpty
-                )
-                    ? null
-                    : () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => AerosyncSDKPage(
-                        env: "sandbox",
-                        token: controller.aerosyncToken.value,
-                        style: {
-                          'width': '360',
-                          'height': '600',
-                          'bgColor': '#FAFAFA',
-                        },
-                        theme: "light",
-                        deeplink: controller.deeplink.value,
-                        consumerId: controller.consumerId.value,
-                        handleMFA: false,
-                        jobId: "",
-                        userId: controller.userId.value,
-                        onEvent: (eventType, data) =>
-                            print("Aerosync Event: $eventType $data"),
-                        onSuccess: (eventType, data) async {
-                          final successData = (data is String)
-                              ? jsonDecode(data)
-                              : Map<String, dynamic>.from(data);
-                          final payload = successData['payload'];
-                          final widgetUserId = payload['user_id'];
-                          final widgetUserPassword = payload['user_password'];
-                          if (widgetUserId != null && widgetUserPassword != null) {
-                            await controller.linkBankAccount(widgetUserId, widgetUserPassword);
-
-                            Get.snackbar("Payment Ready", "Bank account linked! Tap to pay.",
-                                snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.greenAccent);
-
-                          }
-                        },
-                        onClose: (t, d) => print("Widget Closed: $d"),
-                        onLoad: (t, d) => print("Widget Loaded: $d"),
-                        onError: (t, d) => print("Widget Error: $d"),
-                      ),
-                    ),
-                  );
-                },
-                child: Text("Link Bank & Confirm Payment"),
-              ),
-            ],
-          ),
-        );
-      }),
-    );
-  }
-}
+ ///----
+// import 'package:flutter/material.dart';
+// import 'package:get/get.dart';
+// import 'package:aerosync_flutter_sdk/aerosync_flutter_sdk.dart';
+//
+// import '../widget/payment_bottomsheet.dart';
+//
+//
+// class AeropayPaymentScreen extends StatelessWidget {
+//   final AeropayController controller = Get.put(AeropayController());
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       appBar: AppBar(title: Text("Aeropay Payment")),
+//       body: Obx(() {
+//         if (controller.isLoading.value) {
+//           return Center(child: CircularProgressIndicator());
+//         }
+//         return Padding(
+//           padding: const EdgeInsets.all(24),
+//           child: Column(
+//             mainAxisAlignment: MainAxisAlignment.center,
+//             children: [
+//               if (controller.status.isNotEmpty)
+//                 Padding(
+//                   padding: const EdgeInsets.only(bottom: 16),
+//                   child: Text(
+//                     controller.status.value,
+//                     style: TextStyle(color: Colors.blueGrey, fontSize: 16),
+//                     textAlign: TextAlign.center,
+//                   ),
+//                 ),
+//               ElevatedButton(
+//                 onPressed: (
+//                     controller.aerosyncToken.value.isEmpty
+//                 )
+//                     ? null
+//                     : () {
+//                   Navigator.push(
+//                     context,
+//                     MaterialPageRoute(
+//                       builder: (context) => AerosyncSDKPage(
+//                         env: "sandbox",
+//                         token: controller.aerosyncToken.value,
+//                         style: {
+//                           'width': '360',
+//                           'height': '600',
+//                           'bgColor': '#FAFAFA',
+//                         },
+//                         theme: "light",
+//                         deeplink: controller.deeplink.value,
+//                         consumerId: controller.consumerId.value,
+//                         handleMFA: false,
+//                         jobId: "",
+//                         userId: controller.userId.value,
+//                         onEvent: (eventType, data) =>
+//                             print("Aerosync Event: $eventType $data"),
+//                         onSuccess: (eventType, data) async {
+//                           final successData = (data is String)
+//                               ? jsonDecode(data)
+//                               : Map<String, dynamic>.from(data);
+//                           final payload = successData['payload'];
+//                           final widgetUserId = payload['user_id'];
+//                           final widgetUserPassword = payload['user_password'];
+//                           if (widgetUserId != null && widgetUserPassword != null) {
+//                             await controller.linkBankAccount(widgetUserId, widgetUserPassword);
+//
+//                             Get.snackbar("Payment Ready", "Bank account linked! Tap to pay.",
+//                                 snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.greenAccent);
+//
+//                           }
+//                         },
+//                         onClose: (t, d) => print("Widget Closed: $d"),
+//                         onLoad: (t, d) => print("Widget Loaded: $d"),
+//                         onError: (t, d) => print("Widget Error: $d"),
+//                       ),
+//                     ),
+//                   );
+//                 },
+//                 child: Text("Link Bank & Confirm Payment"),
+//               ),
+//             ],
+//           ),
+//         );
+//       }),
+//     );
+//   }
+// }
 
 
 

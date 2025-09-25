@@ -95,12 +95,15 @@ flutter:
     - assets/svgs/
     - assets/img/animations/
     - assets/img/on_boarding/
+    - assets/img/order/
     - assets/img/banner/
     - assets/img/products/
     - assets/img/splash/
     - assets/img/background/
     - assets/img/profile/
     - assets/img/empty/
+    - assets/img/bank/
+
 
   #--------------- LOCAL FONTS ------------------#
   fonts:
