@@ -362,11 +362,10 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
         vsync: this,
         duration: const Duration(seconds: 2),
       )..addListener(() {
-        log("------------- controller4!.value > 0.99-----${controller4!.value > 0.99}");
+
         if (controller4?.value != null && controller4!.value > 0.99) {
           controller4?.stop();
           controller?.stop();
-          log("-------------isPrepared -----${isPrepared}");
           isPrepared = true;
           controller2?.forward(from: 0.0);
         }
@@ -475,7 +474,7 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
     }
 
     // Repeat animation controllers
-    controller?.repeat(reverse: false);
+    controller?.repeat(reverse:  false);
     controller2?.repeat(reverse: false);
     controller3?.repeat(reverse: false);
     controller4?.repeat(reverse: false); // For "Order Prepared"
@@ -495,7 +494,7 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
 
 
     // log("--------------ORDERTRACKER widget.status?.name -----${widget.status?.name}");
-    log("--------------ORDERTRACKER isPrepared -----${isPrepared}");
+    // log("--------------ORDERTRACKER   -----${isPrepared}");
 
     return Column(
       children: [
@@ -504,7 +503,6 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
           title: "Order Placed",
           isOrder: true,
           status: widget.status,
-
           controller: controller,
           activeColor: widget.activeColor,
           isCompleted: isFirst,
