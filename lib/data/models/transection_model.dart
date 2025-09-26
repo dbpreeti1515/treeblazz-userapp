@@ -2,6 +2,7 @@ class TransactionModel {
   String? userId;
   String? transactionId;
   String? orderId;
+  String? itemPrice;
   String? totalAmount; // Changed from 'amount' to 'totalAmount'
   String? cardId;
   TransactionCurrency? currency;
@@ -17,6 +18,7 @@ class TransactionModel {
     this.transactionId,
     this.orderId,
     this.totalAmount,
+    this.itemPrice,
     this.cardId,
     this.currency,
     this.paymentStatus,
@@ -33,6 +35,7 @@ class TransactionModel {
       transactionId: json['transactionId'],
       orderId: json['orderId'],
       totalAmount: json['totalAmount'], // Changed from 'amount' to 'totalAmount'
+      itemPrice: json['itemPrice'],
       cardId: json['cardId'],
       currency: json['currency'] != null
           ? TransactionCurrency.fromJson(json['currency'])
@@ -56,6 +59,7 @@ class TransactionModel {
       'transactionId': transactionId,
       'orderId': orderId,
       'totalAmount': totalAmount, // Changed from 'amount' to 'totalAmount'
+      'itemPrice': itemPrice,
       'cardId': cardId,
       'currency': currency?.toJson(),
       'paymentStatus': paymentStatus?.toJson(),

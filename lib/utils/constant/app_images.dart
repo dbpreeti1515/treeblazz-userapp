@@ -56,6 +56,9 @@ class AppImages {
   static const String imageNotFound = 'assets/img/empty/imageDefault.png';
   static const String emptyAddress = 'assets/img/empty/address.png';
 
+  // -- Order
+  static const String payment_success = 'assets/img/order/payment_success.png';
+
   // -- Animations
 
   // static const String productsIllustration =

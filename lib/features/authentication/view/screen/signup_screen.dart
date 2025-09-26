@@ -56,7 +56,7 @@ class SignUpScreen extends StatelessWidget {
                     MyTextFeild(
                       controller: signupController.nameController,
                       headingText: "Full Name",
-                      hintText: "Jhon deo",
+                      hintText: "John deo",
                       prefixIcon: Iconsax.user_copy,
                       focusNode: signupController.nameNode,
                       validator: Validator.nullValidator,
@@ -153,7 +153,6 @@ class SignUpScreen extends StatelessWidget {
                     ),
                     const Spacer(),
                    TextButton(
-
 
                       style: TextButton.styleFrom(
 

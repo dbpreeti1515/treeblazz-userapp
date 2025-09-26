@@ -95,6 +95,7 @@ flutter:
     - assets/svgs/
     - assets/img/animations/
     - assets/img/on_boarding/
+    - assets/img/order/
     - assets/img/banner/
     - assets/img/products/
     - assets/img/splash/

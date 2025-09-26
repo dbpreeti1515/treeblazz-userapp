@@ -42,10 +42,6 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
     });
    // cartController.calculateServiceFee();
 
-
-
-
-
     return Container(
       width: width,
       color: AppColor.white,

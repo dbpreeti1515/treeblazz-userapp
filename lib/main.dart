@@ -5,6 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -15,9 +16,12 @@ import 'package:tree_blazz_01/firebase_options.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_sizer.dart';
 
+import 'data/datasources/local/storage_utility.dart';
 import 'utils/routing/router.dart';
 
 void main() async {
+
+
   /// Widget binding
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
@@ -25,6 +29,8 @@ void main() async {
 
   /// -- GetX Local Storage
   await GetStorage.init();
+// Initialize your custom AppLocalStorage with a bucket name
+  await AppLocalStorage.init("treeblazz_storage");
 
   /// -- Initialize Firebase & Autheantication Repository
 
@@ -50,6 +56,13 @@ void main() async {
 
   /// -- Run Application
   runApp(const MyApp());
+
+  // Lock orientation to portrait only
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    DeviceOrientation.portraitDown,
+  ]);
+
 }
 
 final navigatorKey = GlobalKey<NavigatorState>();

@@ -30,7 +30,7 @@ class OrderPlacedScreen extends StatelessWidget {
             Column(
               children: [
                 Image.asset(
-                  AppImages.fireworkBackground,
+                  AppImages.payment_success,
                   width: width * 0.5,
                 ),
                 SizedBox(height: height * 0.04),
@@ -58,7 +58,7 @@ class OrderPlacedScreen extends StatelessWidget {
                   onTap: () => Get.offAll(() => const NavigationMenu()),
                   vspacing: height * 0.02,
                   fontSize: width * 0.043,
-                  buttonColor: AppColor.black,
+                  buttonColor: AppColor.redColor,
                 ),
                 // SizedBox(height: height * 0.01),
                 // CustomButton(

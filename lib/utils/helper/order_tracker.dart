@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
@@ -318,9 +320,13 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
   bool isPrepared = false;  // For "Order Prepared"
   bool isCancelled = false;
 
+
   @override
   void initState() {
     super.initState();
+
+
+
 
     // "Order Confirmed" animation controller
     if (widget.status?.name == NewOrderStatus.placed.name ||
@@ -337,6 +343,7 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
       });
     }
 
+    log("widget.status?.name == NewOrderStatus.processed.name ${widget.status?.name } == ${NewOrderStatus.processed.name} ");
     // "Order Prepared" animation controller
     if (widget.status?.name == NewOrderStatus.processed.name) {
       controller = AnimationController(
@@ -355,10 +362,11 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
         vsync: this,
         duration: const Duration(seconds: 2),
       )..addListener(() {
+        log("------------- controller4!.value > 0.99-----${controller4!.value > 0.99}");
         if (controller4?.value != null && controller4!.value > 0.99) {
           controller4?.stop();
           controller?.stop();
-
+          log("-------------isPrepared -----${isPrepared}");
           isPrepared = true;
           controller2?.forward(from: 0.0);
         }
@@ -484,6 +492,11 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
+
+
+    // log("--------------ORDERTRACKER widget.status?.name -----${widget.status?.name}");
+    log("--------------ORDERTRACKER isPrepared -----${isPrepared}");
+
     return Column(
       children: [
         // Order Placed

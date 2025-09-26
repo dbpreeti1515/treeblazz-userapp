@@ -11,17 +11,25 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:http/http.dart' as http;
+import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:uuid/uuid.dart';
 import '../../../../../controllers/user_controller.dart';
 import '../../../../../data/models/bank_account_details_model.dart';
+import '../../../../../data/models/order_model.dart';
 import '../../../../../data/models/transection_model.dart';
 import '../../../../../data/models/user_model.dart';
 import '../../../../../data/repositories/user_repository.dart';
+import '../../../../../utils/comman/app_snackbar.dart';
 import '../../../../../utils/comman/my_button.dart';
 import '../../../../../utils/comman/my_text.dart';
 import '../../../../../utils/constant/app_colors.dart';
+import '../../../../../utils/helper/random_orderId_generator.dart';
 import '../../../../../utils/popups/full_screen_loader.dart';
-
+import '../../../cart/controller/cart_controller.dart';
+import '../../../checkout/view/screens/order_placed_screen.dart';
+import '../../../payment/controller/payment_controller.dart';
+import '../../../product/repositories/product_repositories.dart';
+import '../../repositories/order_repository.dart';
 
 const String apiKey = "8e7291d8-d637-40c6-85fa-14883892e884";
 const String apiSecret = "dc4d22e3-9f8a-43c6-b8a9-c515aea28850";
@@ -42,7 +50,16 @@ class BankConnectBottomSheet extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final accounts = ["Bank of America", "Chase", "Citi"];
     final size = MediaQuery.of(context).size;
-
+    // if (controller.aerosyncToken.value.isEmpty) {
+    //   WidgetsBinding.instance.addPostFrameCallback((_) {
+    //     FullScreenLoader.openLoadingDialog(
+    //       "Processing Order...",
+    //       AppImages.loadingAnimation,
+    //     );
+    //   });
+    //   // Return an empty container while loading
+    //   return const SizedBox.shrink();
+    // }
     return
         // controller.aerosyncToken.value.isEmpty?
         // Center(child: CircularProgressIndicator(color: Colors.grey,),):
@@ -290,7 +307,7 @@ class PaymentMethodList extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Link Bank & Confirm Payment",
+                                "Link New Bank & Confirm Payment",
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
@@ -298,7 +315,7 @@ class PaymentMethodList extends StatelessWidget {
                               ),
                               SizedBox(height: 4),
                               Text(
-                                "Link your bank and pay securely",
+                                "Link your new bank and pay securely",
                                 style: TextStyle(
                                     fontSize: 12,
                                     color: Colors.black.withOpacity(0.6)),
@@ -527,7 +544,7 @@ class PaymentMethodList extends StatelessWidget {
 
 
     // print(
-    //     'Bank account successfully linked! ${data['userBankInfo']['bankAccountId']} ${data['userBankInfo']['userId']} ${userForMerchantToken.value}');
+    // 'Bank account successfully linked! ${data['userBankInfo']['bankAccountId']} ${data['userBankInfo']['userId']} ${userForMerchantToken.value}');
 
 
  //   String userUuid, String bankAccountId
@@ -536,11 +553,14 @@ class PaymentMethodList extends StatelessWidget {
        selectedAccount.bankDetailsId??'',
         controller.userForMerchantToken.value,
         controller.bankDetailsUuid.v4());
-    // Handle bank account selection (for example, proceed to payment)
-    Get.snackbar("Bank Selected",
+        // Handle bank account selection (for example, proceed to payment)
+        Get.snackbar("Bank Selected",
         "Proceeding with bank: ${selectedAccount.bankDetailsId}",
         snackPosition: SnackPosition.BOTTOM,
         backgroundColor: Colors.greenAccent);
+
+
+
   }
 }
 
@@ -886,10 +906,10 @@ class AeropayController extends GetxController {
         'Content-Type': 'application/json',
       },
       body: json.encode({
-        'first_name': 'John hffgsdfgh',
-        'last_name': 'Doe8o12346',
-        'phone_number': '+155564467702',
-        'email': 'john.doe12300445@example.com',
+        'first_name': 'John hj',
+        'last_name': 'thedjhjon',
+        'phone_number': '+2565942029420',
+        'email': 'johnjkjthedon@example.com',
       }),
     );
     final data = json.decode(response.body);
@@ -1002,6 +1022,7 @@ class AeropayController extends GetxController {
 
 Future<void> initiatePayment(String userUuid, String bankAccountId,
     String userForMerchantToken, String cardId) async {
+  final cartController = CartController.instance;
   final response = await http.post(
     Uri.parse('https://api.sandbox-pay.aero.inc/transaction'),
     headers: {
@@ -1023,13 +1044,21 @@ Future<void> initiatePayment(String userUuid, String bankAccountId,
     final data = json.decode(response.body);
     var transactionUuid = const Uuid();
 
+
+   final orderId =  await orderUpdateFirebase();
+
     // Store the transaction in the database
     final transactionModel = TransactionModel(
+      itemPrice: cartController.totalCartAmount.toStringAsFixed(2),
+      taxFee: cartController.orderTax.toStringAsFixed(2),
+      serviceFee: cartController.serviceFee.toStringAsFixed(2),
+      shippingFee: cartController.orderShipping.toStringAsFixed(2),
+      discount: cartController.orderDiscount.toStringAsFixed(2),
       totalAmount: '54',
       userId: FirebaseAuth.instance.currentUser!.uid,
       currency: TransactionCurrency(type: "USD", defaultValue: "USD"),
       cardId: cardId,
-      orderId: '',
+      orderId: orderId,
       transactionId: transactionUuid.v4(),
       timestamps: TransactionTimestamps(
           createdAt: DateTime.now().toString(),
@@ -1037,17 +1066,82 @@ Future<void> initiatePayment(String userUuid, String bankAccountId,
       paymentStatus: TransactionPaymentStatus(
           type: data['success'] as bool,
           paymentStatus: data['success'] == 'true' ? 'completed' : 'failed'),
+
     );
     // await DatabaseService(uid: FirebaseAuth.instance.currentUser!.uid).updateData('Transactions', transactionModel.toMap());
-    Get.snackbar("Paid", "Payment successful", backgroundColor: Colors.green);
+
+    Navigator.pop(Get.context!);
+    // Get.snackbar("Paid", "Payment successful", backgroundColor: Colors.green);
+
+
     await FirebaseFirestore.instance
         .collection("Transactions")
         .doc()
         .set(transactionModel.toJson());
 
+    Get.to(() => const OrderPlacedScreen());
 
   } else {
     // Handle error
     Get.snackbar("Payment Failed", response.body, backgroundColor: Colors.red);
   }
+}
+
+
+Future<String> orderUpdateFirebase() async {
+
+   final orderController = Get.put(OrderController());
+  final cartController = Get.put(CartController());
+  final userController = UserController.instance;
+  final orderRepo = Get.put(OrderRepository());
+  RxList<OrderModel> orders = <OrderModel>[].obs;
+
+
+    // Generate unique order ID
+  final orderId = generateOrderID(
+    userController.user.value.id,
+    cartController.cartItems.first.product.storeId,
+    cartController.cartItems.first.product.id,
+  );
+
+  // Build suborders
+  final subOrders = await orderController.buildSubOrdersFromCart();
+  print('Suborders:--- $subOrders');
+
+  // Create order model with new subOrders list and other info
+  final orderModel = OrderModel(
+    id: orderId,
+    userId: userController.user.value.id,
+    subOrders: subOrders,
+    placedAt: DateTime.now(),
+    statusHistory: orderController.buildStatusHistory(),
+  );
+
+
+  // Place order on Firestore DB
+  await orderRepo.placeOrder(orderModel).onError(
+        (error, stackTrace) => throw stackTrace!,
+  );
+
+  // Update stock for all products in cart
+  await ProductRepositories.instance.updateProductStock(cartController.cartItems);
+
+  orderModel.toJson().log("Order Details : Order Controller");
+
+
+  // Clear cart after order placed
+  cartController.clearCart();
+
+  FullScreenLoader.stopLoading();
+
+  // MySnackBar.showSuccess(
+  //   title: 'Congratulations',
+  //   message: 'Your order has been placed successfully.',
+  // );
+
+  // Add new order at the start of orders list
+  orders.insert(0, orderModel);
+  orders.refresh();
+
+  return orderId ?? "null" ;
 }
