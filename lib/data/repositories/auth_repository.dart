@@ -44,7 +44,7 @@ class AuthRepository extends GetxController {
       if (user.emailVerified) {
         userController.fetchUserData();
         // Initialize User Specific Data
-        await AppLocalStorage.init(user.uid);
+        // await AppLocalStorage.init(user.uid);
         // If the user's email is verified, navigate to the Navigation Menu
         Get.offAll(() => const NavigationMenu());
       } else {

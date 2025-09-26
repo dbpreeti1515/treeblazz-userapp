@@ -16,6 +16,7 @@ import 'package:tree_blazz_01/firebase_options.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_sizer.dart';
 
+import 'data/datasources/local/storage_utility.dart';
 import 'utils/routing/router.dart';
 
 void main() async {
@@ -28,6 +29,8 @@ void main() async {
 
   /// -- GetX Local Storage
   await GetStorage.init();
+// Initialize your custom AppLocalStorage with a bucket name
+  await AppLocalStorage.init("treeblazz_storage");
 
   /// -- Initialize Firebase & Autheantication Repository
 

@@ -906,10 +906,10 @@ class AeropayController extends GetxController {
         'Content-Type': 'application/json',
       },
       body: json.encode({
-        'first_name': 'John hffgsdfgh',
-        'last_name': 'Doe8o12346',
-        'phone_number': '+155564467702',
-        'email': 'john.doe12300445@example.com',
+        'first_name': 'John hj',
+        'last_name': 'thedjhjon',
+        'phone_number': '+2565942029420',
+        'email': 'johnjkjthedon@example.com',
       }),
     );
     final data = json.decode(response.body);
