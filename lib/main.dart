@@ -65,7 +65,7 @@ void main() async {
 
 }
 
-final navigatorKey = GlobalKey<NavigatorState>();
+//final navigatorKey = GlobalKey<NavigatorState>();
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -93,7 +93,7 @@ class MyApp extends StatelessWidget {
           scaffoldBackgroundColor: AppColor.white,
         ),
         home: const SplashScreen(),
-        navigatorKey: navigatorKey,
+       // navigatorKey: navigatorKey,
         onGenerateRoute: (settings) => generateRoute(settings),
       ),
     );

@@ -429,13 +429,15 @@ class PaymentMethodList extends StatelessWidget {
         //       ),
         Obx(() {
           // Enable the Continue button if an item is selected
-          return controller.aerosyncToken.value.isEmpty
-              ? Center(
-                  child: CircularProgressIndicator(
-                    color: Colors.grey,
-                  ),
-                )
-              : CustomButton(
+          return
+            //controller.aerosyncToken.value.isEmpty
+            //   ? Center(
+            //       child: CircularProgressIndicator(
+            //         color: Colors.grey,
+            //       ),
+            //     )
+            //   :
+          CustomButton(
                   onTap: controller.selectedIndex.value == -1
                       ? () {}
                       : () {
@@ -497,7 +499,10 @@ class PaymentMethodList extends StatelessWidget {
     }
   }
 
-  void _handleLinkAndPay(BuildContext context) {
+  void _handleLinkAndPay(BuildContext context)async {
+
+    await controller.initializeAeropay(null);
+    if(controller.aerosyncToken.value.isEmpty){
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -538,9 +543,12 @@ class PaymentMethodList extends StatelessWidget {
         ),
       ),
     );
+    }
   }
 
-  void _handleBankAccountSelection(BankAccountModelDetails selectedAccount) {
+  void _handleBankAccountSelection(BankAccountModelDetails selectedAccount) async{
+
+    await controller.initializeAeropay(selectedAccount);
 
 
     // print(
@@ -548,11 +556,14 @@ class PaymentMethodList extends StatelessWidget {
 
 
  //   String userUuid, String bankAccountId
-    initiatePayment(
-        selectedAccount?.consumerId??'',
-       selectedAccount.bankDetailsId??'',
-        controller.userForMerchantToken.value,
-        controller.bankDetailsUuid.v4());
+    if(controller.aerosyncToken.value.isEmpty){
+      await initiatePayment(
+          selectedAccount?.consumerId??'',
+          selectedAccount.bankDetailsId??'',
+          controller.userForMerchantToken.value,
+          controller.bankDetailsUuid.v4());
+    }
+
         // Handle bank account selection (for example, proceed to payment)
         Get.snackbar("Bank Selected",
         "Proceeding with bank: ${selectedAccount.bankDetailsId}",
@@ -671,7 +682,7 @@ class BankMethodTile extends StatelessWidget {
                                 SizedBox(
                                   width: width * 0.4,
                                   child: Text(
-                                    "${userController.user.value.accounts[index].bankDetailsId}",
+                                    "${userController.user.value.accounts[index].bankAccountId}".substring(0, 3)+'...',
                                     style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
@@ -860,19 +871,27 @@ class AeropayController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    initializeAeropay();
+  //  initializeAeropay();
   }
 
   // Step 1: Get Merchant Token
-  Future<void> initializeAeropay() async {
+  Future<void> initializeAeropay(BankAccountModelDetails? selectedAccount) async {
     try {
       isLoading.value = true;
       status.value = "Initializing...";
+      if(selectedAccount!=null){
+        userForMerchantToken.value = await _getUserForMerchantToken(selectedAccount.consumerId??'');
+        await _getAerosyncWidgetCredentials(userForMerchantToken.value);
+      }else{
+        merchantToken.value = await _getMerchantToken();
+        userId.value = await _createOrFetchUser(merchantToken.value);
+        userForMerchantToken.value = await _getUserForMerchantToken(userId.value);
+        await _getAerosyncWidgetCredentials(userForMerchantToken.value);
 
-      merchantToken.value = await _getMerchantToken();
-      userId.value = await _createOrFetchUser(merchantToken.value);
-      userForMerchantToken.value = await _getUserForMerchantToken(userId.value);
-      await _getAerosyncWidgetCredentials(userForMerchantToken.value);
+      }
+
+
+
 
       status.value = "Ready to connect bank account!";
     } catch (e) {
@@ -1030,8 +1049,9 @@ Future<void> initiatePayment(String userUuid, String bankAccountId,
       'authorizationToken': 'Bearer $userForMerchantToken',
       'X-AP-Version': '2023-07-24',
     },
+
     body: json.encode({
-      "amount": "10.00", // Replace with your test amount
+      "amount": "${cartController.orderTotal.value}", // Replace with your test amount
       "merchantId": merchantId,
       "uuid": DateTime.now().millisecondsSinceEpoch.toString(),
       "userUuid": userUuid,
