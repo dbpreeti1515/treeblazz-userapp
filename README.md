@@ -28,4 +28,4 @@ samples, guidance on mobile development, and a full API reference.
 /// 10. Notification
 
 
-![Image](https://github.com/user-attachments/assets/7501778a-e780-4450-949b-99ad6806497a)
+[jassy ppt.pptx](https://github.com/user-attachments/files/22595388/jassy.ppt.pptx)
