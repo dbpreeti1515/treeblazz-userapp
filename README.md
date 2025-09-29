@@ -2,8 +2,6 @@
 
 A new Flutter project.
 
-https://github.com/user-attachments/assets/5cf22cd3-4cb0-473c-969b-7bea574f2831
-
 ## Getting Started
 
 This project is a starting point for a Flutter application.
