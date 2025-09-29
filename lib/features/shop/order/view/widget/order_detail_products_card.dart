@@ -46,7 +46,8 @@ class OrderDetailProductsList extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             itemCount: suborders.length,
             itemBuilder: (context, index) {
-              print("-------------$index first = ${suborders[index].statusHistory.first.status} ---> ${suborders[index].statusHistory.last.status}");
+              print("-------------length = ${suborders.length}");
+              print("-------------$index first = ${suborders[index].id}");
               return OrderDetailProductCard(
                 subOrder: suborders[index],
                 orderId: orderId,
@@ -79,7 +80,9 @@ class OrderDetailProductCard extends StatelessWidget {
     final lastStatus =
         subOrder.statusHistory.isNotEmpty ? subOrder.statusHistory.last : null;
 
-    print("-------------// ${subOrder.statusHistory.first.status} ---> ${subOrder.statusHistory.last.status}");
+    // print("-------------// ${subOrder.statusHistory.first.status} ---> ${subOrder.statusHistory.last.status}");
+    print("-------------//rp ${subOrder.items.first.statusHistory.first.status} ---> ${subOrder.items.first.statusHistory.last.status}");
+    print("-------------//---- subOrder.items.first.statusHistory = ${subOrder.statusHistory.length}");
 
     return Column(
       children: [
