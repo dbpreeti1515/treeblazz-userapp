@@ -2,7 +2,7 @@
 
 A new Flutter project.
 
-https://github.com/user-attachments/assets/8e22227f-3a3a-4a8f-a5ee-cab709b6f8d0
+https://github.com/user-attachments/assets/5cf22cd3-4cb0-473c-969b-7bea574f2831
 
 ## Getting Started
 
