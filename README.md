@@ -27,5 +27,3 @@ samples, guidance on mobile development, and a full API reference.
 /// 9. Order status confirmation (OTP)
 /// 10. Notification
 
-
-[jassy ppt.pptx](https://github.com/user-attachments/files/22595388/jassy.ppt.pptx)
