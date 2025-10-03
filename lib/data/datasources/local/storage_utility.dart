@@ -8,16 +8,23 @@ class AppLocalStorage {
 
   AppLocalStorage._internal();
 
+  // factory AppLocalStorage.instance() {
+  //   _instance ??= AppLocalStorage._internal();
+  //   return _instance!;
+  // }
   factory AppLocalStorage.instance() {
-    _instance ??= AppLocalStorage._internal();
+    if (_instance == null) {
+      throw Exception("AppLocalStorage not initialized. Call AppLocalStorage.init() first.");
+    }
     return _instance!;
   }
 
-  static Future<void> init(String bucketName) async {
-    await GetStorage.init(bucketName);
-    _instance = AppLocalStorage.instance();
-    _instance!._storage = GetStorage(bucketName);
-  }
+
+  // static Future<void> init(String bucketName) async {
+  //   await GetStorage.init(bucketName);
+  //   _instance = AppLocalStorage.instance();
+  //   _instance!._storage = GetStorage(bucketName);
+  // }
 
   // Reset AppLocalStorage initialization
   static Future<void> reset() async {
@@ -26,6 +33,16 @@ class AppLocalStorage {
   }
 
   //final _storage = GetStorage();
+  static Future<void> init(String bucketName) async {
+    await GetStorage.init(bucketName);
+
+    // Create instance manually without calling instance()
+    _instance ??= AppLocalStorage._internal();
+
+    // Initialize the actual storage
+    _instance!._storage = GetStorage(bucketName);
+  }
+
 
   // Generic method to save data
   Future<void> saveData<T>(String key, T value) async {

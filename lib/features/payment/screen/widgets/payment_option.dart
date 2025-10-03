@@ -1,0 +1,231 @@
+
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import '../../../../controllers/user_controller.dart';
+import '../../../../utils/constant/app_images.dart';
+import '../../controller/aeropay_controller.dart';
+import 'bank_logo.dart';
+
+class BankMethodTile extends StatelessWidget {
+  BankMethodTile({
+    super.key,
+    required this.index,
+    required this.bankDetailsId,
+    required this.onTap,
+  });
+
+  final int index;
+  final String bankDetailsId;
+  final VoidCallback onTap;
+
+
+  final userController = UserController.instance;
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.find<AeropayController>();
+    final width = MediaQuery.sizeOf(context).width;
+    final height = MediaQuery.sizeOf(context).height;
+
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+
+        Obx(() {
+          final isSelected = controller.selectedIndex.value == index;
+          final borderColor = isSelected
+              ? Colors.blueAccent
+              : Colors.blueAccent.withOpacity(0.6);
+
+          return Material(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                splashColor: Colors.blueAccent.withOpacity(0.08),
+                highlightColor: Colors.blueAccent.withOpacity(0.06),
+                onTap: onTap,
+                child: Stack(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        border:
+                        Border.all(color: Colors.blueAccent, width: 1.5),
+                        borderRadius: BorderRadius.circular(12),
+                        color: isSelected ? Colors.blue.shade50 : Colors.white,
+                      ),
+                      child: Row(
+                        children: [
+                          // Left side text
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  "Pay by Bank",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Row(
+                                  children: [
+                                     Text(
+                                      "via ",
+                                      style: TextStyle(fontSize: width*0.031),
+                                    ),
+                                    SvgPicture.asset(
+                                      AppImages.aeropayLogo,
+                                      height: height * 0.025,
+                                    ),
+                                     Text(
+                                      "aeropay",
+                                      style: TextStyle(
+                                        fontSize: width*0.031,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(
+                                  width: width * 0.4,
+                                  child: Text(
+                                    "${userController.user.value.accounts[index].bankAccountId}".substring(0, 3)+'...',
+                                    style: TextStyle(
+                                      fontSize: width*0.036,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                          // Row(
+                          //   children: [
+                          //     ...List.generate(
+                          //       3,
+                          //           (index) {
+                          //         // Create a list of your bank logos
+                          //         final logos = [
+                          //           AppImages.bankOfAmericaLogo,
+                          //           AppImages.chaseLogo,
+                          //           AppImages.citiLogo,
+                          //         ];
+                          //         return Padding(
+                          //           padding: const EdgeInsets.only(right: 8.0),
+                          //           child: BankLogo(url: logos[index]),
+                          //         );
+                          //       },
+                          //     ),
+                          //     Container(
+                          //       height: 35,
+                          //       width: 35,
+                          //       padding: const EdgeInsets.all(4),
+                          //       decoration: BoxDecoration(
+                          //         borderRadius: BorderRadius.circular(6),
+                          //         border:
+                          //         Border.all(color: Colors.grey.shade300),
+                          //       ),
+                          //       child: const Center(
+                          //         child: Text(
+                          //           "•••",
+                          //           style: TextStyle(
+                          //             fontSize: 16,
+                          //             color: Colors.grey,
+                          //             height: 1.1, // Adjust vertical alignment
+                          //           ),
+                          //           textAlign: TextAlign.center,
+                          //         ),
+                          //       ),
+                          //     )
+                          //   ],
+                          // ),
+
+
+
+                          // Right side bank logos
+                          Row(
+                            children: [
+
+
+
+
+                              BankLogo(url: AppImages.bankOfAmericaLogo),
+                              const SizedBox(width: 8),
+                              BankLogo(url: AppImages.chaseLogo),
+                              const SizedBox(width: 8),
+                              BankLogo(url: AppImages.citiLogo),
+                              const SizedBox(width: 8),
+                              Container(
+                                height: 35,
+                                width: 35,
+                                padding: const EdgeInsets.all(4),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(6),
+                                  border:
+                                  Border.all(color: Colors.grey.shade300),
+                                ),
+                                child: Text(
+                                  "•••",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.grey,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
+                              )
+                            ],
+                          ),
+                          SizedBox(
+                            width: width * 0.02,
+                          ),
+                          Icon(
+                            isSelected
+                                ? Icons.check_circle
+                                : Icons.radio_button_unchecked,
+                            color: isSelected ? Colors.blueAccent : Colors.grey,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      top: -10,
+                      left: 20,
+                      child: Container(
+                        // padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.only(
+                          top: 10,
+                          bottom: 2,
+                          left: 10,
+                          right: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.blueAccent,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: const Text(
+                          "Recommended",
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
+                    )
+                  ],
+                )
+            ),
+          );
+        }),
+      ],
+    );
+  }
+}

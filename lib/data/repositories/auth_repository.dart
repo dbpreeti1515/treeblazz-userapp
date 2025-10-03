@@ -36,36 +36,69 @@ class AuthRepository extends GetxController {
   }
 
   // -- Function to share the Relevant Screen
+  // screenRedirect() async {
+  //   final user = _auth.currentUser;
+  //   if (user != null) {
+  //     print("User is logged in ${user.email} and ${user.uid}");
+  //     // If the user is logged in
+  //     if (user.emailVerified) {
+  //       userController.fetchUserData();
+  //       // Initialize User Specific Data
+  //       // await AppLocalStorage.init(user.uid);
+  //       // If the user's email is verified, navigate to the Navigation Menu
+  //       Get.offAll(() => const NavigationMenu());
+  //     } else {
+  //       // userController.fetchUserData();
+  //       // await AppLocalStorage.init(user.uid);
+  //       // If the user's email is not verified, navigate to the VerifyEmailScreen
+  //       Get.offAll(() => VerifyEmailScreen(email: _auth.currentUser?.email));
+  //     }
+  //   } else {
+  //     // Local Storage
+  //     deviceStorage.writeIfNull("isFirstTime", true);
+  //     // Check if it's the first time launching the app
+  //     deviceStorage.read("isFirstTime") != true
+  //         ? Get.offAll(() => const SignInScreen())
+  //         : Get.offAll(() => const OnboardingScreen());
+  //   }
+  // }
+
+  //? ----------------------- Email & Password sign-in -------------------------------*/
+
+  // [EmailAuthentication] - SignIn
   screenRedirect() async {
     final user = _auth.currentUser;
+
     if (user != null) {
       print("User is logged in ${user.email} and ${user.uid}");
+
       // If the user is logged in
       if (user.emailVerified) {
         userController.fetchUserData();
-        // Initialize User Specific Data
-        // await AppLocalStorage.init(user.uid);
-        // If the user's email is verified, navigate to the Navigation Menu
+
+        // ✅ Initialize storage for this user
+        await AppLocalStorage.init(user.uid);
+
         Get.offAll(() => const NavigationMenu());
       } else {
-        // userController.fetchUserData();
-        // await AppLocalStorage.init(user.uid);
-        // If the user's email is not verified, navigate to the VerifyEmailScreen
+        // ✅ Still init storage with UID (unverified user)
+        await AppLocalStorage.init(user.uid);
+
         Get.offAll(() => VerifyEmailScreen(email: _auth.currentUser?.email));
       }
     } else {
-      // Local Storage
+      // First-time user
       deviceStorage.writeIfNull("isFirstTime", true);
-      // Check if it's the first time launching the app
+
+      // ✅ Initialize with guest bucket
+      await AppLocalStorage.init("guest");
+
       deviceStorage.read("isFirstTime") != true
           ? Get.offAll(() => const SignInScreen())
           : Get.offAll(() => const OnboardingScreen());
     }
   }
 
-  //? ----------------------- Email & Password sign-in -------------------------------*/
-
-  // [EmailAuthentication] - SignIn
   Future<UserCredential> signinWithEmailAndPassword(
     String email,
     String password,

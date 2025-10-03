@@ -35,14 +35,14 @@ class OrderPlacedScreen extends StatelessWidget {
                 ),
                 SizedBox(height: height * 0.04),
                 MyTextSansPro(
-                  text: "Congratutlations!",
+                  text: "Congratulations!",
                   fontSize: width * 0.068,
                   fontWeight: FontWeight.w600,
                 ),
                 SizedBox(height: height * 0.01),
                 MyTextSansPro(
                   text:
-                      "You have successfully made a payment. \n Enjoy our services!",
+                      "Your order has been placed successfully \n Enjoy our services!",
                   fontSize: width * 0.036,
                   color: AppColor.greyColor,
                   fontWeight: FontWeight.w500,
@@ -60,16 +60,7 @@ class OrderPlacedScreen extends StatelessWidget {
                   fontSize: width * 0.043,
                   buttonColor: AppColor.redColor,
                 ),
-                // SizedBox(height: height * 0.01),
-                // CustomButton(
-                //   text: "Track Order",
-                //   onTap: () {
-                //     Get.offAll(() => const NavigationMenu());
-                //     NavigationMenuController.instance.onItemTapped(2);
-                //   },
-                //   vspacing: height * 0.02,
-                //   fontSize: width * 0.043,
-                // ),
+
               ],
             )
           ],

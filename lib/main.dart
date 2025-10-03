@@ -19,90 +19,234 @@ import 'package:tree_blazz_01/utils/constant/app_sizer.dart';
 import 'data/datasources/local/storage_utility.dart';
 import 'utils/routing/router.dart';
 
+// void main() async {
+//
+//
+//   /// Widget binding
+//   WidgetsFlutterBinding.ensureInitialized();
+//   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
+//       .then((FirebaseApp value) => Get.put(AuthRepository()));
+//
+//   /// -- GetX Local Storage
+//   await GetStorage.init();
+// // Initialize your custom AppLocalStorage with a bucket name
+//   await AppLocalStorage.init("treeblazz_storage");
+//
+//   /// -- Initialize Firebase & Autheantication Repository
+//
+//   await FirebaseAppCheck.instance.activate(
+//     // androidProvider: AndroidProvider.playIntegrity,
+//     androidProvider: AndroidProvider.debug,
+//
+//     appleProvider: AppleProvider.appAttest,
+//     webProvider: ReCaptchaV3Provider('your-recaptcha-site-key'),
+//   );
+//
+//   /// -- Initialize Crashlytics
+//   // Pass all uncaught "fatal" errors from the framework to Crashlytics
+//   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+//   FlutterError.onError = (errorDetails) {
+//     FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+//   };
+//   // Pass all uncaught asynchronous errors that aren't handled by the Flutter framework to Crashlytics
+//   PlatformDispatcher.instance.onError = (error, stack) {
+//     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+//     return true;
+//   };
+//
+//   /// -- Run Application
+//   runApp(const MyApp());
+//
+//   // Lock orientation to portrait only
+//   await SystemChrome.setPreferredOrientations([
+//     DeviceOrientation.portraitUp,
+//     DeviceOrientation.portraitDown,
+//   ]);
+//
+// }
+//
+// //final navigatorKey = GlobalKey<NavigatorState>();
+//
+// class MyApp extends StatelessWidget {
+//   const MyApp({super.key});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     AppRes.init(context);
+//     return GlobalLoaderOverlay(
+//       duration: Durations.medium4,
+//       reverseDuration: Durations.medium4,
+//       overlayColor: Colors.grey.withOpacity(0.6),
+//       overlayWidgetBuilder: (_) {
+//         //ignored progress for the moment
+//         return const Center(
+//           child: CircularProgressIndicator(color: AppColor.redColor),
+//         );
+//       },
+//       child: GetMaterialApp(
+//         initialBinding: InitialBinding(),
+//         debugShowCheckedModeBanner: false,
+//         title: 'TB User',
+//         theme: ThemeData(
+//           colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+//           useMaterial3: true,
+//           scaffoldBackgroundColor: AppColor.white,
+//         ),
+//         home: const SplashScreen(),
+//        // navigatorKey: navigatorKey,
+//         onGenerateRoute: (settings) => generateRoute(settings),
+//       ),
+//     );
+//   }
+// }
+//
+// class InitialBinding extends Bindings {
+//   @override
+//   void dependencies() {
+//     Get.put(NetworkManager());
+//   }
+// }
+import 'dart:ui';
+
+import 'package:firebase_app_check/firebase_app_check.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:uuid/uuid.dart';
+
+import 'data/repositories/auth_repository.dart';
+import 'firebase_options.dart';
+
+import 'features/static/splash/screens/splash_intro_screen.dart';
+
+
+var uuid = Uuid();
+
 void main() async {
-
-
-  /// Widget binding
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
-      .then((FirebaseApp value) => Get.put(AuthRepository()));
 
-  /// -- GetX Local Storage
-  await GetStorage.init();
-// Initialize your custom AppLocalStorage with a bucket name
-  await AppLocalStorage.init("treeblazz_storage");
-
-  /// -- Initialize Firebase & Autheantication Repository
-
-  await FirebaseAppCheck.instance.activate(
-    // androidProvider: AndroidProvider.playIntegrity,
-    androidProvider: AndroidProvider.debug,
-
-    appleProvider: AppleProvider.appAttest,
-    webProvider: ReCaptchaV3Provider('your-recaptcha-site-key'),
-  );
-
-  /// -- Initialize Crashlytics
-  // Pass all uncaught "fatal" errors from the framework to Crashlytics
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-  FlutterError.onError = (errorDetails) {
-    FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
-  };
-  // Pass all uncaught asynchronous errors that aren't handled by the Flutter framework to Crashlytics
-  PlatformDispatcher.instance.onError = (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-    return true;
-  };
-
-  /// -- Run Application
-  runApp(const MyApp());
-
-  // Lock orientation to portrait only
+  /// Restrict orientation
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
 
+  /// Initialize local storage
+  await GetStorage.init();
+
+  /// Initialize Firebase
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  ).then((FirebaseApp value) {
+    Get.put(AuthRepository());
+  });
+
+  /// Initialize Firebase App Check
+  await FirebaseAppCheck.instance.activate(
+    androidProvider: AndroidProvider.debug,
+    appleProvider: AppleProvider.appAttest,
+    webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
+  );
+
+  /// Initialize Crashlytics
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  FlutterError.onError = (errorDetails) {
+    FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    return true;
+  };
+
+  /// Initialize Notifications
+ // final notificationService = NotificationService();
+  //await notificationService.initializeNotifications();
+
+  runApp(MyApp());
 }
 
-//final navigatorKey = GlobalKey<NavigatorState>();
-
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
   @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  // late AppLinks _appLinks;
+  //
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   _initAppLinks(); // Setup deep linking
+  // }
+
+  // Future<void> _initAppLinks() async {
+  //   _appLinks = AppLinks();
+  //
+  //   try {
+  //     /// Handle initial link when app is launched
+  //     final Uri? initialLink = await _appLinks.getInitialLink();
+  //     if (initialLink != null) {
+  //       _handleIncomingLink(initialLink);
+  //     }
+  //
+  //     /// Listen to incoming links while app is running
+  //     _appLinks.uriLinkStream.listen((uri) {
+  //       if (uri != null) {
+  //         _handleIncomingLink(uri);
+  //       }
+  //     });
+  //   } catch (e) {
+  //     debugPrint('Error initializing App Links: $e');
+  //   }
+  // }
+
+  // void _handleIncomingLink(Uri uri) {
+  //   if (uri.path == '/job_detail_screen' && uri.queryParameters['id'] != null) {
+  //     Get.to(() => JobDetailScreen(
+  //       id: uri.queryParameters['id']!,
+  //       applied: false,
+  //     ));
+  //   } else {
+  //     debugPrint('Unhandled deep link: ${uri.toString()}');
+  //   }
+  // }
+
+  @override
   Widget build(BuildContext context) {
-    AppRes.init(context);
     return GlobalLoaderOverlay(
-      duration: Durations.medium4,
-      reverseDuration: Durations.medium4,
-      overlayColor: Colors.grey.withOpacity(0.6),
-      overlayWidgetBuilder: (_) {
-        //ignored progress for the moment
-        return const Center(
-          child: CircularProgressIndicator(color: AppColor.redColor),
-        );
-      },
+      overlayColor: Colors.black.withOpacity(0.4),
+      overlayWidgetBuilder: (_) =>
+      const Center(child: CircularProgressIndicator()),
       child: GetMaterialApp(
-        initialBinding: InitialBinding(),
+        color: Colors.white,
         debugShowCheckedModeBanner: false,
         title: 'TB User',
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          scaffoldBackgroundColor: Colors.white, // Set default background color
+         // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
-          scaffoldBackgroundColor: AppColor.white,
         ),
+        initialBinding: InitialBindings(),
+        initialRoute: AppRoutes.splash,
+        getPages: AppPages.pages,
         home: const SplashScreen(),
-       // navigatorKey: navigatorKey,
-        onGenerateRoute: (settings) => generateRoute(settings),
       ),
     );
   }
 }
 
-class InitialBinding extends Bindings {
+
+class InitialBindings extends Bindings {
   @override
   void dependencies() {
+    Get.put(AuthRepository());
     Get.put(NetworkManager());
   }
 }

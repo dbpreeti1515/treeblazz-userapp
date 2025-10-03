@@ -5,6 +5,7 @@ import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 
 class SplashScreen extends StatelessWidget {
+  static const String routeName = '/splash_screen';
   const SplashScreen({super.key});
 
   static void startTimer() {

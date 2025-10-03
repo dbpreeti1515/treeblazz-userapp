@@ -26,21 +26,21 @@ class OnboardingScreen extends StatelessWidget {
             children: const [
               OnboradingView(
                 image: AppImages.onboarding1,
-                title: "Welcome",
+                title: "Welcome to Treeblazz",
                 subtitle:
-                    "Cillum ullamco dolor Lorem laboris aliqua adipisicing duis qui anim adipisicing elit officia.",
+                    "Streamline your operations and elevate your business with our all-in-one company app.",
               ),
               OnboradingView(
                 image: AppImages.onboarding2,
-                title: "Welcome",
+                title: "Manage Your Team",
                 subtitle:
-                    "Cillum ullamco dolor Lorem laboris aliqua adipisicing duis qui anim adipisicing elit officia.",
+                    "Add, assign, and track tasks seamlessly to ensure your team stays productive and organized.",
               ),
               OnboradingView(
                 image: AppImages.onboarding3,
-                title: "Welcome",
+                title: "Boost Performance",
                 subtitle:
-                    "Cillum ullamco dolor Lorem laboris aliqua adipisicing duis qui anim adipisicing elit officia.",
+                    "Gain valuable insights into your company's performance with comprehensive analytics and reporting tools.",
               ),
             ],
           ),
