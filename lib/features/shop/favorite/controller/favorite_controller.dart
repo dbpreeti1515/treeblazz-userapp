@@ -28,7 +28,7 @@ class FavoriteController extends GetxController {
 
   // Method to initialize favorites by reading from storage
   void initFavorites() {
-    final json = AppLocalStorage.instance().readData('favorites');
+    final json = AppLocalStorage.instance.readData('favorites');
     if (json != null) {
       final storedFavorites = jsonDecode(json) as Map<String, dynamic>;
       favorites.assignAll(
@@ -39,7 +39,7 @@ class FavoriteController extends GetxController {
   // Toggle Wishlisted product
   void toggleFavoriteProduct(String productId) {
     if (favorites.containsKey(productId)) {
-      AppLocalStorage.instance().removeData(productId);
+      AppLocalStorage.instance.removeData(productId);
       favorites.remove(productId);
       _debouncer.run(() {
         MySnackBar.customToast(
@@ -60,7 +60,7 @@ class FavoriteController extends GetxController {
   // Method to save favorites to storage
   void saveFavorites() {
     final json = jsonEncode(favorites);
-    AppLocalStorage.instance().saveData('favorites', json);
+    AppLocalStorage.instance.saveData('favorites', json);
   }
 
   // Fetch products

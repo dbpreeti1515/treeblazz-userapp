@@ -303,12 +303,12 @@ class CartController extends GetxController {
 
   void saveCartItems() {
     final cartItemStrings = cartItems.map((e) => e.toJson()).toList();
-    AppLocalStorage.instance().saveData('cartItems', cartItemStrings);
+    AppLocalStorage.instance.saveData('cartItems', cartItemStrings);
   }
 
   void loadCartItems() {
     final List<dynamic>? cartItemStrings =
-        AppLocalStorage.instance().readData<List<dynamic>>('cartItems');
+        AppLocalStorage.instance.readData<List<dynamic>>('cartItems');
     if (cartItemStrings != null) {
       cartItems.assignAll(cartItemStrings.map(
           (items) => CartItemModel.fromJson(items as Map<String, dynamic>)));

@@ -91,8 +91,10 @@ class AppImages {
       "assets/img/animations/order_failed.json";
 
   // -- Bank Logos
-  static const String aeropayLogo = "assets/img/bank/aeropay.svg";
+  static const String aeropayLogo = "assets/img/bank/aeropay_logo.png";
   static const String bankOfAmericaLogo = "assets/img/bank/bank_of_america.jpg";
-  static const String chaseLogo = "assets/img/bank/chase_logo.png";
+  static const String chaseLogoBank = "assets/img/bank/chase_bank.png";
   static const String citiLogo = "assets/img/bank/citi_logo.png";
+  static const String wellsFargoBnak = "assets/img/bank/wells_fargo_bank.png";
+  static const String capitalOneBank = "assets/img/bank/capital_one_bank.png";
 }

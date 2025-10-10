@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/snackbar/snackbar.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:tree_blazz_01/utils/constant/enum.dart';
 
 import '../../../data/models/bank_account_details_model.dart';
 import 'aeropay_controller.dart';
@@ -13,28 +14,67 @@ import 'aeropay_controller.dart';
 class PaymentHandleController extends GetxController {
 
   final AeropayController AeroPayController = Get.find<AeropayController>();
-  void handleContinueAction(BuildContext context,List<BankAccountModelDetails> accounts) {
-
+  void handleContinueAction(
+      BuildContext context,
+      List<BankAccountModelDetails> accounts,
+      ) {
     final selectedIndex = AeroPayController.selectedIndex.value;
 
-    if (selectedIndex == -1) {
-      // If no item is selected, show an error or warning (optional)
-      Get.snackbar("Error", "Please select a bank or 'Link & Pay' option.",
+    if (selectedIndex == null) {
+      Get.snackbar("Error", "Please select a payment method.",
           snackPosition: SnackPosition.BOTTOM,
           backgroundColor: Colors.redAccent);
-    } else if (selectedIndex == accounts.length) {
-      _handleLinkAndPay(context);
-    } else {
-
-      final selectedAccount = accounts[selectedIndex!];
-      _handleBankAccountSelection(selectedAccount);
-
+      return;
     }
+
+    // 1️⃣ Chase Bank
+    if (selectedIndex == -1) {
+      _handleChaseBank(context);
+      return;
+    }
+
+    // 2️⃣ Link New Bank & Confirm Payment
+    if (selectedIndex == 3) {
+      _handleLinkAndPay(context);
+      return;
+    }
+
+    // 3️⃣ Dynamic linked bank from API/list
+    final accountIndex = selectedIndex ;
+    if (selectedIndex <  accounts.length) {
+      final selectedAccount = accounts[accountIndex];
+      _handleBankAccountSelection(selectedAccount);
+      return;
+    }
+
+    // Fallback
+    Get.snackbar("Error", "Invalid selection. Please try again.",
+        snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.redAccent);
   }
+
+
+  // void handleContinueAction(BuildContext context,List<BankAccountModelDetails> accounts) {
+  //
+  //   final selectedIndex = AeroPayController.selectedIndex.value;
+  //
+  //   if (selectedIndex == -1) {
+  //     // If no item is selected, show an error or warning (optional)
+  //     Get.snackbar("Error", "Please select a bank or 'Link & Pay' option.",
+  //         snackPosition: SnackPosition.BOTTOM,
+  //         backgroundColor: Colors.redAccent);
+  //   } else if (selectedIndex == accounts.length) {
+  //     _handleLinkAndPay(context);
+  //   } else {
+  //
+  //     final selectedAccount = accounts[selectedIndex!];
+  //     _handleBankAccountSelection(selectedAccount);
+  //
+  //   }
+  // }
 
   void _handleLinkAndPay(BuildContext context)async {
 // initialize aeropay, link bank account then initiate payment
-    await AeroPayController.initializeAeropay(null).then(
+    await AeroPayController.initializeAeropay(null,PaymentFlowType.newUser).then(
             (value){Navigator.push(
           context,
           MaterialPageRoute(
@@ -86,7 +126,7 @@ class PaymentHandleController extends GetxController {
 
   void _handleBankAccountSelection(BankAccountModelDetails selectedAccount) async{
 // initialize aeropay then initiate payment
-    await AeroPayController.initializeAeropay(selectedAccount).then(
+    await AeroPayController.initializeAeropay(selectedAccount,PaymentFlowType.returningUser).then(
             (value) =>
             AeroPayController.initiatePayment(
                 selectedAccount?.consumerId??'',
@@ -102,5 +142,13 @@ class PaymentHandleController extends GetxController {
 
 
 
+  }
+
+  void _handleChaseBank(BuildContext context)async{
+    // await AeroPayController.initializeAeropay(null,PaymentFlowType.networkUser).
+    // then(
+    //
+    //
+    // );
   }
 }

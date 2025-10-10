@@ -33,7 +33,7 @@ class VerticalProductCard extends StatelessWidget {
           children: [
             // -- Image + Favorite Icon
             SizedBox(
-              height: height * 0.26,
+              height: height * 0.25,
               child: Stack(
                 children: [
                   ClipRRect(

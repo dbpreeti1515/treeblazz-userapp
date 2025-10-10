@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:uuid/uuid.dart';
 import '../../../controllers/user_controller.dart';
 import '../../../data/models/bank_account_details_model.dart';
@@ -41,37 +42,92 @@ class AeropayController extends GetxController {
 
   void selectAccount(int index) => selectedIndex.value = index;
   // Step 1: Get Merchant Token
+  // Future<void> initializeAeropay(
+  //     BankAccountModelDetails? selectedAccount,PaymentFlowType paymentFlowType ) async {
+  //   try {
+  //     print("Initializing Aeropay");
+  //     isLoading.value = true;
+  //     status.value = "Initializing...";
+  //     if (selectedAccount != null) {
+  //       print("Generating merchant token selected");
+  //       //generate merchant token for selected account
+  //       userForMerchantToken.value =
+  //           await _getUserForMerchantToken(selectedAccount.consumerId ?? '');
+  //       //get aerosync widget credentials
+  //       await _getAerosyncWidgetCredentials(userForMerchantToken.value);
+  //     } else {
+  //       //generate merchant token
+  //       print("Generating merchant token");
+  //       merchantToken.value = await _getMerchantToken();
+  //       //create or fetch user
+  //       userId.value = await _createOrFetchUser(merchantToken.value);
+  //       //generate merchant token for user
+  //       userForMerchantToken.value =
+  //           await _getUserForMerchantToken(userId.value);
+  //       //get aerosync widget credentials
+  //       await _getAerosyncWidgetCredentials(userForMerchantToken.value);
+  //     }
+  //
+  //     status.value = "Ready to connect bank account!";
+  //   } catch (e) {
+  //     status.value = "Init failed: $e";
+  //   }
+  // }
+
   Future<void> initializeAeropay(
-      BankAccountModelDetails? selectedAccount) async {
+      BankAccountModelDetails? selectedAccount,
+      PaymentFlowType paymentFlowType,
+      ) async {
     try {
       print("Initializing Aeropay");
       isLoading.value = true;
       status.value = "Initializing...";
-      if (selectedAccount != null) {
-        print("Generating merchant token selected");
-        //generate merchant token for selected account
-        userForMerchantToken.value =
-            await _getUserForMerchantToken(selectedAccount.consumerId ?? '');
-        //get aerosync widget credentials
-        await _getAerosyncWidgetCredentials(userForMerchantToken.value);
-      } else {
-        //generate merchant token
-        print("Generating merchant token");
-        merchantToken.value = await _getMerchantToken();
-        //create or fetch user
-        userId.value = await _createOrFetchUser(merchantToken.value);
-        //generate merchant token for user
-        userForMerchantToken.value =
+
+      switch (paymentFlowType) {
+        case PaymentFlowType.newUser:
+
+
+            print("Generating merchant token");
+            merchantToken.value = await _getMerchantToken();
+            userId.value = await _createOrFetchUser(merchantToken.value);
+            userForMerchantToken.value =
             await _getUserForMerchantToken(userId.value);
-        //get aerosync widget credentials
-        await _getAerosyncWidgetCredentials(userForMerchantToken.value);
+            await _getAerosyncWidgetCredentials(userForMerchantToken.value);
+
+          break;
+
+        case PaymentFlowType.networkUser:
+
+          // Network user goes through MFA (/confirmUser flow)
+          merchantToken.value = await _getMerchantToken();
+          userId.value =  await _createOrFetchUser( merchantToken.value);
+          //userId.value = await _confirmUserWithMFA(); // simulate MFA flow
+          userForMerchantToken.value =
+          await _getUserForMerchantToken(userId.value);
+          await _getAerosyncWidgetCredentials(userForMerchantToken.value);
+          break;
+
+        case PaymentFlowType.returningUser:
+          print("🧩 Flow: Returning User");
+          // Returning user already has a linked bank
+          if (selectedAccount == null) {
+            throw Exception("Returning user flow requires a selected account.");
+          }
+          userForMerchantToken.value =
+          await _getUserForMerchantToken(selectedAccount.consumerId ?? '');
+          await _getAerosyncWidgetCredentials(userForMerchantToken.value);
+          break;
       }
 
       status.value = "Ready to connect bank account!";
     } catch (e) {
+      print("Error initializing Aeropay: $e");
       status.value = "Init failed: $e";
+    } finally {
+      isLoading.value = false;
     }
   }
+
 
   Future<String> _getMerchantToken() async {
     final response = await http.post(
@@ -269,6 +325,38 @@ class AeropayController extends GetxController {
       isLoading.value = false;
     }
   }
+  Future<String> _confirmUserWithMFA({
+    required String email,
+    required String otpCode,
+    required String merchantToken,
+  }) async {
+    final url = Uri.parse('https://api.sandbox-pay.aero.inc/confirmUser');
+
+    final response = await http.post(
+      url,
+      headers: {
+        'Content-Type': 'application/json',
+        'accept': 'application/json',
+        'authorizationToken': 'Bearer $merchantToken',
+        'X-API-Version': '1.1',
+      },
+      body: jsonEncode({
+        "email": email,
+        "otp": otpCode,
+      }),
+    );
+
+    if (response.statusCode == 200) {
+      final data = jsonDecode(response.body);
+      if (data['success'] == true && data['userId'] != null) {
+        return data['userId'];
+      } else {
+        throw Exception('OTP verification failed: ${data['error'] ?? 'Unknown error'}');
+      }
+    } else {
+      throw Exception('Failed to confirm user. Status: ${response.statusCode}');
+    }
+  }
 
   Future<String> orderUpdateFirebase() async {
     final orderController = Get.put(OrderController());
@@ -310,4 +398,7 @@ class AeropayController extends GetxController {
 
     return orderId ?? "null";
   }
+
+
+
 }

@@ -232,6 +232,12 @@ class _MyAppState extends State<MyApp> {
           scaffoldBackgroundColor: Colors.white, // Set default background color
          // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
+          primaryColor:AppColor.redColor,
+          progressIndicatorTheme: ProgressIndicatorThemeData(
+            color: AppColor.redColor,
+          ),
+
+
         ),
         initialBinding: InitialBindings(),
         initialRoute: AppRoutes.splash,

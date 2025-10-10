@@ -11,10 +11,11 @@ class PickerDateTimeRoute extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = CheckoutController.instance;
+    final width = MediaQuery.sizeOf(context).width;
     return Obx(
       () => Row(
         crossAxisAlignment: CrossAxisAlignment.end,
-        mainAxisAlignment: MainAxisAlignment.end,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           buildPicker(
             context: context,
@@ -22,7 +23,7 @@ class PickerDateTimeRoute extends StatelessWidget {
             text: controller.date.isEmpty ? "Pick Date" : controller.date.value,
             icon: Iconsax.calendar_copy,
           ),
-          const SizedBox(width: 15),
+
           buildPicker(
             context: context,
             onTap: () => controller.showDialogTimePicker(context),

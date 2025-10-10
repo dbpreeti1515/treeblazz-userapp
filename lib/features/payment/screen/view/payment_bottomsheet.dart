@@ -42,21 +42,21 @@ class BankConnectBottomSheet extends StatelessWidget {
                     onPressed: () {
                       Get.back();
                     },
-                    icon: Icon(Icons.close, size: 30, color: Colors.black))),
+                    icon: Icon(Icons.close, size: width * 0.08, color: Colors.black))),
 
 
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                SvgPicture.asset(
+                Image.asset(
                   AppImages.aeropayLogo,
-                  height: height * 0.025,
+                  height: height * 0.050,
                 ),
                 MyTextPoppines(
-                  text: "aerosync",
-                  fontSize: width * 0.076,
-                  fontWeight: FontWeight.bold,
+                  text: "aeropay",
+                  fontSize: width * 0.081,
+                  fontWeight: FontWeight.w600,
                   color: Colors.black,
                 )
               ],
