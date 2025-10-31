@@ -43,6 +43,11 @@ enum ProductTags {
   tea,
 }
 
+enum PaymentFlowType {
+  newUser,          // New user links a bank and makes a payment
+  networkUser,      // New user goes through MFA (/confirmUser) and pays with an existing or new bank
+  returningUser,    // Returning user pays with a previously linked bank
+}
 // enum OrderStatus {
 //   readyForPickup, // Order is ready for pickup by the driver --> show order to delivery company
 //   outForPickup,

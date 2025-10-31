@@ -124,6 +124,6 @@ class AppSizer {
   // Loading indicator size
   static const double loadingIndicatorSize = 36.0;
 
-  // Grid view spacing
+  // Grid screen spacing
   static const double gridViewSpacing = 16.0;
 }

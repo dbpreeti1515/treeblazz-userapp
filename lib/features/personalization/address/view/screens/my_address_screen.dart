@@ -91,16 +91,18 @@ class MyAddressScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: height * 0.01,
-          horizontal: width * 0.045,
-        ),
-        child: SizedBox(
-          height: height * 0.07,
-          child: CustomButton(
-            text: "Add New Address",
-            onTap: () => addressController.onAddAddressTapped(),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: height * 0.01,
+            horizontal: width * 0.045,
+          ),
+          child: SizedBox(
+            height: height * 0.07,
+            child: CustomButton(
+              text: "Add New Address",
+              onTap: () => addressController.onAddAddressTapped(),
+            ),
           ),
         ),
       ),

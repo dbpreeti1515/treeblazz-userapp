@@ -11,6 +11,8 @@ import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
 
 import '../../../../../utils/comman/my_text.dart';
+import '../../../../../utils/routing/router.dart';
+import '../../../address/view/screens/my_address_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   static const String routeName = '/profile';
@@ -101,7 +103,7 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     // -- Edit Profile
                     InkWell(
-                      onTap: () => context.pushNamedRoute('/editProfile'),
+                      onTap: () => context.pushNamedRoute(AppRoutes.editProfile),
                       child: CircleAvatar(
                         radius: width * 0.055,
                         backgroundColor: Colors.white,
@@ -131,49 +133,50 @@ class ProfileScreen extends StatelessWidget {
                 title: "Address",
                 subTitle: "Manage your address book",
                 icon: Iconsax.safe_home_copy,
-                onTap: () => context.pushNamedRoute("/myAddress"),
+                onTap: () => context.pushNamedRoute(AppRoutes.myAddress),
+
               ),
               SettingMenuTile(
                 title: "Verification",
                 subTitle: "Verify your account to access all features",
                 icon: Iconsax.verify_copy,
-                onTap: () => context.pushNamedRoute("/user-verification"),
+                onTap: () => context.pushNamedRoute(AppRoutes.userVerification),
               ),
               SettingMenuTile(
                 title: "Change Password",
                 subTitle: "Change your account password",
                 icon: Iconsax.password_check_copy,
-                onTap: () => context.pushNamedRoute("/changePassword"),
+                onTap: () => context.pushNamedRoute(AppRoutes.changePassword),
               ),
               SettingMenuTile(
                 title: "Notifications",
                 subTitle: "Set all kind of notifications messages",
                 icon: Iconsax.notification_copy,
-                onTap: () => context.pushNamedRoute("/setNotification"),
+                onTap: () => context.pushNamedRoute(AppRoutes.setNotification),
               ),
               SettingMenuTile(
                 title: "Terms and Conditions",
                 subTitle: "Set all kind of notifications messages",
                 icon: Iconsax.document_upload_copy,
-                onTap: () => context.pushNamedRoute("/tandc"),
+                onTap: () => context.pushNamedRoute(AppRoutes.terms),
               ),
               SettingMenuTile(
                 title: "Help",
                 subTitle: "Set all kind of notifications messages",
                 icon: Icons.headset_mic_outlined,
-                onTap: () => context.pushNamedRoute("/support"),
+                onTap: () => context.pushNamedRoute(AppRoutes.support),
               ),
               SettingMenuTile(
                 title: "Privacy Policy",
                 subTitle: "Privacy Policy of the app",
                 icon: Iconsax.security_copy,
-                onTap: () => context.pushNamedRoute("/privacy"),
+                onTap: () => context.pushNamedRoute(AppRoutes.privacyPolicy),
               ),
               SettingMenuTile(
                 title: "Frequently Asked Questions",
                 subTitle: "Set all kind of notifications messages",
                 icon: Iconsax.message_question_copy,
-                onTap: () => context.pushNamedRoute("/faq"),
+                onTap: () => context.pushNamedRoute(AppRoutes.faq),
               ),
               SettingMenuTile(
                 title: "Rate Our Application",

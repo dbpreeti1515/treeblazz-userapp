@@ -98,17 +98,19 @@ class SupportScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.062,
-          vertical: height * 0.01,
-        ),
-        child: SizedBox(
-          height: height * 0.07,
-          child: CustomButton(
-            text: "Send",
-            onTap: () => controller.submitQuery(context),
-            //     onTap: () => Navigator.of(context).pop(),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.062,
+            vertical: height * 0.01,
+          ),
+          child: SizedBox(
+            height: height * 0.07,
+            child: CustomButton(
+              text: "Send",
+              onTap: () => controller.submitQuery(context),
+              //     onTap: () => Navigator.of(context).pop(),
+            ),
           ),
         ),
       ),

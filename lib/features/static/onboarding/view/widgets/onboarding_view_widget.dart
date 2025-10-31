@@ -47,6 +47,7 @@ class OnboradingView extends StatelessWidget {
                 fontSize: width * 0.035,
                 color: Colors.black.withOpacity(0.4),
                 textAlign: TextAlign.center,
+                maxLines: 3,
               ),
             ],
           ),

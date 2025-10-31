@@ -104,18 +104,20 @@ class AddAddressScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.062,
-          vertical: height * 0.02,
-        ),
-        child: SizedBox(
-          height: height * 0.07,
-          child: CustomButton(
-            text: "Continue",
-            onTap: () => context.pushNamedRoute("/addNewAddress"),
-            vspacing: height * 0.02,
-            fontSize: width * 0.043,
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.062,
+            vertical: height * 0.02,
+          ),
+          child: SizedBox(
+            height: height * 0.07,
+            child: CustomButton(
+              text: "Continue",
+              onTap: () => context.pushNamedRoute("/addNewAddress"),
+              vspacing: height * 0.02,
+              fontSize: width * 0.043,
+            ),
           ),
         ),
       ),

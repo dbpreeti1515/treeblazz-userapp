@@ -32,94 +32,96 @@ class NavigationMenu extends StatelessWidget {
         children: controller.pages,
       ),
       bottomNavigationBar: Obx(
-        () => Container(
-          padding: EdgeInsets.symmetric(
-            vertical: height * 0.008,
-            horizontal: width * 0.01,
-          ),
-          decoration: BoxDecoration(
-            boxShadow: [
-              BoxShadow(
-                color: AppColor.greyColor.withOpacity(0.6),
-                spreadRadius: 2,
-                blurRadius: 10,
-                offset: const Offset(0, 2), // changes position of shadow
-              ),
-            ],
-            color: AppColor.white,
-          ),
-          child: Theme(
-            data: Utils.noSplashEffect(context),
-            child: BottomNavigationBar(
-              elevation: 0.0,
-              items: <BottomNavigationBarItem>[
-                BottomNavigationBarItem(
-                  backgroundColor: AppColor.white,
-                  icon: Icon(
-                    Iconsax.home_copy,
-                    color: _getColor(0, controller.selectedIndex.value),
-                  ),
-                  label: 'Home',
-                ),
-                BottomNavigationBarItem(
-                  backgroundColor: AppColor.white,
-                  icon: Icon(
-                    Iconsax.shop_copy,
-                    color: _getColor(1, controller.selectedIndex.value),
-                  ),
-                  label: 'Store',
-                ),
-                BottomNavigationBarItem(
-                  backgroundColor: AppColor.white,
-                  icon: Icon(
-                    Iconsax.receipt_1_copy,
-                    color: _getColor(2, controller.selectedIndex.value),
-                  ),
-                  label: 'Order',
-                ),
-                BottomNavigationBarItem(
-                  backgroundColor: AppColor.white,
-                  icon:
-                      //  Icon(
-                      //   Iconsax.shopping_cart_copy,
-                      //   color: _getColor(3, controller.selectedIndex.value),
-                      // ),
-
-                      Obx(
-                    () => cartController.cartItems.isNotEmpty
-                        ? BadgeIcon(
-                            text: cartController.cartItems.length.toString(),
-                            icon: Iconsax.shopping_cart_copy,
-                            iconColor:
-                                _getColor(3, controller.selectedIndex.value),
-                          )
-                        : Icon(
-                            Iconsax.shopping_cart_copy,
-                            color: _getColor(3, controller.selectedIndex.value),
-                          ),
-                  ),
-                  label: 'Cart',
-                ),
-                BottomNavigationBarItem(
-                  backgroundColor: AppColor.white,
-                  icon: Icon(
-                    Iconsax.user_copy,
-                    color: _getColor(4, controller.selectedIndex.value),
-                  ),
-                  label: 'Profile',
+        () => SafeArea(
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              vertical: height * 0.008,
+              horizontal: width * 0.01,
+            ),
+            decoration: BoxDecoration(
+              boxShadow: [
+                BoxShadow(
+                  color: AppColor.greyColor.withOpacity(0.6),
+                  spreadRadius: 2,
+                  blurRadius: 10,
+                  offset: const Offset(0, 2), // changes position of shadow
                 ),
               ],
-              currentIndex: controller.selectedIndex.value,
-              onTap: controller.onItemTapped,
-              showSelectedLabels: true,
-              showUnselectedLabels: true,
-              selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600),
-              selectedItemColor: Colors.black,
-              selectedFontSize: width * 0.035,
-              selectedIconTheme: IconThemeData(size: width * 0.06),
-              unselectedItemColor: AppColor.greyColor,
-              unselectedFontSize: width * 0.035,
-              unselectedIconTheme: IconThemeData(size: width * 0.065),
+              color: AppColor.white,
+            ),
+            child: Theme(
+              data: Utils.noSplashEffect(context),
+              child: BottomNavigationBar(
+                elevation: 0.0,
+                items: <BottomNavigationBarItem>[
+                  BottomNavigationBarItem(
+                    backgroundColor: AppColor.white,
+                    icon: Icon(
+                      Iconsax.home_copy,
+                      color: _getColor(0, controller.selectedIndex.value),
+                    ),
+                    label: 'Home',
+                  ),
+                  BottomNavigationBarItem(
+                    backgroundColor: AppColor.white,
+                    icon: Icon(
+                      Iconsax.shop_copy,
+                      color: _getColor(1, controller.selectedIndex.value),
+                    ),
+                    label: 'Store',
+                  ),
+                  BottomNavigationBarItem(
+                    backgroundColor: AppColor.white,
+                    icon: Icon(
+                      Iconsax.receipt_1_copy,
+                      color: _getColor(2, controller.selectedIndex.value),
+                    ),
+                    label: 'Order',
+                  ),
+                  BottomNavigationBarItem(
+                    backgroundColor: AppColor.white,
+                    icon:
+                        //  Icon(
+                        //   Iconsax.shopping_cart_copy,
+                        //   color: _getColor(3, controller.selectedIndex.value),
+                        // ),
+
+                        Obx(
+                      () => cartController.cartItems.isNotEmpty
+                          ? BadgeIcon(
+                              text: cartController.cartItems.length.toString(),
+                              icon: Iconsax.shopping_cart_copy,
+                              iconColor:
+                                  _getColor(3, controller.selectedIndex.value),
+                            )
+                          : Icon(
+                              Iconsax.shopping_cart_copy,
+                              color: _getColor(3, controller.selectedIndex.value),
+                            ),
+                    ),
+                    label: 'Cart',
+                  ),
+                  BottomNavigationBarItem(
+                    backgroundColor: AppColor.white,
+                    icon: Icon(
+                      Iconsax.user_copy,
+                      color: _getColor(4, controller.selectedIndex.value),
+                    ),
+                    label: 'Profile',
+                  ),
+                ],
+                currentIndex: controller.selectedIndex.value,
+                onTap: controller.onItemTapped,
+                showSelectedLabels: true,
+                showUnselectedLabels: true,
+                selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600),
+                selectedItemColor: Colors.black,
+                selectedFontSize: width * 0.035,
+                selectedIconTheme: IconThemeData(size: width * 0.06),
+                unselectedItemColor: AppColor.greyColor,
+                unselectedFontSize: width * 0.035,
+                unselectedIconTheme: IconThemeData(size: width * 0.065),
+              ),
             ),
           ),
         ),

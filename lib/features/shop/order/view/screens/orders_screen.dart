@@ -44,18 +44,35 @@ class OrdersScreen extends StatelessWidget {
                     )
                   // -- Orders List
                   else if (orderController.orders.isNotEmpty)
+                    // FadingListView(
+                    //   child: ListView.builder(
+                    //     shrinkWrap: true,
+                    //     itemCount: orderController.orders.length,
+                    //     physics: const BouncingScrollPhysics(),
+                    //     itemBuilder: (context, index) {
+                    //       final order = orderController.orders[index];
+                    //
+                    //       return NewOrderCard(order: order);
+                    //     },
+                    //   ),
+                    // )
                     FadingListView(
                       child: ListView.builder(
                         shrinkWrap: true,
-                        itemCount: orderController.orders.length,
                         physics: const BouncingScrollPhysics(),
+                        itemCount: orderController.orders.length,
                         itemBuilder: (context, index) {
-                          final order = orderController.orders[index];
+                          // Sort orders by placedAt descending (latest first)
+                          final sortedOrders = [...orderController.orders]
+                            ..sort((a, b) => b.placedAt.compareTo(a.placedAt));
+
+                          final order = sortedOrders[index];
 
                           return NewOrderCard(order: order);
                         },
                       ),
                     )
+
                   // -- No Orders Found
                   else
                     NoItemsFound(
