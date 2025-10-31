@@ -59,21 +59,23 @@ class ProductDetailsScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: controller.productDetail.availableQuantity != 0
-          ? ProductDetaileBottomBar(product: controller.productDetail)
-          : Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: width * 0.03,
-                vertical: height * 0.01,
-              ),
-              child: SizedBox(
-                height: height * 0.065,
-                child: CustomButton(
-                  fontSize: width * 0.04,
-                  text: 'OUT OF STOCK',
-                  onTap: () {},
+          ? SafeArea(child: ProductDetaileBottomBar(product: controller.productDetail))
+          : SafeArea(
+            child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: width * 0.03,
+                  vertical: height * 0.01,
+                ),
+                child: SizedBox(
+                  height: height * 0.065,
+                  child: CustomButton(
+                    fontSize: width * 0.04,
+                    text: 'OUT OF STOCK',
+                    onTap: () {},
+                  ),
                 ),
               ),
-            ),
+          ),
     );
   }
 }

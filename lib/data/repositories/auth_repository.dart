@@ -100,26 +100,36 @@ class AuthRepository extends GetxController {
   }
 
   Future<UserCredential> signinWithEmailAndPassword(
-    String email,
-    String password,
-  ) async {
+      String email,
+      String password,
+      ) async {
     try {
-      return await _auth.signInWithEmailAndPassword(
+      print('app is logging');
+      final credential = await _auth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
+      print('✅ FirebaseAuth login successful: ${credential.user?.uid}');
+      return credential;
     } on FirebaseAuthException catch (e) {
-      throw AppFirebaseAuthException(e.code).message;
+      print("🔥 FirebaseAuthException: ${e.code} - ${e.message}");
+      // rethrow the actual FirebaseAuthException so the caller can handle it properly
+      rethrow;
     } on FirebaseException catch (e) {
-      throw AppFirebaseException(e.code).message;
+      print("🔥 FirebaseException: ${e.code} - ${e.message}");
+      rethrow;
     } on FormatException catch (_) {
+      print("⚠️ FormatException occurred");
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
-      throw PlatformExceptionHandler(e.code).message;
+      print("⚠️ PlatformException: ${e.code} - ${e.message}");
+      rethrow;
     } catch (e) {
-      throw 'An unknown error occurred: $e';
+      print("💥 Unknown error in signinWithEmailAndPassword: $e");
+      throw Exception('An unknown error occurred: $e');
     }
   }
+
 
   // [EmailAuthentication] - REGISTER
   Future<UserCredential> registerWithEmailAndPassword(

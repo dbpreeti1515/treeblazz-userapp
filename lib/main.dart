@@ -127,47 +127,85 @@ import 'features/static/splash/screens/splash_intro_screen.dart';
 
 var uuid = Uuid();
 
+// void main() async {
+//   WidgetsFlutterBinding.ensureInitialized();
+//
+//   /// Restrict orientation
+//   await SystemChrome.setPreferredOrientations([
+//     DeviceOrientation.portraitUp,
+//     DeviceOrientation.portraitDown,
+//   ]);
+//
+//   /// Initialize local storage
+//   await GetStorage.init();
+//
+//   /// Initialize Firebase
+//   await Firebase.initializeApp(
+//     options: DefaultFirebaseOptions.currentPlatform,
+//   ).then((FirebaseApp value) {
+//     Get.put(AuthRepository());
+//   });
+//
+//   /// Initialize Firebase App Check
+//   await FirebaseAppCheck.instance.activate(
+//     androidProvider: AndroidProvider.debug,
+//     appleProvider: AppleProvider.appAttest,
+//     webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
+//   );
+//
+//   /// Initialize Crashlytics
+//   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+//   FlutterError.onError = (errorDetails) {
+//     FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+//   };
+//   PlatformDispatcher.instance.onError = (error, stack) {
+//     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+//     return true;
+//   };
+//
+//   /// Initialize Notifications
+//  // final notificationService = NotificationService();
+//   //await notificationService.initializeNotifications();
+//
+//   runApp(MyApp());
+// }
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  /// Restrict orientation
+  // Restrict orientation
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
 
-  /// Initialize local storage
+  // Initialize local storage
   await GetStorage.init();
 
-  /// Initialize Firebase
+  // Initialize Firebase first
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
-  ).then((FirebaseApp value) {
-    Get.put(AuthRepository());
-  });
+  );
 
-  /// Initialize Firebase App Check
+  // ✅ Activate Firebase App Check immediately after Firebase init
   await FirebaseAppCheck.instance.activate(
-    androidProvider: AndroidProvider.debug,
+    androidProvider: AndroidProvider.debug, // switch to playIntegrity for release
     appleProvider: AppleProvider.appAttest,
     webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
   );
 
-  /// Initialize Crashlytics
+  // ✅ Only now register repositories dependent on Firebase
+  Get.put(AuthRepository());
+  Get.put(NetworkManager());
+
+  // Setup Crashlytics
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-  FlutterError.onError = (errorDetails) {
-    FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
-  };
   PlatformDispatcher.instance.onError = (error, stack) {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
     return true;
   };
 
-  /// Initialize Notifications
- // final notificationService = NotificationService();
-  //await notificationService.initializeNotifications();
-
-  runApp(MyApp());
+  // Finally run the app
+  runApp(const MyApp());
 }
 
 class MyApp extends StatefulWidget {

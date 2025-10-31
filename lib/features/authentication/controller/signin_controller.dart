@@ -34,15 +34,18 @@ class SignInController extends GetxController {
   final userController = Get.put(UserController());
   final userRepository = Get.put(UserRepository());
 
-  // @override
-  // void onInit() {
-  //   emailController.text = localStorage.read("REMEMBER_ME_EMAIL");
-  //   passwordController.text = localStorage.read("REMEMBER_ME_PASSWORD");
-  //   super.onInit();
-  // }
-
+  @override
+  void onInit() {
+   // emailController.text = localStorage.read("REMEMBER_ME_EMAIL");
+   // passwordController.text = localStorage.read("REMEMBER_ME_PASSWORD");
+    emailController.text = 'preetivishwakarma154@gmail.com';
+    passwordController.text = 'Preeti@123';
+    super.onInit();
+  }
   Future<void> emailAndPasswordSignIn() async {
     try {
+      print("🚀 emailAndPasswordSignIn() called");
+
       // Start Loading
       FullScreenLoader.openLoadingDialog(
         "Logging you in...",
@@ -51,6 +54,7 @@ class SignInController extends GetxController {
 
       // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
+      print("🌐 Internet connected: $isConnected");
       if (!isConnected) {
         MySnackBar.customToast(message: AppText.noInternetMessage);
         FullScreenLoader.stopLoading();
@@ -58,7 +62,9 @@ class SignInController extends GetxController {
       }
 
       // Form Validation
-      if (!signInFormKey.currentState!.validate()) {
+      final isFormValid = signInFormKey.currentState!.validate();
+      print("🧾 Form valid: $isFormValid");
+      if (!isFormValid) {
         FullScreenLoader.stopLoading();
         return;
       }
@@ -66,42 +72,42 @@ class SignInController extends GetxController {
       // Save Data if Remember Me is selected
       if (rememberMe.value) {
         localStorage.write("REMEMBER_ME_EMAIL", emailController.text.trim());
-        localStorage.write(
-            "REMEMBER_ME_PASSWORD", passwordController.text.trim());
+        localStorage.write("REMEMBER_ME_PASSWORD", passwordController.text.trim());
+        print("💾 Remember me credentials saved");
       }
 
       // Signin user using Email & Password Authentication
-      final userCredential =
-          await AuthRepository.instance.signinWithEmailAndPassword(
+      print("🔑 Signing in user with email: ${emailController.text.trim()}");
+      final userCredential = await AuthRepository.instance.signinWithEmailAndPassword(
         emailController.text.trim(),
         passwordController.text.trim(),
       );
 
-      // Print out the user credentials for debugging
-      print(
-          "UserCredential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}");
+      print("✅ Firebase sign-in success. UserCredential: ${userCredential.user}");
+      print("User email: ${userCredential.user?.email}, UID: ${userCredential.user?.uid}");
 
       // Fetch user data from Firestore (check if user exists)
+      print("📥 Fetching Firestore user details...");
       final user = await userRepository.fetchUserDetails();
 
-      // If the user does not exist or the user document is empty, show error
+      // If user does not exist or Firestore document is empty
       if (user.id.isEmpty) {
+        print("❌ No Firestore user found for UID: ${userCredential.user?.uid}");
         await GoogleSignIn().signOut();
-        // Remove the user data from the local storage
-        //  await AppLocalStorage.reset();
         await FirebaseAuth.instance.signOut();
-        print("User not found");
 
         MySnackBar.showError(
-            title: 'User not found.', message: 'Please create an account.');
+          title: 'User not found.',
+          message: 'Please create an account.',
+        );
         FullScreenLoader.stopLoading();
         return;
       }
 
-      // Print out user data
-      print("User: $user and ${user.email} and ${user.role}");
+      print("👤 Firestore user data: ${user.toJson()}");
 
-      // Role-based validation: Check user's role
+      // Role-based validation
+      print("🔍 Checking user role: ${user.role}");
       if (user.role == Role.user) {
         AuthRepository.instance.screenRedirect();
         MySnackBar.showSuccess(
@@ -109,39 +115,45 @@ class SignInController extends GetxController {
           message: 'Welcome ${user.userName}',
         );
       } else {
-        GoogleSignIn().signOut();
-        // Remove the user data from the local storage
-        // await AppLocalStorage.reset();
+        print("⚠️ Role mismatch: ${user.role}. Logging out.");
+        await GoogleSignIn().signOut();
         await FirebaseAuth.instance.signOut();
 
         MySnackBar.showError(
-            title: 'User not found.', message: 'Please create an account.');
+          title: 'User not found.',
+          message: 'Please create an account.',
+        );
       }
 
-      // Remove loader and clear the input fields
+      // Remove loader and clear input fields
       FullScreenLoader.stopLoading();
       emailController.clear();
       passwordController.clear();
+      print("🎉 Login completed successfully");
 
-      // Show success message
     } on FirebaseAuthException catch (e, stackTrace) {
       FullScreenLoader.stopLoading();
+      print("🔥 FirebaseAuthException: ${e.code}, ${e.message}");
+      print("Stack trace: $stackTrace");
+
       if (e.code == 'user-not-found') {
         MySnackBar.showError(title: 'No user found for that email.');
       } else if (e.code == 'wrong-password') {
         MySnackBar.showError(title: 'Wrong password provided.');
+      } else if (e.code == 'invalid-email') {
+        MySnackBar.showError(title: 'Invalid email format.');
       } else {
-        print('Stack trace: $stackTrace and error: $e');
         MySnackBar.showError(title: e.message ?? 'Something went wrong.');
       }
     } catch (e, stackTrace) {
-      print('Stack trace: $stackTrace and error: $e');
       FullScreenLoader.stopLoading();
+      print("💥 Unexpected error: $e");
+      print("Stack trace: $stackTrace");
       MySnackBar.showError(title: e.toString());
     }
   }
 
-  // -- Email and Password Signin
+  //
   // Future<void> emailAndPasswordSignIn() async {
   //   try {
   //     // Start Loading
@@ -153,17 +165,13 @@ class SignInController extends GetxController {
   //     // Check Internet connectivity
   //     final isConnected = await NetworkManager.instance.isConnected();
   //     if (!isConnected) {
-  //       MySnackBar.customToast(
-  //         message: AppText.noInternetMessage,
-  //       );
-  //       // Remove Loader
+  //       MySnackBar.customToast(message: AppText.noInternetMessage);
   //       FullScreenLoader.stopLoading();
   //       return;
   //     }
   //
   //     // Form Validation
   //     if (!signInFormKey.currentState!.validate()) {
-  //       // Remove Loader
   //       FullScreenLoader.stopLoading();
   //       return;
   //     }
@@ -174,50 +182,61 @@ class SignInController extends GetxController {
   //       localStorage.write(
   //           "REMEMBER_ME_PASSWORD", passwordController.text.trim());
   //     }
-  //     print("Signin");
-  //     // Signin user using Email & Password Authenticaton
-  //     await AuthRepository.instance.signinWithEmailAndPassword(
+  //
+  //     // Signin user using Email & Password Authentication
+  //     final userCredential =
+  //         await AuthRepository.instance.signinWithEmailAndPassword(
   //       emailController.text.trim(),
   //       passwordController.text.trim(),
   //     );
   //
-  //     // Remove Loader
-  //     final authUser = AuthRepository.instance.authUser;
-  //     if (authUser == null) {
-  //       FullScreenLoader.stopLoading();
-  //       MySnackBar.showError(title: 'Authentication failed.');
-  //       return;
-  //     }
+  //     // Print out the user credentials for debugging
+  //     print(
+  //         "UserCredential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}");
   //
-  //     // Fetch user data from Firestore
+  //     // Fetch user data from Firestore (check if user exists)
   //     final user = await userRepository.fetchUserDetails();
   //
-  //     if (user == null) {
+  //     // If the user does not exist or the user document is empty, show error
+  //     if (user.id.isEmpty) {
+  //       await GoogleSignIn().signOut();
+  //       // Remove the user data from the local storage
+  //       //  await AppLocalStorage.reset();
+  //       await FirebaseAuth.instance.signOut();
+  //       print("User not found");
+  //
+  //       MySnackBar.showError(
+  //           title: 'User not found.', message: 'Please create an account.');
   //       FullScreenLoader.stopLoading();
-  //       MySnackBar.showError(title: 'User record not found.');
   //       return;
   //     }
   //
+  //     // Print out user data
+  //     print("User: $user and ${user.email} and ${user.role}");
+  //
+  //     // Role-based validation: Check user's role
+  //     if (user.role == Role.user) {
+  //       AuthRepository.instance.screenRedirect();
+  //       MySnackBar.showSuccess(
+  //         title: 'Logged in successfully',
+  //         message: 'Welcome ${user.userName}',
+  //       );
+  //     } else {
+  //       GoogleSignIn().signOut();
+  //       // Remove the user data from the local storage
+  //       // await AppLocalStorage.reset();
+  //       await FirebaseAuth.instance.signOut();
+  //
+  //       MySnackBar.showError(
+  //           title: 'User not found.', message: 'Please create an account.');
+  //     }
+  //
+  //     // Remove loader and clear the input fields
   //     FullScreenLoader.stopLoading();
   //     emailController.clear();
   //     passwordController.clear();
   //
-  //     print(
-  //         'Role:  user: ${user.role} and ${Role.user} email is ${user.email}');
-  //
-  //     // Navigate based on role
-  //     // if (role == Role.user) {
-  //     //   AuthRepository.instance.screenRedirect();
-  //     //
-  //     //     MySnackBar.showSuccess(
-  //     //       title: 'Congratulations',
-  //     //       message: 'You have successfully logged in.',
-  //     //     );// Normal user
-  //     // } else  {
-  //     //   MySnackBar.showError(title: 'User not found.');
-  //     // }
-  //
-  //     // Optionally: show success toast
+  //     // Show success message
   //   } on FirebaseAuthException catch (e, stackTrace) {
   //     FullScreenLoader.stopLoading();
   //     if (e.code == 'user-not-found') {
@@ -228,15 +247,14 @@ class SignInController extends GetxController {
   //       print('Stack trace: $stackTrace and error: $e');
   //       MySnackBar.showError(title: e.message ?? 'Something went wrong.');
   //     }
-  //   } catch (e) {
-  //     // Remove Loader
+  //   } catch (e, stackTrace) {
+  //     print('Stack trace: $stackTrace and error: $e');
   //     FullScreenLoader.stopLoading();
-  //     // Show some Generic Error to the user
   //     MySnackBar.showError(title: e.toString());
   //   }
   // }
 
-  // -- Google SignIn Authentication
+
   Future<void> googleSignIn() async {
     final userController = Get.put(UserController());
     try {

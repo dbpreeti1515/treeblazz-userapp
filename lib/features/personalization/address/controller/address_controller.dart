@@ -63,7 +63,7 @@ class AddressController extends GetxController {
     super.onInit();
     initialAddressSetup();
     addressController.addListener(() {
-      _onChange();
+      onChange();
     });
   }
 
@@ -83,7 +83,7 @@ class AddressController extends GetxController {
   }
 
   // OnChange Address Controller
-  void _onChange() async {
+  void onChange() async {
     //
     if (_sessionToken.isEmpty) _sessionToken = uuid.v4();
     // Auto Adreess Suggestions
@@ -93,11 +93,12 @@ class AddressController extends GetxController {
     );
 
 
+
     // Filter only US addresses from the list
     _addressList.value = _addressList.value.where((address) {
       return isAddressFromUS(address['description']);
     }).toList();
-    // _addressList.first.toString().log("Address List");
+     _addressList.toString().log("Address List");
   }
 
   // Set Selected Address

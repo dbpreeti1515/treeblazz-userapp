@@ -31,6 +31,7 @@ class GoogleAutoCompleteAddressWidget extends StatelessWidget {
           controller: addressController.addressController,
           heading: "Search Address",
           fillColor: AppColor.white,
+          onChanged: (value) => addressController.onChange(),
         ),
         Obx(
           () => Visibility(

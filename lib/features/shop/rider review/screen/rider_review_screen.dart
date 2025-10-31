@@ -90,18 +90,20 @@ class RiderReviewScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.062,
-          vertical: height * 0.02,
-        ),
-        child: SizedBox(
-          height: height * 0.075,
-          child: CustomButton(
-            text: "Submit",
-            onTap: () => Navigator.of(context).pop(),
-            vspacing: height * 0.02,
-            fontSize: width * 0.05,
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: width * 0.062,
+            vertical: height * 0.02,
+          ),
+          child: SizedBox(
+            height: height * 0.075,
+            child: CustomButton(
+              text: "Submit",
+              onTap: () => Navigator.of(context).pop(),
+              vspacing: height * 0.02,
+              fontSize: width * 0.05,
+            ),
           ),
         ),
       ),

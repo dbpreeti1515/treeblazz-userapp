@@ -87,16 +87,18 @@ class AddNewAddresScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: height * 0.01,
-          horizontal: width * 0.045,
-        ),
-        child: SizedBox(
-          height: height * 0.07,
-          child: CustomButton(
-            text: "Save",
-            onTap: () => addressController.addAddress(),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: height * 0.01,
+            horizontal: width * 0.045,
+          ),
+          child: SizedBox(
+            height: height * 0.07,
+            child: CustomButton(
+              text: "Save",
+              onTap: () => addressController.addAddress(),
+            ),
           ),
         ),
       ),

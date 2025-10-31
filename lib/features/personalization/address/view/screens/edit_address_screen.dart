@@ -87,40 +87,42 @@ class EditAddressScreen extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: height * 0.01,
-          horizontal: width * 0.045,
-        ),
-        child: SizedBox(
-          height: height * 0.07,
-          child: Row(
-            children: [
-              Expanded(
-                child: CustomButton(
-                  text: "Update",
-                  onTap: () => addressController.updateAddress(),
-                ),
-              ),
-              SizedBox(width: width * 0.02),
-              Expanded(
-                child: CustomButton(
-                  buttonColor: AppColor.black,
-                  text: "Delete",
-                  onTap: () => showDialog(
-                    context: context,
-                    builder: (BuildContext context) {
-                      return WarningPopup(
-                        title: "Delete Address",
-                        message:
-                            "Are you sure you want to delete this address?",
-                        onConfirm: () => addressController.deleteAddress(),
-                      );
-                    },
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: height * 0.01,
+            horizontal: width * 0.045,
+          ),
+          child: SizedBox(
+            height: height * 0.07,
+            child: Row(
+              children: [
+                Expanded(
+                  child: CustomButton(
+                    text: "Update",
+                    onTap: () => addressController.updateAddress(),
                   ),
                 ),
-              ),
-            ],
+                SizedBox(width: width * 0.02),
+                Expanded(
+                  child: CustomButton(
+                    buttonColor: AppColor.black,
+                    text: "Delete",
+                    onTap: () => showDialog(
+                      context: context,
+                      builder: (BuildContext context) {
+                        return WarningPopup(
+                          title: "Delete Address",
+                          message:
+                              "Are you sure you want to delete this address?",
+                          onConfirm: () => addressController.deleteAddress(),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

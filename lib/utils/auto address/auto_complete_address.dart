@@ -14,6 +14,7 @@ class AddressAutocomplete {
     try {
       var response = await http.get(Uri.parse(request));
       var data = jsonDecode(response.body);
+      print('address suggestion response $data');
       if (response.statusCode == 200) {
         return data['predictions'];
       } else {

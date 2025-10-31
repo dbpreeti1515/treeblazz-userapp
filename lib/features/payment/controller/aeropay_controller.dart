@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:uuid/uuid.dart';
@@ -13,14 +14,18 @@ import '../../../data/models/order_model.dart';
 import '../../../data/models/transection_model.dart';
 import '../../../data/repositories/user_repository.dart';
 import 'package:http/http.dart' as http;
+import '../../../utils/comman/my_text.dart';
+import '../../../utils/constant/app_images.dart';
 import '../../../utils/helper/random_orderId_generator.dart';
 import '../../shop/cart/controller/cart_controller.dart';
 import '../../shop/checkout/view/screens/order_placed_screen.dart';
 import '../../shop/product/repositories/product_repositories.dart';
 import '../../shop/order/repositories/order_repository.dart';
 import '../../shop/order/controller/order_controller.dart';
+import '../screen/widgets/payment_dialogs.dart';
 
 class AeropayController extends GetxController {
+  static AeropayController get instance => Get.find<AeropayController>();
   static const String apiKey = "8e7291d8-d637-40c6-85fa-14883892e884";
   static const String apiSecret = "dc4d22e3-9f8a-43c6-b8a9-c515aea28850";
   static const String merchantId = "1584";
@@ -39,45 +44,15 @@ class AeropayController extends GetxController {
   final userController = UserController.instance;
   final userRepository = UserRepository.instance;
   final selectedIndex = RxnInt();
+  RxList<BankAccountModelDetails> bankAccounts =
+      <BankAccountModelDetails>[].obs;
+  RxString bankId = ''.obs;
 
   void selectAccount(int index) => selectedIndex.value = index;
-  // Step 1: Get Merchant Token
-  // Future<void> initializeAeropay(
-  //     BankAccountModelDetails? selectedAccount,PaymentFlowType paymentFlowType ) async {
-  //   try {
-  //     print("Initializing Aeropay");
-  //     isLoading.value = true;
-  //     status.value = "Initializing...";
-  //     if (selectedAccount != null) {
-  //       print("Generating merchant token selected");
-  //       //generate merchant token for selected account
-  //       userForMerchantToken.value =
-  //           await _getUserForMerchantToken(selectedAccount.consumerId ?? '');
-  //       //get aerosync widget credentials
-  //       await _getAerosyncWidgetCredentials(userForMerchantToken.value);
-  //     } else {
-  //       //generate merchant token
-  //       print("Generating merchant token");
-  //       merchantToken.value = await _getMerchantToken();
-  //       //create or fetch user
-  //       userId.value = await _createOrFetchUser(merchantToken.value);
-  //       //generate merchant token for user
-  //       userForMerchantToken.value =
-  //           await _getUserForMerchantToken(userId.value);
-  //       //get aerosync widget credentials
-  //       await _getAerosyncWidgetCredentials(userForMerchantToken.value);
-  //     }
-  //
-  //     status.value = "Ready to connect bank account!";
-  //   } catch (e) {
-  //     status.value = "Init failed: $e";
-  //   }
-  // }
-
   Future<void> initializeAeropay(
-      BankAccountModelDetails? selectedAccount,
-      PaymentFlowType paymentFlowType,
-      ) async {
+    BankAccountModelDetails? selectedAccount,
+    PaymentFlowType paymentFlowType,
+  ) async {
     try {
       print("Initializing Aeropay");
       isLoading.value = true;
@@ -85,14 +60,12 @@ class AeropayController extends GetxController {
 
       switch (paymentFlowType) {
         case PaymentFlowType.newUser:
-
-
-            print("Generating merchant token");
-            merchantToken.value = await _getMerchantToken();
-            userId.value = await _createOrFetchUser(merchantToken.value);
-            userForMerchantToken.value =
-            await _getUserForMerchantToken(userId.value);
-            await _getAerosyncWidgetCredentials(userForMerchantToken.value);
+          print("Generating merchant token");
+          merchantToken.value = await _getMerchantToken();
+          userId.value = await _createOrFetchUser(merchantToken.value);
+          userForMerchantToken.value =
+              await _getUserForMerchantToken(userId.value);
+          await _getAerosyncWidgetCredentials(userForMerchantToken.value);
 
           break;
 
@@ -100,11 +73,25 @@ class AeropayController extends GetxController {
 
           // Network user goes through MFA (/confirmUser flow)
           merchantToken.value = await _getMerchantToken();
-          userId.value =  await _createOrFetchUser( merchantToken.value);
-          //userId.value = await _confirmUserWithMFA(); // simulate MFA flow
+          userId.value = await _createOrFetchUser(merchantToken.value);
+         // if (bankAccounts.isNotEmpty) {
+            final selectedBankId = await BankAccountSelectionDialog.show(
+              Get.context!,
+              bankAccounts,
+            );
+
+            if (selectedBankId != null) {
+              bankId.value = selectedBankId;
+            }
+          // } else {
+          //   // _showErrorDialog(Get.context!, "None of connected account found");
+          // }
+
+          //  userId.value = await _confirmUserWithMFA(); // simulate MFA flow
           userForMerchantToken.value =
-          await _getUserForMerchantToken(userId.value);
+              await _getUserForMerchantToken(userId.value);
           await _getAerosyncWidgetCredentials(userForMerchantToken.value);
+
           break;
 
         case PaymentFlowType.returningUser:
@@ -114,20 +101,19 @@ class AeropayController extends GetxController {
             throw Exception("Returning user flow requires a selected account.");
           }
           userForMerchantToken.value =
-          await _getUserForMerchantToken(selectedAccount.consumerId ?? '');
+              await _getUserForMerchantToken(selectedAccount.consumerId ?? '');
           await _getAerosyncWidgetCredentials(userForMerchantToken.value);
           break;
       }
 
       status.value = "Ready to connect bank account!";
-    } catch (e) {
-      print("Error initializing Aeropay: $e");
+    } catch (e, stackTrack) {
+      print("Error initializing Aeropay: $e and stackTrack $stackTrack");
       status.value = "Init failed: $e";
     } finally {
       isLoading.value = false;
     }
   }
-
 
   Future<String> _getMerchantToken() async {
     final response = await http.post(
@@ -146,6 +132,7 @@ class AeropayController extends GetxController {
   }
 
   Future<String> _createOrFetchUser(String token) async {
+    try {
     var user = userController.user.value.userName;
     String email = userController.user.value.email;
     var phone = userController.user.value.phone;
@@ -166,9 +153,35 @@ class AeropayController extends GetxController {
       }),
     );
     final data = json.decode(response.body);
-    print('User Created: $data');
+    log('User Created: $data');
+    if (data['success'] == true) {
+    userId.value = data['user']['userId'] ?? '';
+    for (var bankAccount in data['user']['bankAccounts']) {
+      bankAccounts.add(BankAccountModelDetails(
+        bankDetailsId: bankAccount['bankAccountId'],
+        consumerId: bankAccount['userId'],
+        accountType: bankAccount['accountType'],
+        accountLast4: bankAccount['accountLast4']?.toString(),
+        bankName: bankAccount['bankName'],
+        name: bankAccount['name'],
+        externalBankAccountId: bankAccount['externalBankAccountId'],
+        isSelected: _parseBool(bankAccount['isSelected']),
+        linked: _parseBool(bankAccount['linked']),
+        lastTransactionId: bankAccount['lastTransactionId'],
+        status: bankAccount['status'],
+        createdDate: _parseInt(bankAccount['createdDate']),
+      ));
+    }
     return data['user']['userId'] ?? '';
-  }
+    }else {
+      Get.back();
+      Get.snackbar('Error', 'Failed to create user: ${data['error'] ?? 'Unknown error'}',backgroundColor: Colors.red, colorText: Colors.white);
+      throw Exception('Failed to create user: ${data['error']['message'] ?? 'Unknown error'}');
+    }
+  }catch (e) {
+    log('Error creating user: $e');
+    return '';
+  }}
 
   Future<String> _getUserForMerchantToken(String userId) async {
     final response = await http.post(
@@ -208,62 +221,73 @@ class AeropayController extends GetxController {
   var bankDetailsUuid = const Uuid();
   Future<void> linkBankAccount(
       String widgetUserId, String widgetUserPassword) async {
-    status.value = "Linking bank account...";
-    final response = await http.post(
-      Uri.parse('https://api.sandbox-pay.aero.inc/linkAccountFromAggregator'),
-      headers: {
-        'Content-Type': 'application/json',
-        'accept': 'application/json',
-        'authorizationToken': 'Bearer ${userForMerchantToken.value}',
-      },
-      body: json.encode({
-        'user_id': widgetUserId,
-        'user_password': widgetUserPassword,
-        'aggregator': 'aerosync',
-      }),
-    );
-    if (response.statusCode == 200) {
-      final data = json.decode(response.body);
+    try {
+      status.value = "Linking bank account...";
+      log(status.value);
+      final response = await http.post(
+        Uri.parse('https://api.sandbox-pay.aero.inc/linkAccountFromAggregator'),
+        headers: {
+          'Content-Type': 'application/json',
+          'accept': 'application/json',
+          'authorizationToken': 'Bearer ${userForMerchantToken.value}',
+        },
+        body: json.encode({
+          'user_id': widgetUserId,
+          'user_password': widgetUserPassword,
+          'aggregator': 'aerosync',
+        }),
+      );
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        log('here is linking response ${data}');
+        status.value = data['success'].toString();
+        if (status.value == 'true') {
+          List<BankAccountModelDetails> accounts = [];
+          final accountList = userController.user.value.accounts;
+          print('account adding');
+          accounts.add(BankAccountModelDetails(
+            appUserId: widgetUserId,
+            bankDetailsId: bankDetailsUuid.v4(),
+            consumerId: data['userBankInfo']['userId'],
+            userForMerchantToken: userForMerchantToken.value,
+            bankAccountId: data['userBankInfo']['bankAccountId'],
+            linked: true,
+            lastTransactionId: data['userBankInfo']['accountLast4'],
+          ));
+          // Parsing the addresses to json
+          // List<Map<String, dynamic>> updatedBankDetails =
+          // accountList.map((address) => address.toJson()).toList();
+          // updatedBankDetails.insert(0, newAddress.toJson());
+          List<Map<String, dynamic>> accountsJson =
+              accounts.map((a) => a.toJson()).toList();
+          print('account added');
 
-      status.value = data['success'].toString();
-      if (status.value == 'true') {
-        List<BankAccountModelDetails> accounts = [];
-        final accountList = userController.user.value.accounts;
-        accounts.add(BankAccountModelDetails(
-          appUserId: widgetUserId,
-          bankDetailsId: bankDetailsUuid.v4(),
-          consumerId: data['userBankInfo']['userId'],
-          userForMerchantToken: userForMerchantToken.value,
-          bankAccountId: data['userBankInfo']['bankAccountId'],
-          linked: true,
-          lastTransactionId: data['userBankInfo']['accountLast4'],
-        ));
-        // Parsing the addresses to json
-        // List<Map<String, dynamic>> updatedBankDetails =
-        // accountList.map((address) => address.toJson()).toList();
-        // updatedBankDetails.insert(0, newAddress.toJson());
-        List<Map<String, dynamic>> accountsJson =
-            accounts.map((a) => a.toJson()).toList();
+          final userData = {
+            'accounts': accountsJson,
+          };
+          await userRepository.updateSingleField(userData);
+          log('updated the user data');
 
-        final userData = {
-          'accounts': accountsJson,
-        };
-        await userRepository.updateSingleField(userData);
-
-        initiatePayment(
-            data['userBankInfo']['userId'],
-            data['userBankInfo']['bankAccountId'],
-            userForMerchantToken.value,
-            bankDetailsUuid.v4());
+          initiatePayment(
+              data['userBankInfo']['userId'],
+              data['userBankInfo']['bankAccountId'],
+              userForMerchantToken.value,
+              bankDetailsUuid.v4());
+        }
+      } else {
+        isLoading.value = false;
+        status.value = "Failed to link account: ${response.body}";
       }
-    } else {
+    } catch (e, stackTrack) {
       isLoading.value = false;
-      status.value = "Failed to link account: ${response.body}";
+      status.value = "Failed to link account: $e";
+      log("linking failed $e and $stackTrack");
     }
   }
 
   Future<void> initiatePayment(String userUuid, String bankAccountId,
       String userForMerchantToken, String cardId) async {
+    isLoading.value = true;
     final cartController = CartController.instance;
     final response = await http.post(
       Uri.parse('https://api.sandbox-pay.aero.inc/transaction'),
@@ -274,7 +298,8 @@ class AeropayController extends GetxController {
       },
       body: json.encode({
         "amount":
-            "${cartController.orderTotal.value}", // Replace with your test amount
+        //"1",
+           "${cartController.orderTotal.value}", // Replace with your test amount
         "merchantId": merchantId,
         "uuid": DateTime.now().millisecondsSinceEpoch.toString(),
         "userUuid": userUuid,
@@ -285,46 +310,60 @@ class AeropayController extends GetxController {
     if (response.statusCode == 200) {
       // Show confirmation! Payment success
       final data = json.decode(response.body);
-      var transactionUuid = const Uuid();
-      final orderId = await orderUpdateFirebase();
+      if (data['success'] == true) {
+        var transactionUuid = const Uuid();
+        // final orderId = await orderUpdateFirebase();
 
-      //   Store the transaction in the database
-      final transactionModel = TransactionModel(
-        itemPrice: cartController.totalCartAmount.toStringAsFixed(2),
-        taxFee: cartController.orderTax.toStringAsFixed(2),
-        serviceFee: cartController.serviceFee.toStringAsFixed(2),
-        shippingFee: cartController.orderShipping.toStringAsFixed(2),
-        discount: cartController.orderDiscount.toStringAsFixed(2),
-        totalAmount: '54',
-        userId: FirebaseAuth.instance.currentUser!.uid,
-        currency: TransactionCurrency(type: "USD", defaultValue: "USD"),
-        cardId: cardId,
-        orderId: orderId,
-        transactionId: transactionUuid.v4(),
-        timestamps: TransactionTimestamps(
-            createdAt: DateTime.now().toString(),
-            updatedAt: DateTime.now().toString()),
-        paymentStatus: TransactionPaymentStatus(
-            type: data['success'] as bool,
-            paymentStatus: data['success'] == 'true' ? 'completed' : 'failed'),
-      );
-      //    await DatabaseService(uid: FirebaseAuth.instance.currentUser!.uid).updateData('Transactions', transactionModel.toMap());
-      isLoading.value = false;
-      Navigator.pop(Get.context!);
+        //   Store the transaction in the database
+        // final transactionModel = TransactionModel(
+        //   itemPrice: cartController.totalCartAmount.toStringAsFixed(2),
+        //   taxFee: cartController.orderTax.toStringAsFixed(2),
+        //   serviceFee: cartController.serviceFee.toStringAsFixed(2),
+        //   shippingFee: cartController.orderShipping.toStringAsFixed(2),
+        //   discount: cartController.orderDiscount.toStringAsFixed(2),
+        //   totalAmount: '54',
+        //   userId: FirebaseAuth.instance.currentUser!.uid,
+        //   currency: TransactionCurrency(type: "USD", defaultValue: "USD"),
+        //   cardId: cardId,
+        //   orderId: orderId,
+        //   transactionId: transactionUuid.v4(),
+        //   timestamps: TransactionTimestamps(
+        //       createdAt: DateTime.now().toString(),
+        //       updatedAt: DateTime.now().toString()),
+        //   paymentStatus: TransactionPaymentStatus(
+        //       type: data['success'] as bool,
+        //       paymentStatus: data['success'] == 'true' ? 'completed' : 'failed'),
+        // );
+        isLoading.value = false;
+        Navigator.pop(Get.context!);
 
-      await FirebaseFirestore.instance
-          .collection("Transactions")
-          .doc()
-          .set(transactionModel.toJson());
+        Get.snackbar("Transaction Successful", "Payment completed! Thank you",
+            snackPosition: SnackPosition.BOTTOM,
+            backgroundColor: Colors.greenAccent);
+        //
+        // await FirebaseFirestore.instance
+        //     .collection("Transactions")
+        //     .doc()
+        //     .set(transactionModel.toJson());
 
-      Get.to(() => const OrderPlacedScreen());
+        Get.to(() => const OrderPlacedScreen());
+      } else {
+        log('Payment failed: ${response.body}');
+        Get.snackbar("Payment Failed", data['error'],
+            backgroundColor: Colors.red);
+        isLoading.value = false;
+        Navigator.pop(Get.context!);
+      }
     } else {
       // Handle error
+      log('Payment failed: ${response.body}');
       Get.snackbar("Payment Failed", response.body,
           backgroundColor: Colors.red);
       isLoading.value = false;
+      Navigator.pop(Get.context!);
     }
   }
+
   Future<String> _confirmUserWithMFA({
     required String email,
     required String otpCode,
@@ -351,7 +390,8 @@ class AeropayController extends GetxController {
       if (data['success'] == true && data['userId'] != null) {
         return data['userId'];
       } else {
-        throw Exception('OTP verification failed: ${data['error'] ?? 'Unknown error'}');
+        throw Exception(
+            'OTP verification failed: ${data['error'] ?? 'Unknown error'}');
       }
     } else {
       throw Exception('Failed to confirm user. Status: ${response.statusCode}');
@@ -397,6 +437,23 @@ class AeropayController extends GetxController {
     orders.refresh();
 
     return orderId ?? "null";
+  }
+
+  bool? _parseBool(dynamic value) {
+    if (value == null) return null;
+    if (value is bool) return value;
+    if (value is int) return value == 1;
+    if (value is String) {
+      return value.toLowerCase() == 'true' || value == '1';
+    }
+    return null;
+  }
+
+  int? _parseInt(dynamic value) {
+    if (value == null) return null;
+    if (value is int) return value;
+    if (value is String) return int.tryParse(value);
+    return null;
   }
 
 

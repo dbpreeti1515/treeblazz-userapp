@@ -87,7 +87,7 @@ class BankMethodTile extends StatelessWidget {
                            ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.start,
-                            spacing: width*0.1,
+                            spacing: width*0.05,
                             children: [
                               // Left side text
 
