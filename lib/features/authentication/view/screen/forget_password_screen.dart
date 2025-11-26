@@ -2,8 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/authentication/controller/forget_password_controller.dart';
-import 'package:tree_blazz_01/features/authentication/view/screen/reset_password_screen.dart';
-import 'package:tree_blazz_01/features/authentication/view/screen/signin_screen.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';

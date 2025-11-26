@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
 class HorizontalProductCardShimmer extends StatelessWidget {
-  const HorizontalProductCardShimmer({Key? key}) : super(key: key);
+  const HorizontalProductCardShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {

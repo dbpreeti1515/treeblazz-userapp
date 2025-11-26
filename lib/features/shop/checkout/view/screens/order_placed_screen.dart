@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tree_blazz_01/features/static/navigation%20menu/controller/navigation_menu_controller.dart';
+import 'package:lottie/lottie.dart';
 import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
-import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../../../../../utils/comman/my_button.dart';
 
@@ -29,11 +28,12 @@ class OrderPlacedScreen extends StatelessWidget {
             SizedBox(height: height * 0.1),
             Column(
               children: [
-                Image.asset(
-                  AppImages.payment_success,
-                  width: width * 0.5,
-                ),
-                SizedBox(height: height * 0.04),
+                // Image.asset(
+                //   AppImages.payment_success,
+                //   width: width * 0.5,ß
+                // ),
+                Lottie.asset(AppImages.successAnimation),
+                SizedBox(height: height * 0.03),
                 MyTextSansPro(
                   text: "Congratulations!",
                   fontSize: width * 0.068,
@@ -60,7 +60,6 @@ class OrderPlacedScreen extends StatelessWidget {
                   fontSize: width * 0.043,
                   buttonColor: AppColor.redColor,
                 ),
-
               ],
             )
           ],

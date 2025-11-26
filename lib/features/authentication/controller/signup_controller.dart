@@ -1,8 +1,5 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tree_blazz_01/controllers/file_picker_controller.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
@@ -13,7 +10,6 @@ import 'package:tree_blazz_01/data/models/user_model.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/data/repositories/user_repository.dart';
 import 'package:tree_blazz_01/features/personalization/address/controller/address_controller.dart';
-import 'package:tree_blazz_01/features/authentication/view/screen/verify_email_screen.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/constant/app_text.dart';
@@ -21,7 +17,6 @@ import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
-import 'package:uuid/uuid.dart';
 
 class SignupController extends GetxController {
   static SignupController get instance => Get.find();
@@ -91,15 +86,15 @@ class SignupController extends GetxController {
       }
 
       // Check if Address is Selected or not
-      if (addressController.selectedAddress.value == "") {
-        // Remove Loader
-        FullScreenLoader.stopLoading();
-        MySnackBar.showWarning(
-          title: "Address Missing",
-          message: "Please select address from the suggestions",
-        );
-        return;
-      }
+      // if (addressController.selectedAddress.value == "") {
+      //   // Remove Loader
+      //   FullScreenLoader.stopLoading();
+      //   MySnackBar.showWarning(
+      //     title: "Address Missing",
+      //     message: "Please select address from the suggestions",
+      //   );
+      //   return;
+      // }
 
       // Privacy Policy Check
       if (!_isTNCAccepted.value) {
@@ -162,16 +157,29 @@ class SignupController extends GetxController {
         phone: phoneController.text.trim(),
         profilePicture: '',
         address: [
-          AddressModel(
-            addressId: const Uuid().v4(),
-            userName: nameController.text.trim(),
-            phoneNumber: phoneController.text.trim(),
-            address: fullAddress.address,
-            city: fullAddress.city,
-            state: fullAddress.state,
-            country: fullAddress.country,
-            latitude: coordinates.latitude,
-            longitude: coordinates.longitude,
+          // AddressModel(
+          //   addressId: const Uuid().v4(),
+          //   userName: nameController.text.trim(),
+          //   phoneNumber: phoneController.text.trim(),
+          //   address: fullAddress.address,
+          //   city: fullAddress.city,
+          //   state: fullAddress.state,
+          //   country: fullAddress.country,
+          //   latitude: coordinates.latitude,
+          //   longitude: coordinates.longitude,
+          //   addressType: AddressType.home,
+          //   isDefault: true,
+          // ),
+              AddressModel(
+            addressId:'69e5eb34-bd9e-406c-8c9c-34fcfb624435' ,
+            userName: 'dff',
+            phoneNumber: '8962800598',
+            address: "Dublin, CA, USA",
+            city: "Dublin",
+            state: "CA",
+            country: "USA",
+            latitude: 37.70491080000001,
+            longitude: 121.90961580000001,
             addressType: AddressType.home,
             isDefault: true,
           ),
@@ -202,10 +210,10 @@ class SignupController extends GetxController {
       // Remove Loader
       FullScreenLoader.stopLoading();
       // Show Success Message
-      MySnackBar.showSuccess(
-        title: 'Congratulations',
-        message: 'Your account has been created! Verify email to continue.',
-      );
+      // MySnackBar.showSuccess(
+      //   title: 'Congratulations',
+      //   message: 'Your account has been created! Verify email to continue.',
+      // );
 
 
       filepickerController.clearAll(); // Clear All Images
@@ -220,7 +228,7 @@ class SignupController extends GetxController {
       // Show some Generic Error to the user'
 
 
-      MySnackBar.showWarning(title: e.toString());
+     // MySnackBar.showWarning(title: e.toString());
       debugPrintStack(label: "SIGNUP ERROR", stackTrace: stackTrace);
       rethrow; // <- Let it go to Crashlytics with full context
     }

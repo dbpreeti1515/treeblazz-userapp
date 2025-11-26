@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tree_blazz_01/features/shop/home/view/widgets/home_featured_deals_widget.dart';
 import 'package:tree_blazz_01/features/shop/product/controller/product_controller.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/comman/product%20card/vertical_product_card.dart';

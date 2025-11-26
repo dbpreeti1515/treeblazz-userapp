@@ -159,7 +159,6 @@ import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/payment/screen/widgets/payment_option.dart';
 import '../../../../data/models/bank_account_details_model.dart';
 import '../../../../utils/comman/my_button.dart';
-import '../../../../utils/constant/app_colors.dart';
 import '../../controller/aeropay_controller.dart';
 import '../../controller/payment_handle_controller.dart';
 
@@ -210,7 +209,7 @@ class PaymentMethodList extends StatelessWidget {
                       border: Border.all(
                         color: isSelected
                             ? Colors.blueAccent
-                            : Colors.blueAccent.withOpacity(0.6),
+                            : Colors.grey,
                         width: 1.5,
                       ),
                       borderRadius: BorderRadius.circular(12),

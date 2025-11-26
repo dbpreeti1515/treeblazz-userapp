@@ -9,11 +9,11 @@ class WarningPopup extends StatelessWidget {
   final VoidCallback onConfirm;
 
   const WarningPopup({
-    Key? key,
+    super.key,
     required this.title,
     required this.message,
     required this.onConfirm,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

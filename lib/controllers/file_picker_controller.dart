@@ -43,7 +43,7 @@ class FilePickerController extends GetxController {
       MySnackBar.customToast(message: "Permission denied");
       return;
     }
-    final List<XFile>? pickedImages = await _picker.pickMultiImage();
+    final List<XFile> pickedImages = await _picker.pickMultiImage();
     if (pickedImages != null) {
       _images.addAll(pickedImages);
     }

@@ -133,10 +133,6 @@ import 'package:tree_blazz_01/data/models/document_verification_model.dart';
 //     return 'UserModel{id: $id, userName: $userName, email: $email, phone: $phone, profilePicture: $profilePicture, address: $address, userDocuments: $userDocuments, cart: $cart, ordersId: $ordersId, isEmailVerified: $isEmailVerified, isPhoneVerified: $isPhoneVerified, isBlocked: $isBlocked, createdAt: $createdAt, updatedAt: $updatedAt}';
 //   }
 // }
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:tree_blazz_01/data/models/address_model.dart';
-import 'package:tree_blazz_01/data/models/cart_model.dart';
-import 'package:tree_blazz_01/data/models/document_verification_model.dart';
 
 import '../../utils/constant/enum.dart';
 import 'bank_account_details_model.dart';

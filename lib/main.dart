@@ -125,7 +125,7 @@ import 'firebase_options.dart';
 import 'features/static/splash/screens/splash_intro_screen.dart';
 
 
-var uuid = Uuid();
+var uuid = const Uuid();
 
 // void main() async {
 //   WidgetsFlutterBinding.ensureInitialized();
@@ -271,7 +271,7 @@ class _MyAppState extends State<MyApp> {
          // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
           primaryColor:AppColor.redColor,
-          progressIndicatorTheme: ProgressIndicatorThemeData(
+          progressIndicatorTheme: const ProgressIndicatorThemeData(
             color: AppColor.redColor,
           ),
 

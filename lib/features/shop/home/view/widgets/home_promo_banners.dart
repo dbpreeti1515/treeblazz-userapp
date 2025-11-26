@@ -99,7 +99,7 @@ class HomePromoBanners extends StatelessWidget {
                 spacing: width * 0.01,
               ),
             )
-          : SizedBox(), // Return an empty widget if no banners
+          : const SizedBox(), // Return an empty widget if no banners
     );
   }
 }

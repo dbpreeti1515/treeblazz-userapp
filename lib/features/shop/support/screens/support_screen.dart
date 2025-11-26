@@ -1,14 +1,11 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/features/shop/support/controllers/support_controller.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
-import 'package:tree_blazz_01/utils/constant/app_text.dart';
 import 'package:tree_blazz_01/utils/validators/validators.dart';
 
 import '../../../../utils/comman/my_button.dart';

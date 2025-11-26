@@ -1,11 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/features/personalization/address/controller/address_controller.dart';
-import 'package:tree_blazz_01/features/personalization/address/view/widgets/address_card_widget.dart';
-import 'package:tree_blazz_01/features/shop/search/widget/search_textfeild.dart';
 import 'package:tree_blazz_01/utils/comman/buttons/switch_button_with_subheading.dart';
 import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/show_google_addresses.dart';
@@ -14,7 +10,6 @@ import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
 import 'package:tree_blazz_01/utils/validators/validators.dart';
 
-import '../../../../../utils/comman/app_toastbar.dart';
 import '../../../../../utils/comman/my_button.dart';
 import '../../../../../utils/comman/my_text.dart';
 

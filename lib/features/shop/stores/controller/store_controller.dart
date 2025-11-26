@@ -1,9 +1,6 @@
-import 'package:carousel_slider/carousel_options.dart';
 import 'package:get/get.dart';
-import 'package:tree_blazz_01/data/models/categories_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/data/models/store_model.dart';
-import 'package:tree_blazz_01/features/shop/categories/repositories/categories_repositories.dart';
 import 'package:tree_blazz_01/features/shop/product/repositories/product_repositories.dart';
 import 'package:tree_blazz_01/features/shop/stores/repositories/store_repositories.dart';
 import 'package:tree_blazz_01/features/shop/stores/view/screens/store_screen.dart';

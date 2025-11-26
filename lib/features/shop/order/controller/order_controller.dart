@@ -125,9 +125,9 @@ class OrderController extends GetxController {
           deliveryOption: deliveryOption,
           items: orderItems,
           pickUpAddress: storeAddress));
-      subOrders.forEach((subOrder) {
+      for (var subOrder in subOrders) {
         print("SubOrder ID: ${subOrder.pickUpAddress.toJson()}");
-      });
+      }
     }
 
     return subOrders;
@@ -249,7 +249,7 @@ class OrderController extends GetxController {
 
       orders.value = await orderRepo.fetchOrders().onError((error, stackTrace) {
         print('Error fetching orders: $error');
-        return throw stackTrace!;
+        return throw stackTrace;
       });
 
       print('Fetched ${orders.length} orders');

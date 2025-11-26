@@ -1,6 +1,6 @@
 class PaymentUserModel {
   bool? success;
-  Null? error;
+  Null error;
   PaymentUser? user;
 
   PaymentUserModel({this.success, this.error, this.user});

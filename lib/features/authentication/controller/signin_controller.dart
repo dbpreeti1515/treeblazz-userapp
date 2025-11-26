@@ -38,8 +38,8 @@ class SignInController extends GetxController {
   void onInit() {
    // emailController.text = localStorage.read("REMEMBER_ME_EMAIL");
    // passwordController.text = localStorage.read("REMEMBER_ME_PASSWORD");
-    emailController.text = 'preetivishwakarma154@gmail.com';
-    passwordController.text = 'Preeti@123';
+   // emailController.text = 'preetivishwakarma154@gmail.com';
+   // passwordController.text = 'Preeti@123';
     super.onInit();
   }
   Future<void> emailAndPasswordSignIn() async {
@@ -286,7 +286,7 @@ class SignInController extends GetxController {
         // If the user does not exist or the user document is empty, show error
         if (user.id.isEmpty) {
           final newUser = UserModel(
-            id: userCredential!.user!.uid,
+            id: userCredential.user!.uid,
             userName: userCredential.user!.displayName ?? '',
             email: userCredential.user!.email ?? '',
             phone: userCredential.user!.phoneNumber ?? '',

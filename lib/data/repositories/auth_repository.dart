@@ -1,10 +1,10 @@
-import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
+import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/data/datasources/local/storage_utility.dart';
 import 'package:tree_blazz_01/data/exceptions/firebase_auth_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/firebase_exception.dart';
@@ -100,10 +100,19 @@ class AuthRepository extends GetxController {
   }
 
   Future<UserCredential> signinWithEmailAndPassword(
-      String email,
-      String password,
-      ) async {
+    String email,
+    String password,
+  ) async {
     try {
+      // Guard against no connectivity to avoid FirebaseAuth network-request-failed
+      final bool isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        throw FirebaseAuthException(
+          code: 'network-request-failed',
+          message:
+              'No internet connection. Please check your network and try again.',
+        );
+      }
       print('app is logging');
       final credential = await _auth.signInWithEmailAndPassword(
         email: email,
@@ -129,7 +138,6 @@ class AuthRepository extends GetxController {
       throw Exception('An unknown error occurred: $e');
     }
   }
-
 
   // [EmailAuthentication] - REGISTER
   Future<UserCredential> registerWithEmailAndPassword(

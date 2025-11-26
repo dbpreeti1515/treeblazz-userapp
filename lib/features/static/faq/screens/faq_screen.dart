@@ -6,6 +6,8 @@ import 'package:tree_blazz_01/utils/comman/my_text.dart';
 class FAQScreen extends StatefulWidget {
   static const String routeName = '/faq';
 
+  const FAQScreen({super.key});
+
   @override
   _FAQScreenState createState() => _FAQScreenState();
 }

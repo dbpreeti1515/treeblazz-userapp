@@ -51,6 +51,6 @@ class StateTaxInfo {
 
   @override
   String toString() {
-    return jsonEncode(this.toJson());
+    return jsonEncode(toJson());
   }
 }

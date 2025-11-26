@@ -12,7 +12,6 @@ import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
 
 import '../../../../../utils/comman/my_text.dart';
 import '../../../../../utils/routing/router.dart';
-import '../../../address/view/screens/my_address_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   static const String routeName = '/profile';

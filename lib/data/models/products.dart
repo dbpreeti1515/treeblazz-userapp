@@ -2,7 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:tree_blazz_01/data/models/categories_model.dart';
 import 'package:tree_blazz_01/data/models/rating_review_model.dart';
 
-import '../../utils/constant/enum.dart';
 
 // class Products {
 //   final ProductCategory category;

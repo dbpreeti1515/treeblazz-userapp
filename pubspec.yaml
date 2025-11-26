@@ -22,7 +22,7 @@ dependencies:
   smooth_page_indicator: ^1.1.0
   connectivity_plus: ^5.0.2
   permission_handler: ^12.0.0+1
-  loader_overlay: ^4.0.3
+  loader_overlay: ^5.0.0
   webview_flutter: ^4.13.0
   webview_flutter_android: ^4.8.2
 
@@ -32,14 +32,14 @@ dependencies:
   iconsax_flutter: ^1.0.0
 
   # State Management
-  get: ^4.6.6
+  get: ^4.7.2
   get_storage: ^2.1.1
 
   # Product Specific
   dotted_border: ^2.1.0
   carousel_slider: ^5.0.0
   flutter_rating_bar: ^4.0.1
-  google_fonts: ^6.1.0
+  google_fonts: ^6.3.2
   lottie: ^3.1.0
   shimmer: ^3.0.0
   order_tracker_zen: ^1.0.0+4

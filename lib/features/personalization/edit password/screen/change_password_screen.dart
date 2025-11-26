@@ -10,7 +10,6 @@ import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_text.dart';
 
 import '../../../../utils/comman/my_button.dart';
-import '../../../../utils/utils.dart';
 import '../../../../utils/validators/validators.dart';
 
 class ChangePasswordScreen extends StatelessWidget {

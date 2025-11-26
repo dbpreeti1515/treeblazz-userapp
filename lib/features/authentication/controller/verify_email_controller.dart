@@ -26,7 +26,7 @@ class VerifyEmailController extends GetxController {
 
   @override
   void onClose() {
-    resendTimer?.value.cancel();
+    resendTimer.value.cancel();
     super.onClose();
   }
 
@@ -55,7 +55,7 @@ class VerifyEmailController extends GetxController {
       );
       canResend.value = false;
       remainingSeconds.value = 30;
-      resendTimer?.value.cancel();
+      resendTimer.value.cancel();
       resendTimer.value = Timer.periodic(const Duration(seconds: 1), (timer) {
         if (remainingSeconds.value == 0) {
           canResend.value = true;

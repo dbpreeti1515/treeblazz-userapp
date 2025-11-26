@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/features/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/features/static/navigation%20menu/controller/navigation_menu_controller.dart';
-import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/badge_icon.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/utils.dart';

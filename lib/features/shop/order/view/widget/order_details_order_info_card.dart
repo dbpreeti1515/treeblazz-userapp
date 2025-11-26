@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:tree_blazz_01/data/models/order_model.dart';
 import 'package:tree_blazz_01/features/personalization/user%20profile/view/screens/edit_profile_screen.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
@@ -10,16 +9,6 @@ import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:get/get.dart';
-import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:tree_blazz_01/data/models/order_model.dart';
-import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
-import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
-import 'package:tree_blazz_01/utils/comman/my_text.dart';
-import 'package:tree_blazz_01/utils/constant/enum.dart';
-import 'package:tree_blazz_01/utils/utils.dart';
 
 class OrderDetailsOrderInfoCard extends StatelessWidget {
   const OrderDetailsOrderInfoCard({super.key});

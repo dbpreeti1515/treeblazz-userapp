@@ -196,7 +196,7 @@ class OrderDetailProductCard extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            SizedBox(),
+            const SizedBox(),
             TextButton(
               style: TextButton.styleFrom(
                 padding: EdgeInsets.only(
@@ -289,11 +289,11 @@ class SimpleOrderTracker extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
 
-    String _statusText(OrderStatusHistory status) =>
+    String statusText(OrderStatusHistory status) =>
         status.status.toString().split('.').last;
 
 
-    String _formatDate(DateTime date) {
+    String formatDate(DateTime date) {
       final formatter = DateFormat('MMM dd, yyyy HH:mm');
       return formatter.format(date);
     }
@@ -306,8 +306,8 @@ class SimpleOrderTracker extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildStatusRow(
-            title: _statusText(firstStatus),
-            dateText: _formatDate(firstStatus.startDate),
+            title: statusText(firstStatus),
+            dateText: formatDate(firstStatus.startDate),
             color: activeColor,
             width: width,
           ),
@@ -333,9 +333,9 @@ class SimpleOrderTracker extends StatelessWidget {
             ),
           if (lastStatus.endDate != null)
             _buildStatusRow(
-              title: _statusText(lastStatus),
+              title: statusText(lastStatus),
               dateText: lastStatus.endDate != null
-                  ? _formatDate(lastStatus.endDate!)
+                  ? formatDate(lastStatus.endDate!)
                   : 'In Progress',
               color: lastStatus.endDate != null ? activeColor : inactiveColor,
               width: width,
@@ -351,7 +351,7 @@ class SimpleOrderTracker extends StatelessWidget {
     required Color color,
     required double width,
   }) {
-    String _formatDate(DateTime date) {
+    String formatDate(DateTime date) {
       final formatter = DateFormat('MMM dd, yyyy HH:mm');
       return formatter.format(date);
     }

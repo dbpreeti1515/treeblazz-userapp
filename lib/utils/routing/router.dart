@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:tree_blazz_01/features/personalization/address/view/screens/add_address_screen.dart';
 import 'package:tree_blazz_01/features/personalization/address/view/screens/add_new_address_screen.dart';
@@ -22,7 +21,6 @@ import 'package:tree_blazz_01/features/shop/product/view/screen/product_details_
 import 'package:tree_blazz_01/features/shop/rider%20review/screen/rider_review_screen.dart';
 import 'package:tree_blazz_01/features/shop/search/screens/search_screen.dart';
 import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen.dart';
-import 'package:tree_blazz_01/features/shop/stores/view/screens/store_screen.dart';
 import 'package:tree_blazz_01/features/shop/support/screens/support_screen.dart';
 import 'package:tree_blazz_01/features/static/pages/screens/terms_and_conditions_screen.dart';
 import 'package:tree_blazz_01/features/shop/order/view/screens/track_order_screen.dart';
@@ -30,7 +28,6 @@ import 'package:tree_blazz_01/features/shop/favorite/view/screens/wishlist_scree
 import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 
 import '../../features/shop/cart/view/screens/cart_screen.dart';
-import '../comman/my_text.dart';
 //
 // Route<dynamic> generateRoute(RouteSettings routeSettings) {
 //   switch (routeSettings.name) {

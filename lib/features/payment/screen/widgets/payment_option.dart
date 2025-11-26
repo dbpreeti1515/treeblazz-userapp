@@ -50,7 +50,7 @@ class BankMethodTile extends StatelessWidget {
                 child: Stack(
                   children: [
                     Container(
-                      padding:  EdgeInsets.only(top: 10,bottom: 16,left: 16,right: 16),
+                      padding:  const EdgeInsets.only(top: 10,bottom: 16,left: 16,right: 16),
                       decoration: BoxDecoration(
                         border:
                         Border.all(color: borderColor, width: 1.5),

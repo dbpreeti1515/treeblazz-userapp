@@ -131,7 +131,7 @@ enum Role {
 
 // Extension to convert enum to string and vice versa
 extension RoleExtension on Role {
-  String get name => this.toString().split('.').last;
+  String get name => toString().split('.').last;
 
   static Role fromString(String roleString) {
     return Role.values.firstWhere(

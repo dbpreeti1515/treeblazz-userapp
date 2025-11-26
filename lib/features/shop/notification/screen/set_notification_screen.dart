@@ -102,10 +102,10 @@ class _SwtichButtonState extends State<SwtichButton> {
   Widget build(BuildContext context) {
     return Switch(
       value: light,
-      activeColor: Colors.white,
+      activeThumbColor: Colors.white,
       activeTrackColor: AppColor.redColor,
       inactiveThumbColor: AppColor.white,
-      trackOutlineColor: MaterialStateProperty.all(Colors.transparent),
+      trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       onChanged: (bool value) {
         setState(() {

@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/shop/categories/controller/category_controller.dart';
 import 'package:tree_blazz_01/features/shop/categories/view/screen/all_categories_screen.dart';

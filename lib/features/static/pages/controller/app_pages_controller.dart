@@ -1,8 +1,6 @@
 import 'package:get/get.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 import 'package:tree_blazz_01/features/static/pages/repositories/app_pages_repo.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
-import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
 
 class AppPagesController extends GetxController {

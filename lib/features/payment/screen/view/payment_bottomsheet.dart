@@ -22,6 +22,8 @@ class BankConnectBottomSheet extends StatelessWidget {
 
   final userController = UserController.instance;
 
+   BankConnectBottomSheet({super.key});
+
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
@@ -40,7 +42,8 @@ class BankConnectBottomSheet extends StatelessWidget {
                 alignment: Alignment.topRight,
                 child: IconButton(
                     onPressed: () {
-                      Get.back();
+                      Navigator.maybePop(context);
+                      controller.isLoading.value = false;
                     },
                     icon: Icon(Icons.close, size: width * 0.08, color: Colors.black))),
 
@@ -62,6 +65,7 @@ class BankConnectBottomSheet extends StatelessWidget {
               ],
             ),
             SizedBox(height: height * 0.025),
+
 
             MyTextPoppines(
               text: 'Link you bank and pay with one click',

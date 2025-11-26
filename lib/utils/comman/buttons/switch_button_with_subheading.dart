@@ -38,11 +38,11 @@ class SwitchButtonWithSubHeading extends StatelessWidget {
               ),
               Switch(
                 value: value,
-                activeColor: Colors.white,
+                activeThumbColor: Colors.white,
                 activeTrackColor: AppColor.redColor,
                 inactiveThumbColor: AppColor.white,
                 trackOutlineColor:
-                    MaterialStateProperty.all(Colors.transparent),
+                    WidgetStateProperty.all(Colors.transparent),
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 onChanged: onChanged,
               ),
