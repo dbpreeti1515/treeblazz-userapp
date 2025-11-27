@@ -75,22 +75,22 @@ class AeropayController extends GetxController {
           merchantToken.value = await _getMerchantToken();
           userId.value = await _createOrFetchUser(merchantToken.value);
          // if (bankAccounts.isNotEmpty) {
-            final selectedBankId = await BankAccountSelectionDialog.show(
-              Get.context!,
-              bankAccounts,
-            );
-
-            if (selectedBankId != null) {
-              bankId.value = selectedBankId;
-            }
-          // } else {
-          //   // _showErrorDialog(Get.context!, "None of connected account found");
-          // }
-
-          //  userId.value = await _confirmUserWithMFA(); // simulate MFA flow
-          userForMerchantToken.value =
-              await _getUserForMerchantToken(userId.value);
-          await _getAerosyncWidgetCredentials(userForMerchantToken.value);
+         //    final selectedBankId = await BankAccountSelectionDialog.show(
+         //      Get.context!,
+         //      bankAccounts,
+         //    );
+         //
+         //    if (selectedBankId != null) {
+         //      bankId.value = selectedBankId;
+         //    }
+         //  // } else {
+         //  //   // _showErrorDialog(Get.context!, "None of connected account found");
+         //  // }
+         //
+         //  //  userId.value = await _confirmUserWithMFA(); // simulate MFA flow
+         //  userForMerchantToken.value =
+         //      await _getUserForMerchantToken(userId.value);
+         //  await _getAerosyncWidgetCredentials(userForMerchantToken.value);
 
           break;
 
