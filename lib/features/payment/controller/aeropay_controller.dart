@@ -277,7 +277,11 @@ class AeropayController extends GetxController {
 
          // if (selectedBankId != null) {
            // bankId.value = selectedBankId;
-
+          tokenTreeblazzForMerchantToken.value =
+          await _getUserForMerchantToken(
+              userTreeblazz.value, merchantIdTreeBlazz);
+          await _getAerosyncWidgetCredentials(
+              tokenTreeblazzForMerchantToken.value);
             tokenDispensaryPartnerForMerchantToken.value =
                 await _getUserForMerchantToken(
                     userDispensaryPartner.value, merchantIdDispensaryPartner);
@@ -289,11 +293,7 @@ class AeropayController extends GetxController {
                     userDeliveryPartner.value, merchantIdDeliveryPartner);
             await _getAerosyncWidgetCredentials(
                 tokenDeliveryPartnerzForMerchantToken.value);
-            tokenTreeblazzForMerchantToken.value =
-                await _getUserForMerchantToken(
-                    userTreeblazz.value, merchantIdTreeBlazz);
-            await _getAerosyncWidgetCredentials(
-                tokenTreeblazzForMerchantToken.value);
+
 
             // Use a post-frame callback to open the next dialog safely after the first closes
          // }
@@ -303,14 +303,19 @@ class AeropayController extends GetxController {
               userTreeblazz.value.toString(),
               "+${userController.user.value.phone.toString()}",
               "+${userController.user.value.email.toString()}",
-            );
+            ).then((value)async{
+              await getUserDetails(tokenTreeblazzForMerchantToken.value, userTreeblazz.value.toString());
+
+            });
 
             if (isUserConfirmed.value) {
               print("✅ MFA user is confirmed");
+
             } else {
               print("❌ MFA not confirmed");
             }
           });
+
 
           break;
         case PaymentFlowType.returningUser:
@@ -348,6 +353,45 @@ class AeropayController extends GetxController {
     }
   }
 
+
+  Future<Map<String, dynamic>> getUserDetails(String token, String userId) async {
+    // CORRECT URL: explicitly using the base API domain without '/token'
+    // If your 'apiUrl' variable ends in '/token', we need to strip it or use a different constant.
+
+    // Option 1: Hardcode the base for safety to test
+    final String baseApi = 'https://api.sandbox-pay.aero.inc';
+
+    final uri = Uri.parse('$baseApi/user').replace(queryParameters: {
+      'id': userId,
+    });
+
+    print('Requesting: $uri'); // Should print: .../user?id=1500522
+
+    final headers = {
+      'Content-Type': 'application/json',
+      'accept': 'application/json',
+      'authorizationToken': 'Bearer $token',
+    };
+
+    try {
+      final response = await http.get(uri, headers: headers);
+
+      print('Response Status: ${response.statusCode}');
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        print('here is the user response ${response.body}');
+
+        return data;
+      } else {
+        print('Failed Body: ${response.body}');
+        throw Exception('Failed to get user details: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('Error fetching user details: $e');
+      rethrow;
+    }
+  }
   Future<String> _getUserForMerchantToken(
       String userId, String merchantId) async {
     final response = await http.post(
@@ -669,7 +713,27 @@ class AeropayController extends GetxController {
     }
   }
 
+/* <<<<<<<<<<<<<<  ✨ Windsurf Command ⭐ >>>>>>>>>>>>>>>> */
+  /// Confirm a user with their OTP code.
+  ///
+  /// This function verifies a user with their OTP code and updates
+  /// the user confirmation status accordingly.
+  ///
+  /// [context] is the BuildContext of the widget that called
+  /// this function.
+  ///
+  /// [userId] is the User ID of the user to be verified.
+  ///
+  /// [otpCode] is the OTP code to be verified.
+  ///
+  /// [phoneNumber] is the phone number of the user to be verified.
+  ///
+  /// Throws an Exception if the user ID is empty, the user-for-merchant
+  /// token is not available, or the OTP verification fails.
+  ///
+/* <<<<<<<<<<  ad4f31a5-2172-42f4-87a3-3b16430dae11  >>>>>>>>>>> */
   Future<void> confirmUserWithMFA({
+    BuildContext? context,
     required String userId,
     required String otpCode, // This variable holds the OTP value
     required String phoneNumber,
@@ -711,10 +775,15 @@ class AeropayController extends GetxController {
       if (data['success'] == true) {
         isUserConfirmed.value = data['success'];
         log('user confirmation is ${isUserConfirmed.value}');
+
+        //linkBankAccount(widgetUserId, widgetUserPassword)
+      ToastBar.show(context!,"OTP Verified");
+      Navigator.pop(context!);
       } else {
         final errorMessage = data['error']?['message'] ?? 'Unknown error';
         final errorCode = data['error']?['code'] ?? '';
         log('❌ OTP verification failed: $errorMessage (Code: $errorCode)');
+        ToastBar.show(context!,"Wrong OTP Entered");
         throw Exception('OTP verification failed: $errorMessage');
       }
     } else {

@@ -110,7 +110,7 @@ class BankAccountSelectionDialog extends StatelessWidget {
             ),
           ),
           onPressed: () {
-            paymentController.handleLinkAndSplitPay(context);
+            paymentController.handleLinkAndSplitPay(context,true);
           },
           child: const MyTextPoppines(
             text: "Link New Account",
@@ -350,10 +350,12 @@ class ConfirmUserWithMFADialog extends StatelessWidget {
                     try {
                       final confirmedUserId =
                           await aeropayController.confirmUserWithMFA(
+                            context: context,
                         userId: userId,
                         otpCode: otpCodeController.text.trim(),
                         phoneNumber: phoneNumber,
                       );
+                      paymentController.handleLinkAndSplitPay(context,true);
 
                       //
                       //

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ffi';
 
 import 'package:aerosync_flutter_sdk/aerosync_flutter_SDK.dart';
 import 'package:flutter/material.dart';
@@ -37,7 +38,7 @@ class PaymentHandleController extends GetxController {
 
     // 2️⃣ Link New Bank & Confirm Payment
     if (selectedIndex == -2) {
-      handleLinkAndSplitPay(context);
+      handleLinkAndSplitPay(context,false);
       return;
     }
 
@@ -56,60 +57,189 @@ class PaymentHandleController extends GetxController {
 
   /// For linking a new bank and then triggering split payment
 
-  void handleLinkAndSplitPay(BuildContext context) async {
-    await aeroPayController
-        .initiateSplitPayment(null, PaymentFlowType.newUser)
-        .then((value) {
-      aeroPayController.isLoading.value = true;
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => AerosyncSDKPage(
-            env: "sandbox",
-            token: aeroPayController.aerosyncToken.value,
-            style: {
-              'width': '${MediaQuery.of(context).size.width * 0.85}',
-              'height': '${MediaQuery.of(context).size.height * 0.75}',
-              'bgColor': '#FAFAFA',
-            },
-            theme: "light",
-            deeplink: aeroPayController.deeplink.value,
-            consumerId: aeroPayController.consumerId.value,
-            handleMFA: false,
-            jobId: "",
-            userId: aeroPayController.userTreeblazz.value,
-            onEvent: (eventType, data) =>
-                print("Aerosync Event: $eventType $data"),
-            onSuccess: (eventType, data) async {
-              final successData = (data is String)
-                  ? jsonDecode(data)
-                  : Map<String, dynamic>.from(data);
-              final payload = successData['payload'];
-              final widgetUserId = payload['user_id'];
-              final widgetUserPassword = payload['user_password'];
-              if (widgetUserId != null && widgetUserPassword != null) {
-                await aeroPayController.linkBankAccount(
-                    widgetUserId, widgetUserPassword);
-
-                // 🔁 Trigger split payment after bank link
-                //  await aeroPayController.initiateSplitPayment(50.00);
-              }
-              aeroPayController.isLoading.value = true;
-            },
-            onClose: (t, d) {
-              print("Widget Closed: $d");
-              aeroPayController.isLoading.value = false;
-            },
-            onLoad: (t, d) => print("Widget Loaded: $d"),
-            onError: (t, d) {
-              print("Widget Error: $d");
-              aeroPayController.isLoading.value = false;
-            },
-          ),
-        ),
-      );
-    });
+  void handleLinkAndSplitPay(BuildContext context, bool userCreated) async {
+    if (!userCreated) {
+      await aeroPayController
+          .initiateSplitPayment(null, PaymentFlowType.newUser)
+          .then((_) {
+        _openAeroSyncWidget(context);
+      });
+    } else {
+      _openAeroSyncWidget(context);
+    }
   }
+
+  void _openAeroSyncWidget(BuildContext context) {
+    aeroPayController.isLoading.value = true;
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => AerosyncSDKPage(
+          env: "sandbox",
+          token: aeroPayController.aerosyncToken.value,
+          style: {
+            'width': '${MediaQuery.of(context).size.width * 0.85}',
+            'height': '${MediaQuery.of(context).size.height * 0.75}',
+            'bgColor': '#FAFAFA',
+          },
+          theme: "light",
+          deeplink: aeroPayController.deeplink.value,
+          consumerId: aeroPayController.consumerId.value,
+          handleMFA: false,
+          jobId: "",
+          userId: aeroPayController.userTreeblazz.value,
+
+          onEvent: (eventType, data) {
+            print("Aerosync Event: $eventType $data");
+          },
+
+          onSuccess: (eventType, data) async {
+            final successData = (data is String)
+                ? jsonDecode(data)
+                : Map<String, dynamic>.from(data);
+
+            final payload = successData['payload'];
+            final widgetUserId = payload['user_id'];
+            final widgetUserPassword = payload['user_password'];
+
+            if (widgetUserId != null && widgetUserPassword != null) {
+              await aeroPayController.linkBankAccount(
+                widgetUserId,
+                widgetUserPassword,
+              );
+            }
+
+            aeroPayController.isLoading.value = true;
+          },
+
+          onClose: (type, data) {
+            print("Widget Closed: $data");
+            aeroPayController.isLoading.value = false;
+          },
+
+          onLoad: (type, data) {
+            print("Widget Loaded: $data");
+          },
+
+          onError: (type, data) {
+            print("Widget Error: $data");
+            aeroPayController.isLoading.value = false;
+          },
+        ),
+      ),
+    );
+  }
+
+  // void handleLinkAndSplitPay(BuildContext context,bool UserCreated) async {
+  //   if (UserCreated == false) {
+  //     await aeroPayController
+  //         .initiateSplitPayment(null, PaymentFlowType.newUser)
+  //         .then((value) {
+  //       aeroPayController.isLoading.value = true;
+  //       Navigator.push(
+  //         context,
+  //         MaterialPageRoute(
+  //           builder: (context) => AerosyncSDKPage(
+  //             env: "sandbox",
+  //             token: aeroPayController.aerosyncToken.value,
+  //             style: {
+  //               'width': '${MediaQuery.of(context).size.width * 0.85}',
+  //               'height': '${MediaQuery.of(context).size.height * 0.75}',
+  //               'bgColor': '#FAFAFA',
+  //             },
+  //             theme: "light",
+  //             deeplink: aeroPayController.deeplink.value,
+  //             consumerId: aeroPayController.consumerId.value,
+  //             handleMFA: false,
+  //             jobId: "",
+  //             userId: aeroPayController.userTreeblazz.value,
+  //             onEvent: (eventType, data) =>
+  //                 print("Aerosync Event: $eventType $data"),
+  //             onSuccess: (eventType, data) async {
+  //               final successData = (data is String)
+  //                   ? jsonDecode(data)
+  //                   : Map<String, dynamic>.from(data);
+  //               final payload = successData['payload'];
+  //               final widgetUserId = payload['user_id'];
+  //               final widgetUserPassword = payload['user_password'];
+  //               if (widgetUserId != null && widgetUserPassword != null) {
+  //                 await aeroPayController.linkBankAccount(
+  //                     widgetUserId, widgetUserPassword);
+  //
+  //
+  //                 // 🔁 Trigger split payment after bank link
+  //                 //  await aeroPayController.initiateSplitPayment(50.00);
+  //               }
+  //               aeroPayController.isLoading.value = true;
+  //             },
+  //             onClose: (t, d) {
+  //               print("Widget Closed: $d");
+  //               aeroPayController.isLoading.value = false;
+  //             },
+  //             onLoad: (t, d) => print("Widget Loaded: $d"),
+  //             onError: (t, d) {
+  //               print("Widget Error: $d");
+  //               aeroPayController.isLoading.value = false;
+  //             },
+  //           ),
+  //         ),
+  //       );
+  //     });
+  //   }else{
+  //     aeroPayController.isLoading.value = true;
+  //     Navigator.push(
+  //       context,
+  //       MaterialPageRoute(
+  //         builder: (context) => AerosyncSDKPage(
+  //           env: "sandbox",
+  //           token: aeroPayController.aerosyncToken.value,
+  //           style: {
+  //             'width': '${MediaQuery.of(context).size.width * 0.85}',
+  //             'height': '${MediaQuery.of(context).size.height * 0.75}',
+  //             'bgColor': '#FAFAFA',
+  //           },
+  //           theme: "light",
+  //           deeplink: aeroPayController.deeplink.value,
+  //           consumerId: aeroPayController.consumerId.value,
+  //           handleMFA: false,
+  //           jobId: "",
+  //           userId: aeroPayController.userTreeblazz.value,
+  //           onEvent: (eventType, data) =>
+  //               print("Aerosync Event: $eventType $data"),
+  //           onSuccess: (eventType, data) async {
+  //             final successData = (data is String)
+  //                 ? jsonDecode(data)
+  //                 : Map<String, dynamic>.from(data);
+  //             final payload = successData['payload'];
+  //             final widgetUserId = payload['user_id'];
+  //             final widgetUserPassword = payload['user_password'];
+  //             if (widgetUserId != null && widgetUserPassword != null) {
+  //               await aeroPayController.linkBankAccount(
+  //                   widgetUserId, widgetUserPassword);
+  //
+  //
+  //               // 🔁 Trigger split payment after bank link
+  //               //  await aeroPayController.initiateSplitPayment(50.00);
+  //             }
+  //             aeroPayController.isLoading.value = true;
+  //           },
+  //           onClose: (t, d) {
+  //             print("Widget Closed: $d");
+  //             aeroPayController.isLoading.value = false;
+  //           },
+  //           onLoad: (t, d) => print("Widget Loaded: $d"),
+  //           onError: (t, d) {
+  //             print("Widget Error: $d");
+  //             aeroPayController.isLoading.value = false;
+  //           },
+  //         ),
+  //       ),
+  //     );
+  //
+  //   }
+  //
+  // }
 
   /// For already linked banks
   void _handleSplitBankAccountSelection(
@@ -153,15 +283,15 @@ class PaymentHandleController extends GetxController {
     await aeroPayController.isUserConfirmed.stream.firstWhere((v) => v == true);
         aeroPayController.isLoading.value = true;
 
-    await aeroPayController.createSplitTransactions(
-     // bankAccountId: aeroPayController.bankId.value.toString(),
-      userUuidA: aeroPayController.userId.value.toString(),
-      userUuidB: aeroPayController.userId.value.toString(),
-      userUuidC: aeroPayController.userId.value.toString(),
-      tokenA: aeroPayController.tokenTreeblazzForMerchantToken.value,
-      tokenB: aeroPayController.tokenDispensaryPartnerForMerchantToken.value,
-      tokenC: aeroPayController.tokenDeliveryPartnerzForMerchantToken.value,
-      totalAmount: orderTotalDollars,
-    );
+    // await aeroPayController.createSplitTransactions(
+    //  // bankAccountId: aeroPayController.bankId.value.toString(),
+    //   userUuidA: aeroPayController.userId.value.toString(),
+    //   userUuidB: aeroPayController.userId.value.toString(),
+    //   userUuidC: aeroPayController.userId.value.toString(),
+    //   tokenA: aeroPayController.tokenTreeblazzForMerchantToken.value,
+    //   tokenB: aeroPayController.tokenDispensaryPartnerForMerchantToken.value,
+    //   tokenC: aeroPayController.tokenDeliveryPartnerzForMerchantToken.value,
+    //   totalAmount: orderTotalDollars,
+    // );
   }
 }
