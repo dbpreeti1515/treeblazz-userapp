@@ -188,7 +188,7 @@ class StoreProfileDetaileCard extends StatelessWidget {
                 // -- AppLogo
                 Image.asset(
                   AppImages.appLogo,
-                  width: width * 0.2,
+                  width: width * 0.3,
                 ),
                 SizedBox(height: height * 0.005),
                 // -- Store Name

@@ -353,19 +353,14 @@ class AeropayController extends GetxController {
     }
   }
 
-
   Future<Map<String, dynamic>> getUserDetails(String token, String userId) async {
-    // CORRECT URL: explicitly using the base API domain without '/token'
-    // If your 'apiUrl' variable ends in '/token', we need to strip it or use a different constant.
-
-    // Option 1: Hardcode the base for safety to test
-    final String baseApi = 'https://api.sandbox-pay.aero.inc';
+    const String baseApi = 'https://api.sandbox-pay.aero.inc';
 
     final uri = Uri.parse('$baseApi/user').replace(queryParameters: {
       'id': userId,
     });
 
-    print('Requesting: $uri'); // Should print: .../user?id=1500522
+    print('Requesting: $uri');
 
     final headers = {
       'Content-Type': 'application/json',
@@ -378,20 +373,130 @@ class AeropayController extends GetxController {
 
       print('Response Status: ${response.statusCode}');
 
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        print('here is the user response ${response.body}');
-
-        return data;
-      } else {
+      if (response.statusCode != 200) {
         print('Failed Body: ${response.body}');
         throw Exception('Failed to get user details: ${response.statusCode}');
       }
+
+      /// -------------------------
+      /// 📌 Parse response
+      /// -------------------------
+      final data = json.decode(response.body);
+      print("Here is the user response: ${response.body}");
+
+      final user = data["user"];
+      final bankAccounts = user["bankAccounts"] as List<dynamic>;
+
+      /// -------------------------
+      /// 📌 Convert API → BankAccountModelDetails
+      /// -------------------------
+      List<BankAccountModelDetails> accounts =
+      bankAccounts.map((acc) {
+        return BankAccountModelDetails(
+          appUserId: userId,
+          bankDetailsId: const Uuid().v4(), // your own local id
+          consumerId: acc["userId"]?.toString(),
+          userForMerchantToken: tokenTreeblazzForMerchantToken.value,
+          bankAccountId: acc["bankAccountId"]?.toString(),
+          linked: acc["status"] == "verified",
+          lastTransactionId: acc["accountLast4"]?.toString(),
+
+          // NEW FIELDS FROM API
+          bankName: acc["bankName"],
+          accountLast4: acc["accountLast4"]?.toString(),
+          name: acc["name"],
+          externalBankAccountId: acc["externalBankAccountId"],
+          isSelected: acc["isSelected"] == "1",
+          accountType: acc["accountType"],
+          status: acc["status"],
+          createdDate: int.tryParse(acc["createdDate"] ?? '0'),
+        );
+      }).toList();
+
+      print("Mapped ${accounts.length} bank accounts successfully");
+
+      /// -------------------------
+      /// 📌 Save to your local DB
+      /// -------------------------
+      List<Map<String, dynamic>> accountsJson =
+      accounts.map((a) => a.toJson()).toList();
+
+      await userRepository.updateSingleField({"accounts": accountsJson});
+
+      print("User accounts updated successfully");
+
+      return data;
     } catch (e) {
       print('Error fetching user details: $e');
       rethrow;
     }
   }
+
+
+  // Future<Map<String, dynamic>> getUserDetails(String token, String userId) async {
+  //   // CORRECT URL: explicitly using the base API domain without '/token'
+  //   // If your 'apiUrl' variable ends in '/token', we need to strip it or use a different constant.
+  //
+  //   // Option 1: Hardcode the base for safety to test
+  //   final String baseApi = 'https://api.sandbox-pay.aero.inc';
+  //
+  //   final uri = Uri.parse('$baseApi/user').replace(queryParameters: {
+  //     'id': userId,
+  //   });
+  //
+  //   print('Requesting: $uri'); // Should print: .../user?id=1500522
+  //
+  //   final headers = {
+  //     'Content-Type': 'application/json',
+  //     'accept': 'application/json',
+  //     'authorizationToken': 'Bearer $token',
+  //   };
+  //
+  //   try {
+  //     final response = await http.get(uri, headers: headers);
+  //
+  //     print('Response Status: ${response.statusCode}');
+  //
+  //     List<BankAccountModelDetails> accounts = [];
+  //     final bankInfo = data['userBankInfo'];
+  //     final accountList = userController.user.value.accounts;
+  //     print('account adding');
+  //     accountList.add(BankAccountModelDetails(
+  //       appUserId: widgetUserId,
+  //       bankDetailsId: bankDetailsUuid.v4(),
+  //       consumerId: bankInfo['userId'],
+  //       userForMerchantToken: tokenTreeblazzForMerchantToken.value,
+  //       bankAccountId: bankInfo['bankAccountId'],
+  //       linked: true,
+  //       lastTransactionId: bankInfo['accountLast4'],
+  //     ));
+  //
+  //     List<Map<String, dynamic>> accountsJson =
+  //     accountList.map((a) => a.toJson()).toList();
+  //     print('account added');
+  //
+  //     final userData = {'accounts': accountsJson};
+  //     await userRepository.updateSingleField(userData);
+  //     log('updated the user data');
+  //
+  //
+  //     if (response.statusCode == 200) {
+  //       final data = json.decode(response.body);
+  //       print('here is the user response ${response.body}');
+  //
+  //
+  //
+  //
+  //       return data;
+  //     } else {
+  //       print('Failed Body: ${response.body}');
+  //       throw Exception('Failed to get user details: ${response.statusCode}');
+  //     }
+  //   } catch (e) {
+  //     print('Error fetching user details: $e');
+  //     rethrow;
+  //   }
+  // }
   Future<String> _getUserForMerchantToken(
       String userId, String merchantId) async {
     final response = await http.post(
@@ -429,8 +534,116 @@ class AeropayController extends GetxController {
 
   var bankDetailsUuid = const Uuid();
 
+  // Future<void> linkBankAccount(
+  //     String widgetUserId, String widgetUserPassword) async {
+  //   try {
+  //     isLoading.value = true;
+  //     status.value = "Linking bank account...";
+  //     log(status.value);
+  //
+  //     final response = await http.post(
+  //       Uri.parse('https://api.sandbox-pay.aero.inc/linkAccountFromAggregator'),
+  //       headers: {
+  //         'Content-Type': 'application/json',
+  //         'accept': 'application/json',
+  //         'authorizationToken':
+  //             'Bearer ${tokenTreeblazzForMerchantToken.value}',
+  //       },
+  //       body: json.encode({
+  //         'user_id': widgetUserId,
+  //         'user_password': widgetUserPassword,
+  //         'aggregator': 'aerosync',
+  //       }),
+  //     );
+  //
+  //     if (response.statusCode == 200) {
+  //       final data = json.decode(response.body);
+  //       log('here is linking response $data');
+  //
+  //       status.value = data['success'].toString();
+  //       if (status.value == 'true') {
+  //         final bankInfo = data['userBankInfo'];
+  //         final int balanceCents = bankInfo['balance'] ?? 0;
+  //
+  //         // Your order total in dollars from cart controller
+  //         final double orderTotalDollars =
+  //             CartController.instance.orderTotal.value;
+  //
+  //         // Convert order total to cents for comparison
+  //         final int orderTotalCents = (orderTotalDollars * 100).round();
+  //
+  //         log('balanceCents $balanceCents and orderTotalCents $orderTotalCents');
+  //
+  //         // Check if user has sufficient balance
+  //         // if (orderTotalCents > balanceCents) {
+  //         //
+  //         //   //
+  //         //   // Get.snackbar("Insufficient Balance",
+  //         //   //     "Your bank balance (\$${(balanceCents / 100).toStringAsFixed(2)}) is insufficient for the order amount (\$${orderTotalDollars.toStringAsFixed(2)}). Please add funds or select another bank.",
+  //         //   //     backgroundColor: Colors.red,
+  //         //   //     duration: const Duration(seconds: 3));
+  //         //   log('insufficient Balance');
+  //         //   isLoading.value = false;
+  //         //   return;
+  //         // }
+  //
+  //         // Add bank account locally
+  //         List<BankAccountModelDetails> accounts = [];
+  //         final accountList = userController.user.value.accounts;
+  //         print('account adding');
+  //         accountList.add(BankAccountModelDetails(
+  //           appUserId: widgetUserId,
+  //           bankDetailsId: bankDetailsUuid.v4(),
+  //           consumerId: bankInfo['userId'],
+  //           userForMerchantToken: tokenTreeblazzForMerchantToken.value,
+  //           bankAccountId: bankInfo['bankAccountId'],
+  //           linked: true,
+  //           lastTransactionId: bankInfo['accountLast4'],
+  //         ));
+  //
+  //         List<Map<String, dynamic>> accountsJson =
+  //             accountList.map((a) => a.toJson()).toList();
+  //         print('account added');
+  //
+  //         final userData = {'accounts': accountsJson};
+  //         await userRepository.updateSingleField(userData);
+  //         log('updated the user data');
+  //
+  //         // Proceed with split transactions or payment initiation
+  //         await createSplitTransactions(
+  //          // bankAccountId: bankInfo['bankAccountId'].toString(),
+  //           userUuidA: userTreeblazz.value,
+  //           userUuidB: userDispensaryPartner.value,
+  //           userUuidC: userDeliveryPartner.value,
+  //           tokenA: tokenTreeblazzForMerchantToken.value,
+  //           tokenB: tokenDispensaryPartnerForMerchantToken.value,
+  //           tokenC: tokenDeliveryPartnerzForMerchantToken.value,
+  //           totalAmount: orderTotalDollars,
+  //         );
+  //       } else {
+  //         isLoading.value = false;
+  //         Get.snackbar(
+  //             "Bank Link Failed", data['error'] ?? "Unknown error occurred",
+  //             backgroundColor: Colors.red);
+  //       }
+  //     } else {
+  //       isLoading.value = false;
+  //       status.value = "Failed to link account: ${response.body}";
+  //       Get.snackbar("Bank Link Failed", "Server error: ${response.statusCode}",
+  //           backgroundColor: Colors.red);
+  //     }
+  //   } catch (e, stackTrace) {
+  //     isLoading.value = false;
+  //     status.value = "Failed to link account: $e";
+  //     log("linking failed $e and $stackTrace");
+  //     Get.snackbar("Bank Link Failed", e.toString(),
+  //         backgroundColor: Colors.red);
+  //   }
+  // }
   Future<void> linkBankAccount(
-      String widgetUserId, String widgetUserPassword) async {
+      String widgetUserId,
+      String widgetUserPassword,
+      ) async {
     try {
       isLoading.value = true;
       status.value = "Linking bank account...";
@@ -441,8 +654,7 @@ class AeropayController extends GetxController {
         headers: {
           'Content-Type': 'application/json',
           'accept': 'application/json',
-          'authorizationToken':
-              'Bearer ${tokenTreeblazzForMerchantToken.value}',
+          'authorizationToken': 'Bearer ${tokenTreeblazzForMerchantToken.value}',
         },
         body: json.encode({
           'user_id': widgetUserId,
@@ -451,86 +663,112 @@ class AeropayController extends GetxController {
         }),
       );
 
-      if (response.statusCode == 200) {
-        final data = json.decode(response.body);
-        log('here is linking response $data');
-
-        status.value = data['success'].toString();
-        if (status.value == 'true') {
-          final bankInfo = data['userBankInfo'];
-          final int balanceCents = bankInfo['balance'] ?? 0;
-
-          // Your order total in dollars from cart controller
-          final double orderTotalDollars =
-              CartController.instance.orderTotal.value;
-
-          // Convert order total to cents for comparison
-          final int orderTotalCents = (orderTotalDollars * 100).round();
-
-          log('balanceCents $balanceCents and orderTotalCents $orderTotalCents');
-
-          // Check if user has sufficient balance
-          // if (orderTotalCents > balanceCents) {
-          //
-          //   //
-          //   // Get.snackbar("Insufficient Balance",
-          //   //     "Your bank balance (\$${(balanceCents / 100).toStringAsFixed(2)}) is insufficient for the order amount (\$${orderTotalDollars.toStringAsFixed(2)}). Please add funds or select another bank.",
-          //   //     backgroundColor: Colors.red,
-          //   //     duration: const Duration(seconds: 3));
-          //   log('insufficient Balance');
-          //   isLoading.value = false;
-          //   return;
-          // }
-
-          // Add bank account locally
-          List<BankAccountModelDetails> accounts = [];
-          final accountList = userController.user.value.accounts;
-          print('account adding');
-          accounts.add(BankAccountModelDetails(
-            appUserId: widgetUserId,
-            bankDetailsId: bankDetailsUuid.v4(),
-            consumerId: bankInfo['userId'],
-            userForMerchantToken: tokenTreeblazzForMerchantToken.value,
-            bankAccountId: bankInfo['bankAccountId'],
-            linked: true,
-            lastTransactionId: bankInfo['accountLast4'],
-          ));
-
-          List<Map<String, dynamic>> accountsJson =
-              accounts.map((a) => a.toJson()).toList();
-          print('account added');
-
-          final userData = {'accounts': accountsJson};
-          await userRepository.updateSingleField(userData);
-          log('updated the user data');
-
-          // Proceed with split transactions or payment initiation
-          await createSplitTransactions(
-           // bankAccountId: bankInfo['bankAccountId'].toString(),
-            userUuidA: userTreeblazz.value,
-            userUuidB: userDispensaryPartner.value,
-            userUuidC: userDeliveryPartner.value,
-            tokenA: tokenTreeblazzForMerchantToken.value,
-            tokenB: tokenDispensaryPartnerForMerchantToken.value,
-            tokenC: tokenDeliveryPartnerzForMerchantToken.value,
-            totalAmount: orderTotalDollars,
-          );
-        } else {
-          isLoading.value = false;
-          Get.snackbar(
-              "Bank Link Failed", data['error'] ?? "Unknown error occurred",
-              backgroundColor: Colors.red);
-        }
-      } else {
+      if (response.statusCode != 200) {
         isLoading.value = false;
-        status.value = "Failed to link account: ${response.body}";
-        Get.snackbar("Bank Link Failed", "Server error: ${response.statusCode}",
-            backgroundColor: Colors.red);
+        status.value = "Failed to link account";
+        Get.snackbar(
+          "Bank Link Failed",
+          "Server error: ${response.statusCode}",
+          backgroundColor: Colors.red,
+        );
+        return;
       }
+
+      final data = json.decode(response.body);
+      log('Here is linking response $data');
+
+      if (data['success'] != true) {
+        isLoading.value = false;
+        Get.snackbar("Bank Link Failed", data['error'] ?? "Unknown error",
+            backgroundColor: Colors.red);
+        return;
+      }
+
+      /// -----------------------------------------
+      /// Extract bank info
+      /// -----------------------------------------
+      final bankInfo = data['userBankInfo'];
+      final linkedBankId = bankInfo["bankAccountId"].toString();
+      final balanceCents = bankInfo["balance"] ?? 0;
+
+      final double orderTotalDollars =
+          CartController.instance.orderTotal.value;
+
+      final int orderTotalCents = (orderTotalDollars * 100).round();
+
+      log("balanceCents $balanceCents and orderTotalCents $orderTotalCents");
+
+      /// ❗ If needed enable this later
+      // if (orderTotalCents > balanceCents) {
+      //   log('Insufficient Balance');
+      //   isLoading.value = false;
+      //   return;
+      // }
+
+      /// -----------------------------------------
+      /// SAVE BANK ACCOUNT LOCALLY (No Duplicates)
+      /// -----------------------------------------
+      final accountList = userController.user.value.accounts;
+
+      final exists = accountList.any(
+            (acc) => acc.bankAccountId.toString() == linkedBankId,
+      );
+
+      if (exists) {
+        log("Bank already exists. Skipping add.");
+      } else {
+        log("Adding new bank account: $linkedBankId");
+
+        final newAccount = BankAccountModelDetails(
+          appUserId: bankInfo["userId"].toString(),
+          bankDetailsId: const Uuid().v4(),
+          consumerId: bankInfo["userId"].toString(),
+          userForMerchantToken: tokenTreeblazzForMerchantToken.value,
+          bankAccountId: linkedBankId,
+          linked: bankInfo["status"] == "verified",
+          lastTransactionId: bankInfo["accountLast4"].toString(),
+
+          // Extra API fields
+          bankName: bankInfo["bankName"],
+          accountLast4: bankInfo["accountLast4"]?.toString(),
+          name: bankInfo["name"],
+          externalBankAccountId: bankInfo["externalBankAccountId"],
+          isSelected: bankInfo["isSelected"] == 1,
+          accountType: bankInfo["accountType"],
+          status: bankInfo["status"],
+          createdDate: int.parse(bankInfo["createdDate"]),
+        );
+
+        accountList.add(newAccount);
+
+        List<Map<String, dynamic>> accountsJson =
+        accountList.map((a) => a.toJson()).toList();
+
+        await userRepository.updateSingleField({"accounts": accountsJson});
+
+        log("Bank account stored successfully");
+      }
+
+      /// -----------------------------------------
+      /// CONTINUE WITH SPLIT TRANSACTIONS
+      /// -----------------------------------------
+      await createSplitTransactions(
+        userUuidA: userTreeblazz.value,
+        userUuidB: userDispensaryPartner.value,
+        userUuidC: userDeliveryPartner.value,
+        tokenA: tokenTreeblazzForMerchantToken.value,
+        tokenB: tokenDispensaryPartnerForMerchantToken.value,
+        tokenC: tokenDeliveryPartnerzForMerchantToken.value,
+        totalAmount: orderTotalDollars,
+      );
+
     } catch (e, stackTrace) {
       isLoading.value = false;
       status.value = "Failed to link account: $e";
-      log("linking failed $e and $stackTrace");
+
+      log("Linking failed $e");
+      log(stackTrace.toString());
+
       Get.snackbar("Bank Link Failed", e.toString(),
           backgroundColor: Colors.red);
     }

@@ -51,14 +51,19 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     // -- Profile Image
                     Expanded(
-                      child: AppCircularImage(
-                        backgroundColor: user.profilePicture.isNotEmpty
-                            ? AppColor.greyColor
-                            : AppColor.white,
-                        width: width * 0.06,
-                        image: user.profilePicture,
-                        isNetworkImage: user.profilePicture.isNotEmpty,
-                      ),
+                      child:Obx(() {
+                        final user = userController.user.value;
+
+                        return AppCircularImage(
+                          backgroundColor: user.profilePicture.isNotEmpty
+                              ? AppColor.greyColor
+                              : AppColor.white,
+                          width: width * 0.06,
+                          image: user.profilePicture,
+                          isNetworkImage: user.profilePicture.isNotEmpty,
+                        );
+                      })
+
                     ),
                     SizedBox(width: width * 0.04),
                     // -- Profile Details

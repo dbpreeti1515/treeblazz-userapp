@@ -34,80 +34,82 @@ class BankConnectBottomSheet extends StatelessWidget {
     return Obx(() {
       return Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Align(
-                alignment: Alignment.topRight,
-                child: IconButton(
-                    onPressed: () {
-                      Navigator.maybePop(context);
-                      controller.isLoading.value = false;
-                    },
-                    icon: Icon(Icons.close, size: width * 0.08, color: Colors.black))),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Align(
+                  alignment: Alignment.topRight,
+                  child: IconButton(
+                      onPressed: () {
+                        Navigator.maybePop(context);
+                        controller.isLoading.value = false;
+                      },
+                      icon: Icon(Icons.close, size: width * 0.08, color: Colors.black))),
 
 
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset(
-                  AppImages.aeropayLogo,
-                  height: height * 0.050,
-                ),
-                MyTextPoppines(
-                  text: "aeropay",
-                  fontSize: width * 0.081,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black,
-                )
-              ],
-            ),
-            SizedBox(height: height * 0.025),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    AppImages.aeropayLogo,
+                    height: height * 0.050,
+                  ),
+                  MyTextPoppines(
+                    text: "aeropay",
+                    fontSize: width * 0.081,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black,
+                  )
+                ],
+              ),
+              SizedBox(height: height * 0.025),
 
 
-            MyTextPoppines(
-              text: 'Link you bank and pay with one click',
-              fontSize: width * 0.041,
-              fontWeight: FontWeight.w600,
-              color: Colors.black.withOpacity(0.7),
-              textAlign: TextAlign.center,
-              height: height * 0.0014,
-            ),
-
-            // Connect Description
-            SizedBox(height: height * 0.02),
-            MyTextPoppines(
-              text:
-                  'You will be directed to your bank to aerosync. Link your bank account to aerosync and make secure, direct payments with Aerosync.',
-              fontSize: width * 0.036,
-              fontWeight: FontWeight.w400,
-              color: Colors.black.withOpacity(0.7),
-              maxLines: 4,
-            ),
-
-            SizedBox(height: height * 0.02),
-
-            PaymentMethodList(
-              accounts: userController.user.value.accounts,
-            ),
-
-            SizedBox(height: height * 0.02),
-
-            Align(
-              alignment: Alignment.center,
-              child: MyTextSansPro(
-                text: 'Pay securely with Aeropay',
+              MyTextPoppines(
+                text: 'Link you bank and pay with one click',
                 fontSize: width * 0.041,
                 fontWeight: FontWeight.w600,
                 color: Colors.black.withOpacity(0.7),
                 textAlign: TextAlign.center,
                 height: height * 0.0014,
               ),
-            ),
-            SizedBox(height: height * 0.025),
-          ],
+
+              // Connect Description
+              SizedBox(height: height * 0.02),
+              MyTextPoppines(
+                text:
+                'You will be directed to your bank to aerosync. Link your bank account to aerosync and make secure, direct payments with Aerosync.',
+                fontSize: width * 0.036,
+                fontWeight: FontWeight.w400,
+                color: Colors.black.withOpacity(0.7),
+                maxLines: 4,
+              ),
+
+              SizedBox(height: height * 0.02),
+
+              PaymentMethodList(
+                accounts: userController.user.value.accounts,
+              ),
+
+              SizedBox(height: height * 0.02),
+
+              Align(
+                alignment: Alignment.center,
+                child: MyTextSansPro(
+                  text: 'Pay securely with Aeropay',
+                  fontSize: width * 0.041,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black.withOpacity(0.7),
+                  textAlign: TextAlign.center,
+                  height: height * 0.0014,
+                ),
+              ),
+              SizedBox(height: height * 0.025),
+            ],
+          ),
         ),
       );
     });

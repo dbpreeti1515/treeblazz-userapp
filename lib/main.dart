@@ -180,7 +180,7 @@ void main() async {
 
   // Initialize local storage
   await GetStorage.init();
-
+  await AppLocalStorage.init("guest");
   // Initialize Firebase first
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,

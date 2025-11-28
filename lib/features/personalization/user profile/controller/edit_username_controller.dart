@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/repositories/user_repository.dart';
+import 'package:tree_blazz_01/features/personalization/user%20profile/view/screens/profile_screen.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/constant/app_text.dart';
@@ -16,6 +17,7 @@ class EditUsernameController extends GetxController {
   final editNameFormkey = GlobalKey<FormState>();
   final userController = UserController.instance;
   final userRepository = UserRepository.instance;
+
 
   @override
   void onInit() {
@@ -54,6 +56,7 @@ class EditUsernameController extends GetxController {
       // Update the user's name in the controller
       userController.user.value.userName = usernameController.text.trim();
       userController.user.refresh();
+
 
       // Remove Loader
       FullScreenLoader.stopLoading();
