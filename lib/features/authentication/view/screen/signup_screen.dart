@@ -9,6 +9,7 @@ import 'package:tree_blazz_01/features/authentication/view/widgets/passwordTextF
 import 'package:tree_blazz_01/features/authentication/view/widgets/signup_upload_identity_widget.dart';
 import 'package:tree_blazz_01/features/shop/search/widget/search_textfeild.dart';
 import 'package:tree_blazz_01/features/static/pages/screens/terms_and_conditions_screen.dart';
+import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
@@ -51,6 +52,7 @@ class SignUpScreen extends StatelessWidget {
                 autovalidateMode: AutovalidateMode.always,
                 child: Column(
                   children: [
+
                     MyTextFeild(
                       controller: signupController.nameController,
                       headingText: "Full Name",

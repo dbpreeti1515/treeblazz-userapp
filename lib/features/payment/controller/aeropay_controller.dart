@@ -203,14 +203,14 @@ class AeropayController extends GetxController {
       switch (paymentFlowType) {
         case PaymentFlowType.newUser:
           tokenTreeBlazz.value = await _getMerchantToken(merchantIdTreeBlazz);
-          userTreeblazz.value = await _createUserForMerchant(
-              tokenTreeBlazz.value, merchantIdTreeBlazz,
-              withHeader: false);
-
-          await unverifyUserForMfaTesting(
-              merchantId: merchantIdTreeBlazz,
-              userId: userTreeblazz.value,
-              merchantToken: tokenTreeBlazz.value);
+          // userTreeblazz.value = await _createUserForMerchant(
+          //     tokenTreeBlazz.value, merchantIdTreeBlazz,
+          //     withHeader: false);
+          //
+          // await unverifyUserForMfaTesting(
+          //     merchantId: merchantIdTreeBlazz,
+          //     userId: userTreeblazz.value,
+          //     merchantToken: tokenTreeBlazz.value);
 
           userTreeblazz.value = await _createUserForMerchant(
               tokenTreeBlazz.value, merchantIdTreeBlazz,
@@ -244,16 +244,17 @@ class AeropayController extends GetxController {
           break;
         case PaymentFlowType.networkUser:
           tokenTreeBlazz.value = await _getMerchantToken(merchantIdTreeBlazz);
+///
+          // userTreeblazz.value = await _createUserForMerchant(
+          //     tokenTreeBlazz.value, merchantIdTreeBlazz,
+          //     withHeader: false);
 
-          userTreeblazz.value = await _createUserForMerchant(
-              tokenTreeBlazz.value, merchantIdTreeBlazz,
-              withHeader: false);
-
-          await unverifyUserForMfaTesting(
-              merchantId: merchantIdTreeBlazz,
-              userId: userTreeblazz.value,
-              merchantToken: tokenTreeBlazz.value);
-
+          // await unverifyUserForMfaTesting(
+          //     merchantId: merchantIdTreeBlazz,
+          //     userId: userTreeblazz.value,
+          //     merchantToken: tokenTreeBlazz.value);
+          // await userRepository.updateSingleField({"accounts": jsonEncode(List<BankAccountModelDetails>.empty(growable: true))});
+          ///
           userTreeblazz.value = await _createUserForMerchant(
               tokenTreeBlazz.value, merchantIdTreeBlazz,
               withHeader: true);
@@ -277,7 +278,8 @@ class AeropayController extends GetxController {
 
          // if (selectedBankId != null) {
            // bankId.value = selectedBankId;
-          tokenTreeblazzForMerchantToken.value =
+
+           tokenTreeblazzForMerchantToken.value =
           await _getUserForMerchantToken(
               userTreeblazz.value, merchantIdTreeBlazz);
           await _getAerosyncWidgetCredentials(
@@ -676,6 +678,7 @@ class AeropayController extends GetxController {
 
       final data = json.decode(response.body);
       log('Here is linking response $data');
+      isLoading.value = false;
 
       if (data['success'] != true) {
         isLoading.value = false;
@@ -951,24 +954,7 @@ class AeropayController extends GetxController {
     }
   }
 
-/* <<<<<<<<<<<<<<  ✨ Windsurf Command ⭐ >>>>>>>>>>>>>>>> */
-  /// Confirm a user with their OTP code.
-  ///
-  /// This function verifies a user with their OTP code and updates
-  /// the user confirmation status accordingly.
-  ///
-  /// [context] is the BuildContext of the widget that called
-  /// this function.
-  ///
-  /// [userId] is the User ID of the user to be verified.
-  ///
-  /// [otpCode] is the OTP code to be verified.
-  ///
-  /// [phoneNumber] is the phone number of the user to be verified.
-  ///
-  /// Throws an Exception if the user ID is empty, the user-for-merchant
-  /// token is not available, or the OTP verification fails.
-  ///
+
 /* <<<<<<<<<<  ad4f31a5-2172-42f4-87a3-3b16430dae11  >>>>>>>>>>> */
   Future<void> confirmUserWithMFA({
     BuildContext? context,

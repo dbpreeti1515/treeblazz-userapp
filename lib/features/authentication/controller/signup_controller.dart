@@ -121,6 +121,9 @@ class SignupController extends GetxController {
 
       // Check if the user is already registered in Firestore with a different role
       // Check if the user already exists in Firestore
+      if(FirebaseAuth.instance.currentUser!=null){
+
+
       final userDoc = await FirebaseFirestore.instance
           .collection('Users')
           .doc(FirebaseAuth.instance.currentUser!.uid)
@@ -135,7 +138,7 @@ class SignupController extends GetxController {
             message: "You have already created a user account.");
         FullScreenLoader.stopLoading();
         return;
-      }
+      }}
 
       //Register the user (Firebase Authentication)
 

@@ -179,12 +179,15 @@ void main() async {
   ]);
 
   // Initialize local storage
+  //   /// -- GetX Local Storage
   await GetStorage.init();
-  await AppLocalStorage.init("guest");
+// // Initialize your custom AppLocalStorage with a bucket name
+  await AppLocalStorage.init("treeblazz_storage");
   // Initialize Firebase first
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
 
   // ✅ Activate Firebase App Check immediately after Firebase init
   await FirebaseAppCheck.instance.activate(
@@ -196,6 +199,7 @@ void main() async {
   // ✅ Only now register repositories dependent on Firebase
   Get.put(AuthRepository());
   Get.put(NetworkManager());
+
 
   // Setup Crashlytics
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
@@ -258,6 +262,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    AppRes.init(context);
     return GlobalLoaderOverlay(
       overlayColor: Colors.black.withOpacity(0.4),
       overlayWidgetBuilder: (_) =>
