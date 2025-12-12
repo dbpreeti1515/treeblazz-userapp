@@ -5,6 +5,7 @@ import 'package:tree_blazz_01/features/authentication/view/screen/signup_screen.
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 
+import '../../../../data/datasources/local/storage_utility.dart';
 import '../../../../utils/comman/my_button.dart';
 import '../../../../utils/comman/my_text.dart';
 
@@ -33,10 +34,13 @@ class SignInUpHeading extends StatelessWidget {
             //   fontWeight: FontWeight.w600,
             // ),
             CustomButton(
-              onTap: () {
-                isSignIn
-                    ? Get.off(() => const SignUpScreen())
-                    : Get.off(() => const SignInScreen());
+              onTap: ()async {
+                await AppLocalStorage.init("treeblazz_storage").then((value) {
+                  isSignIn
+                      ? Get.off(() => const SignUpScreen())
+                      : Get.off(() => const SignInScreen());
+                });
+
               },
               hspacing: width * 0.05,
               text: isSignIn ? "Sign up" : "Sign in",

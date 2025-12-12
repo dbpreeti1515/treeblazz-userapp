@@ -115,3 +115,185 @@ class BankConnectBottomSheet extends StatelessWidget {
     });
   }
 }
+
+//
+// Future<void> initiateSplitPayment(
+//     BankAccountModelDetails? selectedAccount,
+//     PaymentFlowType paymentFlowType,
+//     ) async {
+//   try {
+//     print("Initializing Aeropay");
+//     bankAccounts.clear();
+//     isLoading.value = true;
+//     status.value = "Initializing...";
+//     switch (paymentFlowType) {
+//       case PaymentFlowType.newUser:
+//         tokenTreeBlazz.value = await _getMerchantToken(merchantIdTreeBlazz);
+//         // userTreeblazz.value = await _createUserForMerchant(
+//         //     tokenTreeBlazz.value, merchantIdTreeBlazz,
+//         //     withHeader: false);
+//         //
+//         // await unverifyUserForMfaTesting(
+//         //     merchantId: merchantIdTreeBlazz,
+//         //     userId: userTreeblazz.value,
+//         //     merchantToken: tokenTreeBlazz.value);
+//
+//         userTreeblazz.value = await _createUserForMerchant(
+//             tokenTreeBlazz.value, merchantIdTreeBlazz,
+//             withHeader: true);
+//
+//         tokenTreeblazzForMerchantToken.value = await _getUserForMerchantToken(
+//             userTreeblazz.value, merchantIdTreeBlazz);
+
+//         await _getAerosyncWidgetCredentials(
+//             tokenTreeblazzForMerchantToken.value);
+//
+//         tokenDispensaryPartner.value =
+//         await _getMerchantToken(merchantIdDispensaryPartner);
+
+//         userDispensaryPartner.value = await _createUserForMerchant(
+//             tokenDispensaryPartner.value, merchantIdDispensaryPartner);
+
+//         tokenDispensaryPartnerForMerchantToken.value =
+//         await _getUserForMerchantToken(
+//             userDispensaryPartner.value, merchantIdDispensaryPartner);
+
+//         await _getAerosyncWidgetCredentials(
+//             tokenDispensaryPartnerForMerchantToken.value);
+//
+//         tokenDeliveryPartner.value =
+//         await _getMerchantToken(merchantIdDeliveryPartner);
+//         userDeliveryPartner.value = await _createUserForMerchant(
+//             tokenDeliveryPartner.value, merchantIdDeliveryPartner);
+//         tokenDeliveryPartnerzForMerchantToken.value =
+//         await _getUserForMerchantToken(
+//             userDeliveryPartner.value, merchantIdDeliveryPartner);
+//         await _getAerosyncWidgetCredentials(
+//             tokenDeliveryPartnerzForMerchantToken.value);
+//
+//         break;
+//       case PaymentFlowType.networkUser:
+//         tokenTreeBlazz.value = await _getMerchantToken(merchantIdTreeBlazz);
+//         ///
+//         //          userTreeblazz.value = await _createUserForMerchant(
+//         //              tokenTreeBlazz.value, merchantIdTreeBlazz,
+//         //              withHeader: false);
+//         //
+//         //          await unverifyUserForMfaTesting(
+//         //              merchantId: merchantIdTreeBlazz,
+//         //              userId: userTreeblazz.value,
+//         //              merchantToken: tokenTreeBlazz.value);
+//         // await userRepository.updateSingleField({"accounts": jsonEncode(List<BankAccountModelDetails>.empty(growable: true))});
+//         ///
+//         userTreeblazz.value = await _createUserForMerchant(
+//             tokenTreeBlazz.value, merchantIdTreeBlazz,
+//             withHeader: true);
+//         //
+//         //      .then((value)async{
+//         //        await getUser(userTreeblazz.value);
+//         //    // await getUserDetails(userTreeblazz.value, merchantIdTreeBlazz);
+//         //    log("log value ${value}");
+//         //        return value;
+//         //
+//         //  await getUserDetails(tokenTreeblazzForMerchantToken.value, selectedBankAccount.value.userId.toString());
+//         //
+//         // });
+//         ///
+// //           tokenDispensaryPartner.value =
+// //               await _getMerchantToken(merchantIdDispensaryPartner);
+// //
+// //           userDispensaryPartner.value = await _createUserForMerchant(
+// //               tokenDispensaryPartner.value, merchantIdDispensaryPartner);
+// //
+// //           tokenDeliveryPartner.value =
+// //               await _getMerchantToken(merchantIdDeliveryPartner);
+// //
+// //           userDeliveryPartner.value = await _createUserForMerchant(
+// //               tokenDeliveryPartner.value, merchantIdDeliveryPartner);
+//
+//         /// final selectedBankId = await BankAccountSelectionDialog.show(
+//         //   Get.context!,
+//         //   bankAccounts,
+//         // );
+//
+//         // if (selectedBankId != null) {
+//         /// bankId.value = selectedBankId;
+//
+//         //  tokenTreeblazzForMerchantToken.value =
+//         // await _getUserForMerchantToken(
+//         //     userTreeblazz.value, merchantIdTreeBlazz);
+//         // await _getAerosyncWidgetCredentials(
+//         //     tokenTreeblazzForMerchantToken.value);
+//         //   tokenDispensaryPartnerForMerchantToken.value =
+//         //       await _getUserForMerchantToken(
+//         //           userDispensaryPartner.value, merchantIdDispensaryPartner);
+//         //   await _getAerosyncWidgetCredentials(
+//         //       tokenDispensaryPartnerForMerchantToken.value);
+//         //
+//         //   tokenDeliveryPartnerzForMerchantToken.value =
+//         //       await _getUserForMerchantToken(
+//         //           userDeliveryPartner.value, merchantIdDeliveryPartner);
+//         //   await _getAerosyncWidgetCredentials(
+//         //       tokenDeliveryPartnerzForMerchantToken.value);
+//
+//
+//         // Use a post-frame callback to open the next dialog safely after the first closes
+//         // }
+//         Future.microtask(() async {
+//           await BankAccountSelectionDialog.showConfirmUserWithMFADialog(
+//             Get.context!,
+//             userTreeblazz.value.toString(),
+//             "+${userController.user.value.phone.toString()}",
+//             "+${userController.user.value.email.toString()}",
+//           ).then((value)async{
+//             //   await getUserDetails(tokenTreeblazzForMerchantToken.value, userTreeblazz.value.toString());
+//             await getUserDetails(tokenTreeblazzForMerchantToken.value, selectedBankAccount.value.userId.toString());
+//
+//           });
+//
+//           if (isUserConfirmed.value) {
+//             print("✅ MFA user is confirmed");
+//
+//           } else {
+//             print("❌ MFA not confirmed");
+//           }
+//         });
+//
+//
+//         break;
+//       case PaymentFlowType.returningUser:
+//         print("🧩 Flow: Returning User");
+//         // Returning user already has a linked bank
+//         if (selectedAccount == null) {
+//           throw Exception("Returning user flow requires a selected account.");
+//         }
+//         tokenTreeblazzForMerchantToken.value = await _getUserForMerchantToken(
+//             selectedAccount.userId ?? '', merchantIdTreeBlazz);
+//         await _getAerosyncWidgetCredentials(
+//             tokenTreeblazzForMerchantToken.value);
+//
+//         tokenDispensaryPartnerForMerchantToken.value =
+//         await _getUserForMerchantToken(selectedAccount.userId ?? '',
+//             merchantIdDispensaryPartner);
+//         await _getAerosyncWidgetCredentials(
+//             tokenDispensaryPartnerForMerchantToken.value);
+//
+//         tokenDeliveryPartnerzForMerchantToken.value =
+//         await _getUserForMerchantToken(
+//             selectedAccount.userId ?? '', merchantIdDeliveryPartner);
+//         await _getAerosyncWidgetCredentials(
+//             tokenDeliveryPartnerzForMerchantToken.value);
+//
+//         break;
+//     }
+//
+//     status.value = "Ready to connect bank account!";
+//   } catch (e, stackTrack) {
+//     print("Error initializing Aeropay: $e and stackTrack $stackTrack");
+//     status.value = "Init failed: $e";
+//   } finally {
+//     isLoading.value = false;
+//   }
+// }
+
+

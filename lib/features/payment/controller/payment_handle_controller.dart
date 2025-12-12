@@ -31,14 +31,15 @@ class PaymentHandleController extends GetxController {
     }
 
     // 1️⃣ Chase Bank (Network User Split Payment)
-    if (selectedIndex == -1) {
-      _handleChaseBankSplit(context);
-      return;
-    }
+    // if (selectedIndex == -1) {
+    //   _handleChaseBankSplit(context);
+    //   return;
+    // }
 
     // 2️⃣ Link New Bank & Confirm Payment
     if (selectedIndex == -2) {
-      handleLinkAndSplitPay(context,false);
+     // handleLinkAndSplitPay(context,false);
+           _handleChaseBankSplit(context);
       return;
     }
 
@@ -46,7 +47,7 @@ class PaymentHandleController extends GetxController {
     final accountIndex = selectedIndex;
     if (selectedIndex < accounts.length) {
       final selectedAccount = accounts[accountIndex];
-      _handleSplitBankAccountSelection(selectedAccount);
+      _handleSplitBankAccountSelection(context,selectedAccount);
       return;
     }
 
@@ -60,16 +61,16 @@ class PaymentHandleController extends GetxController {
   void handleLinkAndSplitPay(BuildContext context, bool userCreated) async {
     if (!userCreated) {
       await aeroPayController
-          .initiateSplitPayment(null, PaymentFlowType.newUser)
+          .initiateSplitPayment(context,null, PaymentFlowType.newUser)
           .then((_) {
-        _openAeroSyncWidget(context);
+        openAeroSyncWidget(context);
       });
     } else {
-      _openAeroSyncWidget(context);
+      openAeroSyncWidget(context);
     }
   }
 
-  void _openAeroSyncWidget(BuildContext context) {
+  void openAeroSyncWidget(BuildContext context) {
     aeroPayController.isLoading.value = true;
 
     Navigator.push(
@@ -111,6 +112,7 @@ class PaymentHandleController extends GetxController {
             }
 
             aeroPayController.isLoading.value = true;
+
           },
 
           onClose: (type, data) {
@@ -243,18 +245,19 @@ class PaymentHandleController extends GetxController {
 
   /// For already linked banks
   void _handleSplitBankAccountSelection(
+      BuildContext contaxt,
       BankAccountModelDetails selectedAccount) async {
     await aeroPayController
-        .initiateSplitPayment(selectedAccount, PaymentFlowType.returningUser)
+        .initiateSplitPayment(contaxt,selectedAccount, PaymentFlowType.returningUser)
         .then((value) async {
               aeroPayController.isLoading.value = true;
       final double orderTotalDollars = CartController.instance.orderTotal.value;
 
       await aeroPayController.createSplitTransactions(
         //bankAccountId: selectedAccount.bankAccountId ?? '',
-        userUuidA: selectedAccount.consumerId ?? '',
-        userUuidB: selectedAccount.consumerId ?? '',
-        userUuidC: selectedAccount.consumerId ?? '',
+        userUuidA: selectedAccount.userId ?? '',
+        userUuidB: selectedAccount.userId ?? '',
+        userUuidC: selectedAccount.userId ?? '',
         tokenA: aeroPayController.tokenTreeblazzForMerchantToken.value,
         tokenB: aeroPayController.tokenDispensaryPartnerForMerchantToken.value,
         tokenC: aeroPayController.tokenDeliveryPartnerzForMerchantToken.value,
@@ -275,23 +278,23 @@ class PaymentHandleController extends GetxController {
     // print('User: $user');
     // print('Email: $email');
     // print('Phone: $phone');
-    await aeroPayController.initiateSplitPayment(
+    await aeroPayController.initiateSplitPayment(context,
         null, PaymentFlowType.networkUser);
-    aeroPayController.isLoading.value = true;
 
     // Wait until user confirms inside the SDK flow, then proceed
-    await aeroPayController.isUserConfirmed.stream.firstWhere((v) => v == true);
-        aeroPayController.isLoading.value = true;
 
-    // await aeroPayController.createSplitTransactions(
-    //  // bankAccountId: aeroPayController.bankId.value.toString(),
-    //   userUuidA: aeroPayController.userId.value.toString(),
-    //   userUuidB: aeroPayController.userId.value.toString(),
-    //   userUuidC: aeroPayController.userId.value.toString(),
-    //   tokenA: aeroPayController.tokenTreeblazzForMerchantToken.value,
-    //   tokenB: aeroPayController.tokenDispensaryPartnerForMerchantToken.value,
-    //   tokenC: aeroPayController.tokenDeliveryPartnerzForMerchantToken.value,
-    //   totalAmount: orderTotalDollars,
-    // );
+ //  await aeroPayController.isUserConfirmed.stream.firstWhere((v) => v == true);
+   await aeroPayController.isUserActive.stream.firstWhere((v) => v == true);
+
+    await aeroPayController.createSplitTransactions(
+     // bankAccountId: aeroPayController.bankId.value.toString(),
+      userUuidA: aeroPayController.userId.value.toString(),
+      userUuidB: aeroPayController.userId.value.toString(),
+      userUuidC: aeroPayController.userId.value.toString(),
+      tokenA: aeroPayController.tokenTreeblazzForMerchantToken.value,
+      tokenB: aeroPayController.tokenDispensaryPartnerForMerchantToken.value,
+      tokenC: aeroPayController.tokenDeliveryPartnerzForMerchantToken.value,
+      totalAmount: orderTotalDollars,
+    );
   }
 }

@@ -33,6 +33,7 @@ class SignUpScreen extends StatelessWidget {
     final signupController = Get.put(SignupController());
     final addressController = Get.put(AddressController());
 
+
     return Scaffold(
       body: Padding(
         padding: EdgeInsets.symmetric(

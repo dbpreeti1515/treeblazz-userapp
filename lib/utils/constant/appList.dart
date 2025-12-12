@@ -94,3 +94,4 @@ class AppList {
     ["Sign Out", "/signin"],
   ];
 }
+

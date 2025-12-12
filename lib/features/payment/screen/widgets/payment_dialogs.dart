@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:tree_blazz_01/features/authentication/view/widgets/passwordTextFeild.dart';
 import 'package:tree_blazz_01/utils/validators/validators.dart';
 import '../../../../data/models/bank_account_details_model.dart';
@@ -149,7 +150,6 @@ class BankAccountSelectionDialog extends StatelessWidget {
     );
   }
 }
-
 class ConfirmUserWithMFADialog extends StatelessWidget {
   ConfirmUserWithMFADialog({
     super.key,
@@ -157,14 +157,16 @@ class ConfirmUserWithMFADialog extends StatelessWidget {
     required this.phoneNumber,
     required this.email,
   });
-
   final String userId;
   final String phoneNumber;
   final String email;
   final TextEditingController otpCodeController = TextEditingController();
   final RxBool isLoading = false.obs;
-  final aeropayController = AeropayController.instance;
-  final paymentController = PaymentHandleController.instance;
+  final selectedIndex = RxnInt();
+  final RxInt selectedAccountIndex = (-1).obs;
+
+ final aeropayController = AeropayController.instance;
+ final paymentController = PaymentHandleController.instance;
 
   void verifyCode(BuildContext context) async {
     isLoading.value = true;
@@ -173,26 +175,32 @@ class ConfirmUserWithMFADialog extends StatelessWidget {
       Get.snackbar("Error", "Please enter OTP");
       return;
     }
-
-    Navigator.pop(context, otp); // ✅ Return the OTP entered by user
+    Navigator.pop(context, otp); // :white_check_mark: Return the OTP entered by user
   }
-
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    OutlineInputBorder lineBorder = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(width * 0.015),
-      borderSide: BorderSide(
-        width: width * 0.003,
-        color: Colors.black.withOpacity(0.5),
-      ),
-    );
-    return Obx(
-      () => AlertDialog(
+    RxBool isSelected = false.obs;
+
+
+    // return
+    //   Obx((){
+      return AlertDialog(
         backgroundColor: Colors.white,
+
         titlePadding:
-            const EdgeInsets.only(right: 10, bottom: 10, top: 0, left: 20),
+        EdgeInsets.only(right: width* 0.02, bottom: height* 0.01, top: height* 0.002, left: width* 0.11),
+        insetPadding: EdgeInsets.symmetric(horizontal: width* 0.05, vertical: height* 0.012),
+
+        contentPadding: EdgeInsets.only(right: width * 0.07, bottom: height* 0.01, top: 0, left: width * 0.07),
+        actionsPadding: EdgeInsets.only(left: width* 0.07,right: width* 0.07, bottom: height* 0.035,top: height* 0.025),
+        titleTextStyle: const TextStyle(
+          color: Colors.black,
+          fontSize: 24,
+          fontWeight: FontWeight.w500,
+        ),
+
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisAlignment: MainAxisAlignment.end,
@@ -213,7 +221,7 @@ class ConfirmUserWithMFADialog extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     const Text(
@@ -240,15 +248,13 @@ class ConfirmUserWithMFADialog extends StatelessWidget {
             ),
           ],
         ),
-   content: SizedBox(
-        width: double.maxFinite,
-        height: height * 0.45, // <--- FIX
-        child: SingleChildScrollView(
+        content: SizedBox(
+          width: double.maxFinite,
+          height: height * 0.45,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox(height: height * 0.01),
-
               Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -264,21 +270,20 @@ class ConfirmUserWithMFADialog extends StatelessWidget {
                   )
                 ],
               ),
-
-              SizedBox(height: height * 0.015),
-
-              if (aeropayController.existUserDisplayMessage.value != '')
+              SizedBox(height: height * 0.02),
+                 if (aeropayController.existUserDisplayMessage.value != '')
+             // if ('TTTTTTTTTT' == '')
                 Column(
                   children: [
                     MyTextPoppines(
                       text: aeropayController.existUserDisplayMessage.value,
+                      //text: "TTTTTTTTTT",
                       fontSize: width * 0.036,
                       fontWeight: FontWeight.w400,
                       color: Colors.black54,
                       maxLines: 5,
                     ),
                     SizedBox(height: height * 0.025),
-
                     SizedBox(
                       height: height * 0.055,
                       child: TextField(
@@ -293,70 +298,86 @@ class ConfirmUserWithMFADialog extends StatelessWidget {
                         ),
                       ),
                     ),
-
-
                   ],
                 )
-
               else
-                SizedBox(
-                  height: height * 0.45,// <--- IMPORTANT FIX
+                Expanded(
                   child: ListView.separated(
                     shrinkWrap: true,
-                    physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.symmetric(vertical: height * 0.015),
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: EdgeInsets.symmetric(
+                      vertical: height * 0.015,
+                    ),
                     separatorBuilder: (_, __) => SizedBox(height: height * 0.015),
+                    //itemCount: accounts.length,
                     itemCount: aeropayController.bankAccounts.length,
                     itemBuilder: (context, index) {
-                      return ListTile(
-                        title: Text(aeropayController.bankAccounts[index].accountType ?? 'Account'),
-                        subtitle: Text("XXXX${aeropayController.bankAccounts[index].accountLast4 ?? '----'} • "),
-                        leading: Image.asset(
-                          AppImages.aeropayLogo,
-                          height: 32,
-                        ),
-                        trailing: const Icon(Icons.arrow_forward_ios, size: 18),
-                        shape: RoundedRectangleBorder(
-                          side: const BorderSide(color: Colors.black12),
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        onTap: () {
-                          Navigator.pop(context,
-                            aeropayController.bankAccounts[index].bankDetailsId,
+                      return
+                        Obx((){
+                        return
+                          Container(
+                            decoration: BoxDecoration(
+                              border: Border.all(color: Colors.black12),
+                              borderRadius: BorderRadius.circular(6),
+                              color: Colors.white,
+                            ),
+                            child: ListTile(
+                                 title: Text(aeropayController.bankAccounts[index].accountType ?? 'Account'),
+                           // title: Text(accounts[index].accountType),
+
+                               subtitle: Text("XXXX${aeropayController.bankAccounts[index].accountLast4 ?? '----'} • "),
+                            //  subtitle: Text("XXXX${accounts[index].accountLast4} • "),
+
+                              leading: Image.asset(
+                                AppImages.aeropayLogo,
+                                height: 32,
+                              ),
+                              trailing:      Icon(
+                                selectedAccountIndex.value == index
+                                    ? Icons.check_circle
+                                    : Icons.radio_button_unchecked,
+                                color: selectedAccountIndex.value == index ? Colors.green : Colors.grey,
+                              ),
+                              onTap: () {
+                                selectedAccountIndex.value = index;
+                                aeropayController.selectedBankAccount.value = aeropayController.bankAccounts[index];
+
+
+                              },
+                            ),
                           );
-                        },
-                      );
+                      });
                     },
                   ),
                 ),
+
             ],
           ),
         ),
-      ),
-
         actions: [
 
           Obx(() => isLoading.value
               ? const Center(child: CircularProgressIndicator())
-              : SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue.shade700,
-                minimumSize: const Size.fromHeight(50), // 🔥 FIXED
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
-                ),
+              : ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.blue.shade700,
+              minimumSize: const Size.fromHeight(50), // :fire: FIXED
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6),
               ),
-              onPressed: () async {
-                if (otpCodeController.text.trim().isEmpty) {
-                  Get.snackbar("Error", "Please enter OTP code",
-                      backgroundColor: Colors.red, colorText: Colors.white);
-                  return;
-                }
+            ),
+            onPressed: () async {
 
-                isLoading.value = true;
-                try {
+              isLoading.value = true;
+              try {
+                log('---${aeropayController.existUserDisplayMessage.value}');
+                if(aeropayController.existUserDisplayMessage.value != "" ){
+                  if (otpCodeController.text.trim().isEmpty) {
+                    Get.snackbar("Error", "Please enter OTP code",
+                        backgroundColor: Colors.red, colorText: Colors.white);
+                    return;
+                  }
+                  Navigator.maybePop(context);
                   await aeropayController.confirmUserWithMFA(
                     context: context,
                     userId: userId,
@@ -364,24 +385,33 @@ class ConfirmUserWithMFADialog extends StatelessWidget {
                     phoneNumber: phoneNumber,
                   );
 
+
+                }else{
+                  //Save the account details to backend
+                  log('Selected Bank Account: ${aeropayController.selectedBankAccount.value.userId}');
+                  Navigator.pop(context);
                   paymentController.handleLinkAndSplitPay(context, true);
 
-                } finally {
-                  isLoading.value = false;
+
+
+
+                  //Call the getBankDetails API
+
                 }
-              },
-              child: const MyTextPoppines(
-                text: "Confirm",
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
+
+
+              } finally {
+                isLoading.value = false;
+              }
+            },
+            child: const MyTextPoppines(
+              text: "Confirm",
+              color: Colors.white,
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
             ),
-          )
-          ),
-
+          )),
           const SizedBox(height: 10),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: const [
@@ -390,35 +420,118 @@ class ConfirmUserWithMFADialog extends StatelessWidget {
               Expanded(child: Divider()),
             ],
           ),
-
           const SizedBox(height: 10),
-
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue.shade700,
-                minimumSize: const Size.fromHeight(50), // 🔥 FIXED
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
-                ),
-              ),
-              onPressed: () {
-                paymentController.handleLinkAndSplitPay(context, true);
-              },
-              child: const MyTextPoppines(
-                text: "Link New Account",
-                color: Colors.white,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.blue.shade700,
+              minimumSize: const Size.fromHeight(50), // :fire: FIXED
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6),
               ),
             ),
+            onPressed: () {
+              // paymentController.handleLinkAndSplitPay(context, true);
+              Navigator.pop(context);
+            },
+            child: const MyTextPoppines(
+              text: "Link New Account",
+              color: Colors.white,
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+            ),
           ),
-
         ],
-
-
-      ),
-    );
+      );
+    //});
   }
 }
+
+
+// class BankAccount {
+//   final int bankAccountId;
+//   final int userId;
+//   final String bankName;
+//   final String accountLast4;
+//   final String name;
+//   final String? externalBankAccountId;
+//   final bool isSelected;
+//   final String accountType;
+//   final String status;
+//   final int createdDate;
+//
+//   BankAccount({
+//     required this.bankAccountId,
+//     required this.userId,
+//     required this.bankName,
+//     required this.accountLast4,
+//     required this.name,
+//     required this.externalBankAccountId,
+//     required this.isSelected,
+//     required this.accountType,
+//     required this.status,
+//     required this.createdDate,
+//   });
+// }
+//
+// List<BankAccount> accounts = [
+//   BankAccount(
+//     bankAccountId: 1138430,
+//     userId: 1499967,
+//     bankName: "AerosyncBank(MFA)",
+//     accountLast4: "3058",
+//     name: "AerosyncChecking",
+//     externalBankAccountId: null,
+//     isSelected: false,
+//     accountType: "checking",
+//     status: "verified",
+//     createdDate: 1763722286,
+//   ),
+//   BankAccount(
+//     bankAccountId: 1138871,
+//     userId: 1499967,
+//     bankName: "AerosyncBank(MFA)",
+//     accountLast4: "0482",
+//     name: "AerosyncChecking",
+//     externalBankAccountId: null,
+//     isSelected: false,
+//     accountType: "checking",
+//     status: "verified",
+//     createdDate: 1764315107,
+//   ),
+//   BankAccount(
+//     bankAccountId: 1138876,
+//     userId: 1499967,
+//     bankName: "AerosyncBank(MFA)",
+//     accountLast4: "2610",
+//     name: "AerosyncChecking",
+//     externalBankAccountId: null,
+//     isSelected: false,
+//     accountType: "checking",
+//     status: "verified",
+//     createdDate: 1764316077,
+//   ),
+//   BankAccount(
+//     bankAccountId: 1138879,
+//     userId: 1499967,
+//     bankName: "AerosyncBank(MFA)",
+//     accountLast4: "9510",
+//     name: "AerosyncChecking",
+//     externalBankAccountId: null,
+//     isSelected: false,
+//     accountType: "checking",
+//     status: "verified",
+//     createdDate: 1764318751,
+//   ),
+//   BankAccount(
+//     bankAccountId: 1138883,
+//     userId: 1499967,
+//     bankName: "AerosyncBank(MFA)",
+//     accountLast4: "8843",
+//     name: "AerosyncChecking",
+//     externalBankAccountId: null,
+//     isSelected: true,
+//     accountType: "checking",
+//     status: "verified",
+//     createdDate: 1764322209,
+//   ),
+// ];
