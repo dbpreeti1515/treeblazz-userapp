@@ -124,7 +124,6 @@ import 'firebase_options.dart';
 
 import 'features/static/splash/screens/splash_intro_screen.dart';
 
-
 var uuid = const Uuid();
 
 // void main() async {
@@ -179,19 +178,19 @@ void main() async {
   ]);
 
   // Initialize local storage
-  //   /// -- GetX Local Storage
   await GetStorage.init();
-// // Initialize your custom AppLocalStorage with a bucket name
+  // Initialize app-local storage with a default bucket to avoid init errors
   await AppLocalStorage.init("treeblazz_storage");
+
   // Initialize Firebase first
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-
   // ✅ Activate Firebase App Check immediately after Firebase init
   await FirebaseAppCheck.instance.activate(
-    androidProvider: AndroidProvider.debug, // switch to playIntegrity for release
+    androidProvider:
+        AndroidProvider.debug, // switch to playIntegrity for release
     appleProvider: AppleProvider.appAttest,
     webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
   );
@@ -199,7 +198,6 @@ void main() async {
   // ✅ Only now register repositories dependent on Firebase
   Get.put(AuthRepository());
   Get.put(NetworkManager());
-
 
   // Setup Crashlytics
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
@@ -262,25 +260,22 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
-    AppRes.init(context);
     return GlobalLoaderOverlay(
       overlayColor: Colors.black.withOpacity(0.4),
       overlayWidgetBuilder: (_) =>
-      const Center(child: CircularProgressIndicator()),
+          const Center(child: CircularProgressIndicator()),
       child: GetMaterialApp(
         color: Colors.white,
         debugShowCheckedModeBanner: false,
         title: 'TB User',
         theme: ThemeData(
           scaffoldBackgroundColor: Colors.white, // Set default background color
-         // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
-          primaryColor:AppColor.redColor,
+          primaryColor: AppColor.redColor,
           progressIndicatorTheme: const ProgressIndicatorThemeData(
             color: AppColor.redColor,
           ),
-
-
         ),
         initialBinding: InitialBindings(),
         initialRoute: AppRoutes.splash,
@@ -290,7 +285,6 @@ class _MyAppState extends State<MyApp> {
     );
   }
 }
-
 
 class InitialBindings extends Bindings {
   @override

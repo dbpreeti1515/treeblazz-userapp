@@ -89,15 +89,15 @@ class SignupController extends GetxController {
       }
 
       // Check if Address is Selected or not
-      if (addressController.selectedAddress.value == "") {
-        // Remove Loader
-        FullScreenLoader.stopLoading();
-        MySnackBar.showWarning(
-          title: "Address Missing",
-          message: "Please select address from the suggestions",
-        );
-        return;
-      }
+      // if (addressController.selectedAddress.value == "") {
+      //   // Remove Loader
+      //   FullScreenLoader.stopLoading();
+      //   MySnackBar.showWarning(
+      //     title: "Address Missing",
+      //     message: "Please select address from the suggestions",
+      //   );
+      //   return;
+      // }
 
       // Privacy Policy Check
       if (!_isTNCAccepted.value) {
@@ -163,32 +163,32 @@ class SignupController extends GetxController {
         phone: phoneController.text.trim(),
         profilePicture: '',
         address: [
-          AddressModel(
-            addressId: const Uuid().v4(),
-            userName: nameController.text.trim(),
-            phoneNumber: phoneController.text.trim(),
-            address: fullAddress.address,
-            city: fullAddress.city,
-            state: fullAddress.state,
-            country: fullAddress.country,
-            latitude: coordinates.latitude,
-            longitude: coordinates.longitude,
-            addressType: AddressType.home,
-            isDefault: true,
-          ),
-          //     AddressModel(
-          //   addressId:'69e5eb34-bd9e-406c-8c9c-34fcfb624435' ,
-          //   userName: 'dff',
-          //   phoneNumber: '8962800598',
-          //   address: "Dublin, CA, USA",
-          //   city: "Dublin",
-          //   state: "CA",
-          //   country: "USA",
-          //   latitude: 37.70491080000001,
-          //   longitude: 121.90961580000001,
+          // AddressModel(
+          //   addressId: const Uuid().v4(),
+          //   userName: nameController.text.trim(),
+          //   phoneNumber: phoneController.text.trim(),
+          //   address: fullAddress.address,
+          //   city: fullAddress.city,
+          //   state: fullAddress.state,
+          //   country: fullAddress.country,
+          //   latitude: coordinates.latitude,
+          //   longitude: coordinates.longitude,
           //   addressType: AddressType.home,
           //   isDefault: true,
           // ),
+              AddressModel(
+            addressId:'69e5eb34-bd9e-406c-8c9c-34fcfb624435' ,
+            userName: 'dff',
+            phoneNumber: '8962800598',
+            address: "Dublin, CA, USA",
+            city: "Dublin",
+            state: "CA",
+            country: "USA",
+            latitude: 37.70491080000001,
+            longitude: 121.90961580000001,
+            addressType: AddressType.home,
+            isDefault: true,
+          ),
         ],
         userDocuments: [
           DocumentStatus(
@@ -202,6 +202,7 @@ class SignupController extends GetxController {
         isEmailVerified: false,
         isPhoneVerified: false,
         isBlocked: false,
+        aeropayUserId: '',
         role: Role.user,
         createdAt: DateTime.now(),
         updatedAt: DateTime.now(),
