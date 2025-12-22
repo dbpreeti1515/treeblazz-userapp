@@ -36,9 +36,14 @@ class PaymentHandleController extends GetxController {
         ' and ${userController.user.value.aeropayUserId.isNotEmpty} and ${userController.user.value.aeropayUserId}');
 
     if(userController.user.value.aeropayUserId!='' &&  userController.user.value.aeropayUserId.isNotEmpty){
-      _handleSplitBankAccountSelection(context,userController.user.value.aeropayUserId);
+
+      aeroPayController.userTreeblazz.value   = userController.user.value.aeropayUserId;
+      log('here aeropay value ${userController.user.value.aeropayUserId} and ${aeroPayController.userTreeblazz.value}');
+     // _handleSplitBankAccountSelection(context,userController.user.value.aeropayUserId);
+      handleLinkAndSplitPay(context, PaymentFlowType.returningUser,);
     }else{
-       handleLinkAndSplitPay(context);
+      log('here aeropay value ${userController.user.value.aeropayUserId}');
+       handleLinkAndSplitPay(context,PaymentFlowType.networkUser);
      }
 
   }
@@ -47,11 +52,12 @@ class PaymentHandleController extends GetxController {
 
   void handleLinkAndSplitPay(
     BuildContext context,
+      PaymentFlowType paymentFlowType,
   ) async {
     try {
       // Loading is already set to true in handleContinueActio
       await aeroPayController.initiateSplitPayment(
-          null, PaymentFlowType.networkUser,
+         paymentFlowType,
           context: context);
       // await paymentController.returnUser(userId,context);
     } catch (e) {

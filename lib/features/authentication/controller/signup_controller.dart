@@ -150,10 +150,10 @@ class SignupController extends GetxController {
       );
 
       // Upload Documents
-      String documentUrl = await userRepository.uploadImage(
-        "Users/Files/Documents/",
-        XFile(filepickerController.document!.path!),
-      );
+      // String documentUrl = await userRepository.uploadImage(
+      //   "Users/Files/Documents/",
+      //   XFile(filepickerController.document!.path!),
+      // );
 
       // Create User Model
       final newUser = UserModel(
@@ -194,7 +194,7 @@ class SignupController extends GetxController {
           DocumentStatus(
             documentId: '01',
             uploadDate: DateTime.now(),
-            downloadUrl: documentUrl,
+            downloadUrl: 'documentUrl',
           ),
         ],
         cart: CartModel.empty(),

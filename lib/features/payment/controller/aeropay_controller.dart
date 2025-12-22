@@ -252,7 +252,7 @@ class AeropayController extends GetxController {
   }
 
   Future<void> initiateSplitPayment(
-    BankAccountModelDetails? selectedAccount,
+
     PaymentFlowType paymentFlowType, {
     BuildContext? context,
   }) async {
@@ -350,25 +350,27 @@ class AeropayController extends GetxController {
         case PaymentFlowType.returningUser:
           print("🧩 Flow: Returning User");
           // Returning user already has a linked bank
-          if (selectedAccount == null) {
-            throw Exception("Returning user flow requires a selected account.");
-          }
-          tokenTreeblazzForMerchantToken.value = await _getUserForMerchantToken(
-              selectedAccount.userId ?? '', merchantIdTreeBlazz);
-          await _getAerosyncWidgetCredentials(
-              tokenTreeblazzForMerchantToken.value);
+          // if (selectedAccount == null) {
+          //   throw Exception("Returning user flow requires a selected account.");
+          // }
+          // tokenTreeblazzForMerchantToken.value = await _getUserForMerchantToken(
+          //     selectedAccount.userId ?? '', merchantIdTreeBlazz);
+          // await _getAerosyncWidgetCredentials(
+          //     tokenTreeblazzForMerchantToken.value);
+          //
+          // tokenDispensaryPartnerForMerchantToken.value =
+          //     await _getUserForMerchantToken(
+          //         selectedAccount.userId ?? '', merchantIdDispensaryPartner);
+          // await _getAerosyncWidgetCredentials(
+          //     tokenDispensaryPartnerForMerchantToken.value);
+          //
+          // tokenDeliveryPartnerzForMerchantToken.value =
+          //     await _getUserForMerchantToken(
+          //         selectedAccount.userId ?? '', merchantIdDeliveryPartner);
+          // await _getAerosyncWidgetCredentials(
+          //     tokenDeliveryPartnerzForMerchantToken.value);
 
-          tokenDispensaryPartnerForMerchantToken.value =
-              await _getUserForMerchantToken(
-                  selectedAccount.userId ?? '', merchantIdDispensaryPartner);
-          await _getAerosyncWidgetCredentials(
-              tokenDispensaryPartnerForMerchantToken.value);
-
-          tokenDeliveryPartnerzForMerchantToken.value =
-              await _getUserForMerchantToken(
-                  selectedAccount.userId ?? '', merchantIdDeliveryPartner);
-          await _getAerosyncWidgetCredentials(
-              tokenDeliveryPartnerzForMerchantToken.value);
+          await handleNetworkUserVerificationAndSelection(context);
 
           break;
       }
@@ -418,10 +420,13 @@ class AeropayController extends GetxController {
 
       log('✅ MFA verified, getting user-for-merchant token...');
     }
+    if(userTreeblazz.value!=''&& userTreeblazz.value.isNotEmpty){
 
-    Map<String, dynamic> data = {'aeropayUserId': userTreeblazz.value};
+      Map<String, dynamic> data = {'aeropayUserId': userTreeblazz.value};
 
-     await userRepository.updateSingleField(data);
+       await userRepository.updateSingleField(data);
+
+    }
 
     log('here is aeropay User Id ${userController.user.value.aeropayUserId}'
         ' and ${userTreeblazz.value}');
@@ -596,11 +601,11 @@ class AeropayController extends GetxController {
 
     tokenDispensaryPartnerForMerchantToken.value =
         await _getUserForMerchantToken(
-            userDispensaryPartner.value, merchantIdDispensaryPartner);
+            userTreeblazz.value, merchantIdDispensaryPartner);
 
     tokenDeliveryPartnerzForMerchantToken.value =
         await _getUserForMerchantToken(
-            userDeliveryPartner.value, merchantIdDeliveryPartner);
+            userTreeblazz.value, merchantIdDeliveryPartner);
   }
 
   Future<void> _getAggregatorCredentialsAndLinkAccount() async {

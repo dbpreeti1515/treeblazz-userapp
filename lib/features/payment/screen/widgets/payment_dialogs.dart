@@ -66,8 +66,7 @@ class BankAccountSelectionDialog extends StatelessWidget {
                       borderRadius: BorderRadius.circular(6),
                     ),
                     onTap: () {
-                      Navigator.pop(context,
-                          account.bankAccountId ?? account.bankDetailsId);
+                      Navigator.pop(context, account.bankAccountId ?? account.bankDetailsId);
                     },
                   );
                 },
@@ -112,7 +111,9 @@ class BankAccountSelectionDialog extends StatelessWidget {
               ),
             ),
             onPressed: () async{
+
               await aeropayController.loadAerosyncSDKAndLinkAccount(context);
+              Navigator.pop(context);
               // paymentController.handleLinkAndSplitPay(context);
             },
             child: const MyTextPoppines(
@@ -369,7 +370,9 @@ class ConfirmUserWithMFADialog extends StatelessWidget {
                           backgroundColor: Colors.green,
                           colorText: Colors.white,
                         );
+                        aeropayController.isLoading.value = true;
                         Navigator.of(context).pop(true);
+
                         return;
                       }
                     } catch (e) {
