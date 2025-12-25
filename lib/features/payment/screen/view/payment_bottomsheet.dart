@@ -1,8 +1,10 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../../controllers/user_controller.dart';
 import '../../../../utils/comman/my_text.dart';
 import '../../controller/aeropay_controller.dart';
@@ -80,6 +82,59 @@ class BankConnectBottomSheet extends StatelessWidget {
             PaymentMethodList(),
 
             SizedBox(height: height * 0.02),
+
+        RichText(
+          textAlign: TextAlign.center, // Centers the text if it wraps
+          text: TextSpan(
+            style: const TextStyle(
+              color: Colors.black54, // Default text color
+              fontSize: 13,
+              height: 1.5, // Adds a little spacing between lines
+            ),
+            children: [
+              const TextSpan(text: 'By connecting your account, you agree to Aeropay\'s '),
+
+              // LINK 1: Terms of Service
+              TextSpan(
+                text: 'Terms of Service',
+                style: const TextStyle(
+                  color: Colors.blue,
+                  decoration: TextDecoration.underline,
+                  fontWeight: FontWeight.bold,
+                ),
+                recognizer: TapGestureRecognizer()
+                  ..onTap = () async {
+                    final Uri url = Uri.parse('https://www.aeropay.com/legal/terms-of-service---end-user');
+                    if (!await launchUrl(url)) {
+                      throw Exception('Could not launch $url');
+                    }
+                  },
+              ),
+
+              const TextSpan(text: ' and '),
+
+              // LINK 2: Code of Conduct (Added here)
+              TextSpan(
+                text: 'Code of Conduct',
+                style: const TextStyle(
+                  color: Colors.blue,
+                  decoration: TextDecoration.underline,
+                  fontWeight: FontWeight.bold,
+                ),
+                recognizer: TapGestureRecognizer()
+                  ..onTap = () async {
+                    final Uri url = Uri.parse('https://www.aeropay.com/legal/code-of-conduct');
+                    if (!await launchUrl(url)) {
+                      throw Exception('Could not launch $url');
+                    }
+                  },
+              ),
+
+              const TextSpan(text: '.'),
+            ],
+          ),),
+            SizedBox(height: height * 0.02),
+
 
             Align(
               alignment: Alignment.center,

@@ -156,9 +156,8 @@
 // }
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import 'package:tree_blazz_01/features/payment/screen/widgets/payment_option.dart';
-import '../../../../controllers/user_controller.dart';
-import '../../../../data/models/bank_account_details_model.dart';
 import '../../../../utils/comman/my_button.dart';
 import '../../controller/aeropay_controller.dart';
 import '../../controller/payment_handle_controller.dart';
@@ -170,8 +169,7 @@ class PaymentMethodList extends StatelessWidget {
   final PaymentSheetController controller = Get.put(PaymentSheetController());
   final AeropayController aeropayController = Get.put(AeropayController());
   final PaymentHandleController paymentHandleController =
-  Get.put(PaymentHandleController());
-
+      Get.put(PaymentHandleController());
 
   @override
   Widget build(BuildContext context) {
@@ -182,7 +180,9 @@ class PaymentMethodList extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          BankMethodTile(onTap: controller.selectPayByBank,),
+          BankMethodTile(
+            onTap: controller.selectPayByBank,
+          ),
 
           SizedBox(height: height * 0.02),
 
@@ -190,22 +190,21 @@ class PaymentMethodList extends StatelessWidget {
           aeropayController.isLoading.value
               ? const Center(child: CircularProgressIndicator())
               : CustomButton(
-            text: "Continue",
-            onTap: controller.isPayByBankSelected.value
-                ? () {
-              paymentHandleController.handleContinueAction(context);
-            }
-                : () {
-              Get.snackbar(
-                "Select Payment Method",
-                "Please tap on Pay by Bank to continue",
-                snackPosition: SnackPosition.BOTTOM,
-              );
-            },
-          ),
+                  text: "Continue",
+                  onTap: controller.isPayByBankSelected.value
+                      ? () {
+                          paymentHandleController.handleContinueAction(context);
+                        }
+                      : () {
+                          Get.snackbar(
+                            "Select Payment Method",
+                            "Please tap on Pay by Bank to continue",
+                            snackPosition: SnackPosition.BOTTOM,
+                          );
+                        },
+                ),
         ],
       );
     });
   }
 }
-
