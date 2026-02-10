@@ -183,9 +183,21 @@ void main() async {
   await AppLocalStorage.init("treeblazz_storage");
 
   // Initialize Firebase first
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  // Initialize Firebase first
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } on FirebaseException catch (e) {
+    if (e.code == 'duplicate-app') {
+      // Ignore this error, as it means the app is already initialized.
+      debugPrint("Firebase already initialized: ${e.message}");
+    } else {
+      rethrow;
+    }
+  } catch (e) {
+    rethrow;
+  }
 
   // ✅ Activate Firebase App Check immediately after Firebase init
   await FirebaseAppCheck.instance.activate(

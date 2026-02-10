@@ -25,8 +25,8 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "com.example.tree_blazz_01"
-    compileSdk 35
+    namespace "com.app.tb_user"
+    compileSdk 36
   ///  ndkVersion flutter.ndkVersion
 
     compileOptions {
@@ -44,7 +44,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "com.example.tree_blazz_01"
+        applicationId "com.app.tb_user"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
         minSdkVersion flutter.minSdkVersion

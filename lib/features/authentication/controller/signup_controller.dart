@@ -20,6 +20,7 @@ import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
 import 'package:uuid/uuid.dart';
+import 'package:tree_blazz_01/utils/routing/router.dart';
 
 class SignupController extends GetxController {
   static SignupController get instance => Get.find();
@@ -121,24 +122,23 @@ class SignupController extends GetxController {
 
       // Check if the user is already registered in Firestore with a different role
       // Check if the user already exists in Firestore
-      if(FirebaseAuth.instance.currentUser!=null){
+      if (FirebaseAuth.instance.currentUser != null) {
+        final userDoc = await FirebaseFirestore.instance
+            .collection('Users')
+            .doc(FirebaseAuth.instance.currentUser!.uid)
+            .get();
+        final userData = userDoc.data();
 
-
-      final userDoc = await FirebaseFirestore.instance
-          .collection('Users')
-          .doc(FirebaseAuth.instance.currentUser!.uid)
-          .get();
-      final userData = userDoc.data();
-
-      if (userData != null &&
-          userData['roles'] != null &&
-          userData['roles'].contains('user')) {
-        MySnackBar.showWarning(
-            title: "Already Registered",
-            message: "You have already created a user account.");
-        FullScreenLoader.stopLoading();
-        return;
-      }}
+        if (userData != null &&
+            userData['roles'] != null &&
+            userData['roles'].contains('user')) {
+          MySnackBar.showWarning(
+              title: "Already Registered",
+              message: "You have already created a user account.");
+          FullScreenLoader.stopLoading();
+          return;
+        }
+      }
 
       //Register the user (Firebase Authentication)
 
@@ -176,8 +176,8 @@ class SignupController extends GetxController {
           //   addressType: AddressType.home,
           //   isDefault: true,
           // ),
-              AddressModel(
-            addressId:'69e5eb34-bd9e-406c-8c9c-34fcfb624435' ,
+          AddressModel(
+            addressId: '69e5eb34-bd9e-406c-8c9c-34fcfb624435',
             userName: 'dff',
             phoneNumber: '8962800598',
             address: "Dublin, CA, USA",
@@ -222,10 +222,35 @@ class SignupController extends GetxController {
       //   message: 'Your account has been created! Verify email to continue.',
       // );
 
-
       filepickerController.clearAll(); // Clear All Images
 
-      AuthRepository.instance.screenRedirect();
+      // Start Phone Verification
+      String phoneNumber = phoneController.text.trim();
+      if (!phoneNumber.startsWith('+')) {
+        // Assuming +91 as per user snippet if not provided
+        phoneNumber = '+91$phoneNumber';
+      }
+
+      await FirebaseAuth.instance.verifyPhoneNumber(
+        phoneNumber: phoneNumber,
+        verificationCompleted: (PhoneAuthCredential credential) async {
+          // Auto-verification if supported
+        },
+        verificationFailed: (FirebaseAuthException e) {
+          MySnackBar.showError(
+              title: "Verification Failed", message: e.message);
+        },
+        codeSent: (String vId, int? resendToken) {
+          Get.toNamed(AppRoutes.otp, arguments: {
+            'phone': phoneNumber, // Pass the formatted phone
+            'verificationId': vId,
+            'email': emailController.text.trim()
+          });
+        },
+        codeAutoRetrievalTimeout: (String vId) {},
+      );
+
+      // AuthRepository.instance.screenRedirect();
 
       // Move to Verify Email Screen
       // Get.to(() => VerifyEmailScreen(email: emailController.text.trim()));
@@ -234,8 +259,7 @@ class SignupController extends GetxController {
       FullScreenLoader.stopLoading();
       // Show some Generic Error to the user'
 
-
-     // MySnackBar.showWarning(title: e.toString());
+      // MySnackBar.showWarning(title: e.toString());
       debugPrintStack(label: "SIGNUP ERROR", stackTrace: stackTrace);
       rethrow; // <- Let it go to Crashlytics with full context
     }

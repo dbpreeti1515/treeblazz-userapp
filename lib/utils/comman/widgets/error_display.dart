@@ -5,6 +5,8 @@ import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_sizer.dart';
 
+import '../../constant/app_svgs.dart';
+
 class ErrorDisplay extends StatelessWidget {
   final VoidCallback onTap;
   final String errorMessage;
@@ -29,7 +31,7 @@ class ErrorDisplay extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SvgPicture.asset(
-            "assets/svgs/error.svg",
+            AppSvg.error,
             width: width * 0.15,
           ),
           SizedBox(height: height * 0.02),

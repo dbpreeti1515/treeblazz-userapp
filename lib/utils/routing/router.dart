@@ -26,6 +26,7 @@ import 'package:tree_blazz_01/features/static/pages/screens/terms_and_conditions
 import 'package:tree_blazz_01/features/shop/order/view/screens/track_order_screen.dart';
 import 'package:tree_blazz_01/features/shop/favorite/view/screens/wishlist_screen.dart';
 import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
+import 'package:tree_blazz_01/features/authentication/view/screen/otp_screen.dart';
 
 import '../../features/shop/cart/view/screens/cart_screen.dart';
 //
@@ -180,7 +181,6 @@ import '../../features/shop/cart/view/screens/cart_screen.dart';
 //   }
 // }
 
-
 class AppPages {
   static final pages = [
     GetPage(name: AppRoutes.splash, page: () => const SplashScreen()),
@@ -193,29 +193,48 @@ class AppPages {
     GetPage(name: AppRoutes.orderPlaced, page: () => const OrderPlacedScreen()),
     GetPage(name: AppRoutes.myAddress, page: () => const MyAddressScreen()),
     GetPage(name: AppRoutes.addAddress, page: () => const AddAddressScreen()),
-    GetPage(name: AppRoutes.addNewAddress, page: () => const AddNewAddresScreen()),
+    GetPage(
+        name: AppRoutes.addNewAddress, page: () => const AddNewAddresScreen()),
     GetPage(name: AppRoutes.editProfile, page: () => const EditProfileScreen()),
-    GetPage(name: AppRoutes.changePassword, page: () => const ChangePasswordScreen()),
+    GetPage(
+        name: AppRoutes.changePassword,
+        page: () => const ChangePasswordScreen()),
     GetPage(name: AppRoutes.orders, page: () => const OrdersScreen()),
-    GetPage(name: AppRoutes.terms, page: () => const TermsAndConditionsScreen()),
+    GetPage(
+        name: AppRoutes.terms, page: () => const TermsAndConditionsScreen()),
     GetPage(name: AppRoutes.riderReview, page: () => const RiderReviewScreen()),
     GetPage(name: AppRoutes.search, page: () => const SearchScreen()),
-    GetPage(name: AppRoutes.privacyPolicy, page: () => const PrivacyAndPolicyScreen()),
+    GetPage(
+        name: AppRoutes.privacyPolicy,
+        page: () => const PrivacyAndPolicyScreen()),
     GetPage(name: AppRoutes.support, page: () => const SupportScreen()),
     GetPage(name: AppRoutes.faq, page: () => FAQScreen()),
-    GetPage(name: AppRoutes.productDetails, page: () => const ProductDetailsScreen()),
+    GetPage(
+        name: AppRoutes.productDetails,
+        page: () => const ProductDetailsScreen()),
     GetPage(name: AppRoutes.favorites, page: () => const FavoritesScreen()),
-    GetPage(name: AppRoutes.notification, page: () => const NotificationScreen()),
-    GetPage(name: AppRoutes.setNotification, page: () => const SetNotificationScreen()),
+    GetPage(
+        name: AppRoutes.notification, page: () => const NotificationScreen()),
+    GetPage(
+        name: AppRoutes.setNotification,
+        page: () => const SetNotificationScreen()),
     GetPage(name: AppRoutes.allStores, page: () => const AllStoreScreen()),
     GetPage(name: AppRoutes.onboarding, page: () => const OnboardingScreen()),
-    GetPage(name: AppRoutes.userVerification, page: () => const UserVerificationScreen()),
+    GetPage(
+        name: AppRoutes.userVerification,
+        page: () => const UserVerificationScreen()),
     GetPage(
       name: AppRoutes.trackOrder,
       page: () => const TrackOrderScreen(orderId: ''),
     ),
+    GetPage(
+      name: AppRoutes.trackOrder,
+      page: () => const TrackOrderScreen(orderId: ''),
+    ),
+    GetPage(name: AppRoutes.otp, page: () => const OtpScreen()),
   ];
 }
+
 class AppRoutes {
   static const splash = '/splash';
   static const signIn = '/sign-in';
@@ -245,4 +264,5 @@ class AppRoutes {
   static const onboarding = '/onboarding';
   static const userVerification = '/user-verification';
   static const trackOrder = '/track-order';
+  static const otp = '/otp';
 }

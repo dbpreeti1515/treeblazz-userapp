@@ -1,4 +1,4 @@
-package com.example.tree_blazz_01
+package com.app.tb_user
 
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.dart.DartExecutor;

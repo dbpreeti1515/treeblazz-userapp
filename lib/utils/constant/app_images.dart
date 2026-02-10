@@ -39,7 +39,7 @@ class AppImages {
 
   // -- Onboarding
   static const onboarding = 'assets/img/on_boarding';
-  static const String onboarding1 = "$onboarding/sammy-line-searching.gif";
+  static const String onboarding1 = "$onboarding/onboarding.gif";
   static const String onboarding2 = "$onboarding/sammy-line-shopping.gif";
   static const String onboarding3 = "$onboarding/sammy-line-delivery.gif";
 
