@@ -2,7 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:tree_blazz_01/controllers/file_picker_controller.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/data/models/address_model.dart';
@@ -19,7 +18,6 @@ import 'package:tree_blazz_01/utils/constant/enum.dart';
 import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
-import 'package:uuid/uuid.dart';
 import 'package:tree_blazz_01/utils/routing/router.dart';
 
 class SignupController extends GetxController {
