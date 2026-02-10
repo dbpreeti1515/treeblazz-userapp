@@ -124,8 +124,7 @@ import 'firebase_options.dart';
 
 import 'features/static/splash/screens/splash_intro_screen.dart';
 
-
-var uuid = Uuid();
+var uuid = const Uuid();
 
 // void main() async {
 //   WidgetsFlutterBinding.ensureInitialized();
@@ -180,15 +179,30 @@ void main() async {
 
   // Initialize local storage
   await GetStorage.init();
+  // Initialize app-local storage with a default bucket to avoid init errors
+  await AppLocalStorage.init("treeblazz_storage");
 
   // Initialize Firebase first
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  // Initialize Firebase first
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } on FirebaseException catch (e) {
+    if (e.code == 'duplicate-app') {
+      // Ignore this error, as it means the app is already initialized.
+      debugPrint("Firebase already initialized: ${e.message}");
+    } else {
+      rethrow;
+    }
+  } catch (e) {
+    rethrow;
+  }
 
   // ✅ Activate Firebase App Check immediately after Firebase init
   await FirebaseAppCheck.instance.activate(
-    androidProvider: AndroidProvider.debug, // switch to playIntegrity for release
+    androidProvider:
+        AndroidProvider.debug, // switch to playIntegrity for release
     appleProvider: AppleProvider.appAttest,
     webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
   );
@@ -261,21 +275,19 @@ class _MyAppState extends State<MyApp> {
     return GlobalLoaderOverlay(
       overlayColor: Colors.black.withOpacity(0.4),
       overlayWidgetBuilder: (_) =>
-      const Center(child: CircularProgressIndicator()),
+          const Center(child: CircularProgressIndicator()),
       child: GetMaterialApp(
         color: Colors.white,
         debugShowCheckedModeBanner: false,
         title: 'TB User',
         theme: ThemeData(
           scaffoldBackgroundColor: Colors.white, // Set default background color
-         // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
           useMaterial3: true,
-          primaryColor:AppColor.redColor,
-          progressIndicatorTheme: ProgressIndicatorThemeData(
+          primaryColor: AppColor.redColor,
+          progressIndicatorTheme: const ProgressIndicatorThemeData(
             color: AppColor.redColor,
           ),
-
-
         ),
         initialBinding: InitialBindings(),
         initialRoute: AppRoutes.splash,
@@ -285,7 +297,6 @@ class _MyAppState extends State<MyApp> {
     );
   }
 }
-
 
 class InitialBindings extends Bindings {
   @override

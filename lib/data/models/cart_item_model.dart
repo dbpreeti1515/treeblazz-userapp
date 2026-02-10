@@ -1,5 +1,4 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/data/models/rating_review_model.dart';
 
 // class CartItemModel {

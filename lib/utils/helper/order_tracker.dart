@@ -366,7 +366,7 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
         if (controller4?.value != null && controller4!.value > 0.99) {
           controller4?.stop();
           controller?.stop();
-          log("-------------isPrepared -----${isPrepared}");
+          log("-------------isPrepared -----$isPrepared");
           isPrepared = true;
           controller2?.forward(from: 0.0);
         }
@@ -495,7 +495,7 @@ class _OrderTrackerState extends State<OrderTracker> with TickerProviderStateMix
 
 
     // log("--------------ORDERTRACKER widget.status?.name -----${widget.status?.name}");
-    log("--------------ORDERTRACKER isPrepared -----${isPrepared}");
+    log("--------------ORDERTRACKER isPrepared -----$isPrepared");
 
     return Column(
       children: [

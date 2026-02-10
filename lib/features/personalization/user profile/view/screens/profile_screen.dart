@@ -12,7 +12,6 @@ import 'package:tree_blazz_01/utils/popups/warning_popup.dart';
 
 import '../../../../../utils/comman/my_text.dart';
 import '../../../../../utils/routing/router.dart';
-import '../../../address/view/screens/my_address_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   static const String routeName = '/profile';
@@ -52,14 +51,19 @@ class ProfileScreen extends StatelessWidget {
                   children: [
                     // -- Profile Image
                     Expanded(
-                      child: AppCircularImage(
-                        backgroundColor: user.profilePicture.isNotEmpty
-                            ? AppColor.greyColor
-                            : AppColor.white,
-                        width: width * 0.06,
-                        image: user.profilePicture,
-                        isNetworkImage: user.profilePicture.isNotEmpty,
-                      ),
+                      child:Obx(() {
+                        final user = userController.user.value;
+
+                        return AppCircularImage(
+                          backgroundColor: user.profilePicture.isNotEmpty
+                              ? AppColor.greyColor
+                              : AppColor.white,
+                          width: width * 0.06,
+                          image: user.profilePicture,
+                          isNetworkImage: user.profilePicture.isNotEmpty,
+                        );
+                      })
+
                     ),
                     SizedBox(width: width * 0.04),
                     // -- Profile Details

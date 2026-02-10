@@ -101,7 +101,7 @@ class CheckoutScreen extends StatelessWidget {
 }
 
 class AeropayPaymentPage extends StatefulWidget {
-  const AeropayPaymentPage({Key? key}) : super(key: key);
+  const AeropayPaymentPage({super.key});
 
   @override
   State<AeropayPaymentPage> createState() => _AeropayPaymentPageState();

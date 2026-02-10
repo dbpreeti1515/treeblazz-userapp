@@ -1,5 +1,4 @@
 import 'package:carousel_slider/carousel_options.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/models/promo_banners.dart';
 import 'package:tree_blazz_01/features/shop/home/repositories.dart/banner_repositories.dart';
@@ -8,7 +7,6 @@ import 'package:tree_blazz_01/features/shop/product/repositories/product_reposit
 import 'package:tree_blazz_01/features/shop/product/view/screen/product_details_screen.dart';
 import 'package:tree_blazz_01/features/shop/product/view/screen/products_collection_screen.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
-import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 class BannerController extends GetxController {
   static BannerController get instance => Get.find();

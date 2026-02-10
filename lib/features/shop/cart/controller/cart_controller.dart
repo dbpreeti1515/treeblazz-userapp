@@ -115,7 +115,7 @@ class CartController extends GetxController {
         print('Fetching address for store: ${store.address} and user: ${userState.value}');
 
         // Validate the store address and delivery address before proceeding
-        if (store.address.isNotEmpty && userState.value != null && userState.value.address.isNotEmpty) {
+        if (store.address.isNotEmpty && userState.value.address.isNotEmpty) {
           // Calculate the shipping fee for this store's address and the delivery address
           double shippingFee = await calculateShippingFee(store.address.first, userState.value);
 

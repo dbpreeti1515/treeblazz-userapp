@@ -133,10 +133,6 @@ import 'package:tree_blazz_01/data/models/document_verification_model.dart';
 //     return 'UserModel{id: $id, userName: $userName, email: $email, phone: $phone, profilePicture: $profilePicture, address: $address, userDocuments: $userDocuments, cart: $cart, ordersId: $ordersId, isEmailVerified: $isEmailVerified, isPhoneVerified: $isPhoneVerified, isBlocked: $isBlocked, createdAt: $createdAt, updatedAt: $updatedAt}';
 //   }
 // }
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:tree_blazz_01/data/models/address_model.dart';
-import 'package:tree_blazz_01/data/models/cart_model.dart';
-import 'package:tree_blazz_01/data/models/document_verification_model.dart';
 
 import '../../utils/constant/enum.dart';
 import 'bank_account_details_model.dart';
@@ -157,7 +153,9 @@ class UserModel {
   final DateTime createdAt;
   DateTime updatedAt;
   Role role;
-  List<BankAccountModelDetails> accounts;
+
+  /// ✅ Aeropay user identifier
+  String aeropayUserId;
 
   UserModel({
     required this.id,
@@ -175,10 +173,8 @@ class UserModel {
     required this.createdAt,
     required this.updatedAt,
     this.role = Role.user,
-    this.accounts = const [], // ✅ Default empty list
+    this.aeropayUserId = '', // ✅ default
   });
-
-  static List<String> nameParts(fullName) => fullName.split(' ');
 
   static UserModel empty() => UserModel(
     id: '',
@@ -196,7 +192,7 @@ class UserModel {
     createdAt: DateTime.now(),
     updatedAt: DateTime.now(),
     role: Role.user,
-    accounts: [], // ✅ Empty accounts
+    aeropayUserId: '',
   );
 
   factory UserModel.fromFirestore(DocumentSnapshot doc) {
@@ -205,25 +201,25 @@ class UserModel {
       return UserModel.empty();
     }
 
-    Map<String, dynamic> data = rawData as Map<String, dynamic>;
-    final addressList = (data['address'] as List<dynamic>?) ?? [];
-    final userDocumentsList = (data['userDocuments'] as List<dynamic>?) ?? [];
-    final ordersIdList = (data['ordersId'] as List<dynamic>?) ?? [];
-    final accountsList = (data['accounts'] as List<dynamic>?) ?? [];
+    final data = rawData as Map<String, dynamic>;
 
     return UserModel(
       id: doc.id,
       userName: data['userName'] ?? '',
       email: data['email'] ?? '',
-      phone: data['phone'] ?? '',
+      phone: data['phone'],
       profilePicture: data['profilePicture'] ?? '',
-      address: addressList.map((item) => AddressModel.fromJson(item)).toList(),
-      userDocuments:
-      userDocumentsList.map((item) => DocumentStatus.fromJson(item)).toList(),
+      address: (data['address'] as List<dynamic>? ?? [])
+          .map((e) => AddressModel.fromJson(e))
+          .toList(),
+      userDocuments: (data['userDocuments'] as List<dynamic>? ?? [])
+          .map((e) => DocumentStatus.fromJson(e))
+          .toList(),
       cart: data['cart'] != null
           ? CartModel.fromJson(data['cart'])
           : CartModel.empty(),
-      ordersId: ordersIdList.map((item) => item.toString()).toList(),
+      ordersId:
+      (data['ordersId'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
       isEmailVerified: data['isEmailVerified'] ?? false,
       isPhoneVerified: data['isPhoneVerified'] ?? false,
       isBlocked: data['isBlocked'] ?? false,
@@ -234,8 +230,7 @@ class UserModel {
           ? (data['updatedAt'] as Timestamp).toDate()
           : DateTime.now(),
       role: RoleExtension.fromString(data['role'] ?? 'user'),
-      accounts:
-      accountsList.map((item) => BankAccountModelDetails.fromJson(item)).toList(), // ✅
+      aeropayUserId: data['aeropayUserId'] ?? '', // ✅
     );
   }
 
@@ -245,8 +240,8 @@ class UserModel {
       'email': email,
       'phone': phone,
       'profilePicture': profilePicture,
-      'address': address.map((item) => item.toJson()).toList(),
-      'userDocuments': userDocuments.map((item) => item.toJson()).toList(),
+      'address': address.map((e) => e.toJson()).toList(),
+      'userDocuments': userDocuments.map((e) => e.toJson()).toList(),
       'cart': cart.toJson(),
       'ordersId': ordersId,
       'isEmailVerified': isEmailVerified,
@@ -255,45 +250,43 @@ class UserModel {
       'createdAt': createdAt,
       'updatedAt': updatedAt,
       'role': role.name,
-      'accounts': accounts.map((item) => item.toJson()).toList(), // ✅
+      'aeropayUserId': aeropayUserId, // ✅
     };
   }
 
   factory UserModel.fromJson(Map<String, dynamic> data) {
-    final addressList = (data['address'] as List<dynamic>?) ?? [];
-    final userDocumentsList = (data['userDocuments'] as List<dynamic>?) ?? [];
-    final ordersIdList = (data['ordersId'] as List<dynamic>?) ?? [];
-    final accountsList = (data['accounts'] as List<dynamic>?) ?? [];
-
     return UserModel(
       id: data['id'] ?? '',
       userName: data['userName'] ?? '',
       email: data['email'] ?? '',
-      phone: data['phone'] ?? '',
+      phone: data['phone'],
       profilePicture: data['profilePicture'] ?? '',
-      address: addressList.map((item) => AddressModel.fromJson(item)).toList(),
-      userDocuments:
-      userDocumentsList.map((item) => DocumentStatus.fromJson(item)).toList(),
+      address: (data['address'] as List<dynamic>? ?? [])
+          .map((e) => AddressModel.fromJson(e))
+          .toList(),
+      userDocuments: (data['userDocuments'] as List<dynamic>? ?? [])
+          .map((e) => DocumentStatus.fromJson(e))
+          .toList(),
       cart: CartModel.fromJson(data['cart']),
-      ordersId: ordersIdList.map((item) => item.toString()).toList(),
+      ordersId:
+      (data['ordersId'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
       isEmailVerified: data['isEmailVerified'] ?? false,
       isPhoneVerified: data['isPhoneVerified'] ?? false,
       isBlocked: data['isBlocked'] ?? false,
       createdAt: (data['createdAt'] as Timestamp).toDate(),
       updatedAt: (data['updatedAt'] as Timestamp).toDate(),
       role: RoleExtension.fromString(data['role'] ?? 'user'),
-      accounts:
-      accountsList.map((item) => BankAccountModelDetails.fromJson(item)).toList(), // ✅
+      aeropayUserId: data['aeropayUserId'] ?? '', // ✅
     );
   }
 
   @override
   String toString() {
     return 'UserModel{id: $id, userName: $userName, email: $email, phone: $phone, '
-        'profilePicture: $profilePicture, address: $address, userDocuments: $userDocuments, '
-        'cart: $cart, ordersId: $ordersId, isEmailVerified: $isEmailVerified, '
-        'isPhoneVerified: $isPhoneVerified, isBlocked: $isBlocked, '
-        'createdAt: $createdAt, updatedAt: $updatedAt, role: $role, '
-        'accounts: $accounts}';
+        'profilePicture: $profilePicture, address: $address, '
+        'userDocuments: $userDocuments, cart: $cart, ordersId: $ordersId, '
+        'isEmailVerified: $isEmailVerified, isPhoneVerified: $isPhoneVerified, '
+        'isBlocked: $isBlocked, createdAt: $createdAt, updatedAt: $updatedAt, '
+        'role: $role, aeropayUserId: $aeropayUserId}';
   }
 }

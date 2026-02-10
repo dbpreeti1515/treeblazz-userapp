@@ -55,7 +55,6 @@ class CancellationOrderController extends GetxController {
 
       // Fetch existing order document from Firestore
       final order = await orderRepo.fetchOrderById(orderId);
-      if (order == null) throw 'Order not found';
 
       // Map subOrders from json
       List<SubOrderModel> subOrders = order.subOrders

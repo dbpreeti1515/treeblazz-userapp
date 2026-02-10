@@ -1,7 +1,7 @@
 class BankAccountModelDetails {
   String? appUserId;
   String? bankDetailsId;
-  String? consumerId;
+  String? userId;
   String? userForMerchantToken;
   String? bankAccountId;
   bool? linked;
@@ -19,7 +19,7 @@ class BankAccountModelDetails {
   BankAccountModelDetails({
     this.appUserId,
     this.bankDetailsId,
-    this.consumerId,
+    this.userId,
     this.userForMerchantToken,
     this.bankAccountId,
     this.linked,
@@ -38,7 +38,7 @@ class BankAccountModelDetails {
     return BankAccountModelDetails(
       appUserId: json['app_user_id'],
       bankDetailsId: json['aerosync_user_id'],
-      consumerId: json['consumer_id'],
+      userId: json['consumer_id'],
       userForMerchantToken: json['user_for_merchant_token'],
       bankAccountId: json['bank_account_id'],
       linked: _parseBool(json['linked']),
@@ -59,7 +59,7 @@ class BankAccountModelDetails {
     return {
       'app_user_id': appUserId,
       'aerosync_user_id': bankDetailsId,
-      'consumer_id': consumerId,
+      'consumer_id': userId,
       'user_for_merchant_token': userForMerchantToken,
       'bank_account_id': bankAccountId,
       'linked': linked,

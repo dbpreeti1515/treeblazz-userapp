@@ -2,15 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/shop/checkout/view/widgets/order_detail_price_detail_card.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
-import 'package:tree_blazz_01/features/shop/order/view/screens/cancle_order_screen.dart';
-import 'package:tree_blazz_01/features/shop/order/view/screens/track_order_screen.dart';
 import 'package:tree_blazz_01/features/shop/order/view/widget/delivery_patner_review_card.dart';
 import 'package:tree_blazz_01/features/shop/order/view/widget/order_detail_address_card.dart';
 import 'package:tree_blazz_01/features/shop/order/view/widget/order_detail_products_card.dart';
 import 'package:tree_blazz_01/features/shop/order/view/widget/order_details_order_info_card.dart';
 import 'package:tree_blazz_01/features/shop/order/view/widget/order_review_card.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
-import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
 

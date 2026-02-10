@@ -111,7 +111,7 @@ class HomeAppBar extends StatelessWidget {
           child: Row(
             children: [
               InkWell(
-                onTap: () => Navigator.pushNamed(context, "/favorite"),
+                onTap: () => Navigator.pushNamed(context, "/favorites"),
                 child: Icon(
                   CupertinoIcons.heart_fill,
                   size: width * 0.07,

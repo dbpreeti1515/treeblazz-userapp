@@ -1,13 +1,10 @@
-import 'package:carousel_slider/carousel_options.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/models/categories_model.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/features/shop/categories/repositories/categories_repositories.dart';
 import 'package:tree_blazz_01/features/shop/categories/view/screen/categories_products_screen.dart';
 import 'package:tree_blazz_01/features/shop/product/repositories/product_repositories.dart';
-import 'package:tree_blazz_01/features/shop/product/view/screen/products_collection_screen.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
-import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 class CategoryController extends GetxController {
   static CategoryController get instance => Get.find();

@@ -3,16 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/features/personalization/address/controller/address_controller.dart';
-import 'package:tree_blazz_01/features/personalization/address/view/screens/add_new_address_screen.dart';
 import 'package:tree_blazz_01/features/personalization/address/view/widgets/address_card_widget.dart';
 import 'package:tree_blazz_01/features/authentication/controller/signup_controller.dart';
 import 'package:tree_blazz_01/features/authentication/view/widgets/passwordTextFeild.dart';
 import 'package:tree_blazz_01/features/authentication/view/widgets/signup_upload_identity_widget.dart';
 import 'package:tree_blazz_01/features/shop/search/widget/search_textfeild.dart';
 import 'package:tree_blazz_01/features/static/pages/screens/terms_and_conditions_screen.dart';
+import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
-import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import '../../../../utils/comman/my_button.dart';
 import '../../../../utils/comman/my_text.dart';
@@ -34,6 +33,7 @@ class SignUpScreen extends StatelessWidget {
     final signupController = Get.put(SignupController());
     final addressController = Get.put(AddressController());
 
+
     return Scaffold(
       body: Padding(
         padding: EdgeInsets.symmetric(
@@ -53,6 +53,7 @@ class SignUpScreen extends StatelessWidget {
                 autovalidateMode: AutovalidateMode.always,
                 child: Column(
                   children: [
+
                     MyTextFeild(
                       controller: signupController.nameController,
                       headingText: "Full Name",

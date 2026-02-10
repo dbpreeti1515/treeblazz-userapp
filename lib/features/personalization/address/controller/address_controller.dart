@@ -1,16 +1,10 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
-import 'package:get/get_rx/get_rx.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-import 'package:get/get_state_manager/src/simple/list_notifier.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/models/address_model.dart';
-import 'package:tree_blazz_01/data/models/user_model.dart';
 import 'package:tree_blazz_01/data/repositories/user_repository.dart';
 import 'package:tree_blazz_01/features/personalization/address/view/screens/add_new_address_screen.dart';
 import 'package:tree_blazz_01/features/personalization/address/view/screens/edit_address_screen.dart';
@@ -91,7 +85,6 @@ class AddressController extends GetxController {
       addressController.text,
       _sessionToken,
     );
-
 
 
     // Filter only US addresses from the list

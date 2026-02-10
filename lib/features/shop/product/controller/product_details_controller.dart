@@ -6,10 +6,6 @@ import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 class ProductDetailController extends GetxController {
   static ProductDetailController get instance => Get.find();
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   // -- Variables
   final Rx<bool> _isLoading = false.obs;

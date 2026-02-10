@@ -1,144 +1,135 @@
-import 'dart:convert';
 import 'dart:developer';
 
-import 'package:aerosync_flutter_sdk/aerosync_flutter_SDK.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/snackbar/snackbar.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-import 'package:tree_blazz_01/utils/constant/enum.dart';
 
-import '../../../data/models/bank_account_details_model.dart';
+import '../../../controllers/user_controller.dart';
+import '../../../utils/constant/enum.dart';
+import '../../shop/cart/controller/cart_controller.dart';
 import 'aeropay_controller.dart';
 
+/// Controller for handling payment flow orchestration
+///
+/// This controller coordinates between the UI and AeropayController,
+/// managing the overall payment flow logic.
 class PaymentHandleController extends GetxController {
-  static PaymentHandleController get instance => Get.find<PaymentHandleController>();
-  final AeropayController AeroPayController = AeropayController.instance;
-  void handleContinueAction(
-    BuildContext context,
-    List<BankAccountModelDetails> accounts,
-  ) {
-    final selectedIndex = AeroPayController.selectedIndex.value;
+  // ============================================================================
+  // Singleton Instance
+  // ============================================================================
 
-    if (selectedIndex == null) {
-      Get.snackbar("Error", "Please select a payment method.",
-          snackPosition: SnackPosition.BOTTOM,
-          backgroundColor: Colors.redAccent);
-      return;
-    }
+  static PaymentHandleController get instance =>
+      Get.find<PaymentHandleController>();
 
-    // 1️⃣ Chase Bank
-    if (selectedIndex == -1) {
-      _handleChaseBank(context);
-      return;
-    }
+  // ============================================================================
+  // Dependencies
+  // ============================================================================
 
-    // 2️⃣ Link New Bank & Confirm Payment
-    if (selectedIndex == -2) {
-      handleLinkAndPay(context);
-      return;
-    }
+  final AeropayController aeroPayController = AeropayController.instance;
+  final UserController userController = UserController.instance;
 
-    // 3️⃣ Dynamic linked bank from API/list
-    final accountIndex = selectedIndex;
-    if (selectedIndex < accounts.length) {
-      final selectedAccount = accounts[accountIndex];
-      _handleBankAccountSelection(selectedAccount);
-      return;
-    }
+  // ============================================================================
+  // Public Methods
+  // ============================================================================
 
-    // Fallback
-    Get.snackbar("Error", "Invalid selection. Please try again.",
-        snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.redAccent);
-  }
+  /// Handles the continue action when user clicks continue button
+  ///
+  /// Determines the payment flow type based on whether user has an existing
+  /// Aeropay account and routes to appropriate flow.
+  Future<void> handleContinueAction(BuildContext context) async {
+    aeroPayController.isLoading.value = true;
 
-  void handleLinkAndPay(BuildContext context) async {
-// initialize aeropay, link bank account then initiate payment
-    await AeroPayController.initializeAeropay(null, PaymentFlowType.newUser)
-        .then((value) {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => AerosyncSDKPage(
-            env: "sandbox",
-            token: AeroPayController.aerosyncToken.value,
-            style: {
-              'width': '${MediaQuery.of(context).size.width * 0.85}',
-              'height': '${MediaQuery.of(context).size.height * 0.75}',
-              'bgColor': '#FAFAFA',
-            },
-            theme: "light",
-            deeplink: AeroPayController.deeplink.value,
-            consumerId: AeroPayController.consumerId.value,
-            handleMFA: false,
-            jobId: "",
-            userId: AeroPayController.userId.value,
-            onEvent: (eventType, data) =>
-                print("Aerosync Event: $eventType $data"),
-            onSuccess: (eventType, data) async {
-              final successData = (data is String)
-                  ? jsonDecode(data)
-                  : Map<String, dynamic>.from(data);
-              final payload = successData['payload'];
-              final widgetUserId = payload['user_id'];
-              final widgetUserPassword = payload['user_password'];
-              if (widgetUserId != null && widgetUserPassword != null) {
-                await AeroPayController.linkBankAccount(
-                    widgetUserId, widgetUserPassword);
-                Get.snackbar("Congratulations",
-                    "Bank account linked successfully. Please wait payment is processing...",
-                    snackPosition: SnackPosition.BOTTOM,
-                    backgroundColor: Colors.greenAccent);
-              }
-            },
-            onClose: (t, d) {
-              print("Widget Closed: $d");
-              AeroPayController.isLoading.value = false;
-            },
-            onLoad: (t, d) => print("Widget Loaded: $d"),
-            onError: (t, d) {
-              print("Widget Error: $d");
-              AeroPayController.isLoading.value = false;
-            },
-          ),
-        ),
-      );
-    });
-  }
+    final hasAeropayUserId = userController.user.value.aeropayUserId.isNotEmpty;
 
-  void _handleBankAccountSelection(
-      BankAccountModelDetails selectedAccount) async {
-    await AeroPayController.initializeAeropay(
-            selectedAccount, PaymentFlowType.returningUser)
-        .then((value) => AeroPayController.initiatePayment(
-            selectedAccount?.consumerId ?? '',
-            selectedAccount.bankDetailsId ?? '',
-            AeroPayController.userForMerchantToken.value,
-            AeroPayController.bankDetailsUuid.v4()));
-  }
+    log('🔍 Checking Aeropay user status: hasAeropayUserId=$hasAeropayUserId');
 
-  void _handleChaseBank(BuildContext context) async {
-    print('network integration function called');
-
-    await AeroPayController.initializeAeropay(
-        null, PaymentFlowType.networkUser);
-
-    if (AeroPayController.bankId.isNotEmpty) {
-      await AeroPayController.initiatePayment(
-        AeroPayController.userId.value.toString(),
-        AeroPayController.bankId.value.toString(),
-        AeroPayController.userForMerchantToken.value,
-        AeroPayController.bankDetailsUuid.v4(),
-      );
+    if (hasAeropayUserId) {
+      // Returning user - has existing Aeropay account
+      log('👤 Returning user flow');
+      aeroPayController.userTreeblazz.value =
+          userController.user.value.aeropayUserId;
+      await handleLinkAndSplitPay(context, PaymentFlowType.returningUser);
     } else {
-      log('No account selected!');
-      // Get.snackbar(
-      //   "Error",
-      //   "No account selected!",
-      //   snackPosition: SnackPosition.BOTTOM,
-      //   backgroundColor: Colors.redAccent,
-      // );
+      // New/Network user - needs to create or verify account
+      log('🆕 New/Network user flow');
+      await handleLinkAndSplitPay(context, PaymentFlowType.networkUser);
     }
+  }
+
+  /// Handles linking bank account and initiating split payment
+  ///
+  /// [context] - Build context for showing dialogs
+  /// [paymentFlowType] - Type of payment flow to execute
+  Future<void> handleLinkAndSplitPay(
+    BuildContext context,
+    PaymentFlowType paymentFlowType,
+  ) async {
+    try {
+      // Initialize payment flow
+      await aeroPayController.initiateSplitPayment(
+        paymentFlowType,
+        context: context,
+      );
+    } catch (e) {
+      aeroPayController.isLoading.value = false;
+      _showErrorSnackbar(
+        'Error',
+        'Failed to initialize payment: ${e.toString()}',
+      );
+      return;
+    }
+
+    try {
+      // Check if bank account is selected and user is confirmed
+      if (aeroPayController.bankId.value.isNotEmpty) {
+        if (!aeroPayController.isUserConfirmed.value) {
+          aeroPayController.isLoading.value = false;
+          _showErrorSnackbar(
+            'Action Required',
+            'Please complete Aeropay verification to continue.',
+            backgroundColor: Colors.orangeAccent,
+          );
+          return;
+        }
+
+        // Proceed with split transactions
+        final orderTotalDollars = CartController.instance.orderTotal.value;
+        await aeroPayController.createSplitTransactions(
+          bankAccountId: aeroPayController.bankId.value,
+          userId: aeroPayController.userTreeblazz.value,
+          tokenA: aeroPayController.tokenTreeblazzForMerchantToken.value,
+          tokenB:
+              aeroPayController.tokenDispensaryPartnerForMerchantToken.value,
+          tokenC: aeroPayController.tokenDeliveryPartnerzForMerchantToken.value,
+          totalAmount: orderTotalDollars,
+        );
+      }
+      // If no bank account selected, the flow will continue in AeropayController
+      // (either showing account selection dialog or opening Aerosync widget)
+    } catch (e) {
+      aeroPayController.isLoading.value = false;
+      _showErrorSnackbar(
+        'Error',
+        'Failed to process payment: ${e.toString()}',
+      );
+    }
+  }
+
+  // ============================================================================
+  // Private Methods
+  // ============================================================================
+
+  /// Shows error snackbar with consistent styling
+  void _showErrorSnackbar(
+    String title,
+    String message, {
+    Color? backgroundColor,
+  }) {
+    Get.snackbar(
+      title,
+      message,
+      backgroundColor: backgroundColor ?? Colors.redAccent,
+      colorText: Colors.white,
+      snackPosition: SnackPosition.BOTTOM,
+    );
   }
 }

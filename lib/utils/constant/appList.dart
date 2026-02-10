@@ -1,5 +1,3 @@
-import '../../data/models/products.dart';
-import 'enum.dart';
 import 'app_images.dart';
 
 class AppList {
@@ -96,3 +94,4 @@ class AppList {
     ["Sign Out", "/signin"],
   ];
 }
+

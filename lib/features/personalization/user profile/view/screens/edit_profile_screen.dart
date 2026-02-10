@@ -7,14 +7,11 @@ import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/features/personalization/user%20profile/view/screens/edit_user_name_screen.dart';
 import 'package:tree_blazz_01/utils/comman/app_toastbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
-import 'package:tree_blazz_01/utils/comman/shimmer/app_shimmer_effect.dart';
 import 'package:tree_blazz_01/utils/comman/sizes.dart';
 import 'package:tree_blazz_01/utils/comman/image/app_circular_image.dart';
 import 'package:tree_blazz_01/utils/comman/image/full_screen_image_viewer.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
-import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
-import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
 
 import '../../../../../utils/comman/my_button.dart';
 

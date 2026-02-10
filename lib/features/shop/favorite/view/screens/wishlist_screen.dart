@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/shop/favorite/controller/favorite_controller.dart';
-import 'package:tree_blazz_01/features/shop/favorite/view/widgets/favorite_item_card.dart';
 import 'package:tree_blazz_01/utils/comman/product%20card/horizontal_product_card.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';

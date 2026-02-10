@@ -1,10 +1,10 @@
-import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
+import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/data/datasources/local/storage_utility.dart';
 import 'package:tree_blazz_01/data/exceptions/firebase_auth_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/firebase_exception.dart';
@@ -16,6 +16,7 @@ import 'package:tree_blazz_01/features/authentication/view/screen/verify_email_s
 import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/features/static/onboarding/view/screen/on_boarding_screen.dart';
 import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen.dart';
+import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 
 class AuthRepository extends GetxController {
   static AuthRepository get instance => Get.find();
@@ -100,10 +101,19 @@ class AuthRepository extends GetxController {
   }
 
   Future<UserCredential> signinWithEmailAndPassword(
-      String email,
-      String password,
-      ) async {
+    String email,
+    String password,
+  ) async {
     try {
+      // Guard against no connectivity to avoid FirebaseAuth network-request-failed
+      final bool isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        throw FirebaseAuthException(
+          code: 'network-request-failed',
+          message:
+              'No internet connection. Please check your network and try again.',
+        );
+      }
       print('app is logging');
       final credential = await _auth.signInWithEmailAndPassword(
         email: email,
@@ -130,8 +140,26 @@ class AuthRepository extends GetxController {
     }
   }
 
-
   // [EmailAuthentication] - REGISTER
+  // Future<UserCredential> registerWithEmailAndPassword(
+  //     String email, String password) async {
+  //   try {
+  //     return await _auth.createUserWithEmailAndPassword(
+  //       email: email,
+  //       password: password,
+  //     );
+  //   } on FirebaseAuthException catch (e) {
+  //     throw AppFirebaseAuthException(e.code).message;
+  //   } on FirebaseException catch (e) {
+  //     throw AppFirebaseException(e.code).message;
+  //   } on FormatException catch (_) {
+  //     throw const FormatExceptionHandler();
+  //   } on PlatformException catch (e) {
+  //     throw PlatformExceptionHandler(e.code).message;
+  //   } catch (e) {
+  //     throw 'An unknown error occurred: $e';
+  //   }
+  // }
   Future<UserCredential> registerWithEmailAndPassword(
       String email, String password) async {
     try {
@@ -140,15 +168,22 @@ class AuthRepository extends GetxController {
         password: password,
       );
     } on FirebaseAuthException catch (e) {
-      throw AppFirebaseAuthException(e.code).message;
+      MySnackBar.showError(title: e.message);
+
+
+      throw AppFirebaseAuthException(e.code);
+
     } on FirebaseException catch (e) {
-      throw AppFirebaseException(e.code).message;
-    } on FormatException catch (_) {
+      MySnackBar.showError(title: e.message!);
+      throw AppFirebaseException(e.code);
+    } on FormatExceptionHandler catch (e) {
+      MySnackBar.showError(title: e.message);
       throw const FormatExceptionHandler();
     } on PlatformException catch (e) {
-      throw PlatformExceptionHandler(e.code).message;
+      MySnackBar.showError(title: e.message!);
+      throw PlatformExceptionHandler(e.code);
     } catch (e) {
-      throw 'An unknown error occurred: $e';
+      throw Exception('An unknown error occurred: $e');
     }
   }
 

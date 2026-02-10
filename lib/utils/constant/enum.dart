@@ -44,9 +44,9 @@ enum ProductTags {
 }
 
 enum PaymentFlowType {
-  newUser,          // New user links a bank and makes a payment
-  networkUser,      // New user goes through MFA (/confirmUser) and pays with an existing or new bank
-  returningUser,    // Returning user pays with a previously linked bank
+  newUser, // First‑time user creates and links a bank
+  networkUser, // Existing Aeropay user found, requires MFA/confirmUser
+  returningUser, // Returning user pays with a previously linked bank
 }
 // enum OrderStatus {
 //   readyForPickup, // Order is ready for pickup by the driver --> show order to delivery company
@@ -131,7 +131,7 @@ enum Role {
 
 // Extension to convert enum to string and vice versa
 extension RoleExtension on Role {
-  String get name => this.toString().split('.').last;
+  String get name => toString().split('.').last;
 
   static Role fromString(String roleString) {
     return Role.values.firstWhere(

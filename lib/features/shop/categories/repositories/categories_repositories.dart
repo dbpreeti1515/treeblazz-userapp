@@ -1,12 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/exceptions/firebase_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/format_exception.dart';
 import 'package:tree_blazz_01/data/exceptions/platform_exception_handler.dart';
 import 'package:tree_blazz_01/data/models/categories_model.dart';
-import 'package:tree_blazz_01/data/models/promo_banners.dart';
 
 class CategoryRepository extends GetxController {
   static CategoryRepository get instance => CategoryRepository();

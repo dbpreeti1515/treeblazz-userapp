@@ -8,7 +8,6 @@ import 'package:tree_blazz_01/features/shop/product/view/widget/product_detailes
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
-import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   static const String routeName = '/productDetail';

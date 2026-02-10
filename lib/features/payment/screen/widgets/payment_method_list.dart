@@ -156,200 +156,55 @@
 // }
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import 'package:tree_blazz_01/features/payment/screen/widgets/payment_option.dart';
-import '../../../../data/models/bank_account_details_model.dart';
 import '../../../../utils/comman/my_button.dart';
-import '../../../../utils/constant/app_colors.dart';
 import '../../controller/aeropay_controller.dart';
 import '../../controller/payment_handle_controller.dart';
+import '../../controller/payment_sheet_controller.dart';
 
 class PaymentMethodList extends StatelessWidget {
-  final List<BankAccountModelDetails> accounts;
+  PaymentMethodList({super.key});
 
-  PaymentMethodList({
-    super.key,
-    required this.accounts,
-  });
-
-  final AeropayController controller = Get.put(AeropayController());
+  final PaymentSheetController controller = Get.put(PaymentSheetController());
+  final AeropayController aeropayController = Get.put(AeropayController());
   final PaymentHandleController paymentHandleController =
-  Get.put(PaymentHandleController());
+      Get.put(PaymentHandleController());
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
-    final width = MediaQuery.sizeOf(context).width;
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // List of accounts first, then extra options
-        ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: accounts.length + 2, // extra 2 for fixed options
-          itemBuilder: (context, index) {
-            // First, handle dynamic accounts
-            if (index < accounts.length) {
-              final item = accounts[index];
-              return Obx(() {
-                final isSelected = controller.selectedIndex.value == index;
-                return InkWell(
-                    highlightColor: Colors.blue,
-                    splashColor: Colors.transparent,
-                    overlayColor: WidgetStateColor.resolveWith(
-                            (states) => Colors.transparent),
-                  onTap: () {
-                    controller.selectedIndex.value = index;
-                  },
-                  child:Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: isSelected
-                            ? Colors.blueAccent
-                            : Colors.blueAccent.withOpacity(0.6),
-                        width: 1.5,
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                      color: isSelected ? Colors.blue.shade50 : Colors.white,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            "Bank of America, Adv. Checking",
-                            style: TextStyle(
-                              fontSize: width * 0.036,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        Icon(
-                          isSelected
-                              ? Icons.check_circle
-                              : Icons.radio_button_unchecked,
-                          color: isSelected ? Colors.blueAccent : Colors.grey,
-                        ),
-                      ],
-                    ),
-                  )
+    return Obx(() {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BankMethodTile(
+            onTap: controller.selectPayByBank,
+          ),
 
-                );
-              });
-            }
+          SizedBox(height: height * 0.02),
 
-            // Then, handle the 2 extra options below
-            final extraIndex = index - accounts.length;
-            if (extraIndex == 0) {
-              return Obx(() {
-                final isSelected = controller.selectedIndex.value == -1;
-                return InkWell(
-                  highlightColor: Colors.blue,
-                  splashColor: Colors.transparent,
-                  overlayColor: WidgetStateColor.resolveWith(
-                          (states) => Colors.transparent),
-                  onTap: () => controller.selectedIndex.value = -1,
-                  child: Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: isSelected
-                            ? Colors.blueAccent
-                            : Colors.black54,
-                        width: 1.5,
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                      color: isSelected ? Colors.blue.shade50 : Colors.white,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            "Chase Bank, Checking",
-                            style: TextStyle(
-                              fontSize: width * 0.036,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        Icon(
-                          isSelected
-                              ? Icons.check_circle
-                              : Icons.radio_button_unchecked,
-                          color: isSelected ? Colors.blueAccent : Colors.grey,
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              });
-            }
-
-            // Option 1: Bank of America
-            if (extraIndex == 1) {
-              return Obx(() {
-                final isSelected = controller.selectedIndex.value == -2;
-                return InkWell(
-                  highlightColor: Colors.blue,
-                  splashColor: Colors.transparent,
-                  overlayColor: WidgetStateColor.resolveWith((states) => Colors.transparent),
-                  onTap: () => controller.selectedIndex.value = -2,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: BankMethodTile(
-                      index: -2,
-                      onTap: () {
-                        controller.selectAccount(-2);
-                        print('link payment ${controller.selectedIndex.value}');
-                      },
-                    ),
-                  ),
-                );
-              });
-            }
-
-
-
-            // Option 2: Chase Bank
-
-
-            return const SizedBox();
-          },
-        ),
-
-        SizedBox(height: height * 0.02),
-
-        // Continue Button
-        Obx(() {
-          return controller.isLoading.value
-              ? const Center(
-            child: CircularProgressIndicator(color: Colors.grey),
-          )
+          /// CONTINUE BUTTON
+          aeropayController.isLoading.value
+              ? const Center(child: CircularProgressIndicator())
               : CustomButton(
-            onTap:
-            // controller.selectedIndex.value == -2
-            //           ? () {} :
-                () {
-              print('selected index value is ${controller.selectedIndex.value}');
-                          if (controller.selectedIndex.value == null) {
-                            Get.snackbar("Error",
-                                "Please select a bank or 'Link & Pay' option.",
-                                snackPosition: SnackPosition.BOTTOM,
-                                backgroundColor: Colors.redAccent);
-                          } else {
-                            // Handle continue action for selected item
-                            paymentHandleController.handleContinueAction(context,accounts);
-                         }
+                  text: "Continue",
+                  onTap: controller.isPayByBankSelected.value
+                      ? () {
+                          paymentHandleController.handleContinueAction(context);
+                        }
+                      : () {
+                          Get.snackbar(
+                            "Select Payment Method",
+                            "Please tap on Pay by Bank to continue",
+                            snackPosition: SnackPosition.BOTTOM,
+                          );
                         },
-            text: "Continue",
-          );
-        }),
-      ],
-    );
+                ),
+        ],
+      );
+    });
   }
 }
-
