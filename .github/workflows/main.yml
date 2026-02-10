@@ -2,9 +2,9 @@ name: "Build & Release"
 
 on:
   pull_request:
-    branches: [main, master, develop]
+    branches: [master, develop]
   push:
-    branches: [main, master, develop]
+    branches: [master, develop]
 jobs:
   build:
     name: Build & Release
