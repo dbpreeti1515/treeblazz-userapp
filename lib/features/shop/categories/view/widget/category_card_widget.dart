@@ -26,17 +26,19 @@ class CategoryCard extends StatelessWidget {
           Container(
             width: width * 0.18,
             height: height * 0.085,
-            padding: EdgeInsets.all(width * 0.045),
+            padding: EdgeInsets.all(width * 0.03),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(width * 0.02),
               border: Border.all(
-                width: 0.1,
-                color: AppColor.black.withOpacity(0.8),
+                width: 1,
+                color: AppColor.black.withValues(alpha: 0.8),
               ),
             ),
             child: AppCacheImage(
               image: image,
               isNetworkImage: true,
+              fit: BoxFit.contain,
+              isDecoration: false,
             ),
           ),
           SizedBox(height: height * 0.01),

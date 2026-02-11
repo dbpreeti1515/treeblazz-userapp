@@ -15,6 +15,7 @@ class AppCacheImage extends StatelessWidget {
     this.fit = BoxFit.cover,
     this.onDoubleTap,
     this.errorWidget,
+    this.isDecoration = true,
   });
 
   final BoxFit? fit;
@@ -25,6 +26,7 @@ class AppCacheImage extends StatelessWidget {
   final double height;
   final VoidCallback? onDoubleTap;
   final Widget? errorWidget;
+  final bool isDecoration;
 
   @override
   Widget build(BuildContext context) {
@@ -33,10 +35,12 @@ class AppCacheImage extends StatelessWidget {
       child: Container(
         width: width,
         height: height,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          color: AppColor.containerGreyBg,
-        ),
+        decoration: isDecoration
+            ? BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                color: AppColor.containerGreyBg,
+              )
+            : null,
         child: isNetworkImage
             ? CachedNetworkImage(
                 height: height,
