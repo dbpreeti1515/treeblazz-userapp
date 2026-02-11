@@ -1,6 +1,9 @@
-import * as functions from 'firebase-functions';
-import { aeropayWebhook } from './webhooks/aeropayWebhook';
+import * as admin from 'firebase-admin';
 
-// Export all Cloud Functions
-export { aeropayWebhook };
+// Initialize Admin SDK once here if needed, or in individual files
+if (!admin.apps.length) {
+  admin.initializeApp();
+}
 
+// Export the webhook from the separate file
+export { aeropayWebhook } from './webhooks/aeropayWebhook';

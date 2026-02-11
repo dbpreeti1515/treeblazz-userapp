@@ -43,3 +43,15 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Node modules
+node_modules/
+
+# IDE
+.vscode/
+
+# Build artifacts
+functions.zip
+
+# Snapshots
+.snapshots/

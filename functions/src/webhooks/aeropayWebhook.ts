@@ -1,67 +1,73 @@
 import * as functions from 'firebase-functions';
-import * as express from 'express';
-import * as cors from 'cors';
+import * as admin from 'firebase-admin';
 import { verifyWebhookSignature } from './webhookVerification';
 import { handleWebhookEvent } from './webhookHandlers';
 
-const app = express();
-app.use(cors({ origin: true }));
-app.use(express.raw({ type: 'application/json' })); // Important: use raw body for signature verification
+if (!admin.apps.length) {
+  admin.initializeApp();
+}
 
-/**
- * Aeropay Webhook Endpoint
- * 
- * Configure this URL in Aeropay Dashboard:
- * https://{region}-{project-id}.cloudfunctions.net/aeropayWebhook
- */
-export const aeropayWebhook = functions.https.onRequest(async (req, res) => {
-  // Only accept POST requests
-  if (req.method !== 'POST') {
-    return res.status(405).send('Method Not Allowed');
+
+// Main Webhook Handler
+export const aeropayWebhook = functions.https.onRequest(async (req, res): Promise<void> => {
+  console.log("🚀 FORCED DEPLOY: Version 2.0");
+  // 1. Validate Method
+  if (req.method !== "POST") {
+    res.status(405).send("Method Not Allowed");
+    return;
+  }
+
+  // 2. Get Signing Key
+  const signingKey = functions.config().aeropay?.signing_key;
+  if (!signingKey) {
+    console.error("Missing Aeropay Signing Key");
+    res.status(500).send("Server Configuration Error");
+    return;
+  }
+
+  // 3. Verify Signature
+  const signature = req.headers['x-aeropay-signature'] as string ||
+    req.headers['x-signature'] as string ||
+    req.headers['signature'] as string;
+
+  if (!signature) {
+    console.error('Missing webhook signature');
+    res.status(401).send('Missing signature');
+    return;
+  }
+
+  // Get raw body for signature verification
+  // IMPORTANT: Cloud Functions for Firebase provides `req.rawBody` as a Buffer
+  // We must use this exact buffer for signature verification
+  const rawBody = (req as any).rawBody;
+
+  if (!rawBody) {
+    console.error('Missing rawBody. Ensure this is a Cloud Function (v2 or v1 onRequest).');
+    res.status(500).send('Server Error: Missing rawBody');
+    return;
+  }
+
+  const rawBodyString = rawBody.toString('utf8');
+
+  // Verify webhook signature
+  if (!verifyWebhookSignature(rawBodyString, signature, signingKey)) {
+    console.error('Invalid webhook signature');
+    res.status(401).send('Invalid signature');
+    return;
   }
 
   try {
-    // Get webhook secret from environment variables
-    const webhookSecret = functions.config().aeropay?.webhook_secret;
-    if (!webhookSecret) {
-      console.error('Webhook secret not configured');
-      return res.status(500).send('Webhook secret not configured');
-    }
+    const payload = JSON.parse(rawBodyString);
+    console.log(`Received Event: ${payload.type || payload.event_type || payload.topic}`, payload);
 
-    // Get signature from headers
-    // Aeropay may use different header names, adjust as needed
-    const signature = req.headers['x-aeropay-signature'] as string ||
-                     req.headers['x-signature'] as string ||
-                     req.headers['signature'] as string;
-    
-    if (!signature) {
-      console.error('Missing webhook signature');
-      return res.status(401).send('Missing signature');
-    }
-
-    // Get raw body for signature verification
-    const rawBody = req.body.toString();
-
-    // Verify webhook signature
-    if (!verifyWebhookSignature(rawBody, signature, webhookSecret)) {
-      console.error('Invalid webhook signature');
-      return res.status(401).send('Invalid signature');
-    }
-
-    // Parse webhook payload
-    const payload = JSON.parse(rawBody);
-    console.log('Received webhook:', payload);
-
-    // Handle the webhook event
+    // Handle events
     await handleWebhookEvent(payload);
 
-    // Always return 200 to acknowledge receipt
-    res.status(200).send('Webhook received');
+    res.status(200).send({ success: true });
+    return;
   } catch (error) {
-    console.error('Webhook processing error:', error);
-    // Still return 200 to prevent retries for processing errors
-    // Log the error for investigation
-    res.status(200).send('Webhook received but processing failed');
+    console.error("Error processing webhook:", error);
+    res.status(500).send("Internal Error");
+    return;
   }
 });
-

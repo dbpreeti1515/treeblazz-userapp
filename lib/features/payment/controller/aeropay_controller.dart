@@ -1362,7 +1362,7 @@ class AeropayController extends GetxController {
             '${MediaQuery.of(context).size.height * AeropayConstants.widgetHeightPercentage}',
         'bgColor': AeropayConstants.widgetBackgroundColor,
       },
-      theme: AeropayConstants.aerosyncTheme,
+      theme: Theme.of(context).brightness == Brightness.dark ? 'dark' : 'light',
       deeplink: deeplink.value,
       consumerId: consumerId.value,
       handleMFA: false,
