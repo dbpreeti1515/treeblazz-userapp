@@ -15,11 +15,8 @@ class BankMethodTile extends StatelessWidget {
 
   final VoidCallback onTap;
 
-
   final PaymentSheetController _paymentSheetController =
       Get.put(PaymentSheetController());
-
-
 
   @override
   Widget build(BuildContext context) {

@@ -9,7 +9,6 @@ import 'package:tree_blazz_01/features/authentication/view/widgets/passwordTextF
 import 'package:tree_blazz_01/features/authentication/view/widgets/signup_upload_identity_widget.dart';
 import 'package:tree_blazz_01/features/shop/search/widget/search_textfeild.dart';
 import 'package:tree_blazz_01/features/static/pages/screens/terms_and_conditions_screen.dart';
-import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_textfeild.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
@@ -33,7 +32,6 @@ class SignUpScreen extends StatelessWidget {
     final signupController = Get.put(SignupController());
     final addressController = Get.put(AddressController());
 
-
     return Scaffold(
       body: Padding(
         padding: EdgeInsets.symmetric(
@@ -53,7 +51,6 @@ class SignUpScreen extends StatelessWidget {
                 autovalidateMode: AutovalidateMode.always,
                 child: Column(
                   children: [
-
                     MyTextFeild(
                       controller: signupController.nameController,
                       headingText: "Full Name",
@@ -132,7 +129,7 @@ class SignUpScreen extends StatelessWidget {
               MyTextPoppines(
                 text: "Address",
                 fontSize: width * 0.038,
-                color: Colors.black.withOpacity(0.4),
+                color: Colors.black.withValues(alpha: 0.4),
                 fontWeight: FontWeight.w600,
               ),
               SizedBox(height: height * 0.02),
@@ -153,14 +150,11 @@ class SignUpScreen extends StatelessWidget {
                       color: AppColor.greyColor,
                     ),
                     const Spacer(),
-                   TextButton(
-
+                    TextButton(
                       style: TextButton.styleFrom(
-
                         fixedSize: Size(width * 0.2, height * 0.03),
                         maximumSize: Size(width * 0.2, height * 0.03),
                         minimumSize: Size(width * 0.2, height * 0.03),
-
                         padding: EdgeInsets.symmetric(
                           horizontal: width * 0.04,
                           vertical: 0,
@@ -169,14 +163,12 @@ class SignUpScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(5),
                         ),
                       ),
-
                       onPressed: () {
                         if (addressController.addressList.isNotEmpty) {
                           addressController.addressList.clear();
                         }
 
                         Get.back();
-
                       },
                       child: MyTextPoppines(
                         text: "Done",
@@ -228,7 +220,7 @@ class SignUpScreen extends StatelessWidget {
                               color: Colors.transparent,
                               shadows: [
                                 Shadow(
-                                  color: Colors.black.withOpacity(0.6),
+                                  color: Colors.black.withValues(alpha: 0.6),
                                   offset: const Offset(0, -2),
                                 )
                               ],
@@ -250,9 +242,10 @@ class SignUpScreen extends StatelessWidget {
                                 )
                               ],
                             ),
-                            recognizer: TapGestureRecognizer()..onTap = () {
-                              Get.toNamed(PrivacyAndPolicyScreen.routeName);
-                            },
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                Get.toNamed(PrivacyAndPolicyScreen.routeName);
+                              },
                           ),
                           TextSpan(
                             text: '  and  ',
@@ -261,7 +254,7 @@ class SignUpScreen extends StatelessWidget {
                               color: Colors.transparent,
                               shadows: [
                                 Shadow(
-                                  color: Colors.black.withOpacity(0.6),
+                                  color: Colors.black.withValues(alpha: 0.6),
                                   offset: const Offset(0, -2),
                                 )
                               ],
@@ -283,9 +276,10 @@ class SignUpScreen extends StatelessWidget {
                                 )
                               ],
                             ),
-                            recognizer: TapGestureRecognizer()..onTap = () {
-                              Get.toNamed(TermsAndConditionsScreen.routeName);
-                            },
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                Get.toNamed(TermsAndConditionsScreen.routeName);
+                              },
                           ),
                         ],
                       ),

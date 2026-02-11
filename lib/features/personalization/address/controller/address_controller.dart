@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -66,10 +67,9 @@ class AddressController extends GetxController {
     final addresses = userController.user.value.address;
     AddressModel userState = UserController.instance.user.value.address
         .firstWhere((address) => address.isDefault == true,
-        orElse: () => UserController.instance.user.value.address.isNotEmpty?UserController.instance.user.value.address.first:
-        AddressModel.empty()
-
-    );
+            orElse: () => UserController.instance.user.value.address.isNotEmpty
+                ? UserController.instance.user.value.address.first
+                : AddressModel.empty());
     if (addresses.isNotEmpty) {
       _selectedAddress.value = userState.address;
       _selectedAddressModel.value = userState;
@@ -86,12 +86,11 @@ class AddressController extends GetxController {
       _sessionToken,
     );
 
-
     // Filter only US addresses from the list
     _addressList.value = _addressList.value.where((address) {
       return isAddressFromUS(address['description']);
     }).toList();
-     _addressList.toString().log("Address List");
+    _addressList.toString().log("Address List");
   }
 
   // Set Selected Address
@@ -118,6 +117,7 @@ class AddressController extends GetxController {
       );
     }
   }
+
   bool isAddressFromUS(String address) {
     // Check if the address contains "USA" or "United States"
     return address.contains('USA') || address.contains('United States');
@@ -183,6 +183,30 @@ class AddressController extends GetxController {
         MySnackBar.showWarning(
           title: "Address Missing",
           message: "Please select address from the suggestions",
+        );
+        return;
+      }
+
+      // Check Restricted Location
+      final components = Utils.extractAddressComponents(_selectedAddress.value);
+      // Remove digits (zip code) and trim to get the state name or code
+      final stateCode =
+          components.state.replaceAll(RegExp(r'[0-9]'), '').trim();
+
+      final stateQuery = await FirebaseFirestore.instance
+          .collection('StateTaxRates')
+          .where('stateCode', isEqualTo: stateCode)
+          .get();
+
+      final stateDoc = await FirebaseFirestore.instance
+          .collection('StateTaxRates')
+          .doc(stateCode)
+          .get();
+
+      if (stateQuery.docs.isEmpty && !stateDoc.exists) {
+        MySnackBar.showWarning(
+          title: "Restricted Location",
+          message: "This is Restrict Location",
         );
         return;
       }
@@ -283,6 +307,30 @@ class AddressController extends GetxController {
         MySnackBar.showWarning(
           title: "Address Missing",
           message: "Please select address from the suggestions",
+        );
+        return;
+      }
+
+      // Check Restricted Location
+      final components = Utils.extractAddressComponents(_selectedAddress.value);
+      // Remove digits (zip code) and trim to get the state name or code
+      final stateCode =
+          components.state.replaceAll(RegExp(r'[0-9]'), '').trim();
+
+      final stateQuery = await FirebaseFirestore.instance
+          .collection('StateTaxRates')
+          .where('stateCode', isEqualTo: stateCode)
+          .get();
+
+      final stateDoc = await FirebaseFirestore.instance
+          .collection('StateTaxRates')
+          .doc(stateCode)
+          .get();
+
+      if (stateQuery.docs.isEmpty && !stateDoc.exists) {
+        MySnackBar.showWarning(
+          title: "Restricted Location",
+          message: "This is Restrict Location",
         );
         return;
       }
@@ -407,14 +455,12 @@ class AddressController extends GetxController {
       "address": addresses.map((e) => e.toJson()).toList(),
     });
     Rx<AddressModel> userState = Rx<AddressModel>(
-      userController.user.value.address
-          .firstWhere((address) => address.isDefault == true,
+      userController.user.value.address.firstWhere(
+          (address) => address.isDefault == true,
           orElse: () => AddressModel.empty()),
     );
-cartController.fetchAndApplyTax(userState.value.state);
-
+    cartController.fetchAndApplyTax(userState.value.state);
   }
-
 
   // Delete Address
   void deleteAddress() async {

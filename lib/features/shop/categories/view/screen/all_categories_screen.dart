@@ -37,13 +37,11 @@ class AllCategoriesScreen extends StatelessWidget {
             SizedBox(height: height * 0.02),
             Obx(
               () {
-                return SizedBox(
-                  width: width,
-                  height: height * 0.29,
+                return Expanded(
                   child: GridView.builder(
                     padding: EdgeInsets.zero,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: categories.length <= 8 ? categories.length : 8,
+                    itemCount: categories.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 4,
                       mainAxisSpacing: height * 0.01,

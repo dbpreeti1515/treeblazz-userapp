@@ -19,7 +19,7 @@ class OtpScreen extends StatelessWidget {
     final controller = Get.put(OtpController());
 
     return Scaffold(
-      appBar: MyAppBar(
+      appBar: const MyAppBar(
         text: 'Verification',
       ),
       body: Padding(
@@ -30,7 +30,7 @@ class OtpScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Padding(
-                padding:  EdgeInsets.symmetric(horizontal:width * 0.1),
+                padding: EdgeInsets.symmetric(horizontal: width * 0.1),
                 child: const Text(
                   "Enter the 6-digit code sent to your mobile number",
                   textAlign: TextAlign.center,
@@ -44,57 +44,58 @@ class OtpScreen extends StatelessWidget {
               SvgPicture.asset(
                 AppSvg.otp,
                 height: height * 0.1,
-                color: AppColor.redColor,
+                colorFilter:
+                    const ColorFilter.mode(AppColor.redColor, BlendMode.srcIn),
               ),
               SizedBox(height: height * 0.005),
-
-
               Obx(() => Text(
                     controller.phoneNumber.value,
                     style: const TextStyle(
                         fontSize: 18, fontWeight: FontWeight.bold),
                   )),
-              SizedBox(height: 30),
-              Center(
-                child: Obx(() {
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: List.generate(controller.otpLength, (index) {
-                      bool isFocused =
-                          controller.currentFocusIndex.value == index;
+              const SizedBox(height: 30),
+              Obx(() {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: List.generate(controller.otpLength, (index) {
+                    bool isFocused =
+                        controller.currentFocusIndex.value == index;
 
-                      return Container(
-                        width: width * 0.12,
-                        height: width * 0.12,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                              color:
-                                  isFocused ? AppColor.redColor : Colors.grey,
-                              width: isFocused ? 2 : 1),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
+                    return Container(
+                      width: width * 0.12,
+                      height: width * 0.12,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                            color: isFocused ? AppColor.redColor : Colors.grey,
+                            width: isFocused ? 2 : 1),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Center(
                         child: TextField(
+                          cursorHeight: width * 0.05,
                           controller: controller.controllers[index],
                           onChanged: (value) =>
                               controller.handleChange(value, index, context),
                           textAlign: TextAlign.center,
                           keyboardType: TextInputType.number,
+                          textAlignVertical: TextAlignVertical.center,
                           maxLength: 1,
                           decoration: const InputDecoration(
-                            counterText: '',
-                            border: InputBorder.none,
-                          ),
+                              counterText: '',
+                              border: InputBorder.none,
+                              isCollapsed: true),
                           style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
+                              height: 1,
                               color:
                                   isFocused ? AppColor.redColor : Colors.black),
                         ),
-                      );
-                    }),
-                  );
-                }),
-              ),
+                      ),
+                    );
+                  }),
+                );
+              }),
               SizedBox(height: height * 0.03),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
