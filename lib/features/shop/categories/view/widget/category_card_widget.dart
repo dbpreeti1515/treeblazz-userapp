@@ -30,7 +30,7 @@ class CategoryCard extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(width * 0.02),
               border: Border.all(
-                width: 1,
+                width: 0.5,
                 color: AppColor.black.withValues(alpha: 0.8),
               ),
             ),
