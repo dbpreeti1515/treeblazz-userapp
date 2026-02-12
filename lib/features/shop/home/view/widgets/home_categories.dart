@@ -31,6 +31,7 @@ class HomeCategories extends StatelessWidget {
             if (controller.isLoading.value) {
               return SizedBox(
                 width: width,
+                height: height * 0.3,
                 child: GridView.builder(
                   padding: EdgeInsets.zero,
                   physics: const NeverScrollableScrollPhysics(),
@@ -83,7 +84,7 @@ class HomeCategories extends StatelessWidget {
                                 borderRadius:
                                     BorderRadius.circular(width * 0.02),
                                 border: Border.all(
-                                  width: 0.5,
+                                  width: 0.8,
                                   color: AppColor.black.withValues(alpha: 0.8),
                                 ),
                               ),

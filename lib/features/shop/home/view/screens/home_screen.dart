@@ -33,7 +33,8 @@ class HomeScreen extends StatelessWidget {
         },
         child: NestedScrollView(
           floatHeaderSlivers: true,
-          headerSliverBuilder: (_, bool i) => [HomeAppBar(innerBoxIsScrolled: i)],
+          headerSliverBuilder: (_, bool i) =>
+              [HomeAppBar(innerBoxIsScrolled: i)],
           body: Padding(
             padding: EdgeInsets.symmetric(
               vertical: height * 0.01,
@@ -41,6 +42,7 @@ class HomeScreen extends StatelessWidget {
             ),
             child: SingleChildScrollView(
               child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   SizedBox(height: height * 0.02),
                   // search bar
