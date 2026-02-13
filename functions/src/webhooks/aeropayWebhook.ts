@@ -10,7 +10,6 @@ if (!admin.apps.length) {
 
 // Main Webhook Handler
 export const aeropayWebhook = functions.https.onRequest(async (req, res): Promise<void> => {
-  console.log("🚀 FORCED DEPLOY: Version 2.0");
   // 1. Validate Method
   if (req.method !== "POST") {
     res.status(405).send("Method Not Allowed");
@@ -26,7 +25,9 @@ export const aeropayWebhook = functions.https.onRequest(async (req, res): Promis
   }
 
   // 3. Verify Signature
-  const signature = req.headers['x-aeropay-signature'] as string ||
+  // Aeropay may send signature in different headers depending on configuration/version
+  const signature = req.headers['ap-signature'] as string ||
+    req.headers['x-aeropay-signature'] as string ||
     req.headers['x-signature'] as string ||
     req.headers['signature'] as string;
 
@@ -34,6 +35,34 @@ export const aeropayWebhook = functions.https.onRequest(async (req, res): Promis
     console.error('Missing webhook signature');
     res.status(401).send('Missing signature');
     return;
+  }
+
+  // 4. Verify Timestamp (Prevent Replay Attacks)
+  // Check for timestamp in headers or body
+  const timestampStr = req.headers['ap-timestamp'] as string ||
+    req.headers['x-aeropay-timestamp'] as string ||
+    (req.body && (req.body.date || req.body.timestamp));
+
+  if (!timestampStr) {
+    console.warn("Missing timestamp in webhook request");
+    // Depending on strictness, you might want to reject here. 
+    // For now, we log a warning as some test events might lack it.
+  } else {
+    const requestTime = new Date(timestampStr).getTime();
+    const currentTime = Date.now();
+    const fiveMinutes = 5 * 60 * 1000;
+
+    if (isNaN(requestTime)) {
+      console.error("Invalid timestamp format:", timestampStr);
+      res.status(400).send("Invalid Timestamp");
+      return;
+    }
+
+    if (Math.abs(currentTime - requestTime) > fiveMinutes) {
+      console.error("Timestamp out of acceptable range (replay attack check):", timestampStr);
+      res.status(401).send("Timestamp expired");
+      return;
+    }
   }
 
   // Get raw body for signature verification
