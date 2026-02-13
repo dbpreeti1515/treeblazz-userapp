@@ -134,6 +134,7 @@ class TransactionTimestamps {
     };
   }
 }
+
 class TransactionModel {
   String? userId;
   String? transactionId;
@@ -149,7 +150,16 @@ class TransactionModel {
   String? serviceFee;
   String? shippingFee;
   String? discount;
-  List<SplitTransaction>? splitTransactions; // ✅ New list for all sub-transactions
+
+  // New fields for Bill/Receipt details
+  String? billGeneratedAt; // Timestamp when the bill was generated (completed)
+  String? tipAmount; // Tip amount included in the transaction
+  String? fees; // Processing or other fees
+  String? consumerName; // Name of the consumer (payer)
+  String? merchantCustomId; // Internal ID used to map webhook events
+  String? failureReason; // Reason if transaction failed/declined
+  List<SplitTransaction>?
+      splitTransactions; // ✅ New list for all sub-transactions
 
   TransactionModel({
     this.userId,
@@ -166,6 +176,12 @@ class TransactionModel {
     this.serviceFee,
     this.shippingFee,
     this.discount,
+    this.billGeneratedAt,
+    this.tipAmount,
+    this.fees,
+    this.consumerName,
+    this.merchantCustomId,
+    this.failureReason,
     this.splitTransactions,
   });
 
@@ -191,10 +207,18 @@ class TransactionModel {
       serviceFee: json['serviceFee'],
       shippingFee: json['shippingFee'],
       discount: json['discount'],
+      billGeneratedAt:
+          json['billGeneratedAt'], // Timestamp when bill was generated
+      tipAmount: json['tipAmount'], // Tip amount from Aeropay
+      fees: json['fees'], // Fees from Aeropay
+      consumerName: json['consumerName'], // Consumer name from Aeropay
+      merchantCustomId:
+          json['merchantCustomId'], // Internal transaction ID used for mapping
+      failureReason: json['failureReason'], // Reason for transaction failure
       splitTransactions: json['splitTransactions'] != null
           ? (json['splitTransactions'] as List)
-          .map((e) => SplitTransaction.fromJson(e))
-          .toList()
+              .map((e) => SplitTransaction.fromJson(e))
+              .toList()
           : [],
     );
   }
@@ -215,11 +239,18 @@ class TransactionModel {
       'serviceFee': serviceFee,
       'shippingFee': shippingFee,
       'discount': discount,
+      'billGeneratedAt': billGeneratedAt,
+      'tipAmount': tipAmount,
+      'fees': fees,
+      'consumerName': consumerName,
+      'merchantCustomId': merchantCustomId,
+      'failureReason': failureReason,
       'splitTransactions':
-      splitTransactions?.map((t) => t.toJson()).toList() ?? [],
+          splitTransactions?.map((t) => t.toJson()).toList() ?? [],
     };
   }
 }
+
 class SplitTransaction {
   String? merchantName;
   String? merchantId;

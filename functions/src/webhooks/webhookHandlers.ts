@@ -65,99 +65,87 @@ async function handleTransactionEvent(
   eventType: string,
   data: any
 ): Promise<void> {
-  const transactionId = data.transactionId || data.uuid;
-  const merchantId = data.merchantId;
-  const status = data.status || eventType.split('.')[1]; // Extract status from event type
+  const aeropayTransactionId = data.id; // Aeropay ID
+  const merchantCustomId = data.merchant_custom_id; // Internal ID
+  const status = data.status; // 'complete' or 'declined' usually
 
-  if (!transactionId) {
-    logger.error('Transaction ID missing in webhook data');
+  if (!merchantCustomId) {
+    logger.error('Merchant Custom ID (Internal ID) missing in webhook data');
     return;
   }
 
-  // Find the transaction in Firestore
+  // Find the transaction in Firestore using merchant_custom_id
   const transactionsRef = db.collection('Transactions');
+  // We assume merchant_custom_id maps to our internal 'transactionId' field
   const snapshot = await transactionsRef
-    .where('splitTransactions', 'array-contains-any', [
-      { transactionId: transactionId },
-      { uuid: transactionId }
-    ])
+    .where('transactionId', '==', merchantCustomId)
     .limit(1)
     .get();
 
   if (snapshot.empty) {
-    // Try finding by splitTransactionId or transactionId directly
-    const directSnapshot = await transactionsRef
-      .where('transactionId', '==', transactionId)
+    logger.warn(`Transaction not found for merchant_custom_id: ${merchantCustomId}`);
+    // Fallback: Try searching by Aeropay ID if stored
+    const fallbackSnapshot = await transactionsRef
+      .where('paymentStatus.aeropayTransactionId', '==', aeropayTransactionId)
       .limit(1)
       .get();
 
-    if (directSnapshot.empty) {
-      logger.warn(`Transaction not found: ${transactionId}`);
+    if (fallbackSnapshot.empty) {
       return;
     }
-
-    await updateTransactionStatus(directSnapshot.docs[0].id, transactionId, merchantId, status, data);
+    await processTransactionUpdate(fallbackSnapshot.docs[0], aeropayTransactionId, status, data);
     return;
   }
 
-  // Update the split transaction within the main transaction
-  const doc = snapshot.docs[0];
-  const transactionData = doc.data();
-  const splitTransactions = transactionData.splitTransactions || [];
+  await processTransactionUpdate(snapshot.docs[0], aeropayTransactionId, status, data);
+}
 
-  // Find and update the specific split transaction
-  const updatedSplitTransactions = splitTransactions.map((splitTx: any) => {
-    if (splitTx.transactionId === transactionId || splitTx.uuid === transactionId) {
-      return {
-        ...splitTx,
-        success: status === 'completed' || status === 'created',
-        errorCode: status === 'failed' ? data.error?.code : splitTx.errorCode,
-        errorMessage: status === 'failed' ? data.error?.message : splitTx.errorMessage,
-        timestamp: data.timestamp || splitTx.timestamp,
-      };
-    }
-    return splitTx;
-  });
+async function processTransactionUpdate(
+  doc: admin.firestore.QueryDocumentSnapshot,
+  aeropayId: string,
+  status: string,
+  data: any
+) {
+  const transactionId = doc.data().transactionId;
 
-  // Determine overall transaction status
-  const allCompleted = updatedSplitTransactions.every(
-    (tx: any) => tx.success === true
-  );
-  const anyFailed = updatedSplitTransactions.some(
-    (tx: any) => tx.success === false
-  );
+  let newStatus = 'PENDING';
+  let failureReason = null;
+  let billGeneratedAt = null;
 
-  let overallStatus = 'pending';
-  if (allCompleted) {
-    overallStatus = 'completed';
-  } else if (anyFailed) {
-    overallStatus = 'failed';
+  if (status === 'complete') {
+    newStatus = 'COMPLETED';
+    billGeneratedAt = new Date().toISOString();
+  } else if (status === 'declined' || status === 'failed') {
+    newStatus = 'FAILED';
+    failureReason = data.reason || data.error?.message || 'Unknown failure';
   }
 
-  // Update the transaction document
-  await doc.ref.update({
-    splitTransactions: updatedSplitTransactions,
-    'paymentStatus.paymentStatus': overallStatus,
-    'paymentStatus.type': allCompleted,
+  const updateData: any = {
+    'paymentStatus.paymentStatus': newStatus,
+    'paymentStatus.aeropayTransactionId': aeropayId, // Store Aeropay ID
     'timestamps.updatedAt': admin.firestore.FieldValue.serverTimestamp(),
-    lastWebhookEvent: eventType,
+    lastWebhookEvent: `transaction.${status}`,
     lastWebhookTimestamp: admin.firestore.FieldValue.serverTimestamp(),
-  });
+  };
+
+  if (billGeneratedAt) {
+    updateData['billGeneratedAt'] = billGeneratedAt;
+  }
+  if (failureReason) {
+    updateData['failureReason'] = failureReason;
+  }
+
+  await doc.ref.update(updateData);
 
   // If transaction is completed, update order status
-  if (overallStatus === 'completed') {
-    const orderId = transactionData.orderId;
+  if (newStatus === 'COMPLETED') {
+    const orderId = doc.data().orderId;
     if (orderId) {
       await updateOrderStatus(orderId, 'paid');
     }
   }
 
-  // If transaction failed, handle failure
-  if (overallStatus === 'failed') {
-    await handleTransactionFailure(doc.id, transactionData);
-  }
-
-  logger.info(`Transaction ${transactionId} updated to status: ${overallStatus}`);
+  logger.info(`Transaction ${transactionId} updated to status: ${newStatus}`);
 }
 
 /**
@@ -298,65 +286,8 @@ async function handleBankAccountEvent(
   logger.info(`Bank account ${bankAccountId} updated for user: ${userId}`);
 }
 
-/**
- * Update transaction status (helper function)
- */
-async function updateTransactionStatus(
-  docId: string,
-  transactionId: string,
-  merchantId: string,
-  status: string,
-  webhookData: any
-): Promise<void> {
-  const docRef = db.collection('Transactions').doc(docId);
-  const doc = await docRef.get();
 
-  if (!doc.exists) {
-    logger.error(`Transaction document not found: ${docId}`);
-    return;
-  }
 
-  const transactionData = doc.data()!;
-  const splitTransactions = transactionData.splitTransactions || [];
-
-  // Update the specific split transaction
-  const updatedSplitTransactions = splitTransactions.map((splitTx: any) => {
-    if (
-      splitTx.transactionId === transactionId ||
-      splitTx.uuid === transactionId ||
-      splitTx.merchantId === merchantId
-    ) {
-      return {
-        ...splitTx,
-        success: status === 'completed' || status === 'created',
-        errorCode: status === 'failed' ? webhookData.error?.code : splitTx.errorCode,
-        errorMessage: status === 'failed' ? webhookData.error?.message : splitTx.errorMessage,
-        timestamp: webhookData.timestamp || splitTx.timestamp,
-      };
-    }
-    return splitTx;
-  });
-
-  // Determine overall status
-  const allCompleted = updatedSplitTransactions.every((tx: any) => tx.success === true);
-  const anyFailed = updatedSplitTransactions.some((tx: any) => tx.success === false);
-
-  let overallStatus = 'pending';
-  if (allCompleted) {
-    overallStatus = 'completed';
-  } else if (anyFailed) {
-    overallStatus = 'failed';
-  }
-
-  await docRef.update({
-    splitTransactions: updatedSplitTransactions,
-    'paymentStatus.paymentStatus': overallStatus,
-    'paymentStatus.type': allCompleted,
-    'timestamps.updatedAt': admin.firestore.FieldValue.serverTimestamp(),
-    lastWebhookEvent: `transaction.${status}`,
-    lastWebhookTimestamp: admin.firestore.FieldValue.serverTimestamp(),
-  });
-}
 
 /**
  * Update order status
@@ -376,27 +307,6 @@ async function updateOrderStatus(orderId: string, status: string): Promise<void>
   });
 
   logger.info(`Order ${orderId} updated to status: ${status}`);
-}
-
-/**
- * Handle transaction failure
- */
-async function handleTransactionFailure(
-  docId: string,
-  transactionData: any
-): Promise<void> {
-  // Log failure, send notifications, etc.
-  logger.error(`Transaction failed: ${docId}`, transactionData);
-
-  // You might want to:
-  // 1. Send notification to user
-  // 2. Create a support ticket
-  // 3. Update order status to 'payment_failed'
-  
-  const orderId = transactionData.orderId;
-  if (orderId) {
-    await updateOrderStatus(orderId, 'payment_failed');
-  }
 }
 
 /**
