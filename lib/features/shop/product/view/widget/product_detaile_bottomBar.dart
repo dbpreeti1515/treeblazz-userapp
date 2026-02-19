@@ -41,14 +41,15 @@ class ProductDetaileBottomBar extends StatelessWidget {
             children: [
               AppCircularIcon(
                 iconSize: width * 0.055,
-                backgroundColor: AppColor.black.withOpacity(0.2),
+                backgroundColor: AppColor.black.withValues(alpha: 0.2),
                 iconColor: AppColor.white,
                 icon: Icons.remove,
                 onTap: () {
                   controller.productQuantityInCart.value < 1
                       ? null
                       : controller.productQuantityInCart.value -= 1;
-                  final cartItem = controller.convertProductToCartItem(product, 1);
+                  final cartItem =
+                      controller.convertProductToCartItem(product, 1);
                   controller.removeOneFromCart(cartItem);
                 },
               ),
@@ -71,7 +72,8 @@ class ProductDetaileBottomBar extends StatelessWidget {
                 icon: Icons.add,
                 onTap: () {
                   controller.productQuantityInCart.value += 1;
-                  final cartItem = controller.convertProductToCartItem(product, 1);
+                  final cartItem =
+                      controller.convertProductToCartItem(product, 1);
                   controller.addOneToCart(cartItem);
                 },
               ),
@@ -83,7 +85,7 @@ class ProductDetaileBottomBar extends StatelessWidget {
                   ? "Go to Cart"
                   : "Add to Cart",
               buttonColor: controller.productQuantityInCart.value < 1
-                  ? AppColor.greyColor.withOpacity(0.5)
+                  ? AppColor.greyColor.withValues(alpha: 0.5)
                   : controller.isProductInCart(product.id)
                       ? AppColor.green
                       : AppColor.redColor,

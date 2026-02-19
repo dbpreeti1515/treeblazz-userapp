@@ -83,7 +83,7 @@ class FeaturedStoreCard extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(200),
               border: Border.all(
-                color: AppColor.redColor.withOpacity(0.8),
+                color: AppColor.redColor.withValues(alpha: 0.8),
                 width: 2,
               ),
             ),

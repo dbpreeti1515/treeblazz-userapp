@@ -147,7 +147,7 @@ class CartProductQuanitiyWithIncAndDecButton extends StatelessWidget {
             backgroundColor: AppColor.transparent,
             child: CircleAvatar(
               radius: width * 0.022,
-              backgroundColor: AppColor.redColor.withOpacity(0.1),
+              backgroundColor: AppColor.redColor.withValues(alpha: 0.1),
               child: Icon(
                 Icons.remove,
                 size: width * 0.032,

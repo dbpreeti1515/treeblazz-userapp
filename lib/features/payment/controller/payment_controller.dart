@@ -35,28 +35,28 @@ class AeropayPaymentController extends GetxController {
   RxBool isUserConfirmed = false.obs;
 
   // (production) https://api.aeropay.com
-  Future<String> _getMerchantToken(String merchantId) async {
-    final url = Uri.parse(apiUrl);
-    final response = await http.post(
-      url,
-      headers: {"Content-Type": "application/json"},
-      body: jsonEncode({
-        'api_key': apiKey,
-        'api_secret': apiSecret,
-        'scope': 'merchant',
-        'id': merchantId,
-      }),
-    );
+  // Future<String> _getMerchantToken(String merchantId) async {
+  //   final url = Uri.parse(apiUrl);
+  //   final response = await http.post(
+  //     url,
+  //     headers: {"Content-Type": "application/json"},
+  //     body: jsonEncode({
+  //       'api_key': apiKey,
+  //       'api_secret': apiSecret,
+  //       'scope': 'merchant',
+  //       'id': merchantId,
+  //     }),
+  //   );
 
-    if (response.statusCode == 200) {
-      final data = jsonDecode(response.body);
-      log("✅ Merchant Token Generated: $data and merchantId: $merchantId");
-      return data["token"];
-    } else {
-      print("❌ Failed to generate token: ${response.body}");
-      throw Exception("Failed to generate merchant token");
-    }
-  }
+  //   if (response.statusCode == 200) {
+  //     final data = jsonDecode(response.body);
+  //     log("✅ Merchant Token Generated: $data and merchantId: $merchantId");
+  //     return data["token"];
+  //   } else {
+  //     print("❌ Failed to generate token: ${response.body}");
+  //     throw Exception("Failed to generate merchant token");
+  //   }
+  // }
 
   Future<String> _getUserForMerchantToken(
       String userId, String merchantId) async {
@@ -189,29 +189,21 @@ class AeropayPaymentController extends GetxController {
     return null;
   }
 
-
-
   Future<void> _prepareMerchantTokensForSplit(String userIdStore) async {
     tokenDispensaryPartnerForMerchantToken.value =
-    await _getUserForMerchantToken(
-        userIdStore, merchantIdDispensaryPartner);
+        await _getUserForMerchantToken(
+            userIdStore, merchantIdDispensaryPartner);
 
     tokenDeliveryPartnerzForMerchantToken.value =
-    await _getUserForMerchantToken(
-        userIdStore, merchantIdDeliveryPartner);
-
+        await _getUserForMerchantToken(userIdStore, merchantIdDeliveryPartner);
   }
 
-
-
-
-  Future<void> returnUser(String userIdStore,BuildContext context) async {
-    final dialogContext = context ?? Get.context;
+  Future<void> returnUser(String userIdStore, BuildContext context) async {
+    final dialogContext = context;
     try {
-
       // Get userForMerchant token first after MFA confirmation
       tokenTreeblazzForMerchantToken.value =
-      await _getUserForMerchantToken(userIdStore, merchantIdTreeBlazz);
+          await _getUserForMerchantToken(userIdStore, merchantIdTreeBlazz);
 
       log('✅ Token obtained, loading Aeropay bank accounts...');
       await _loadUserBankAccountsFromNetwork(userIdStore);
@@ -239,7 +231,7 @@ class AeropayPaymentController extends GetxController {
 
     log('📋 Showing Aeropay bank selection dialog');
     final selectedBankAccountId =
-    await BankAccountSelectionDialog.show(dialogContext!, bankAccounts);
+        await BankAccountSelectionDialog.show(dialogContext, bankAccounts);
 
     if (selectedBankAccountId == null) {
       log('⚠️ User closed bank selection dialog without choosing');
@@ -281,6 +273,4 @@ class AeropayPaymentController extends GetxController {
     log('✅ Network user flow ready. bankId=${bankId.value}, userId=${userId.value}');
     isUserConfirmed.value = true;
   }
-
-
 }

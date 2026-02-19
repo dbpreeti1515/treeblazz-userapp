@@ -116,7 +116,7 @@ class PopularProductsCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(width * 0.015),
           border: Border.all(
             width: 0.6,
-            color: AppColor.greyColor.withOpacity(0.3),
+            color: AppColor.greyColor.withValues(alpha: 0.3),
           ),
           color: AppColor.white,
         ),

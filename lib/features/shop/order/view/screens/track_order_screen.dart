@@ -69,7 +69,8 @@ class TrackOrderScreen extends StatelessWidget {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(width * 0.03),
                               border: Border.all(
-                                  color: AppColor.greyColor.withOpacity(0.2)),
+                                  color: AppColor.greyColor
+                                      .withValues(alpha: 0.2)),
                               color: const Color(0xFFFBFBFB),
                             ),
                             child: Column(
@@ -98,7 +99,8 @@ class TrackOrderScreen extends StatelessWidget {
                                 ),
                                 Divider(
                                   height: height * 0.04,
-                                  color: AppColor.greyColor.withOpacity(0.2),
+                                  color:
+                                      AppColor.greyColor.withValues(alpha: 0.2),
                                 ),
                                 Padding(
                                   padding: EdgeInsets.symmetric(
@@ -107,8 +109,8 @@ class TrackOrderScreen extends StatelessWidget {
                                     status:
                                         orderStatus ?? NewOrderStatus.placed,
                                     activeColor: AppColor.redColor,
-                                    inActiveColor:
-                                        AppColor.greyColor.withOpacity(0.6),
+                                    inActiveColor: AppColor.greyColor
+                                        .withValues(alpha: 0.6),
                                     orderTitleAndDateList: orderList,
                                     shippedTitleAndDateList: shippedList,
                                     outOfDeliveryTitleAndDateList:

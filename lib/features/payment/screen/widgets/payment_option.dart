@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../../../controllers/user_controller.dart';
 import '../../../../utils/constant/app_images.dart';
 import '../../controller/aeropay_controller.dart';
 import '../../controller/payment_sheet_controller.dart';

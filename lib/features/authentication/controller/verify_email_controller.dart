@@ -4,7 +4,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/features/authentication/view/screen/success_screen.dart';
-import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/constant/app_text.dart';
@@ -12,7 +11,7 @@ import 'package:tree_blazz_01/utils/constant/app_text.dart';
 class VerifyEmailController extends GetxController {
   static VerifyEmailController get instance => Get.find();
   final RxBool canResend = true.obs;
-  Rx<Timer> resendTimer =Timer(const Duration(seconds: 0), () {}).obs;
+  Rx<Timer> resendTimer = Timer(const Duration(seconds: 0), () {}).obs;
   final RxInt remainingSeconds = 0.obs;
 
   // Send Email Whenever Verify Screen appears & Set Timer for auto redirect.
@@ -46,9 +45,7 @@ class VerifyEmailController extends GetxController {
       return;
     }
     try {
-      await user.sendEmailVerification(
-
-      );
+      await user.sendEmailVerification();
       MySnackBar.showSuccess(
         title: "Email Sent",
         message: "Please check your inbox and verify your email.",
@@ -64,14 +61,11 @@ class VerifyEmailController extends GetxController {
           remainingSeconds.value--;
         }
       });
-
-
     } catch (e, stackTrace) {
       print("Error sending email verification: $e and $stackTrace");
       MySnackBar.showError(title: "Error", message: e.toString());
     }
   }
-
 
   // Timer to automatically redirect on Email Verification
   //? -- New Timer Code
@@ -82,7 +76,6 @@ class VerifyEmailController extends GetxController {
         currentUser.reload().then((_) {
           if (currentUser.emailVerified) {
             timer.cancel();
-
 
             Get.off(() => SuccessScreen(
                   image: AppImages.successAnimation,

@@ -1,7 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -166,7 +165,7 @@ class BankConnectBottomSheet extends StatelessWidget {
                 text: 'Pay securely with Aeropay',
                 fontSize: width * 0.041,
                 fontWeight: FontWeight.w600,
-                color: Colors.black.withOpacity(0.7),
+                color: Colors.black.withValues(alpha: 0.7),
                 textAlign: TextAlign.center,
                 height: height * 0.0014,
               ),

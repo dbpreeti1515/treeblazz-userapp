@@ -31,10 +31,10 @@ class BuildProfileCard extends StatelessWidget {
           horizontal: width * 0.04,
         ),
         decoration: BoxDecoration(
-          color: AppColor.greyColor.withOpacity(0.02),
+          color: AppColor.greyColor.withValues(alpha: 0.02),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: AppColor.greyColor.withOpacity(0.3),
+            color: AppColor.greyColor.withValues(alpha: 0.3),
           ),
         ),
         child: Row(

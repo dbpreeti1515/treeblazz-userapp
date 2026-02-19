@@ -65,7 +65,7 @@ class CancelOrderScreen extends StatelessWidget {
                       "You can cancel your order within 24 hours of placing it. After 24 hours, you can only cancel the order if the store has not started preparing it. Once the store starts preparing the order, you cannot cancel it. ",
                   fontSize: width * 0.026,
                   fontWeight: FontWeight.w500,
-                  color: AppColor.black.withOpacity(0.6),
+                  color: AppColor.black.withValues(alpha: 0.6),
                   height: 1.55,
                   maxLines: 4,
                 ),
@@ -141,9 +141,7 @@ class CancelOrderScreen extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: SafeArea(
-        child:
-
-        Container(
+        child: Container(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -162,7 +160,8 @@ class CancelOrderScreen extends StatelessWidget {
                       return WarningPopup(
                         title: "Cancel Order",
                         message: "Are you sure you want to cancel this order?",
-                        onConfirm: () => controller.cancelSubOrder(orderId,  subOrder),
+                        onConfirm: () =>
+                            controller.cancelSubOrder(orderId, subOrder),
                       );
                     },
                   ),

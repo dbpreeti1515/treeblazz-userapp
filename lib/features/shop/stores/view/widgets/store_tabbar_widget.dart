@@ -31,10 +31,7 @@ class StoreTabBar extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
                   itemCount: controller.categories.length,
-
-
                   itemBuilder: (_, index) {
-
                     return Column(
                       children: [
                         GestureDetector(
@@ -53,7 +50,7 @@ class StoreTabBar extends StatelessWidget {
                               border: Border.all(
                                 color: current == index
                                     ? const Color.fromARGB(255, 253, 15, 43)
-                                    : AppColor.greyColor.withOpacity(0.6),
+                                    : AppColor.greyColor.withValues(alpha: 0.6),
                               ),
                               borderRadius: BorderRadius.circular(20),
                             ),
@@ -64,7 +61,7 @@ class StoreTabBar extends StatelessWidget {
                                 fontWeight: FontWeight.bold,
                                 color: current == index
                                     ? AppColor.redColor
-                                    : Colors.black.withOpacity(0.6),
+                                    : Colors.black.withValues(alpha: 0.6),
                               ),
                             ),
                           ),

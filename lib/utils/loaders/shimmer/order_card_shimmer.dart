@@ -103,7 +103,7 @@ class NewOrderCardShimmer extends StatelessWidget {
                       horizontal: width * 0.03,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.grey[300]!.withOpacity(0.2),
+                      color: Colors.grey[300]!.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(width * 0.02),
                     ),
                     child: Shimmer.fromColors(

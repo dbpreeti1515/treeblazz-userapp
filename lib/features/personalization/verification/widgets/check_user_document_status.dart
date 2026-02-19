@@ -48,7 +48,8 @@ class CheckUserDocStatus {
             vertical: height * 0.012,
           ),
           decoration: BoxDecoration(
-            color: Colors.green.withOpacity(0.2), // Change color if verified
+            color:
+                Colors.green.withValues(alpha: 0.2), // Change color if verified
             borderRadius: BorderRadius.circular(10),
           ),
           child: MyTextPoppines(
@@ -65,7 +66,8 @@ class CheckUserDocStatus {
             vertical: height * 0.012,
           ),
           decoration: BoxDecoration(
-            color: Colors.red.withOpacity(0.2), // Change color if rejected
+            color:
+                Colors.red.withValues(alpha: 0.2), // Change color if rejected
             borderRadius: BorderRadius.circular(10),
           ),
           child: MyTextPoppines(
@@ -82,7 +84,8 @@ class CheckUserDocStatus {
             vertical: height * 0.012,
           ),
           decoration: BoxDecoration(
-            color: AppColor.golden.withOpacity(0.2), // Default color if pending
+            color: AppColor.golden
+                .withValues(alpha: 0.2), // Default color if pending
             borderRadius: BorderRadius.circular(10),
           ),
           child: MyTextPoppines(

@@ -48,7 +48,7 @@ class FavoritesScreen extends StatelessWidget {
                           text: "Lets add some products",
                           fontSize: width * 0.028,
                           fontWeight: FontWeight.w500,
-                          color: AppColor.black.withOpacity(0.6),
+                          color: AppColor.black.withValues(alpha: 0.6),
                           textAlign: TextAlign.center,
                           height: 1.5,
                         ),

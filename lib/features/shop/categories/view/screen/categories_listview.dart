@@ -90,7 +90,7 @@ class ListViewCategorieCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(width * 0.02),
                 border: Border.all(
                   width: 0.1,
-                  color: AppColor.black.withOpacity(0.8),
+                  color: AppColor.black.withValues(alpha: 0.8),
                 ),
               ),
               child: AppCacheImage(

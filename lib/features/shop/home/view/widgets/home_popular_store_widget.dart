@@ -8,7 +8,6 @@ import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/no_item_found.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
-import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 import 'package:tree_blazz_01/features/static/navigation%20menu/controller/navigation_menu_controller.dart';
 
@@ -114,14 +113,14 @@ class PopularStoreCard extends StatelessWidget {
               .white, // Changed to white to match popular products style usually
           border: Border.all(
             width: 0.6,
-            color: AppColor.greyColor.withOpacity(0.3),
+            color: AppColor.greyColor.withValues(alpha: 0.3),
           ),
           // boxShadow: [
           //   BoxShadow(
           //     offset: const Offset(2, 2),
           //     blurRadius: 5,
           //     spreadRadius: 1,
-          //     color: AppColor.black.withOpacity(0.05),
+          //     color: AppColor.black.withValues(alpha :0.05),
           //   ),
           // ],
         ),

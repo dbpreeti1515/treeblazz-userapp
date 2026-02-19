@@ -62,7 +62,6 @@ class NetworkApiServices {
       {required Uri url, required HttpMethod method, MapSS? body}) async {
     final uri = url;
     if (body != null) (body).log(uri.path);
-    dynamic responseJson;
     try {
       late final http.Request request;
       switch (method) {

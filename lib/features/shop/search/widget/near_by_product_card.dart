@@ -19,7 +19,7 @@ class NearByProductCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(width * 0.03),
         border: Border.all(
-          color: AppColor.greyColor.withOpacity(0.4),
+          color: AppColor.greyColor.withValues(alpha: 0.4),
         ),
         color: AppColor.white,
       ),

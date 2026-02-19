@@ -51,12 +51,12 @@ class OrderDetailAddressCard extends StatelessWidget {
                         horizontal: width * 0.03,
                       ),
                       decoration: BoxDecoration(
-                          color: AppColor.greyColor.withOpacity(0.2)),
+                          color: AppColor.greyColor.withValues(alpha: 0.2)),
                       child: MyTextPoppines(
                         text: "HOME",
                         fontSize: width * 0.022,
                         fontWeight: FontWeight.w600,
-                        color: AppColor.black.withOpacity(0.6),
+                        color: AppColor.black.withValues(alpha: 0.6),
                       ),
                     ),
                   ],

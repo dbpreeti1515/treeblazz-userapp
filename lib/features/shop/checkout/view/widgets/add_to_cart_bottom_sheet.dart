@@ -46,7 +46,7 @@ class AddToCartBottomSheet extends StatelessWidget {
                   onTap: () => Navigator.of(context).pop(),
                   child: CircleAvatar(
                     radius: width * 0.035,
-                    backgroundColor: AppColor.redColor.withOpacity(0.1),
+                    backgroundColor: AppColor.redColor.withValues(alpha: 0.1),
                     child: Icon(
                       CupertinoIcons.xmark,
                       size: width * 0.04,
@@ -66,7 +66,7 @@ class AddToCartBottomSheet extends StatelessWidget {
                 color: AppColor.white,
                 border: Border.all(
                   width: 0.9,
-                  color: AppColor.greyColor.withOpacity(0.4),
+                  color: AppColor.greyColor.withValues(alpha: 0.4),
                 ),
               ),
               child: Row(
@@ -96,7 +96,7 @@ class AddToCartBottomSheet extends StatelessWidget {
                           onRatingUpdate: (val) {},
                           fontSize: width * 0.03,
                           iconSize: width * 0.04,
-                          fontColor: AppColor.black.withOpacity(0.6),
+                          fontColor: AppColor.black.withValues(alpha: 0.6),
                         ),
                         SizedBox(height: height * 0.015),
                         MyTextPoppines(
@@ -141,7 +141,7 @@ class AddToCartBottomSheet extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(width * 0.006),
-                color: AppColor.greyColor.withOpacity(0.35),
+                color: AppColor.greyColor.withValues(alpha: 0.35),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -215,7 +215,7 @@ class AddToCartBottomSheet extends StatelessWidget {
 //             decoration: BoxDecoration(
 //               border: Border.all(
 //                 width: 0.9,
-//                 color: AppColor.greyColor.withOpacity(0.4),
+//                 color: AppColor.greyColor.withValues(alpha :0.4),
 //               ),
 //             ),
 //             child: Center(

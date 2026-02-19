@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
-import 'package:tree_blazz_01/data/models/order_model.dart';
 import 'package:tree_blazz_01/data/models/order_status_history_model.dart';
 import 'package:tree_blazz_01/data/models/sub_order_model.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
@@ -9,7 +8,6 @@ import 'package:tree_blazz_01/features/shop/order/repositories/order_repository.
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/constant/app_text.dart';
 import 'package:tree_blazz_01/utils/constant/enum.dart';
-import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 import 'package:tree_blazz_01/utils/popups/full_screen_loader.dart';
 
 import '../../../../data/models/order_item_model.dart';

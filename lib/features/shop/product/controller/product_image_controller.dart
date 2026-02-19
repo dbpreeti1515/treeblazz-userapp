@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/models/products.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+
 //
 // class ProductImageController extends GetxController {
 //   static ProductImageController get instance => Get.find();
@@ -57,7 +58,7 @@ import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 //                 child: CustomBorderButton(
 //                   borderRadiuss: 12,
 //                   vspacing: 12,
-//                   borderColor: AppColor.greyColor.withOpacity(0.4),
+//                   borderColor: AppColor.greyColor.withValues(alpha :0.4),
 //                   fontColor: AppColor.black,
 //                   text: "Close",
 //                   onTap: () => Get.back(),
@@ -108,7 +109,7 @@ class ProductImageController extends GetxController {
   void showLargedImage(String image) {
     Get.to(
       fullscreenDialog: true,
-          () => Dialog.fullscreen(
+      () => Dialog.fullscreen(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -128,7 +129,7 @@ class ProductImageController extends GetxController {
                 child: CustomBorderButton(
                   borderRadiuss: 12,
                   vspacing: 12,
-                  borderColor: AppColor.greyColor.withOpacity(0.4),
+                  borderColor: AppColor.greyColor.withValues(alpha: 0.4),
                   fontColor: AppColor.black,
                   text: "Close",
                   onTap: () => Get.back(),

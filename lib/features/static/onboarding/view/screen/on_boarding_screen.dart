@@ -71,14 +71,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/static/onboarding/controller/onboarding_controller.dart';
-import 'package:tree_blazz_01/features/static/onboarding/view/widgets/onboarding_view_widget.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 
 import '../../../../../utils/comman/my_text.dart';
 
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import '../../../../../utils/comman/my_text.dart';
 
 // Ideally, put this in your AppColors file
 const Color brandRed = Color(0xFFF40911);

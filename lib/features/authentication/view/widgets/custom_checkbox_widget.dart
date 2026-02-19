@@ -24,7 +24,7 @@ class CustomCheckbox extends StatelessWidget {
             border: Border.all(
               color: signupController.isTNCAccepted
                   ? Colors.transparent
-                  : Colors.black.withOpacity(0.6), // Border color
+                  : Colors.black.withValues(alpha: 0.6), // Border color
               width: 1.5,
             ),
             color: signupController.isTNCAccepted

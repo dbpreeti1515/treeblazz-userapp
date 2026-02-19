@@ -39,8 +39,6 @@ class StoreDetailScreen extends StatelessWidget {
           storeTabBarController.fetchCategories();
           storeTabBarController.filterProductsByCategory("All");
           storeTabBarController.changeTabIndex(0);
-
-
         },
         child: SingleChildScrollView(
           child: Column(
@@ -57,7 +55,7 @@ class StoreDetailScreen extends StatelessWidget {
                     child: MyTextPoppines(
                       text: "    MENU    ",
                       fontSize: width * 0.03,
-                      color: Colors.black.withOpacity(0.8),
+                      color: Colors.black.withValues(alpha: 0.8),
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -91,7 +89,7 @@ class StoreProfileDetaileCard extends StatelessWidget {
       width: width,
       height: height * 0.54,
       decoration: BoxDecoration(
-        color: AppColor.greyColor.withOpacity(0.2),
+        color: AppColor.greyColor.withValues(alpha: 0.2),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(width * 0.08),
           bottomRight: Radius.circular(width * 0.08),
@@ -147,7 +145,7 @@ class StoreProfileDetaileCard extends StatelessWidget {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColor.white.withOpacity(0.8),
+                        color: AppColor.white.withValues(alpha: 0.8),
                         spreadRadius: 5,
                         blurRadius: 20,
                       ),
@@ -245,7 +243,8 @@ class StoreProfileDetaileCard extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           radius: width * 0.012,
-                          backgroundColor: AppColor.greyColor.withOpacity(0.6),
+                          backgroundColor:
+                              AppColor.greyColor.withValues(alpha: 0.6),
                         ),
                         Container(
                           height: height * 0.05,
@@ -254,7 +253,8 @@ class StoreProfileDetaileCard extends StatelessWidget {
                         ),
                         CircleAvatar(
                           radius: width * 0.012,
-                          backgroundColor: AppColor.greyColor.withOpacity(0.6),
+                          backgroundColor:
+                              AppColor.greyColor.withValues(alpha: 0.6),
                         ),
                       ],
                     ),

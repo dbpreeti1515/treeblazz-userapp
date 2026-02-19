@@ -39,7 +39,7 @@ class CartIncDecButtonStyle1 extends StatelessWidget {
             decoration: BoxDecoration(
               border: Border.all(
                 width: 0.9,
-                color: AppColor.greyColor.withOpacity(0.4),
+                color: AppColor.greyColor.withValues(alpha: 0.4),
               ),
             ),
             child: Center(
@@ -76,7 +76,7 @@ class CartIncDecButtonStyle2 extends StatelessWidget {
           onTap: () {},
           child: CircleAvatar(
             radius: width * 0.022,
-            backgroundColor: AppColor.redColor.withOpacity(0.1),
+            backgroundColor: AppColor.redColor.withValues(alpha: 0.1),
             child: Icon(
               Icons.remove,
               size: width * 0.032,

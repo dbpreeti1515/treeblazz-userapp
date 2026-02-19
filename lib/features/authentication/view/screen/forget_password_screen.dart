@@ -47,7 +47,7 @@ class ForgetPasswordScreen extends StatelessWidget {
               fontSize: width * 0.028,
               fontWeight: FontWeight.w500,
               maxLines: 5,
-              color: AppColor.black.withOpacity(0.4),
+              color: AppColor.black.withValues(alpha: 0.4),
               height: 1.5,
             ),
             SizedBox(height: height * 0.05),

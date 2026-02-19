@@ -106,7 +106,7 @@ class BankAccountSelectionDialog extends StatelessWidget {
         'No Bank Accounts Found\nPlease link a new account and try again',
         textAlign: TextAlign.center,
         style: TextStyle(
-          color: Colors.black.withOpacity(0.6),
+          color: Colors.black.withValues(alpha: 0.6),
           fontSize: 16,
           fontWeight: FontWeight.w600,
         ),
@@ -134,7 +134,7 @@ class BankAccountSelectionDialog extends StatelessWidget {
           child: MyTextPoppines(
             text: '  OR ',
             fontSize: 20,
-            color: Colors.black.withOpacity(0.6),
+            color: Colors.black.withValues(alpha: 0.6),
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -361,7 +361,7 @@ class ConfirmUserWithMFADialog extends StatelessWidget {
       borderRadius: BorderRadius.circular(width * 0.015),
       borderSide: BorderSide(
         width: width * 0.003,
-        color: Colors.black.withOpacity(0.5),
+        color: Colors.black.withValues(alpha: 0.5),
       ),
     );
 

@@ -1,22 +1,15 @@
 import 'dart:convert';
 
-import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tree_blazz_01/features/shop/checkout/controller/checkout_controller.dart';
 import 'package:tree_blazz_01/features/shop/checkout/view/widgets/checkout_delivery_option_card.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
 import 'package:tree_blazz_01/utils/comman/my_button.dart';
-import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
-import 'package:http/http.dart' as http;
-import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import '../../../cart/controller/cart_controller.dart';
-import '../../../../payment/screen/view/payment_bottomsheet.dart';
 import '../widgets/checkout_delivery_address_card.dart';
-import '../widgets/checkout_payment_method_card.dart';
 import '../widgets/checkout_price_details_card.dart';
 import '../widgets/checkout_shopping_card.dart';
 import '../../../../../controllers/user_controller.dart';

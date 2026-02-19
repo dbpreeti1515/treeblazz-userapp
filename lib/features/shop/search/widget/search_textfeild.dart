@@ -36,7 +36,7 @@ class SearchTextFeild extends StatelessWidget {
         hintText: heading,
         hintStyle: TextStyle(
           fontSize: width * 0.038,
-          color: AppColor.black.withOpacity(0.6),
+          color: AppColor.black.withValues(alpha: 0.6),
           fontWeight: FontWeight.w500,
         ),
         focusedBorder: OutlineInputBorder(
@@ -56,14 +56,13 @@ class SearchTextFeild extends StatelessWidget {
         prefixIcon: Icon(
           CupertinoIcons.search,
           size: width * 0.06,
-          color: AppColor.black.withOpacity(0.6),
+          color: AppColor.black.withValues(alpha: 0.6),
         ),
       ),
       onChanged: onChanged,
     );
   }
 }
-
 
 // class SearchTextFeild extends StatelessWidget {
 //   final TextEditingController controller;

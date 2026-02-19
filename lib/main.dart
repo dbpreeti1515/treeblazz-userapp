@@ -1,7 +1,5 @@
 import 'dart:ui';
-
 import 'package:firebase_app_check/firebase_app_check.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
@@ -14,10 +12,9 @@ import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen.dart';
 import 'package:tree_blazz_01/firebase_options.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
-import 'package:tree_blazz_01/utils/constant/app_sizer.dart';
-
 import 'data/datasources/local/storage_utility.dart';
 import 'utils/routing/router.dart';
+import 'package:uuid/uuid.dart';
 
 // void main() async {
 //
@@ -76,7 +73,7 @@ import 'utils/routing/router.dart';
 //     return GlobalLoaderOverlay(
 //       duration: Durations.medium4,
 //       reverseDuration: Durations.medium4,
-//       overlayColor: Colors.grey.withOpacity(0.6),
+//       overlayColor: Colors.grey.withValues(alpha :0.6),
 //       overlayWidgetBuilder: (_) {
 //         //ignored progress for the moment
 //         return const Center(
@@ -106,23 +103,6 @@ import 'utils/routing/router.dart';
 //     Get.put(NetworkManager());
 //   }
 // }
-import 'dart:ui';
-
-import 'package:firebase_app_check/firebase_app_check.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
-import 'package:loader_overlay/loader_overlay.dart';
-import 'package:uuid/uuid.dart';
-
-import 'data/repositories/auth_repository.dart';
-import 'firebase_options.dart';
-
-import 'features/static/splash/screens/splash_intro_screen.dart';
 
 var uuid = const Uuid();
 
@@ -273,7 +253,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return GlobalLoaderOverlay(
-      overlayColor: Colors.black.withOpacity(0.4),
+      overlayColor: Colors.black.withValues(alpha: 0.4),
       overlayWidgetBuilder: (_) =>
           const Center(child: CircularProgressIndicator()),
       child: GetMaterialApp(

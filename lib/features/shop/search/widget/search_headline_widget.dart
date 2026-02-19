@@ -34,7 +34,7 @@ class SearchHeadline extends StatelessWidget {
                 text: AppText.searchHeading,
                 fontSize: width * 0.026,
                 fontWeight: FontWeight.w500,
-                color: AppColor.black.withOpacity(0.6),
+                color: AppColor.black.withValues(alpha: 0.6),
                 height: 1.55,
                 maxLines: 4,
               ),

@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:intl/intl.dart';
-import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/features/shop/cart/controller/cart_controller.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
-import '../../../../../data/models/order_item_model.dart';
 import '../../../../../data/models/order_status_history_model.dart';
 import '../../../../../data/models/sub_order_model.dart';
 import '../../../../../utils/constant/enum.dart';
@@ -189,39 +186,40 @@ class OrderDetailProductCard extends StatelessWidget {
           ),
         ),
 
-
         //  SizedBox(height: height * 0.01),
-        if(subOrder.statusHistory.last.status != NewOrderStatus.cancelledByUser&&
-            subOrder.statusHistory.last.status != NewOrderStatus.cancelledBySeller)
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const SizedBox(),
-            TextButton(
-              style: TextButton.styleFrom(
-                padding: EdgeInsets.only(
-                  right: width * 0.04,
+        if (subOrder.statusHistory.last.status !=
+                NewOrderStatus.cancelledByUser &&
+            subOrder.statusHistory.last.status !=
+                NewOrderStatus.cancelledBySeller)
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const SizedBox(),
+              TextButton(
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.only(
+                    right: width * 0.04,
+                  ),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                onPressed: () {
+                  Get.to(() => CancelOrderScreen(
+                        subOrder: subOrder,
+                        orderId: orderId,
+                      ));
+                },
+                child: MyTextPoppines(
+                  text: "Cancel Order",
+                  fontSize: width * 0.036,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.redColor,
+                ),
               ),
-              onPressed: () {
-                Get.to(() => CancelOrderScreen(
-                      subOrder: subOrder,
-                      orderId: orderId,
-                    ));
-              },
-              child: MyTextPoppines(
-                text: "Cancel Order",
-                fontSize: width * 0.036,
-                fontWeight: FontWeight.w500,
-                color: AppColor.redColor,
-              ),
-            ),
-          ],
-        ),
+            ],
+          ),
         Divider(
-          color: AppColor.greyColor.withOpacity(0.2),
+          color: AppColor.greyColor.withValues(alpha: 0.2),
           thickness: 1,
         ),
 
@@ -252,7 +250,7 @@ class OrderDetailProductCard extends StatelessWidget {
                     firstStatus: firstStatus,
                     lastStatus: lastStatus,
                     activeColor: AppColor.redColor,
-                    inactiveColor: AppColor.greyColor.withOpacity(0.6),
+                    inactiveColor: AppColor.greyColor.withValues(alpha: 0.6),
                   ),
                   SizedBox(height: height * 0.02),
                 ],
@@ -292,7 +290,6 @@ class SimpleOrderTracker extends StatelessWidget {
     String statusText(OrderStatusHistory status) =>
         status.status.toString().split('.').last;
 
-
     String formatDate(DateTime date) {
       final formatter = DateFormat('MMM dd, yyyy HH:mm');
       return formatter.format(date);
@@ -322,9 +319,10 @@ class SimpleOrderTracker extends StatelessWidget {
                     child: RotatedBox(
                       quarterTurns: 1,
                       child: LinearProgressIndicator(
-                        value:  7.0,
-                        backgroundColor: AppColor.greyColor.withOpacity(0.8),
-                        color: AppColor.redColor.withOpacity(0.7),
+                        value: 7.0,
+                        backgroundColor:
+                            AppColor.greyColor.withValues(alpha: 0.8),
+                        color: AppColor.redColor.withValues(alpha: 0.7),
                       ),
                     ),
                   ),

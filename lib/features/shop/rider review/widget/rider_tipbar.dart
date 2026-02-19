@@ -69,11 +69,13 @@ class _RiderReviewTipBarState extends State<RiderReviewTipBar> {
           borderRadius: BorderRadius.circular(width * 0.015),
           color: isSelected
               ? AppColor.redColor
-              : AppColor.greyColor.withOpacity(0.2),
+              : AppColor.greyColor.withValues(alpha: 0.2),
         ),
         child: MyTextPoppines(
           text: text,
-          color: isSelected ? AppColor.white : AppColor.black.withOpacity(0.5),
+          color: isSelected
+              ? AppColor.white
+              : AppColor.black.withValues(alpha: 0.5),
           fontSize: width * 0.04,
           fontWeight: FontWeight.w500,
         ),

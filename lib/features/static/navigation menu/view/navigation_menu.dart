@@ -39,7 +39,7 @@ class NavigationMenu extends StatelessWidget {
           decoration: BoxDecoration(
             boxShadow: [
               BoxShadow(
-                color: AppColor.greyColor.withOpacity(0.6),
+                color: AppColor.greyColor.withValues(alpha: 0.6),
                 spreadRadius: 2,
                 blurRadius: 10,
                 offset: const Offset(0, 2), // changes position of shadow

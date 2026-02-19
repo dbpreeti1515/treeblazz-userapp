@@ -47,7 +47,7 @@ class _ExpandedDescriptionState extends State<ExpandableTextWidget> {
               alignment: Alignment.topLeft,
               child: MyTextPoppines(
                 text: widget.text,
-                color: AppColor.black.withOpacity(0.6),
+                color: AppColor.black.withValues(alpha: 0.6),
                 height: 1.4,
                 fontSize: width * 0.032,
                 maxLines: 10,
@@ -61,7 +61,7 @@ class _ExpandedDescriptionState extends State<ExpandableTextWidget> {
                   text: hiddenText
                       ? ("$firstHalf . . . .")
                       : (firstHalf + secondHalf),
-                  color: AppColor.black.withOpacity(0.6),
+                  color: AppColor.black.withValues(alpha: 0.6),
                   height: 2.0,
                   fontSize: width * 0.032,
                   maxLines: 100,

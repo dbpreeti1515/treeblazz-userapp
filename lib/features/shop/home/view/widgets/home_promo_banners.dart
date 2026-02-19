@@ -6,8 +6,6 @@ import 'package:tree_blazz_01/features/shop/home/controller/banner_controller.da
 import 'package:tree_blazz_01/utils/comman/shimmer/app_shimmer_effect.dart';
 import 'package:tree_blazz_01/utils/comman/image/app_cache_image.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
-import 'package:tree_blazz_01/utils/constant/app_images.dart';
-import 'package:tree_blazz_01/utils/extensions/extensions.dart';
 
 class HomePromoBanners extends StatelessWidget {
   const HomePromoBanners({super.key});
@@ -26,7 +24,7 @@ class HomePromoBanners extends StatelessWidget {
               return AppShimerEffect(
                 width: width,
                 height: height * 0.25,
-                color: AppColor.greyColor.withOpacity(0.8),
+                color: AppColor.greyColor.withValues(alpha: 0.8),
               );
             } else if (controller.isNavigating.value) {
               return SizedBox(

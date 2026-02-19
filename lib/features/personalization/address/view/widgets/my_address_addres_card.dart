@@ -38,7 +38,7 @@ class MyAddressAddressCard extends StatelessWidget {
                 border: Border.all(
                   color: isAddSelected
                       ? AppColor.redColor
-                      : AppColor.greyColor.withOpacity(0.5),
+                      : AppColor.greyColor.withValues(alpha: 0.5),
                 ),
               ),
               child: isAddSelected
