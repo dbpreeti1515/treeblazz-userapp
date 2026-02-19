@@ -112,16 +112,16 @@ class CartModel {
   }
 
   static CartModel empty() => CartModel(
-    userId: '',
-    storeId: [],
-    items: [],
-    promoCode: '',
-    subTotal: 0,
-    tax: 0,
-    discount: 0,
-    shipping: 0,
-    total: 0,
-  );
+        userId: '',
+        storeId: [],
+        items: [],
+        promoCode: '',
+        subTotal: 0,
+        tax: 0,
+        discount: 0,
+        shipping: 0,
+        total: 0,
+      );
 
   factory CartModel.fromJson(Map<String, dynamic> data) {
     return CartModel(
@@ -140,8 +140,6 @@ class CartModel {
       total: data['total'],
     );
   }
-
-
 
   @override
   String toString() {
@@ -871,7 +869,7 @@ class CartModel {
 //                     text: widget.itemTitleAndDateList?.first.title ?? "",
 //                     fontSize: width * 0.033,
 //                     fontWeight: FontWeight.w500,
-//                     color: AppColor.black.withOpacity(0.5),
+//                     color: AppColor.black.withValues(alpha :0.5),
 //                   ),
 //                 ),
 //               ],
@@ -895,7 +893,7 @@ class CartModel {
 //                         quarterTurns: 1,
 //                         child: LinearProgressIndicator(
 //                           value: widget.controller?.value ?? 0.0,
-//                           backgroundColor: AppColor.greyColor.withOpacity(0.8),
+//                           backgroundColor: AppColor.greyColor.withValues(alpha :0.8),
 //                           color: widget.activeColor ?? Colors.green,
 //                         ),
 //                       ),
@@ -1188,7 +1186,7 @@ class CartModel {
 // //                   text: widget.itemTitleAndDateList?.first.title ?? "",
 // //                   fontSize: width * 0.033,
 // //                   fontWeight: FontWeight.w500,
-// //                   color: AppColor.black.withOpacity(0.5),
+// //                   color: AppColor.black.withValues(alpha :0.5),
 // //                 ),
 // //               ],
 // //             ),
@@ -1209,7 +1207,7 @@ class CartModel {
 // //                     quarterTurns: 1,
 // //                     child: LinearProgressIndicator(
 // //                       value: widget.controller?.value ?? 0.0,
-// //                       backgroundColor: AppColor.greyColor.withOpacity(0.8),
+// //                       backgroundColor: AppColor.greyColor.withValues(alpha :0.8),
 // //                       color: widget.activeColor ?? Colors.green,
 // //                     ),
 // //                   ),

@@ -37,8 +37,8 @@ class AnimationLoaderWidget extends StatelessWidget {
               ? SizedBox(
                   width: width * 0.5,
                   child: CustomBorderButton(
-                    borderColor: AppColor.black.withOpacity(0.4),
-                    fontColor: AppColor.black.withOpacity(0.8),
+                    borderColor: AppColor.black.withValues(alpha: 0.4),
+                    fontColor: AppColor.black.withValues(alpha: 0.8),
                     borderRadiuss: 200,
                     fontSize: width * 0.032,
                     vspacing: height * 0.015,

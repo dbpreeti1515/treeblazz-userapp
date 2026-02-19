@@ -17,7 +17,6 @@ class VerifyEmailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(VerifyEmailController());
-    final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
       /// The close icon in the app bar is used to log out the user and redirect back to the login screen.
@@ -64,7 +63,7 @@ class VerifyEmailScreen extends StatelessWidget {
                 fontSize: width * 0.03,
                 fontWeight: FontWeight.w500,
                 maxLines: 5,
-                color: AppColor.black.withOpacity(0.4),
+                color: AppColor.black.withValues(alpha: 0.4),
                 height: 1.5,
                 textAlign: TextAlign.center,
               ),
@@ -101,19 +100,20 @@ class VerifyEmailScreen extends StatelessWidget {
 
               // Timer
 
-              Obx((){
+              Obx(() {
                 final isEnabled = controller.canResend.value;
                 final seconds = controller.remainingSeconds.value;
                 return CustomButton(
-
-                    text: isEnabled ? "Resend Email" : "Resend in $seconds seconds",
+                    text: isEnabled
+                        ? "Resend Email"
+                        : "Resend in $seconds seconds",
                     fontSize: width * 0.035,
-                    onTap: controller.canResend.value ?
-                        () => controller.sendEmailVerification() : (){}  // Disable button if not allowed to resend
-                  //  buttonColor: AppColor.white,
-                );
+                    onTap: controller.canResend.value
+                        ? () => controller.sendEmailVerification()
+                        : () {} // Disable button if not allowed to resend
+                    //  buttonColor: AppColor.white,
+                    );
               })
-
             ],
           ),
         ),

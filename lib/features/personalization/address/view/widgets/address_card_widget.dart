@@ -38,7 +38,7 @@ class AddressCard extends StatelessWidget {
               width: width * 0.7,
               child: MyTextPoppines(
                 text: address,
-                color: AppColor.black.withOpacity(0.8),
+                color: AppColor.black.withValues(alpha: 0.8),
                 fontSize: width * 0.03,
                 height: 1.6,
                 maxLines: 10,

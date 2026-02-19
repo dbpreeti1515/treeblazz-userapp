@@ -25,7 +25,7 @@ class RiderReviewTextField extends StatelessWidget {
           floatingLabelBehavior: FloatingLabelBehavior.never,
           filled: true,
           focusColor: Colors.black,
-          fillColor: AppColor.greyColor.withOpacity(0.1),
+          fillColor: AppColor.greyColor.withValues(alpha: 0.1),
           hintText: "Add a comment",
           hintStyle: TextStyle(
             fontSize: width * 0.038,

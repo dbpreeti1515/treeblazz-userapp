@@ -51,7 +51,7 @@ class OrderDetailPriceDetailsCard extends StatelessWidget {
             amount: cart.shipping.toStringAsFixed(2),
           ),
           SizedBox(height: height * 0.01),
-          Divider(color: AppColor.greyColor.withOpacity(0.3)),
+          Divider(color: AppColor.greyColor.withValues(alpha: 0.3)),
           SizedBox(height: height * 0.01),
           buildPriceDetails(
             context: context,
@@ -60,7 +60,7 @@ class OrderDetailPriceDetailsCard extends StatelessWidget {
             isTotal: true,
           ),
           SizedBox(height: height * 0.01),
-          Divider(color: AppColor.greyColor.withOpacity(0.3)),
+          Divider(color: AppColor.greyColor.withValues(alpha: 0.3)),
           SizedBox(height: height * 0.015),
         ],
       ),

@@ -122,7 +122,7 @@ class HorizontalProductCard extends StatelessWidget {
                           text: "(${product.ratingReview!.length})",
                           fontSize: width * 0.024,
                           fontWeight: FontWeight.w500,
-                          color: AppColor.black.withOpacity(0.45),
+                          color: AppColor.black.withValues(alpha: 0.45),
                         ),
                       ],
                     ),
@@ -137,7 +137,7 @@ class HorizontalProductCard extends StatelessWidget {
                               text: "\$${product.price.toStringAsFixed(0)}",
                               fontSize: width * 0.031,
                               fontWeight: FontWeight.w400,
-                              color: AppColor.greyColor.withOpacity(0.6),
+                              color: AppColor.greyColor.withValues(alpha: 0.6),
                               textDecoration: TextDecoration.lineThrough,
                             ),
                             SizedBox(width: width * 0.015),
@@ -188,7 +188,7 @@ class HorizontalProductCard extends StatelessWidget {
                                     border: Border.all(
                                       color: const Color.fromARGB(
                                               255, 255, 86, 105)
-                                          .withOpacity(0.5),
+                                          .withValues(alpha: 0.5),
                                       width: 1.5,
                                     ),
                                   ),

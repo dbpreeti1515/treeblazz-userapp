@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -8,13 +6,9 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/controllers/user_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
-import 'package:tree_blazz_01/features/authentication/view/screen/verify_email_screen.dart';
-import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/constant/app_text.dart';
-
-import '../../../data/datasources/local/storage_utility.dart';
 import '../../../data/models/cart_model.dart';
 import '../../../data/models/user_model.dart';
 import '../../../data/repositories/user_repository.dart';
@@ -36,12 +30,13 @@ class SignInController extends GetxController {
 
   @override
   void onInit() {
-   // emailController.text = localStorage.read("REMEMBER_ME_EMAIL");
-   // passwordController.text = localStorage.read("REMEMBER_ME_PASSWORD");
-   // emailController.text = 'preetivishwakarma154@gmail.com';
-   // passwordController.text = 'Preeti@123';
+    // emailController.text = localStorage.read("REMEMBER_ME_EMAIL");
+    // passwordController.text = localStorage.read("REMEMBER_ME_PASSWORD");
+    // emailController.text = 'preetivishwakarma154@gmail.com';
+    // passwordController.text = 'Preeti@123';
     super.onInit();
   }
+
   Future<void> emailAndPasswordSignIn() async {
     try {
       print("🚀 emailAndPasswordSignIn() called");
@@ -72,19 +67,23 @@ class SignInController extends GetxController {
       // Save Data if Remember Me is selected
       if (rememberMe.value) {
         localStorage.write("REMEMBER_ME_EMAIL", emailController.text.trim());
-        localStorage.write("REMEMBER_ME_PASSWORD", passwordController.text.trim());
+        localStorage.write(
+            "REMEMBER_ME_PASSWORD", passwordController.text.trim());
         print("💾 Remember me credentials saved");
       }
 
       // Signin user using Email & Password Authentication
       print("🔑 Signing in user with email: ${emailController.text.trim()}");
-      final userCredential = await AuthRepository.instance.signinWithEmailAndPassword(
+      final userCredential =
+          await AuthRepository.instance.signinWithEmailAndPassword(
         emailController.text.trim(),
         passwordController.text.trim(),
       );
 
-      print("✅ Firebase sign-in success. UserCredential: ${userCredential.user}");
-      print("User email: ${userCredential.user?.email}, UID: ${userCredential.user?.uid}");
+      print(
+          "✅ Firebase sign-in success. UserCredential: ${userCredential.user}");
+      print(
+          "User email: ${userCredential.user?.email}, UID: ${userCredential.user?.uid}");
 
       // Fetch user data from Firestore (check if user exists)
       print("📥 Fetching Firestore user details...");
@@ -130,7 +129,6 @@ class SignInController extends GetxController {
       emailController.clear();
       passwordController.clear();
       print("🎉 Login completed successfully");
-
     } on FirebaseAuthException catch (e, stackTrace) {
       FullScreenLoader.stopLoading();
       print("🔥 FirebaseAuthException: ${e.code}, ${e.message}");
@@ -254,9 +252,8 @@ class SignInController extends GetxController {
   //   }
   // }
 
-
   Future<void> googleSignIn() async {
-    final userController = Get.put(UserController());
+    Get.put(UserController());
     try {
       // Start Loading
       FullScreenLoader.openLoadingDialog(
@@ -319,8 +316,7 @@ class SignInController extends GetxController {
 
           // Redirect
           AuthRepository.instance.screenRedirect();
-        }
-        else {
+        } else {
           // Print out user data
           print("User: $user and ${user.email} and ${user.role}");
 

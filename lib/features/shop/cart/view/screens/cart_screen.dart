@@ -50,7 +50,7 @@ class CartScreen extends StatelessWidget {
                               "Looks like you haven't added any product to your cart yet.",
                           fontSize: width * 0.03,
                           fontWeight: FontWeight.w500,
-                          color: AppColor.black.withOpacity(0.6),
+                          color: AppColor.black.withValues(alpha: 0.6),
                           textAlign: TextAlign.center,
                           height: 1.5,
                         ),

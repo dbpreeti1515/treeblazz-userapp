@@ -23,7 +23,7 @@ class SignupUploadIdentity extends StatelessWidget {
           MyTextPoppines(
             text: "Upload identity",
             fontSize: width * 0.038,
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withValues(alpha: 0.4),
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: height * 0.015),
@@ -43,7 +43,7 @@ class SignupUploadIdentity extends StatelessWidget {
                       child: MyTextPoppines(
                         text: controller.document?.name ?? "Select Document",
                         fontSize: width * 0.03,
-                        color: Colors.black.withOpacity(0.4),
+                        color: Colors.black.withValues(alpha: 0.4),
                         fontWeight: FontWeight.w600,
                       ),
                     ),

@@ -1,5 +1,3 @@
-import 'dart:convert';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
@@ -21,7 +19,6 @@ import '../../checkout/controller/checkout_controller.dart';
 import 'package:tree_blazz_01/data/models/cart_item_model.dart';
 import 'package:tree_blazz_01/data/models/order_item_model.dart';
 import 'package:tree_blazz_01/data/models/sub_order_model.dart';
-import 'package:http/http.dart' as http;
 
 import '../../../payment/screen/view/payment_bottomsheet.dart';
 

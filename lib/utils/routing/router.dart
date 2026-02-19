@@ -208,7 +208,7 @@ class AppPages {
         name: AppRoutes.privacyPolicy,
         page: () => const PrivacyAndPolicyScreen()),
     GetPage(name: AppRoutes.support, page: () => const SupportScreen()),
-    GetPage(name: AppRoutes.faq, page: () => FAQScreen()),
+    GetPage(name: AppRoutes.faq, page: () => const FAQScreen()),
     GetPage(
         name: AppRoutes.productDetails,
         page: () => const ProductDetailsScreen()),

@@ -2,7 +2,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:tree_blazz_01/data/models/categories_model.dart';
 import 'package:tree_blazz_01/data/models/rating_review_model.dart';
 
-
 // class Products {
 //   final ProductCategory category;
 //   final String name;
@@ -154,9 +153,8 @@ class NewProductModel {
       storeId: data['storeId'] ?? "",
       storeName: data['storeName'] ?? "",
       ratingReview: (data['ratingReview'] as List)
-              .map((item) => RatingReviewModel.fromJson(item))
-              .toList() ??
-          [],
+          .map((item) => RatingReviewModel.fromJson(item))
+          .toList(),
     );
   }
 
@@ -180,9 +178,8 @@ class NewProductModel {
       storeId: data['storeId'] ?? '',
       storeName: data['storeName'] ?? '',
       ratingReview: (data['ratingReview'] as List)
-              .map((item) => RatingReviewModel.fromJson(item))
-              .toList() ??
-          [],
+          .map((item) => RatingReviewModel.fromJson(item))
+          .toList(),
     );
   }
 

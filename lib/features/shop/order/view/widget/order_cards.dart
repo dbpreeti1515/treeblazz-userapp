@@ -37,12 +37,12 @@ class NewOrderCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
           color: AppColor.white,
           border: Border.all(
-            color: AppColor.greyColor.withOpacity(0.8),
+            color: AppColor.greyColor.withValues(alpha: 0.8),
             width: 1,
           ),
           boxShadow: [
             BoxShadow(
-              color: AppColor.greyColor.withOpacity(0.2),
+              color: AppColor.greyColor.withValues(alpha: 0.2),
               blurRadius: 15,
               spreadRadius: 2,
               offset: const Offset(0, 3),
@@ -55,10 +55,10 @@ class NewOrderCard extends StatelessWidget {
               width: width,
               decoration: BoxDecoration(
                 color: AppColor.getOrderStatusColor(
-                    order.statusHistory.isNotEmpty
-                        ? order.statusHistory.first.status
-                        : NewOrderStatus.placed)
-                    .withOpacity(0.1),
+                        order.statusHistory.isNotEmpty
+                            ? order.statusHistory.first.status
+                            : NewOrderStatus.placed)
+                    .withValues(alpha: 0.1),
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(10),
                   topRight: Radius.circular(10),
@@ -108,7 +108,7 @@ class NewOrderCard extends StatelessWidget {
                               text: "${address.city}, ${address.state}",
                               fontSize: width * 0.03,
                               fontWeight: FontWeight.w500,
-                              color: AppColor.black.withOpacity(0.6),
+                              color: AppColor.black.withValues(alpha: 0.6),
                               maxLines: 2,
                             ),
                           ),
@@ -119,7 +119,7 @@ class NewOrderCard extends StatelessWidget {
                               text: "Order Id : ${order.id.substring(0, 5)}",
                               fontSize: width * 0.03,
                               fontWeight: FontWeight.w500,
-                              color: AppColor.black.withOpacity(0.6),
+                              color: AppColor.black.withValues(alpha: 0.6),
                               maxLines: 1,
                             ),
                           ),
@@ -135,18 +135,18 @@ class NewOrderCard extends StatelessWidget {
                       horizontal: width * 0.03,
                     ),
                     decoration: BoxDecoration(
-                        color: AppColor.greyColor.withOpacity(0.2)),
+                        color: AppColor.greyColor.withValues(alpha: 0.2)),
                     child: MyTextPoppines(
                       text: Utils.getOrderStatusString(
-                          order.statusHistory.isNotEmpty
-                              ? order.statusHistory.last.status
-                              : NewOrderStatus.placed)
+                              order.statusHistory.isNotEmpty
+                                  ? order.statusHistory.last.status
+                                  : NewOrderStatus.placed)
                           .toUpperCase(),
                       fontSize: width * 0.028,
                       fontWeight: FontWeight.w600,
                       maxLines: 1,
                       textAlign: TextAlign.center,
-                      color: AppColor.black.withOpacity(0.6),
+                      color: AppColor.black.withValues(alpha: 0.6),
                     ),
                   ),
                 ],
@@ -154,7 +154,7 @@ class NewOrderCard extends StatelessWidget {
             ),
             Divider(
               thickness: 1,
-              color: AppColor.greyColor.withOpacity(0.5),
+              color: AppColor.greyColor.withValues(alpha: 0.5),
               height: 0,
             ),
             // Items list
@@ -174,7 +174,7 @@ class NewOrderCard extends StatelessWidget {
                       text: "${item.quantity}  X  ",
                       fontSize: width * 0.035,
                       fontWeight: FontWeight.w500,
-                      color: AppColor.black.withOpacity(0.6),
+                      color: AppColor.black.withValues(alpha: 0.6),
                     ),
                     MyTextPoppines(
                       text: item.product.name,
@@ -188,7 +188,7 @@ class NewOrderCard extends StatelessWidget {
             ),
             Divider(
               thickness: 1,
-              color: AppColor.greyColor.withOpacity(0.5),
+              color: AppColor.greyColor.withValues(alpha: 0.5),
               height: 0,
             ),
             Padding(
@@ -203,14 +203,14 @@ class NewOrderCard extends StatelessWidget {
                     text: Utils.formatDateTime(order.placedAt),
                     fontSize: width * 0.032,
                     fontWeight: FontWeight.w500,
-                    color: AppColor.black.withOpacity(0.6),
+                    color: AppColor.black.withValues(alpha: 0.6),
                   ),
                   MyTextPoppines(
                     text:
-                    "Total : \$${order.subOrders.fold<double>(0, (sum, sub) => sum + sub.items.fold<double>(0, (s, i) => s + i.product.price * i.quantity)).toStringAsFixed(2)}",
+                        "Total : \$${order.subOrders.fold<double>(0, (sum, sub) => sum + sub.items.fold<double>(0, (s, i) => s + i.product.price * i.quantity)).toStringAsFixed(2)}",
                     fontSize: width * 0.032,
                     fontWeight: FontWeight.w500,
-                    color: AppColor.black.withOpacity(0.6),
+                    color: AppColor.black.withValues(alpha: 0.6),
                   ),
                 ],
               ),
@@ -221,4 +221,3 @@ class NewOrderCard extends StatelessWidget {
     );
   }
 }
-

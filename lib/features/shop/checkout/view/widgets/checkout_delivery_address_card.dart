@@ -25,7 +25,6 @@ class CheckoutDeliveryAddressCard extends StatelessWidget {
       ),
       child: Obx(
         () {
-
           if (addressController.selectedAddress.value.isEmpty) {
             return Column(
               children: [
@@ -45,7 +44,7 @@ class CheckoutDeliveryAddressCard extends StatelessWidget {
                     vspacing: height * 0.01,
                     fontWeight: FontWeight.w500,
                     text: "Add Address",
-                    borderColor: AppColor.greyColor.withOpacity(0.5),
+                    borderColor: AppColor.greyColor.withValues(alpha: 0.5),
                     onTap: () => Get.to(() => const MyAddressScreen()),
                   ),
                 ),
@@ -72,7 +71,7 @@ class CheckoutDeliveryAddressCard extends StatelessWidget {
                     vspacing: height * 0.01,
                     fontWeight: FontWeight.w500,
                     text: "Select Address",
-                    borderColor: AppColor.greyColor.withOpacity(0.5),
+                    borderColor: AppColor.greyColor.withValues(alpha: 0.5),
                     onTap: () => Get.to(() => const MyAddressScreen()),
                   ),
                 ),
@@ -98,7 +97,7 @@ class CheckoutDeliveryAddressCard extends StatelessWidget {
                       hspacing: width * 0.04,
                       fontWeight: FontWeight.w500,
                       text: "Change",
-                      borderColor: AppColor.greyColor.withOpacity(0.5),
+                      borderColor: AppColor.greyColor.withValues(alpha: 0.5),
                       onTap: () => Get.to(() => const MyAddressScreen()),
                     )
                   ],
@@ -128,12 +127,13 @@ class CheckoutDeliveryAddressCard extends StatelessWidget {
                               horizontal: width * 0.03,
                             ),
                             decoration: BoxDecoration(
-                                color: AppColor.greyColor.withOpacity(0.2)),
+                                color:
+                                    AppColor.greyColor.withValues(alpha: 0.2)),
                             child: MyTextPoppines(
                               text: "HOME",
                               fontSize: width * 0.022,
                               fontWeight: FontWeight.w600,
-                              color: AppColor.black.withOpacity(0.6),
+                              color: AppColor.black.withValues(alpha: 0.6),
                             ),
                           ),
                         ],

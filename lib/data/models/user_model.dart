@@ -135,7 +135,6 @@ import 'package:tree_blazz_01/data/models/document_verification_model.dart';
 // }
 
 import '../../utils/constant/enum.dart';
-import 'bank_account_details_model.dart';
 
 class UserModel {
   final String id;
@@ -177,23 +176,23 @@ class UserModel {
   });
 
   static UserModel empty() => UserModel(
-    id: '',
-    userName: '',
-    email: '',
-    phone: '',
-    profilePicture: '',
-    address: [],
-    userDocuments: [],
-    cart: CartModel.empty(),
-    ordersId: [],
-    isEmailVerified: false,
-    isPhoneVerified: false,
-    isBlocked: false,
-    createdAt: DateTime.now(),
-    updatedAt: DateTime.now(),
-    role: Role.user,
-    aeropayUserId: '',
-  );
+        id: '',
+        userName: '',
+        email: '',
+        phone: '',
+        profilePicture: '',
+        address: [],
+        userDocuments: [],
+        cart: CartModel.empty(),
+        ordersId: [],
+        isEmailVerified: false,
+        isPhoneVerified: false,
+        isBlocked: false,
+        createdAt: DateTime.now(),
+        updatedAt: DateTime.now(),
+        role: Role.user,
+        aeropayUserId: '',
+      );
 
   factory UserModel.fromFirestore(DocumentSnapshot doc) {
     final rawData = doc.data();
@@ -218,8 +217,9 @@ class UserModel {
       cart: data['cart'] != null
           ? CartModel.fromJson(data['cart'])
           : CartModel.empty(),
-      ordersId:
-      (data['ordersId'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
+      ordersId: (data['ordersId'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
       isEmailVerified: data['isEmailVerified'] ?? false,
       isPhoneVerified: data['isPhoneVerified'] ?? false,
       isBlocked: data['isBlocked'] ?? false,
@@ -268,8 +268,9 @@ class UserModel {
           .map((e) => DocumentStatus.fromJson(e))
           .toList(),
       cart: CartModel.fromJson(data['cart']),
-      ordersId:
-      (data['ordersId'] as List<dynamic>? ?? []).map((e) => e.toString()).toList(),
+      ordersId: (data['ordersId'] as List<dynamic>? ?? [])
+          .map((e) => e.toString())
+          .toList(),
       isEmailVerified: data['isEmailVerified'] ?? false,
       isPhoneVerified: data['isPhoneVerified'] ?? false,
       isBlocked: data['isBlocked'] ?? false,

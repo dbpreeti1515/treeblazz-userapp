@@ -38,7 +38,7 @@ class CheckoutDeliveryDeliveryOptionsCard extends StatelessWidget {
                     border: Border.all(
                       color: controller.isDeliveryNow.value
                           ? AppColor.redColor
-                          : Colors.black.withOpacity(0.3),
+                          : Colors.black.withValues(alpha: 0.3),
                     ),
                   ),
                   child: Row(
@@ -49,8 +49,8 @@ class CheckoutDeliveryDeliveryOptionsCard extends StatelessWidget {
                         fontSize: width * 0.036,
                         fontWeight: FontWeight.w600,
                         color: controller.isDeliveryNow.value
-                            ? AppColor.redColor.withOpacity(0.6)
-                            : AppColor.black.withOpacity(0.6),
+                            ? AppColor.redColor.withValues(alpha: 0.6)
+                            : AppColor.black.withValues(alpha: 0.6),
                       ),
                       Radio<bool>(
                         value: true,
@@ -69,7 +69,7 @@ class CheckoutDeliveryDeliveryOptionsCard extends StatelessWidget {
                     border: Border.all(
                       color: !controller.isDeliveryNow.value
                           ? AppColor.redColor
-                          : Colors.black.withOpacity(0.3),
+                          : Colors.black.withValues(alpha: 0.3),
                     ),
                   ),
                   child: Row(
@@ -81,8 +81,8 @@ class CheckoutDeliveryDeliveryOptionsCard extends StatelessWidget {
                         fontSize: width * 0.036,
                         fontWeight: FontWeight.w600,
                         color: !controller.isDeliveryNow.value
-                            ? AppColor.redColor.withOpacity(0.6)
-                            : AppColor.black.withOpacity(0.6),
+                            ? AppColor.redColor.withValues(alpha: 0.6)
+                            : AppColor.black.withValues(alpha: 0.6),
                       ),
                       Radio<bool>(
                         value: false,

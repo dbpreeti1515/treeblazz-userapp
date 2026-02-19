@@ -154,7 +154,7 @@ class ProductAddToCartButton extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(width * 0.005),
-          color: AppColor.greyColor.withOpacity(0.25),
+          color: AppColor.greyColor.withValues(alpha: 0.25),
         ),
         padding: EdgeInsets.symmetric(
           vertical: height * 0.007,

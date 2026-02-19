@@ -44,10 +44,8 @@ class FilePickerController extends GetxController {
       return;
     }
     final List<XFile> pickedImages = await _picker.pickMultiImage();
-    if (pickedImages != null) {
-      _images.addAll(pickedImages);
-    }
-    update();
+    _images.addAll(pickedImages);
+      update();
   }
 
   // Pick a single document

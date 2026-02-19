@@ -55,7 +55,7 @@ class ProductDetaileColumn extends StatelessWidget {
           ],
         ),
         SizedBox(height: height * 0.005),
-        Row (
+        Row(
           children: [
             SizedBox(width: width * 0.01),
             MyTextPoppines(
@@ -107,7 +107,6 @@ class ProductDetaileColumn extends StatelessWidget {
             ),
           ],
         ),
-
       ],
     );
   }
@@ -148,7 +147,7 @@ class ProductQuantityIncDecButton extends StatelessWidget {
             decoration: BoxDecoration(
               border: Border.all(
                 width: 0.9,
-                color: AppColor.greyColor.withOpacity(0.4),
+                color: AppColor.greyColor.withValues(alpha: 0.4),
               ),
             ),
             child: Center(

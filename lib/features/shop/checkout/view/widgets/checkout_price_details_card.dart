@@ -22,8 +22,8 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
     final addressController = AddressController.instance;
 
     Rx<AddressModel> userState = Rx<AddressModel>(
-      UserController.instance.user.value.address
-          .firstWhere((address) => address.isDefault == true,
+      UserController.instance.user.value.address.firstWhere(
+          (address) => address.isDefault == true,
           orElse: () => AddressModel.empty()),
     );
 
@@ -40,7 +40,7 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
         cartController.fetchAndApplyTax(address.state);
       }
     });
-   // cartController.calculateServiceFee();
+    // cartController.calculateServiceFee();
 
     return Container(
       width: width,
@@ -60,7 +60,8 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
           Obx(
             () {
               if (cartController.isPromoCodeApplied.value) {
-                final address = cartController.fetchAndApplyTax(userState.value.state);
+                final address =
+                    cartController.fetchAndApplyTax(userState.value.state);
                 return Container(
                   decoration: BoxDecoration(
                     color: AppColor.green,
@@ -188,14 +189,14 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
           ),
           SizedBox(height: height * 0.01),
           Obx(
-                () => buildPriceDetails(
+            () => buildPriceDetails(
               context: context,
               title: "Discount",
               amount: cartController.orderDiscount.toStringAsFixed(2),
             ),
           ),
           SizedBox(height: height * 0.01),
-          Divider(color: AppColor.greyColor.withOpacity(0.3)),
+          Divider(color: AppColor.greyColor.withValues(alpha: 0.3)),
           SizedBox(height: height * 0.01),
           Obx(
             () => buildPriceDetails(
@@ -206,7 +207,7 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
             ),
           ),
           SizedBox(height: height * 0.01),
-          Divider(color: AppColor.greyColor.withOpacity(0.3)),
+          Divider(color: AppColor.greyColor.withValues(alpha: 0.3)),
           SizedBox(height: height * 0.015),
         ],
       ),

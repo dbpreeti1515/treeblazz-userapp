@@ -23,7 +23,6 @@ class PickerDateTimeRoute extends StatelessWidget {
             text: controller.date.isEmpty ? "Pick Date" : controller.date.value,
             icon: Iconsax.calendar_copy,
           ),
-
           buildPicker(
             context: context,
             onTap: () => controller.showDialogTimePicker(context),
@@ -53,7 +52,7 @@ class PickerDateTimeRoute extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(width * 0.02),
           border: Border.all(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
           ),
         ),
         child: Row(

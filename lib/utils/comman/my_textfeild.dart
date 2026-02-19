@@ -39,7 +39,7 @@ class MyTextFeild extends StatelessWidget {
       borderRadius: BorderRadius.circular(width * 0.02),
       borderSide: BorderSide(
         width: width * 0.002,
-        color: Colors.grey.withOpacity(0.4),
+        color: Colors.grey.withValues(alpha: 0.4),
       ),
     );
 
@@ -69,7 +69,7 @@ class MyTextFeild extends StatelessWidget {
             labelText: headingText,
             labelStyle: TextStyle(
               fontSize: width * 0.038,
-              color: AppColor.black.withOpacity(0.6),
+              color: AppColor.black.withValues(alpha: 0.6),
               fontWeight: FontWeight.w500,
             ),
             fillColor: fillColor ?? Colors.transparent,
@@ -93,7 +93,7 @@ class MyTextFeild extends StatelessWidget {
             prefixIcon: maxLines! <= 1
                 ? Icon(
                     prefixIcon ?? Iconsax.direct_right_copy,
-                    color: AppColor.black.withOpacity(0.6),
+                    color: AppColor.black.withValues(alpha: 0.6),
                   )
                 : null,
           ),
@@ -105,7 +105,6 @@ class MyTextFeild extends StatelessWidget {
     );
   }
 }
-
 
 // class MyTextFeild extends StatelessWidget {
 //   final TextEditingController controller;
@@ -135,7 +134,7 @@ class MyTextFeild extends StatelessWidget {
 //     OutlineInputBorder lineBorder = OutlineInputBorder(
 //       borderSide: BorderSide(
 //         width: width * 0.002,
-//         color: Colors.black.withOpacity(0.3),
+//         color: Colors.black.withValues(alpha :0.3),
 //       ),
 //     );
 
@@ -146,7 +145,7 @@ class MyTextFeild extends StatelessWidget {
 //         MyTextPoppines(
 //           text: headingText,
 //           fontSize: width * 0.040,
-//           color: Colors.black.withOpacity(0.4),
+//           color: Colors.black.withValues(alpha :0.4),
 //           fontWeight: FontWeight.w600,
 //         ),
 //         SizedBox(height: height * 0.01),

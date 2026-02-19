@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../../../../utils/constant/app_text.dart';
 
@@ -41,9 +40,9 @@ class SetNotificationScreen extends StatelessWidget {
               ),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(width * 0.02),
-                color: AppColor.greyColor.withOpacity(0.1),
+                color: AppColor.greyColor.withValues(alpha: 0.1),
                 border: Border.all(
-                  color: AppColor.greyColor.withOpacity(0.2),
+                  color: AppColor.greyColor.withValues(alpha: 0.2),
                 ),
               ),
               child: Column(

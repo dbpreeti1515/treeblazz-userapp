@@ -29,7 +29,7 @@ class LoginWithSocialWidget extends StatelessWidget {
                   text:
                       "  or ${isSignUp ?? false ? "Sign Up" : "Sign In"}  with social   ",
                   fontSize: width * 0.03,
-                  color: Colors.black.withOpacity(0.6),
+                  color: Colors.black.withValues(alpha: 0.6),
                   fontWeight: FontWeight.w600,
                 ),
               ),

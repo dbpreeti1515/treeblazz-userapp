@@ -28,7 +28,7 @@ class AppFavoriteIcon extends StatelessWidget {
           padding: EdgeInsets.all(width * 0.02),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: backgorundColor ?? Colors.white.withOpacity(0.8),
+            color: backgorundColor ?? Colors.white.withValues(alpha: 0.8),
           ),
           child: Icon(
             controller.isFavorites(productId)

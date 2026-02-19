@@ -38,9 +38,9 @@
 //                 final isSelected = controller.selectedIndex.value == index;
 //                 return InkWell(
 //                   highlightColor: Colors.blue,
-//                   splashColor: Colors.black.withOpacity(0.1),
-//                   hoverColor: Colors.red.withOpacity(0.8),
-//                   focusColor: Colors.yellow.withOpacity(0.8),
+//                   splashColor: Colors.black.withValues(alpha :0.1),
+//                   hoverColor: Colors.red.withValues(alpha :0.8),
+//                   focusColor: Colors.yellow.withValues(alpha :0.8),
 //                   overlayColor: WidgetStateColor.resolveWith(
 //                       (states) => AppColor.containerGreyBg),
 //                   onTap: () {
@@ -53,7 +53,7 @@
 //                       border: Border.all(
 //                           color: isSelected
 //                               ? Colors.blueAccent
-//                               : Colors.blueAccent.withOpacity(0.6),
+//                               : Colors.blueAccent.withValues(alpha :0.6),
 //                           width: 1.5),
 //                       borderRadius: BorderRadius.circular(12),
 //                       color: isSelected ? Colors.blue.shade50 : Colors.white,
@@ -77,7 +77,7 @@
 //                                 "Link your new bank and pay securely",
 //                                 style: TextStyle(
 //                                     fontSize: 12,
-//                                     color: Colors.black.withOpacity(0.6)),
+//                                     color: Colors.black.withValues(alpha :0.6)),
 //                               ),
 //                             ],
 //                           ),
@@ -101,9 +101,9 @@
 //                 final isSelected = controller.selectedIndex.value == index;
 //                 return InkWell(
 //                   highlightColor: Colors.blue,
-//                   splashColor: Colors.black.withOpacity(0.1),
-//                   hoverColor: Colors.red.withOpacity(0.8),
-//                   focusColor: Colors.yellow.withOpacity(0.8),
+//                   splashColor: Colors.black.withValues(alpha :0.1),
+//                   hoverColor: Colors.red.withValues(alpha :0.8),
+//                   focusColor: Colors.yellow.withValues(alpha :0.8),
 //                   overlayColor: WidgetStateColor.resolveWith(
 //                       (states) => AppColor.containerGreyBg),
 //                   onTap: () {

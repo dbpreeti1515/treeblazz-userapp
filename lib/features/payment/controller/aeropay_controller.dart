@@ -729,7 +729,7 @@ class AeropayController extends GetxController {
       Uri.parse('https://api.sandbox-pay.aero.inc/user'),
       headers: headers,
       body: json.encode({
-        'first_name': "${userFirstName}",
+        'first_name': userFirstName,
         'last_name': "{$userLastName}",
         'phone_number': "+$phone",
         'email': email,
@@ -858,7 +858,7 @@ class AeropayController extends GetxController {
 
     // 3. Prepare the Body
     final Map<String, dynamic> bodyData = {
-      'first_name': "${userFirstName}",
+      'first_name': userFirstName,
       'last_name': "{$userLastName}",
       'phone_number': "+$phone",
       'email': email,
@@ -1089,7 +1089,7 @@ class AeropayController extends GetxController {
     required String userId,
   }) async {
     isLoading.value = true;
-    final String merchantId = '1584';
+    const String merchantId = '1584';
     // 1. Correct Endpoint
     final url =
         Uri.parse('https://api.sandbox-pay.aero.inc/userMerchantVerification');

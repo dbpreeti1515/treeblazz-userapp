@@ -120,7 +120,7 @@ class FeaturedDealsContainer extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(width * 0.015),
-          border: Border.all(color: AppColor.greyColor.withOpacity(0.3)),
+          border: Border.all(color: AppColor.greyColor.withValues(alpha: 0.3)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
