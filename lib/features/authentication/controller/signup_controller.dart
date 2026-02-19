@@ -124,6 +124,15 @@ class SignupController extends GetxController {
       final stateCode =
           fullAddress.state.replaceAll(RegExp(r'[0-9]'), '').trim();
 
+      if (stateCode.isEmpty) {
+        FullScreenLoader.stopLoading();
+        MySnackBar.showWarning(
+          title: "Address Error",
+          message: "Could not identify state from address.",
+        );
+        return;
+      }
+
       final stateQuery = await FirebaseFirestore.instance
           .collection('StateTaxRates')
           .where('stateCode', isEqualTo: stateCode)
@@ -274,6 +283,5 @@ class SignupController extends GetxController {
       debugPrintStack(label: "SIGNUP ERROR", stackTrace: stackTrace);
       rethrow; // <- Let it go to Crashlytics with full context
     }
-    throw Exception();
   }
 }

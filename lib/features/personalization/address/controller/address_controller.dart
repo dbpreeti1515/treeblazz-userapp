@@ -193,6 +193,15 @@ class AddressController extends GetxController {
       final stateCode =
           components.state.replaceAll(RegExp(r'[0-9]'), '').trim();
 
+      if (stateCode.isEmpty) {
+        FullScreenLoader.stopLoading();
+        MySnackBar.showWarning(
+          title: "Address Error",
+          message: "Could not identify state from address.",
+        );
+        return;
+      }
+
       final stateQuery = await FirebaseFirestore.instance
           .collection('StateTaxRates')
           .where('stateCode', isEqualTo: stateCode)
@@ -316,6 +325,15 @@ class AddressController extends GetxController {
       // Remove digits (zip code) and trim to get the state name or code
       final stateCode =
           components.state.replaceAll(RegExp(r'[0-9]'), '').trim();
+
+      if (stateCode.isEmpty) {
+        FullScreenLoader.stopLoading();
+        MySnackBar.showWarning(
+          title: "Address Error",
+          message: "Could not identify state from address.",
+        );
+        return;
+      }
 
       final stateQuery = await FirebaseFirestore.instance
           .collection('StateTaxRates')

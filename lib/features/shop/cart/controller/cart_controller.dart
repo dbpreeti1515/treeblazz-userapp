@@ -25,7 +25,7 @@ class CartController extends GetxController {
   final productController = Get.put(ProductController());
 
   CartController() {
-    loadCartItems();
+    // loadCartItems();
   }
 
   // -- Variables
@@ -84,17 +84,18 @@ class CartController extends GetxController {
   // }
 
   @override
-  void onInit() async{
+  void onInit() async {
     super.onInit();
+    loadCartItems();
     Future.delayed(const Duration(seconds: 2), () async {
       await fetchStores();
     });
-
   }
 
   Future<void> fetchStores() async {
     List<StoreModel> stores = [];
-    Set<String> storeIdsSet = Set.from(cartItems.map((e) => e.product.storeId).toList());
+    Set<String> storeIdsSet =
+        Set.from(cartItems.map((e) => e.product.storeId).toList());
     List storeIds = storeIdsSet.toList();
 
     double totalShippingFee = 0.0; // Variable to accumulate shipping fees
@@ -107,17 +108,19 @@ class CartController extends GetxController {
         stores.add(store);
 
         Rx<AddressModel> userState = Rx<AddressModel>(
-          userController.user.value.address
-              .firstWhere((address) => address.isDefault == true,
+          userController.user.value.address.firstWhere(
+              (address) => address.isDefault == true,
               orElse: () => AddressModel.empty()),
         );
 
-        print('Fetching address for store: ${store.address} and user: ${userState.value}');
+        print(
+            'Fetching address for store: ${store.address} and user: ${userState.value}');
 
         // Validate the store address and delivery address before proceeding
         if (store.address.isNotEmpty && userState.value.address.isNotEmpty) {
           // Calculate the shipping fee for this store's address and the delivery address
-          double shippingFee = await calculateShippingFee(store.address.first, userState.value);
+          double shippingFee =
+              await calculateShippingFee(store.address.first, userState.value);
 
           // Add the calculated shipping fee to the total shipping fee
           totalShippingFee += shippingFee;
@@ -125,7 +128,8 @@ class CartController extends GetxController {
           print("Shipping Fee for store #${stores.length}: $shippingFee USD");
           print("Accumulated Shipping Fee: $totalShippingFee USD");
         } else {
-          print("Invalid address for store #${stores.length}. Skipping shipping fee calculation.");
+          print(
+              "Invalid address for store #${stores.length}. Skipping shipping fee calculation.");
         }
       } catch (e) {
         print('Error fetching or calculating for store: $e');
@@ -139,12 +143,15 @@ class CartController extends GetxController {
     calculateOrderAmount();
   }
 
-
-
-
   Future<void> fetchAndApplyTax(String stateInput) async {
     final firestore = FirebaseFirestore.instance;
     final normalizedState = _normalizeStateName(stateInput.trim());
+
+    if (normalizedState.isEmpty) {
+      print("Empty state provided to fetchAndApplyTax");
+      applyTaxToTotal(0.0);
+      return;
+    }
 
     print("🔍 Checking Firestore for state: '$normalizedState'");
 
@@ -217,10 +224,9 @@ class CartController extends GetxController {
         3.75; // 10% of the total item price + $3.75
     serviceFee.value = fee;
     orderDiscount.value = 0.0;
-   // isPromoCodeApplied.value =false;
-    if(isPromoCodeApplied.value == true){
+    // isPromoCodeApplied.value =false;
+    if (isPromoCodeApplied.value == true) {
       orderDiscount.value = totalCartAmount.value * 0.1;
-
     }
 
     // orderTotal.value =
@@ -333,6 +339,12 @@ class CartController extends GetxController {
 
   // Add items in the cart
   void addToCart(NewProductModel product) {
+    validateStoreLimit(product.storeId, () {
+      _processAddToCart(product);
+    });
+  }
+
+  void _processAddToCart(NewProductModel product) {
     // Qunatity Check
     if (productQuantityInCart.value == 0) {
       MySnackBar.customToast(message: "Please select quantity");
@@ -380,6 +392,12 @@ class CartController extends GetxController {
 
   // Add one item to the cart
   void addOneToCart(CartItemModel item) {
+    validateStoreLimit(item.product.storeId, () {
+      _processAddOneToCart(item);
+    });
+  }
+
+  void _processAddOneToCart(CartItemModel item) {
     final productQuantityInCart = getProductQuantityInCart(item.product.id);
     final availableQuantity = item.product.availableQuantity;
 
@@ -425,6 +443,12 @@ class CartController extends GetxController {
 
   // Add No of items in the cart
   void addItemsToCart(CartItemModel item, int quantity) {
+    validateStoreLimit(item.product.storeId, () {
+      _processAddItemsToCart(item, quantity);
+    });
+  }
+
+  void _processAddItemsToCart(CartItemModel item, int quantity) {
     final index = cartItems
         .indexWhere((element) => element.product.id == item.product.id);
     if (index >= 0) {
@@ -516,12 +540,13 @@ class CartController extends GetxController {
     }
   }
 
-
-  Future<double> calculateShippingFee(AddressModel storeAddress, AddressModel deliveryAddress) async {
+  Future<double> calculateShippingFee(
+      AddressModel storeAddress, AddressModel deliveryAddress) async {
     try {
       // Fetch coordinates for both addresses
       Position storePosition = await getCoordinatesFromAddress(storeAddress);
-      Position deliveryPosition = await getCoordinatesFromAddress(deliveryAddress);
+      Position deliveryPosition =
+          await getCoordinatesFromAddress(deliveryAddress);
 
       // Calculate the distance between the two positions (in meters)
       double distanceInMeters = Geolocator.distanceBetween(
@@ -542,13 +567,11 @@ class CartController extends GetxController {
 
       // Return the shipping fee for this store
       return shippingFee;
-
     } catch (e) {
       print("Error calculating shipping fee: $e");
       return 0.0; // Return 0 if there's an error
     }
   }
-
 
 // Helper method to get coordinates from an address (using Geolocator)
 // Helper method to get coordinates from an address (using Geocoding)
@@ -559,20 +582,26 @@ class CartController extends GetxController {
 
       if (locations.isNotEmpty) {
         // Return the position (latitude and longitude)
-        return Position(latitude: locations.first.latitude,
-          longitude: locations.first.longitude,accuracy:0 ,altitude:0.0 ,heading:0 ,speed:0 ,speedAccuracy:0,
-          timestamp: locations.first.timestamp , altitudeAccuracy:0,
-        headingAccuracy: 0,);
+        return Position(
+          latitude: locations.first.latitude,
+          longitude: locations.first.longitude,
+          accuracy: 0,
+          altitude: 0.0,
+          heading: 0,
+          speed: 0,
+          speedAccuracy: 0,
+          timestamp: locations.first.timestamp,
+          altitudeAccuracy: 0,
+          headingAccuracy: 0,
+        );
       } else {
         throw Exception("No coordinates found for the address.");
       }
     } catch (e) {
       print("Error fetching coordinates: $e");
-      rethrow;  // Rethrow error if address couldn't be geocoded
+      rethrow; // Rethrow error if address couldn't be geocoded
     }
   }
-
-
 
   // Apply promo code to the order
   void applyPromoCode() async {
@@ -596,9 +625,11 @@ class CartController extends GetxController {
         orderDiscount.value = totalCartAmount.value * 0.1;
         // orderTax.value = totalCartAmount.value * 0.05;
         // orderShipping.value = totalCartAmount.value * 0.1;
-        orderTotal.value =
-            (totalCartAmount.value + orderTax.value + serviceFee.value+ orderShipping.value) -
-                orderDiscount.value;
+        orderTotal.value = (totalCartAmount.value +
+                orderTax.value +
+                serviceFee.value +
+                orderShipping.value) -
+            orderDiscount.value;
         // orderShipping.value -
 
         print(
@@ -617,9 +648,6 @@ class CartController extends GetxController {
     }
   }
 
-
-
-
   // Remove promo code from the order
   void removePromoCode() {
     promoController.clear();
@@ -632,5 +660,34 @@ class CartController extends GetxController {
     MySnackBar.customToast(message: "Promo code removed successfully.");
   }
 
+  // Validate store limit
+  void validateStoreLimit(String newStoreId, VoidCallback onConfirm) {
+    if (cartItems.isEmpty) {
+      onConfirm();
+      return;
+    }
 
+    final currentStoreId = cartItems.first.product.storeId;
+    if (currentStoreId == newStoreId) {
+      onConfirm();
+      return;
+    }
+
+    // Show dialog if stores are different
+    showDialog(
+      context: Get.context!,
+      builder: (BuildContext context) {
+        return WarningPopup(
+          title: "Start a new basket?",
+          message:
+              "You have items from another store. Do you want to clear your current basket and start a new one?",
+          onConfirm: () {
+            clearCart();
+            onConfirm();
+            // Navigator.of(context).pop(); // WarningPopup handles pop on confirm
+          },
+        );
+      },
+    );
+  }
 }
