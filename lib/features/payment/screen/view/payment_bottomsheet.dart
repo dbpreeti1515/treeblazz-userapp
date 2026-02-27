@@ -57,7 +57,7 @@ class BankConnectBottomSheet extends StatelessWidget {
             SizedBox(height: height * 0.025),
 
             MyTextPoppines(
-              text: 'Link you bank and pay with one click',
+              text: 'Link your bank and pay with one click',
               fontSize: width * 0.046,
               fontWeight: FontWeight.w700,
               color: Colors.black.withAlpha(160),

@@ -1364,7 +1364,9 @@ class AeropayController extends GetxController {
       },
       theme: Theme.of(context).brightness == Brightness.dark ? 'dark' : 'light',
       deeplink: deeplink.value,
-      consumerId: consumerId.value,
+      consumerId: AeropayConstants.aerosyncEnvironment == 'sandbox'
+          ? 'dfc9fc1f-7f56-4439-9688-1747f1202325'
+          : consumerId.value,
       handleMFA: false,
       jobId: '',
       userId: userTreeblazz.value,

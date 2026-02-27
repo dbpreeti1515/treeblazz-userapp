@@ -108,20 +108,21 @@ async function processTransactionUpdate(
 ) {
   const transactionId = doc.data().transactionId;
 
-  let newStatus = 'PENDING';
+  let newStatus = 'pending';
   let failureReason = null;
   let billGeneratedAt = null;
 
-  if (status === 'complete') {
-    newStatus = 'COMPLETED';
+  if (status === 'complete' || status === 'completed') {
+    newStatus = 'completed';
     billGeneratedAt = new Date().toISOString();
   } else if (status === 'declined' || status === 'failed') {
-    newStatus = 'FAILED';
+    newStatus = 'failed';
     failureReason = data.reason || data.error?.message || 'Unknown failure';
   }
 
   const updateData: any = {
     'paymentStatus.paymentStatus': newStatus,
+    'paymentStatus.type': newStatus === 'completed', // Add type boolean map
     'paymentStatus.aeropayTransactionId': aeropayId, // Store Aeropay ID
     'timestamps.updatedAt': admin.firestore.FieldValue.serverTimestamp(),
     lastWebhookEvent: `transaction.${status}`,
@@ -138,7 +139,7 @@ async function processTransactionUpdate(
   await doc.ref.update(updateData);
 
   // If transaction is completed, update order status
-  if (newStatus === 'COMPLETED') {
+  if (newStatus === 'completed') {
     const orderId = doc.data().orderId;
     if (orderId) {
       await updateOrderStatus(orderId, 'paid');

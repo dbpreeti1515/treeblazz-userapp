@@ -176,11 +176,13 @@ class NewOrderCard extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                       color: AppColor.black.withValues(alpha: 0.6),
                     ),
-                    MyTextPoppines(
-                      text: item.product.name,
-                      fontSize: width * 0.035,
-                      fontWeight: FontWeight.w600,
-                      color: AppColor.black,
+                    Expanded(
+                      child: MyTextPoppines(
+                        text: item.product.name,
+                        fontSize: width * 0.035,
+                        fontWeight: FontWeight.w600,
+                        color: AppColor.black,
+                      ),
                     ),
                   ],
                 );
