@@ -45,7 +45,7 @@ class AllCategoriesScreen extends StatelessWidget {
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 4,
                       mainAxisSpacing: height * 0.01,
-                      childAspectRatio: 0.8,
+                      childAspectRatio: 0.65,
                     ),
                     itemBuilder: (context, index) {
                       final category = categories[index];

@@ -59,7 +59,6 @@ class OrderDetailScreen extends StatelessWidget {
         discount: 0,
         shipping: 0,
         total: 0,
-
       );
 
       return Scaffold(
@@ -106,20 +105,22 @@ class OrderDetailScreen extends StatelessWidget {
 
               spacing,
 
-
               if (deliveryAddress != null)
-
                 OrderDetailAddressCard(deliveryAddress: deliveryAddress),
 
               spacing,
 
               // Product List (pass aggregated cart items)
-              OrderDetailProductsList(suborders: order.subOrders,orderId: order.id,),
+              OrderDetailProductsList(
+                suborders: order.subOrders,
+                orderId: order.id,
+              ),
 
               spacing,
 
               // Price Details (pass aggregated cart, consider calculating actual totals)
-              OrderDetailPriceDetailsCard(cart: aggregatedCart),
+              OrderDetailPriceDetailsCard(
+                  cart: aggregatedCart, orderId: order.id),
 
               spacing,
 

@@ -20,6 +20,8 @@ class ChangePasswordController extends GetxController {
   // Send Reset Password Email
   changePassword() async {
     try {
+      FocusManager.instance.primaryFocus?.unfocus();
+
       // Check Internet connectivity
       final isConnected = await NetworkManager.instance.isConnected();
       if (!isConnected) {

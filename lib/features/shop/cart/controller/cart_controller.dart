@@ -618,7 +618,7 @@ class CartController extends GetxController {
 
       // Wait for few seconds
       await Future.delayed(const Duration(seconds: 2));
-      // Ignore the case of the promo code
+      /// Ignore the case of the promo code DISCOUNT10
 
       if (promoController.text.toLowerCase() == "DISCOUNT10".toLowerCase()) {
         isPromoCodeApplied.value = true;

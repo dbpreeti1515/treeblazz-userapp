@@ -126,11 +126,7 @@ class OrderDetailProductCard extends StatelessWidget {
                                 maxLines: 1,
                               ),
                             ),
-                            Icon(
-                              Iconsax.verify,
-                              color: Colors.blue,
-                              size: width * 0.035,
-                            )
+                            const SizedBox.shrink(),
                           ],
                         ),
                         SizedBox(height: height * 0.01),

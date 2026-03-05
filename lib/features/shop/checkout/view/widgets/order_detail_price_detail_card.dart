@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/models/cart_model.dart';
+import 'package:tree_blazz_01/features/payment/screen/view/payement_details_screen.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 class OrderDetailPriceDetailsCard extends StatelessWidget {
   final CartModel cart;
-  const OrderDetailPriceDetailsCard({super.key, required this.cart});
+  final String? orderId;
+  const OrderDetailPriceDetailsCard(
+      {super.key, required this.cart, this.orderId});
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +24,27 @@ class OrderDetailPriceDetailsCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(height: height * 0.02),
-          MyTextPoppines(
-            text: "Price Details",
-            fontSize: width * 0.04,
-            fontWeight: FontWeight.w600,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              MyTextPoppines(
+                text: "Price Details",
+                fontSize: width * 0.04,
+                fontWeight: FontWeight.w600,
+              ),
+              if (orderId != null)
+                GestureDetector(
+                  onTap: () {
+                    Get.to(() => PaymentTrackingScreen(orderId: orderId!));
+                  },
+                  child: MyTextPoppines(
+                    text: "View",
+                    fontSize: width * 0.035,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.redColor,
+                  ),
+                ),
+            ],
           ),
           SizedBox(height: height * 0.02),
           // Amount Total Breakdown

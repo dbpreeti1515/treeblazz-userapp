@@ -25,7 +25,7 @@ class CategoryCard extends StatelessWidget {
         children: [
           Container(
             width: width * 0.18,
-            height: height * 0.085,
+            height: height * 0.09,
             padding: EdgeInsets.all(width * 0.03),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(width * 0.02),
@@ -42,14 +42,16 @@ class CategoryCard extends StatelessWidget {
             ),
           ),
           SizedBox(height: height * 0.01),
-          SizedBox(
-            width: width * 0.2,
-            child: MyTextSansPro(
-              text: categoriesName,
-              fontSize: width * 0.035,
-              fontWeight: FontWeight.w700,
-              maxLines: 1,
-              textAlign: TextAlign.center,
+          Expanded(
+            child: SizedBox(
+              width: width * 0.2,
+              child: MyTextSansPro(
+                text: categoriesName,
+                fontSize: width * 0.035,
+                fontWeight: FontWeight.w700,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+              ),
             ),
           )
         ],
