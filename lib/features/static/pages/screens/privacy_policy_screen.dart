@@ -4,8 +4,10 @@ import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/static/pages/controller/app_pages_controller.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 import 'package:tree_blazz_01/utils/comman/widgets/error_display.dart';
-import 'package:tree_blazz_01/utils/comman/widgets/warning_dispaly.dart';
+
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
+
+import '../../../../utils/comman/widgets/warning_dispaly.dart';
 
 class PrivacyAndPolicyScreen extends StatelessWidget {
   static const String routeName = '/privacy';
