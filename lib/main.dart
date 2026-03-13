@@ -2,8 +2,11 @@ import 'dart:ui';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:loader_overlay/loader_overlay.dart';
@@ -11,6 +14,7 @@ import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen.dart';
 import 'package:tree_blazz_01/firebase_options.dart';
+import 'package:tree_blazz_01/services/push_notification_service.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'data/datasources/local/storage_utility.dart';
 import 'utils/routing/router.dart';
@@ -148,6 +152,13 @@ var uuid = const Uuid();
 //
 //   runApp(MyApp());
 // }
+@pragma('vm:entry-point')
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  // If you're going to use other Firebase services in the background,
+  // such as Firestore, make sure you call initializeApp.
+  await Firebase.initializeApp();
+  print("Handling a background message: ${message.messageId}");
+}
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -159,6 +170,7 @@ void main() async {
 
   // Initialize local storage
   await GetStorage.init();
+  await dotenv.load();
   // Initialize app-local storage with a default bucket to avoid init errors
   await AppLocalStorage.init("treeblazz_storage");
 
@@ -191,12 +203,24 @@ void main() async {
   Get.put(AuthRepository());
   Get.put(NetworkManager());
 
+  /// -- Initialize Push Notifications
+  await PushNotificationService().initialize();
+  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+  FlutterLocalNotificationsPlugin();
+
+
   // Setup Crashlytics
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   PlatformDispatcher.instance.onError = (error, stack) {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
     return true;
   };
+
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarIconBrightness: Brightness.dark,
+    statusBarBrightness: Brightness.light,
+  ));
+
 
   // Finally run the app
   runApp(const MyApp());

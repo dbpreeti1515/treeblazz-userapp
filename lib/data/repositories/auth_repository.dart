@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -170,9 +171,7 @@ class AuthRepository extends GetxController {
     } on FirebaseAuthException catch (e) {
       MySnackBar.showError(title: e.message);
 
-
       throw AppFirebaseAuthException(e.code);
-
     } on FirebaseException catch (e) {
       MySnackBar.showError(title: e.message!);
       throw AppFirebaseException(e.code);
@@ -259,6 +258,17 @@ class AuthRepository extends GetxController {
       final GoogleSignInAuthentication? googleAccount =
           await userAccount?.authentication;
 
+      if (userAccount?.email != null) {
+        final methods = await FirebaseAuth.instance
+            .fetchSignInMethodsForEmail(userAccount!.email);
+
+        if (methods.isNotEmpty && !methods.contains('google.com')) {
+          await GoogleSignIn().signOut();
+          throw AppFirebaseAuthException(
+              'account-exists-with-different-credential');
+        }
+      }
+
       // Create a new credential
       final credentials = GoogleAuthProvider.credential(
         accessToken: googleAccount?.accessToken,
@@ -285,8 +295,54 @@ class AuthRepository extends GetxController {
   }
 
   // [Facebook Authentication] - FACEBOOK
+  Future<UserCredential?> signInWithFacebook() async {
+    try {
+      // Trigger the Facebook Login flow
+      final LoginResult result = await FacebookAuth.instance.login(
+        permissions: ['email', 'public_profile'],
+      );
 
-  //? ------------------------ END sign-in ---------------------------------------------------*/
+      if (result.status == LoginStatus.success) {
+        // Fetch user profile to get the email
+        final userData = await FacebookAuth.instance.getUserData();
+        final email = userData['email'] as String?;
+
+        if (email != null) {
+          final methods =
+              await FirebaseAuth.instance.fetchSignInMethodsForEmail(email);
+
+          if (methods.isNotEmpty && !methods.contains('facebook.com')) {
+            await FacebookAuth.instance.logOut();
+            throw AppFirebaseAuthException(
+                'account-exists-with-different-credential');
+          }
+        }
+
+        // Create a credential from the access token
+        final OAuthCredential credential = FacebookAuthProvider.credential(
+          result.accessToken!.tokenString,
+        );
+
+        // Sign in to Firebase with the Facebook credential
+        return await _auth.signInWithCredential(credential);
+      } else if (result.status == LoginStatus.cancelled) {
+        throw 'Facebook login was cancelled by the user.';
+      } else {
+        throw 'Error logging in with Facebook: ${result.message}';
+      }
+    } on FirebaseAuthException catch (e, stackTrace) {
+      print("FirebaseAuthException: $e and $stackTrace");
+      throw AppFirebaseAuthException(e.code).message;
+    } on FirebaseException catch (e, stackTrace) {
+      print("FirebaseException: $e and $stackTrace");
+      throw AppFirebaseException(e.code).message;
+    } on PlatformException catch (e, stackTrace) {
+      print("PlatformException: $e and $stackTrace");
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'An unknown error occurred during Facebook sign in: $e';
+    }
+  }
 
   // [LogoutUser] - valid for any authentication.
   Future<void> logout() async {
@@ -294,6 +350,8 @@ class AuthRepository extends GetxController {
       await GoogleSignIn().signOut();
       // Remove the user data from the local storage
       await AppLocalStorage.reset();
+      // Re-initialize guest storage so controllers don't crash on auth screens
+      await AppLocalStorage.init("guest");
       await FirebaseAuth.instance.signOut();
       Get.offAll(() => const SignInScreen());
     } on FirebaseAuthException catch (e) {

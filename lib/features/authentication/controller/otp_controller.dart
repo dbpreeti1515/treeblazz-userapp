@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tree_blazz_01/data/repositories/user_repository.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
-import 'package:tree_blazz_01/utils/routing/router.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 
 class OtpController extends GetxController {
@@ -83,31 +82,8 @@ class OtpController extends GetxController {
       };
       await userRepository.updateSingleField(profileDetails);
 
-      // Redirect to the next step
-      // The prompt says "after registration it should redirect to otp screen after that email verification"
-      // VerifyEmailScreen should be the next step if email is not verified.
-      // But we can route to NavigationMenu and let AuthRepository redirect or rely on SignupController flow?
-      // Since we are in OtpController, we can just go to the next logic.
-      // If email is not verified, AuthRepository might redirect to VerifyEmailScreen.
-      // Let's force check or just go to NavigationMenu which handles verification check in AuthRepo?
-      // Wait, NavigationMenu is the home.
-      // If we go to VerifyEmailScreen:
-      // Get.offAll(() => VerifyEmailScreen(email: currentUser?.email));
-      // But let's check what AppRoutes has for email verification?
-      // Step 10: AppRoutes.userVerification? No, that's likely identity.
-      // AuthRepo imports: import 'package:tree_blazz_01/features/authentication/view/screen/verify_email_screen.dart';
-      // But AppRoutes doesn't seem to have verifyEmail?
-      // Ah, AuthRepo uses `Get.offAll(() => VerifyEmailScreen(email: _auth.currentUser?.email));` directly without named route in some places.
-
-      // Let's stick to user request: "after that email verification"
-      if (currentUser != null && !currentUser.emailVerified) {
-        // Using the widget directly as route might not be named
-        // Or check if AppRoutes.verifyEmail exists? No.
-        // Let's use AuthRepository.instance.screenRedirect() logic?
-        AuthRepository.instance.screenRedirect();
-      } else {
-        Get.offAllNamed(AppRoutes.navigationMenu);
-      }
+      // Route using AuthRepository, which handles logic for email verification and guest/user storage setup
+      AuthRepository.instance.screenRedirect();
     } catch (e) {
       MySnackBar.showError(title: 'Failed to verify OTP: $e');
       print(e);

@@ -206,7 +206,7 @@ class StoreCard extends StatelessWidget {
               child: AppCacheImage(
                 width: width * 0.3,
                 height: height * 0.14,
-                image: store.storeImages[0],
+                image: store.storeImages.isNotEmpty ? store.storeImages[0] : '',
                 isNetworkImage: store.storeImages.isNotEmpty,
               ),
             ),
@@ -228,7 +228,9 @@ class StoreCard extends StatelessWidget {
                 SizedBox(
                   width: width * 0.4,
                   child: MyTextPoppines(
-                    text: store.address[0].address,
+                    text: store.address.isNotEmpty
+                        ? store.address[0].address
+                        : '',
                     color: AppColor.black,
                     fontSize: width * 0.03,
                     maxLines: 2,

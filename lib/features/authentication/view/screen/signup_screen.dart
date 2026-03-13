@@ -86,41 +86,51 @@ class SignUpScreen extends StatelessWidget {
                       keyboardType: TextInputType.emailAddress,
                       prefixIcon: Iconsax.direct_copy,
                       focusNode: signupController.emailNode,
+                      readOnly: signupController.isSocialSignIn.value,
                       validator: Validator.validateEmail,
                       onSubmit: (p0) {
-                        Utils.fieldFocusChange(
-                            context,
-                            signupController.emailNode,
-                            signupController.passwordNode);
+                        if (!signupController.isSocialSignIn.value) {
+                          Utils.fieldFocusChange(
+                              context,
+                              signupController.emailNode,
+                              signupController.passwordNode);
+                        }
                       },
                     ),
-                    PasswordTextFeild(
-                      controller: signupController.passwordController,
-                      headingText: "Password",
-                      hintText: "**********",
-                      focusNode: signupController.passwordNode,
-                      validator: Validator.validatePassword,
-                      onSubmit: (p0) {
-                        Utils.fieldFocusChange(
-                            context,
-                            signupController.passwordNode,
-                            signupController.confirmPasswordNode);
-                      },
-                    ),
-                    PasswordTextFeild(
-                      controller: signupController.confrimPasswordController,
-                      headingText: "Confrim Password",
-                      hintText: "***********",
-                      prefixIcon: Iconsax.security_safe_copy,
-                      focusNode: signupController.confirmPasswordNode,
-                      validator: (value) {
-                        return Validator.validateConfirmPassword(
-                          value: value,
-                          valController:
-                              signupController.passwordController.text,
-                        );
-                      },
-                    ),
+                    Obx(() => signupController.isSocialSignIn.value
+                        ? const SizedBox.shrink()
+                        : Column(
+                            children: [
+                              PasswordTextFeild(
+                                controller: signupController.passwordController,
+                                headingText: "Password",
+                                hintText: "**********",
+                                focusNode: signupController.passwordNode,
+                                validator: Validator.validatePassword,
+                                onSubmit: (p0) {
+                                  Utils.fieldFocusChange(
+                                      context,
+                                      signupController.passwordNode,
+                                      signupController.confirmPasswordNode);
+                                },
+                              ),
+                              PasswordTextFeild(
+                                controller:
+                                    signupController.confrimPasswordController,
+                                headingText: "Confrim Password",
+                                hintText: "***********",
+                                prefixIcon: Iconsax.security_safe_copy,
+                                focusNode: signupController.confirmPasswordNode,
+                                validator: (value) {
+                                  return Validator.validateConfirmPassword(
+                                    value: value,
+                                    valController: signupController
+                                        .passwordController.text,
+                                  );
+                                },
+                              ),
+                            ],
+                          )),
                   ],
                 ),
               ),

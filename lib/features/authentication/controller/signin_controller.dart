@@ -9,11 +9,11 @@ import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
 import 'package:tree_blazz_01/utils/constant/app_text.dart';
-import '../../../data/models/cart_model.dart';
-import '../../../data/models/user_model.dart';
+import '../../../data/datasources/local/storage_utility.dart';
 import '../../../data/repositories/user_repository.dart';
 import '../../../utils/constant/enum.dart';
 import '../../../utils/popups/full_screen_loader.dart';
+import '../../../utils/routing/router.dart';
 
 class SignInController extends GetxController {
   static SignInController get instance => Get.find();
@@ -280,53 +280,38 @@ class SignInController extends GetxController {
         // Fetch user data from Firestore (check if user exists)
         final user = await userRepository.fetchUserDetails();
 
-        // If the user does not exist or the user document is empty, show error
+        // If the user does not exist or the user document is empty, navigate to sign up
         if (user.id.isEmpty) {
-          final newUser = UserModel(
-            id: userCredential.user!.uid,
-            userName: userCredential.user!.displayName ?? '',
-            email: userCredential.user!.email ?? '',
-            phone: userCredential.user!.phoneNumber ?? '',
-            profilePicture: userCredential.user!.photoURL ?? '',
-            address: [],
-            userDocuments: [],
-            cart: CartModel.empty(),
-            ordersId: [],
-            isEmailVerified: true,
-            isPhoneVerified: false,
-            isBlocked: false,
-            role: Role.user,
-            createdAt: DateTime.now(),
-            updatedAt: DateTime.now(),
-          );
-
-          // Log User Model
-
-          // Save Authenticated user data in the Firebase Firestore
-          await userRepository.saveUserRecord(newUser);
-
-          // Remove Loader
-          FullScreenLoader.stopLoading();
-          // Show Success Message
-          MySnackBar.showSuccess(
-            title: 'Congratulations',
-            message: 'Your account has been created.',
-          );
           FullScreenLoader.stopLoading();
 
-          // Redirect
-          AuthRepository.instance.screenRedirect();
+          await AppLocalStorage.init(userCredential.user!.uid);
+
+          Get.offAllNamed(AppRoutes.signUp, arguments: {
+            'isSocialSignIn': true,
+            'uid': userCredential.user!.uid,
+            'email': userCredential.user!.email ?? '',
+            'phone': userCredential.user!.phoneNumber ?? '',
+            'name': userCredential.user!.displayName ?? '',
+            'photoURL': userCredential.user!.photoURL ?? '',
+          });
         } else {
           // Print out user data
           print("User: $user and ${user.email} and ${user.role}");
 
           // Role-based validation: Check user's role
           if (user.role == Role.user) {
-            AuthRepository.instance.screenRedirect();
-            MySnackBar.showSuccess(
-              title: 'Logged in successfully',
-              message: 'Welcome ${user.userName}',
-            );
+            if (!user.isPhoneVerified) {
+              Get.offAllNamed(AppRoutes.phoneAuth, arguments: {
+                'email': user.email,
+                'phone': user.phone,
+              });
+            } else {
+              AuthRepository.instance.screenRedirect();
+              MySnackBar.showSuccess(
+                title: 'Logged in successfully',
+                message: 'Welcome ${user.userName}',
+              );
+            }
           } else {
             await GoogleSignIn().signOut();
             FirebaseAuth.instance.signOut();
@@ -353,6 +338,86 @@ class SignInController extends GetxController {
       print("Error from googleSignIn: $e and $stackTrace");
 
       // Show some Generic Error to the user'
+      MySnackBar.showError(title: e.toString());
+    }
+  }
+
+  Future<void> facebookSignIn() async {
+    Get.put(UserController());
+    try {
+      // Start Loading
+      FullScreenLoader.openLoadingDialog(
+        "Logging you in...",
+        AppImages.loadingAnimation,
+      );
+
+      // Check Internet connectivity
+      final isConnected = await NetworkManager.instance.isConnected();
+      if (!isConnected) {
+        MySnackBar.customToast(
+          message: AppText.noInternetMessage,
+        );
+        FullScreenLoader.stopLoading();
+        return;
+      }
+
+      // Facebook Authentication
+      final userCredential = await AuthRepository.instance.signInWithFacebook();
+      if (userCredential != null) {
+        print(
+            'Facebook User Credential: $userCredential and ${userCredential.user?.email} and ${userCredential.user?.uid}');
+
+        // Fetch user data from Firestore (check if user exists)
+        final user = await userRepository.fetchUserDetails();
+
+        // If the user does not exist or the user document is empty, navigate to sign up
+        if (user.id.isEmpty) {
+          FullScreenLoader.stopLoading();
+
+          await AppLocalStorage.init(userCredential.user!.uid);
+
+          Get.offAllNamed(AppRoutes.signUp, arguments: {
+            'isSocialSignIn': true,
+            'uid': userCredential.user!.uid,
+            'email': userCredential.user!.email ?? '',
+            'phone': userCredential.user!.phoneNumber ?? '',
+            'name': userCredential.user!.displayName ?? '',
+            'photoURL': userCredential.user!.photoURL ?? '',
+          });
+        } else {
+          print("User: $user and ${user.email} and ${user.role}");
+
+          // Role-based validation Check user's role
+          if (user.role == Role.user) {
+            if (!user.isPhoneVerified) {
+              Get.offAllNamed(AppRoutes.phoneAuth, arguments: {
+                'email': user.email,
+                'phone': user.phone,
+              });
+            } else {
+              AuthRepository.instance.screenRedirect();
+              MySnackBar.showSuccess(
+                title: 'Logged in successfully',
+                message: 'Welcome ${user.userName}',
+              );
+            }
+          } else {
+            await FirebaseAuth.instance.signOut();
+            MySnackBar.showError(
+              title: 'User not found.',
+              message: 'Please create an account with the correct role.',
+            );
+          }
+
+          FullScreenLoader.stopLoading();
+          return;
+        }
+      } else {
+        FullScreenLoader.stopLoading();
+      }
+    } catch (e, stackTrace) {
+      FullScreenLoader.stopLoading();
+      print("Error from facebookSignIn: $e and $stackTrace");
       MySnackBar.showError(title: e.toString());
     }
   }

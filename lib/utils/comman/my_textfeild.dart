@@ -16,6 +16,7 @@ class MyTextFeild extends StatelessWidget {
   final FocusNode? focusNode;
   final Function(String)? onSubmit;
   final String? Function(String?)? validator;
+  final bool readOnly;
   const MyTextFeild({
     super.key,
     required this.controller,
@@ -29,6 +30,7 @@ class MyTextFeild extends StatelessWidget {
     this.prefixIcon,
     this.isNumberTypeField,
     this.keyboardType,
+    this.readOnly = false,
   });
 
   @override
@@ -47,6 +49,7 @@ class MyTextFeild extends StatelessWidget {
       children: [
         SizedBox(height: height * 0.025),
         TextFormField(
+          readOnly: readOnly,
           onTapOutside: (event) => FocusScope.of(context).unfocus(),
           controller: controller,
           cursorColor: Colors.black,

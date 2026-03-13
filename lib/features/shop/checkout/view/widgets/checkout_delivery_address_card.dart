@@ -114,11 +114,15 @@ class CheckoutDeliveryAddressCard extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          MyTextPoppines(
-                            text: addressController
-                                .selectedAddressModel.value.userName!,
-                            fontSize: width * 0.045,
-                            fontWeight: FontWeight.w600,
+                          SizedBox(
+                            width:width*0.7,
+                            child: MyTextPoppines(
+                              text: addressController
+                                  .selectedAddressModel.value.userName!,
+                              fontSize: width * 0.045,
+                              fontWeight: FontWeight.w600,
+                              maxLines: 1,
+                            ),
                           ),
                           SizedBox(width: width * 0.04),
                           Container(

@@ -44,6 +44,7 @@ class StoreDetailScreen extends StatelessWidget {
           child: Column(
             children: [
               // -- Store Details
+
               StoreProfileDetaileCard(store: store),
               SizedBox(height: height * 0.03),
               Row(

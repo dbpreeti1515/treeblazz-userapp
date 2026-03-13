@@ -49,6 +49,24 @@ class SignupController extends GetxController {
   // on Terms and Conditions Clicked
   void onTNCTapped() => _isTNCAccepted.value = !_isTNCAccepted.value;
 
+  RxBool isSocialSignIn = false.obs;
+  String socialUid = '';
+  String socialPhotoUrl = '';
+
+  @override
+  void onInit() {
+    super.onInit();
+    final args = Get.arguments;
+    if (args != null && args['isSocialSignIn'] == true) {
+      isSocialSignIn.value = true;
+      socialUid = args['uid'] ?? '';
+      emailController.text = args['email'] ?? '';
+      nameController.text = args['name'] ?? '';
+      phoneController.text = args['phone'] ?? '';
+      socialPhotoUrl = args['photoURL'] ?? '';
+    }
+  }
+
   // SIGNUP
   Future<void> onSignUp(BuildContext context) async {
     try {
@@ -174,12 +192,18 @@ class SignupController extends GetxController {
 
       //Register the user (Firebase Authentication)
 
-      // Register user in the Firebase Authentication & Save user data in the Firebase
-      final userCredential =
-          await AuthRepository.instance.registerWithEmailAndPassword(
-        emailController.text.trim(),
-        passwordController.text.trim(),
-      );
+      String uid;
+      if (isSocialSignIn.value) {
+        uid = socialUid;
+      } else {
+        // Register user in the Firebase Authentication & Save user data in the Firebase
+        final userCredential =
+            await AuthRepository.instance.registerWithEmailAndPassword(
+          emailController.text.trim(),
+          passwordController.text.trim(),
+        );
+        uid = userCredential.user!.uid;
+      }
 
       // Upload Documents
       // String documentUrl = await userRepository.uploadImage(
@@ -189,11 +213,11 @@ class SignupController extends GetxController {
 
       // Create User Model
       final newUser = UserModel(
-        id: userCredential.user!.uid,
+        id: uid,
         userName: nameController.text.trim(),
         email: emailController.text.trim(),
         phone: phoneController.text.trim(),
-        profilePicture: '',
+        profilePicture: isSocialSignIn.value ? socialPhotoUrl : '',
         address: [
           AddressModel(
             addressId: const Uuid().v4(),
@@ -218,7 +242,7 @@ class SignupController extends GetxController {
         ],
         cart: CartModel.empty(),
         ordersId: [],
-        isEmailVerified: false,
+        isEmailVerified: isSocialSignIn.value ? true : false,
         isPhoneVerified: false,
         isBlocked: false,
         aeropayUserId: '',
