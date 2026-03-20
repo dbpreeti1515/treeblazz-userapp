@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
+import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/shop/order/controller/order_controller.dart';
 import 'package:tree_blazz_01/features/shop/order/repositories/order_repository.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
@@ -24,9 +24,8 @@ class TrackOrderScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    OrderRepository orderRepository = OrderRepository.instance;
-
-    OrderController orderController = OrderController.instance;
+    OrderRepository orderRepository = Get.isRegistered<OrderRepository>() ? OrderRepository.instance : Get.put(OrderRepository());
+    OrderController orderController = Get.isRegistered<OrderController>() ? OrderController.instance : Get.put(OrderController());
 
     List<TextDto> orderList = [TextDto("Your order has been placed")];
     List<TextDto> shippedList = [

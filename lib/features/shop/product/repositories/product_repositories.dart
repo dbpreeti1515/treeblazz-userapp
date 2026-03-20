@@ -136,6 +136,8 @@ class ProductRepositories extends GetxController {
     List<String> productIds,
   ) async {
     try {
+      if (productIds.isEmpty) return [];
+      
       final result = await _db
           .collection("Products")
           .where(FieldPath.documentId, whereIn: productIds)

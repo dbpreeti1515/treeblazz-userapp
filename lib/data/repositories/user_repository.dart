@@ -17,6 +17,46 @@ class UserRepository extends GetxController {
 
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
+  Future<void> addFcmToken(String token) async {
+    final uid = AuthRepository.instance.authUser?.uid;
+    if (uid == null || uid.isEmpty) return;
+
+    try {
+      await _db.collection("Users").doc(uid).set({
+        'fcmTokens': FieldValue.arrayUnion([token]),
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'Something wen wrong. Please try again';
+    }
+  }
+
+  Future<void> removeFcmToken(String token) async {
+    final uid = AuthRepository.instance.authUser?.uid;
+    if (uid == null || uid.isEmpty) return;
+
+    try {
+      await _db.collection("Users").doc(uid).set({
+        'fcmTokens': FieldValue.arrayRemove([token]),
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+    } on FirebaseException catch (e) {
+      throw AppFirebaseException(e.code).message;
+    } on FormatException catch (_) {
+      throw const FormatExceptionHandler();
+    } on PlatformException catch (e) {
+      throw PlatformExceptionHandler(e.code).message;
+    } catch (e) {
+      throw 'Something wen wrong. Please try again';
+    }
+  }
+
   // Function to store user data in Firestore.
   Future<void> saveUserRecord(UserModel user) async {
     try {

@@ -34,9 +34,12 @@ class BankMethodTile extends StatelessWidget {
           splashColor: Colors.blueAccent.withAlpha(160),
           highlightColor: Colors.blueAccent.withAlpha(150),
           child: Container(
-            padding: EdgeInsets.symmetric(
-              vertical: size.height * 0.022,
-              horizontal: size.width * 0.035,
+            padding: EdgeInsets.only(
+              top:
+              size.height * 0.022,
+             bottom:  size.height * 0.022,
+             right: size.width * 0.002,
+             // horizontal: size.width * 0.005,
             ),
             decoration: BoxDecoration(
               color: _paymentSheetController.isPayByBankSelected.value
@@ -54,6 +57,7 @@ class BankMethodTile extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                SizedBox(width: size.width * 0.03),
                 _buildTextSection(size),
                 _buildBankLogos(size),
                 _buildSelectionIcon(

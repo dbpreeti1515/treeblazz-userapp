@@ -8,7 +8,7 @@ import 'package:tree_blazz_01/data/models/order_model.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
 
 class OrderRepository extends GetxController {
-  static OrderRepository get instance => OrderRepository();
+  static OrderRepository get instance => Get.find<OrderRepository>();
 
   // Variables
   final _db = FirebaseFirestore.instance;

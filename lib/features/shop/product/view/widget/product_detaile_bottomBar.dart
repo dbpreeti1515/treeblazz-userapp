@@ -94,8 +94,8 @@ class ProductDetaileBottomBar extends StatelessWidget {
               hspacing: width * 0.1,
               onTap: controller.isProductInCart(product.id)
                   ? () {
-                      Get.delete<NavigationMenuController>();
-                      Get.to(() => const NavigationMenu(selectedIndex: 3));
+                      Get.offAll(
+                          () => const NavigationMenu(selectedIndex: 3));
                     }
                   : controller.productQuantityInCart.value < 1
                       ? () {}

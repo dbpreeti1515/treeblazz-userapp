@@ -19,17 +19,19 @@ class NavigationMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
-    final controller =
-        Get.put(NavigationMenuController(preferredIndex: selectedIndex));
+    final controller = Get.isRegistered<NavigationMenuController>()
+        ? NavigationMenuController.instance
+        : Get.put(NavigationMenuController(preferredIndex: selectedIndex));
+    if (selectedIndex != null) {
+      controller.preferredIndex = selectedIndex;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        controller.onItemTapped(selectedIndex!);
+      });
+    }
     final cartController = Get.put(CartController());
 
     return Scaffold(
-      body: PageView(
-        physics: const NeverScrollableScrollPhysics(), // Disable swiping
-        controller: controller.pageController,
-        onPageChanged: controller.onPageChanged,
-        children: controller.pages,
-      ),
+      body: Obx(() => controller.pages[controller.selectedIndex.value]),
       bottomNavigationBar: Obx(
         () => Container(
           padding: EdgeInsets.symmetric(

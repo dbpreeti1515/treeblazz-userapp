@@ -34,9 +34,10 @@ class BankAccountSelectionDialog extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
+        Text(
           'Select your Account',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(fontWeight: FontWeight.bold,
+          fontSize: MediaQuery.of(context).size.width* 0.051),
         ),
         IconButton(
           icon: const Icon(Icons.close, color: Colors.black),

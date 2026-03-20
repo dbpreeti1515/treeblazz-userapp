@@ -121,8 +121,7 @@ class AddToCartBottomSheet extends StatelessWidget {
                                 .convertProductToCartItem(product, 1));
                           }
                         : () {
-                            Get.delete<NavigationMenuController>();
-                            Get.to(
+                            Get.offAll(
                                 () => const NavigationMenu(selectedIndex: 3));
                             // // check if there is any screen in stack
                             // // if no then pop the bottom sheet and navigate to cart screen

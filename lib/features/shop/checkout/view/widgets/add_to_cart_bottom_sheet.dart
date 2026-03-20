@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:tree_blazz_01/features/shop/stores/view/widgets/store_rating_bar.dart';
+import 'package:get/get.dart';
 import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/constant/app_images.dart';
@@ -167,9 +168,7 @@ class AddToCartBottomSheet extends StatelessWidget {
               fontSize: width * 0.045,
               vspacing: height * 0.018,
               onTap: () {
-                Navigator.of(context).pushScreen(
-                  const NavigationMenu(selectedIndex: 3),
-                );
+                Get.offAll(() => const NavigationMenu(selectedIndex: 3));
               },
             ),
             SizedBox(height: height * 0.035),

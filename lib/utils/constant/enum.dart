@@ -43,6 +43,20 @@ enum ProductTags {
   tea,
 }
 
+enum OrderStatus {
+  placed,
+  processed,
+  packed,
+  outForDelivery,
+  driverAssigned,
+  delivered,
+  cancelledByUser,
+  cancelledBySeller,
+  returned,
+  refunded,
+}
+
+
 enum PaymentFlowType {
   newUser, // First‑time user creates and links a bank
   networkUser, // Existing Aeropay user found, requires MFA/confirmUser

@@ -5,7 +5,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -21,7 +20,6 @@ import '../firebase_options.dart';
 import '../services/push_notification_service.dart';
 import '../utils/constant/app_colors.dart';
 import '../utils/constant/app_sizer.dart';
-import '../utils/routing/router.dart';
 
 
 @pragma('vm:entry-point')
@@ -39,7 +37,12 @@ void main() async {
   await GetStorage.init();
 
   /// -- Initialize Firebase & Autheantication Repository
-  await dotenv.load();
+  // Optional: load .env if present (do not crash if missing)
+  try {
+    await dotenv.load(fileName: ".env");
+  } catch (e) {
+    debugPrint('dotenv load skipped: $e');
+  }
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)
       .then(
@@ -58,8 +61,7 @@ void main() async {
 
   /// -- Initialize Push Notifications
   await PushNotificationService().initialize();
-  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-  FlutterLocalNotificationsPlugin();
+  // FlutterLocalNotificationsPlugin is managed inside PushNotificationService.
 
 
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(

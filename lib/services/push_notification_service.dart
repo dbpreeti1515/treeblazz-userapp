@@ -3,8 +3,12 @@ import 'dart:developer';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+
+import '../data/repositories/auth_repository.dart';
+import '../data/repositories/user_repository.dart';
 
 /// Top level function to handle background messages
 @pragma('vm:entry-point')
@@ -18,6 +22,11 @@ class PushNotificationService {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _localNotificationsPlugin =
       FlutterLocalNotificationsPlugin();
+
+  UserRepository get _userRepository {
+    if (Get.isRegistered<UserRepository>()) return Get.find<UserRepository>();
+    return Get.put(UserRepository());
+  }
 
   static const String _channelId = 'tb_driver_high_importance_channel';
   static const String _channelName = 'High Importance Notifications';
@@ -36,6 +45,9 @@ class PushNotificationService {
 
     // 4. Get FCM Token (for backend target mapping)
     await getToken();
+
+    // 5. Start listening to token refresh
+    onTokenRefresh();
   }
 
   Future<void> _requestPermission() async {
@@ -157,6 +169,9 @@ class PushNotificationService {
       String? token = await _firebaseMessaging.getToken();
       if (token != null) {
         log('FCM Token: $token');
+        if (AuthRepository.instance.authUser != null) {
+          await _userRepository.addFcmToken(token);
+        }
         return token;
       } else {
         log('FCM Token is null');
@@ -177,9 +192,11 @@ class PushNotificationService {
 
   /// Listen to token refresh
   void onTokenRefresh() {
-    _firebaseMessaging.onTokenRefresh.listen((newToken) {
+    _firebaseMessaging.onTokenRefresh.listen((newToken) async {
       log('FCM Token Refreshed: $newToken');
-      // Save new token to backend
+      if (AuthRepository.instance.authUser != null) {
+        await _userRepository.addFcmToken(newToken);
+      }
     });
   }
 }

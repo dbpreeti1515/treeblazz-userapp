@@ -49,8 +49,11 @@ class OrderController extends GetxController {
 
   // Helper: Fetch store address by id
   Future<AddressModel> fetchStoreAddress(String storeId) async {
-    final address = await storeController.fetchStoreById(storeId);
-    return address.address.first;
+    final store = await storeController.fetchStoreById(storeId);
+    if (store.address.isNotEmpty) {
+      return store.address.first;
+    }
+    return AddressModel.empty();
   }
 
   // Helper: Create DeliveryOptionModel (same for all suborders here)

@@ -7,3 +7,9 @@ if (!admin.apps.length) {
 
 // Export the webhook from the separate file
 export { aeropayWebhook } from './webhooks/aeropayWebhook';
+
+// Order notifications
+export {
+  notifyStoresOnNewOrder,
+  notifyUserAndStoresOnOrderStatusUpdate,
+} from './notifications/orderNotifications';

@@ -7,7 +7,7 @@ import 'package:tree_blazz_01/data/exceptions/platform_exception_handler.dart';
 import 'package:tree_blazz_01/data/models/store_model.dart';
 
 class StoreRepositories extends GetxController {
-  static StoreRepositories get instance => StoreRepositories();
+  static StoreRepositories get instance => Get.find<StoreRepositories>();
 
   // Variables
   final _db = FirebaseFirestore.instance;

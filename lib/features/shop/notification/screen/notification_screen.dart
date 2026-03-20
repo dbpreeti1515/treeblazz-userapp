@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:tree_blazz_01/data/models/order_notification_model.dart';
+import 'package:tree_blazz_01/features/shop/notification/controller/notification_controller.dart';
+import 'package:tree_blazz_01/features/shop/order/view/screens/track_order_screen.dart';
 import 'package:tree_blazz_01/utils/comman/my_appbar.dart';
 
 import '../../../../utils/constant/app_colors.dart';
@@ -11,8 +15,9 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    final controller = Get.put(NotificationController());
+
     return Scaffold(
       appBar: const MyAppBar(text: "Notifications"),
       body: Padding(
@@ -20,12 +25,39 @@ class NotificationScreen extends StatelessWidget {
         child: Column(
           children: [
             Expanded(
-              child: ListView.builder(
-                itemCount: 5,
-                itemBuilder: (context, index) {
-                  return const NotificationsCard();
-                },
-              ),
+              child: Obx(() {
+                if (controller.isLoading.value) {
+                  return const Center(child: CircularProgressIndicator(color: AppColor.redColor));
+                }
+
+                if (controller.notifications.isEmpty) {
+                  return Center(
+                    child: MyTextPoppines(
+                      text: "No notifications yet.",
+                      fontSize: width * 0.04,
+                      color: AppColor.greyColor,
+                    ),
+                  );
+                }
+
+                return ListView.builder(
+                  itemCount: controller.notifications.length,
+                  itemBuilder: (context, index) {
+                    final notification = controller.notifications[index];
+                    return GestureDetector(
+                      onTap: () {
+                        if (!notification.read) {
+                          controller.markAsRead(notification.id, index);
+                        }
+                        if (notification.orderId.isNotEmpty) {
+                          Get.to(() => TrackOrderScreen(orderId: notification.orderId));
+                        }
+                      },
+                      child: NotificationsCard(notification: notification),
+                    );
+                  },
+                );
+              }),
             )
           ],
         ),
@@ -35,12 +67,24 @@ class NotificationScreen extends StatelessWidget {
 }
 
 class NotificationsCard extends StatelessWidget {
-  const NotificationsCard({super.key});
+  final OrderNotificationModel notification;
+  const NotificationsCard({super.key, required this.notification});
 
   @override
   Widget build(BuildContext context) {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
+    
+    final date = notification.createdAt.toDate();
+    final timeString = TimeOfDay.fromDateTime(date).format(context);
+
+    // Provide a fallback text message
+    final displayText = notification.text.isNotEmpty 
+      ? notification.text 
+      : (notification.data.status.isNotEmpty 
+          ? "Order ${notification.orderId.length > 5 ? notification.orderId.substring(0, 5) : notification.orderId} status: ${notification.data.status}"
+          : "You have a new notification");
+
     return Container(
       margin: EdgeInsets.symmetric(
         vertical: height * 0.01,
@@ -52,17 +96,17 @@ class NotificationsCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(width * 0.03),
         border: Border.all(
-          color: AppColor.lightPink,
+          color: notification.read ? AppColor.lightPink : AppColor.redColor,
         ),
-        color: Colors.white,
+        color: notification.read ? Colors.white : AppColor.lightPink.withValues(alpha: 0.1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           MyTextPoppines(
-            text: "12:00 PM     ",
+            text: timeString,
             fontSize: width * 0.028,
-            fontWeight: FontWeight.w600,
+            fontWeight: notification.read ? FontWeight.w500 : FontWeight.w700,
             color: AppColor.black,
           ),
           Row(
@@ -74,41 +118,43 @@ class NotificationsCard extends StatelessWidget {
                 height: height * 0.075,
                 decoration: BoxDecoration(
                   color: AppColor.black,
-                  // border: Border.all(
-                  //   color: AppColor.lightPink,
-                  // ),
                   borderRadius: BorderRadius.circular(width * .02),
-                  image: const DecorationImage(
-                    image: AssetImage(AppImages.organicCBDFlower),
-                    fit: BoxFit.cover,
-                  ),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(width * .02),
+                  child: notification.orderImage.isNotEmpty 
+                    ? Image.network(
+                        notification.orderImage,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) => Image.asset(AppImages.organicCBDFlower, fit: BoxFit.cover),
+                      )
+                    : Image.asset(AppImages.organicCBDFlower, fit: BoxFit.cover),
                 ),
               ),
               SizedBox(width: width * 0.04),
               // Product Details
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  MyTextPoppines(
-                    text: "Flowers",
-                    fontSize: width * 0.035,
-                    fontWeight: FontWeight.w600,
-                    color: AppColor.redColor,
-                  ),
-                  SizedBox(height: height * 0.003),
-                  SizedBox(
-                    width: width * 0.55,
-                    child: MyTextPoppines(
-                      text: "Organic CBD Flower Cured with Terpenes",
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    MyTextPoppines(
+                      text: "Update",
+                      fontSize: width * 0.035,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.redColor,
+                    ),
+                    SizedBox(height: height * 0.003),
+                    MyTextPoppines(
+                      text: displayText,
                       fontSize: width * 0.028,
-                      fontWeight: FontWeight.w500,
-                      maxLines: 1,
+                      fontWeight: notification.read ? FontWeight.w500 : FontWeight.w700,
+                      maxLines: 2,
                       color: AppColor.black,
                     ),
-                  ),
-                  SizedBox(height: height * 0.018),
-                ],
+                    SizedBox(height: height * 0.018),
+                  ],
+                ),
               )
             ],
           ),

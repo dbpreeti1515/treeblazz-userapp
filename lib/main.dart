@@ -6,12 +6,12 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:tree_blazz_01/controllers/network_controller.dart';
 import 'package:tree_blazz_01/data/repositories/auth_repository.dart';
+import 'package:tree_blazz_01/features/static/navigation%20menu/controller/navigation_menu_controller.dart';
 import 'package:tree_blazz_01/features/static/splash/screens/splash_intro_screen.dart';
 import 'package:tree_blazz_01/firebase_options.dart';
 import 'package:tree_blazz_01/services/push_notification_service.dart';
@@ -170,7 +170,12 @@ void main() async {
 
   // Initialize local storage
   await GetStorage.init();
-  await dotenv.load();
+  // Optional: load .env if present (do not crash if missing)
+  try {
+    await dotenv.load(fileName: ".env");
+  } catch (e) {
+    debugPrint('dotenv load skipped: $e');
+  }
   // Initialize app-local storage with a default bucket to avoid init errors
   await AppLocalStorage.init("treeblazz_storage");
 
@@ -205,8 +210,7 @@ void main() async {
 
   /// -- Initialize Push Notifications
   await PushNotificationService().initialize();
-  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-  FlutterLocalNotificationsPlugin();
+  // FlutterLocalNotificationsPlugin is managed inside PushNotificationService.
 
 
   // Setup Crashlytics
@@ -307,5 +311,6 @@ class InitialBindings extends Bindings {
   void dependencies() {
     Get.put(AuthRepository());
     Get.put(NetworkManager());
+    Get.put(NavigationMenuController());
   }
 }
