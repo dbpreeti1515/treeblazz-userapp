@@ -61,7 +61,7 @@ class AppCacheImage extends StatelessWidget {
               )
             : Image(
                 fit: fit,
-                image: const AssetImage(AppImages.man),
+                image: AssetImage(image),
                 color: overlayColor,
                 height: height,
               ),

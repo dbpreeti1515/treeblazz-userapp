@@ -102,6 +102,7 @@ flutter:
   assets:
     - assets/logo/
     - assets/img/
+    - assets/img/categories/
     - assets/svgs/
     - assets/img/animations/
     - assets/img/on_boarding/

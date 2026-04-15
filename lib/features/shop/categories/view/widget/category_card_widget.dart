@@ -36,7 +36,7 @@ class CategoryCard extends StatelessWidget {
             ),
             child: AppCacheImage(
               image: image,
-              isNetworkImage: true,
+              isNetworkImage: false,
               fit: BoxFit.contain,
               isDecoration: false,
             ),
