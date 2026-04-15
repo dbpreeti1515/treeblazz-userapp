@@ -78,7 +78,9 @@ class SetNotificationScreen extends StatelessWidget {
             CustomButton(
               text: "Update",
               borderRadiuss: 4,
-              onTap: () {},
+              onTap: () {
+
+              },
             ),
           ],
         ),

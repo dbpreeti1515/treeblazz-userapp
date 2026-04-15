@@ -27,7 +27,7 @@ import 'package:tree_blazz_01/features/shop/order/view/screens/track_order_scree
 import 'package:tree_blazz_01/features/shop/favorite/view/screens/wishlist_screen.dart';
 import 'package:tree_blazz_01/features/static/navigation%20menu/view/navigation_menu.dart';
 import 'package:tree_blazz_01/features/authentication/view/screen/otp_screen.dart';
-import 'package:tree_blazz_01/features/authentication/view/screen/phone_auth_screen.dart';
+
 
 import '../../features/shop/cart/view/screens/cart_screen.dart';
 //
@@ -233,7 +233,7 @@ class AppPages {
       page: () => const TrackOrderScreen(orderId: ''),
     ),
     GetPage(name: AppRoutes.otp, page: () => const OtpScreen()),
-    GetPage(name: AppRoutes.phoneAuth, page: () => const PhoneAuthScreen()),
+
   ];
 }
 
