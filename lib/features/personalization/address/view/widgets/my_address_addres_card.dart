@@ -376,11 +376,13 @@ class _NewAddressCardState extends State<NewAddressCard> {
 
               children: [
 
-                Column(
+                Expanded(
 
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  child: Column(
 
-                  children: [
+                    crossAxisAlignment: CrossAxisAlignment.start,
+
+                    children: [
 
 // Row(
 
@@ -396,22 +398,22 @@ class _NewAddressCardState extends State<NewAddressCard> {
 
 // children: [
 
-                    MyTextPoppines(
+                      MyTextPoppines(
 
-                      text: widget.address.userName!.isNotEmpty
+                        text: widget.address.userName!.isNotEmpty
 
-                          ? widget.address.userName!
+                            ? widget.address.userName!
 
-                          : "Null",
+                            : "Null",
 
-                      fontSize: width * 0.036,
+                        fontSize: width * 0.036,
 
-                      fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w600,
 
-                      maxLines: 2,
+                        maxLines: 2,
 
 
-                    ),
+                      ),
 
 // SizedBox(height: height * 0.008),
 
@@ -437,7 +439,7 @@ class _NewAddressCardState extends State<NewAddressCard> {
 
 // ),
 
-                    SizedBox(height: height * 0.01),
+                      SizedBox(height: height * 0.01),
 
 // Row(
 
@@ -447,11 +449,7 @@ class _NewAddressCardState extends State<NewAddressCard> {
 
 // SizedBox(width: width * 0.05),
 
-                    SizedBox(
-
-                      width: width * 0.6,
-
-                      child: MyTextPoppines(
+                      MyTextPoppines(
 
                         text: widget.address.address,
 
@@ -465,9 +463,9 @@ class _NewAddressCardState extends State<NewAddressCard> {
 
                       ),
 
-                    ),
+                    ],
 
-                  ],
+                  ),
 
                 ),
 

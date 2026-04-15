@@ -28,6 +28,32 @@
 		<string>LaunchScreen</string>
 		<key>UIMainStoryboardFile</key>
 		<string>Main</string>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>com.googleusercontent.apps.170460970342-i0mk80v0slbtknoadfum2j36tlb7bkjb</string>
+					<string>fb1404460727615764</string>
+				</array>
+			</dict>
+		</array>
+		<key>FacebookAppID</key>
+		<string>1404460727615764</string>
+		<key>FacebookClientToken</key>
+		<string>c3b7eb25a210245dda2fed427bbe645c</string>
+		<key>FacebookDisplayName</key>
+		<string>Tree Blazz</string>
+		<key>LSApplicationQueriesSchemes</key>
+		<array>
+			<string>fbapi</string>
+			<string>fb-messenger-share-api</string>
+			<string>fbauth2</string>
+			<string>fbshareextension</string>
+			<string>googlechromes</string>
+			<string>comgooglemaps</string>
+			<string>itms-apps</string>
+		</array>
 		<key>UISupportedInterfaceOrientations</key>
 		<array>
 			<string>UIInterfaceOrientationPortrait</string>
@@ -45,11 +71,21 @@
 		<string>This app needs access to location to show stores near you.</string>
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 		<string>This app needs access to location to show stores near you.</string>
+		<key>NSLocationAlwaysUsageDescription</key>
+		<string>This app needs access to location to show stores near you.</string>
+		<key>NSCameraUsageDescription</key>
+		<string>This app needs access to the camera to take profile photos.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>This app needs access to the photo library to select profile photos.</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>This app needs access to the microphone for customer support calls.</string>
 		<key>CADisableMinimumFrameDurationOnPhone</key>
 		<true/>
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>UIStatusBarHidden</key>
+		<false/>
+		<key>UIWebViewConsoleLoggingEnabled</key>
 		<false/>
 	</dict>
 </plist>

@@ -1355,6 +1355,7 @@ class AeropayController extends GetxController {
     return AerosyncSDKPage(
       env: AeropayConstants.aerosyncEnvironment,
       token: aerosyncToken.value,
+   //   debuggingEnabled: false,
       style: {
         'width':
             '${MediaQuery.of(context).size.width * AeropayConstants.widgetWidthPercentage}',

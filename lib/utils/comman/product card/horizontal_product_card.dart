@@ -131,23 +131,25 @@ class HorizontalProductCard extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: [
-                            MyTextPoppines(
-                              text: "\$${product.price.toStringAsFixed(0)}",
-                              fontSize: width * 0.031,
-                              fontWeight: FontWeight.w400,
-                              color: AppColor.greyColor.withValues(alpha: 0.6),
-                              textDecoration: TextDecoration.lineThrough,
-                            ),
-                            SizedBox(width: width * 0.015),
-                            MyTextPoppines(
-                              text: "\$${product.salePrice.toStringAsFixed(0)}",
-                              fontSize: width * 0.036,
-                              fontWeight: FontWeight.w600,
-                              color: AppColor.redColor,
-                            ),
-                          ],
+                        Expanded(
+                          child: Row(
+                            children: [
+                              MyTextPoppines(
+                                text: "\$${product.price.toStringAsFixed(0)}",
+                                fontSize: width * 0.031,
+                                fontWeight: FontWeight.w400,
+                                color: AppColor.greyColor.withValues(alpha: 0.6),
+                                textDecoration: TextDecoration.lineThrough,
+                              ),
+                              SizedBox(width: width * 0.015),
+                              MyTextPoppines(
+                                text: "\$${product.salePrice.toStringAsFixed(0)}",
+                                fontSize: width * 0.036,
+                                fontWeight: FontWeight.w600,
+                                color: AppColor.redColor,
+                              ),
+                            ],
+                          ),
                         ),
                         Obx(
                           () {

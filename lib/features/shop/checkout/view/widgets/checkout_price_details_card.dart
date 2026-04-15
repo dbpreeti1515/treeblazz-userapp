@@ -34,7 +34,7 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
         cartController.fetchAndApplyTax(address.state);
       }
     });
-    addressController.selectedAddress.listen((address) {
+    addressController.selectedAddressModel.listen((address) {
       if (address.isDefault) {
         // Fetch and apply tax when the address changes
         cartController.fetchAndApplyTax(address.state);
