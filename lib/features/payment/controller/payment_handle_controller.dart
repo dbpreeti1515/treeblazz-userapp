@@ -1,7 +1,9 @@
 import 'dart:developer';
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tree_blazz_01/features/shop/checkout/controller/checkout_controller.dart';
 
 import '../../../controllers/user_controller.dart';
 import '../../../utils/constant/enum.dart';
@@ -26,6 +28,7 @@ class PaymentHandleController extends GetxController {
 
   final AeropayController aeroPayController = AeropayController.instance;
   final UserController userController = UserController.instance;
+  final CheckoutController checkoutController =Get.find<CheckoutController>();
 
   // ============================================================================
   // Public Methods
@@ -102,6 +105,22 @@ class PaymentHandleController extends GetxController {
           tokenC: aeroPayController.tokenDeliveryPartnerzForMerchantToken.value,
           totalAmount: orderTotalDollars,
         );
+        final coupon = checkoutController.appliedCoupon.value;
+
+        if (coupon != null) {
+          await FirebaseFirestore.instance
+              .collection('coupons')
+              .doc(coupon.id)
+              .update({
+            "usedCount": FieldValue.increment(1),
+          });
+        }
+        // await FirebaseFirestore.instance
+        //     .collection('coupons')
+        //     .doc(checkoutController.appliedCoupon.value!.id)
+        //     .update({
+        //   "usedCount": FieldValue.increment(1),
+        // });
       }
       // If no bank account selected, the flow will continue in AeropayController
       // (either showing account selection dialog or opening Aerosync widget)

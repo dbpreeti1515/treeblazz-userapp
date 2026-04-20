@@ -9,7 +9,9 @@ import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import '../../../../../controllers/user_controller.dart';
 import '../../../../../data/models/address_model.dart';
 import '../../../../../utils/comman/my_button.dart';
+import '../../../../coupons/coupon_controller.dart';
 import '../../../../personalization/address/controller/address_controller.dart';
+import '../../controller/checkout_controller.dart';
 
 class CheckoutPriceDetailsCard extends StatelessWidget {
   const CheckoutPriceDetailsCard({super.key});
@@ -19,6 +21,8 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     final width = MediaQuery.sizeOf(context).width;
     final cartController = CartController.instance;
+
+
     final addressController = AddressController.instance;
 
     Rx<AddressModel> userState = Rx<AddressModel>(
@@ -115,7 +119,7 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: TextFormField(
-                            controller: cartController.promoController,
+                            controller: cartController.couponTextController,
                             style: TextStyle(
                               fontSize: width * 0.038,
                               fontWeight: FontWeight.w500,
@@ -141,7 +145,17 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
                         else
                           CustomButton(
                             text: "Apply",
-                            onTap: () => cartController.applyPromoCode(),
+                           // onTap: () => cartController.applyPromoCode(),
+                            onTap: () {
+                              CheckoutController.instance.applyCoupon(
+                                code: cartController.couponTextController.text,
+                                cartAmount: cartController.totalCartAmount.value,
+                                storeId: cartController.cartItems.first.product.storeId,
+                                productIds: cartController.cartItems
+                                    .map((e) => e.product.id)
+                                    .toList(),
+                              );
+                            },
                             fontSize: width * 0.038,
                             hspacing: width * 0.06,
                             vspacing: height * 0.01,

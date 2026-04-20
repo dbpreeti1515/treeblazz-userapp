@@ -6,9 +6,15 @@ import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'package:tree_blazz_01/utils/utils.dart';
 
+import '../../../../data/models/couponModel.dart';
+import '../../../coupons/coupon_service.dart';
+
 class CheckoutController extends GetxController {
   static CheckoutController get instance => Get.find<CheckoutController>();
   final cartController = CartController.instance;
+  Rxn<CouponModel> appliedCoupon = Rxn<CouponModel>();
+  RxDouble discountAmount = 0.0.obs;
+  RxString couponMessage = ''.obs;
 
   @override
   void onInit() {
@@ -119,5 +125,60 @@ class CheckoutController extends GetxController {
         print(error);
       }
     });
+  }
+
+  Future<void> applyCoupon({
+    required String code,
+    required double cartAmount,
+    required String storeId,
+    required List<String> productIds,
+  }) async {
+    try {
+      final service = CouponService();
+
+      final coupon = await service.getCouponByCode(code);
+
+      if (coupon == null) {
+        couponMessage.value = "Invalid coupon";
+        return;
+      }
+
+      final now = DateTime.now();
+
+      /// 1. Validate
+      if (!coupon.isValid(now, cartAmount)) {
+        couponMessage.value = "Coupon expired or invalid";
+        return;
+      }
+
+      /// 2. Applicability
+      if (!coupon.isApplicable(
+        storeId: storeId,
+        cartProductIds: productIds,
+      )) {
+        couponMessage.value = "Not applicable for this cart";
+        return;
+      }
+
+      /// 3. Calculate discount
+      final discount = coupon.calculateDiscount(cartAmount);
+
+      appliedCoupon.value = coupon;
+      discountAmount.value = discount;
+      couponMessage.value = "Coupon applied successfully";
+
+      /// 4. Update cart totals
+      cartController.orderDiscount.value = discount;
+      cartController.calculateOrderAmount();
+
+    } catch (e) {
+      couponMessage.value = "Something went wrong";
+    }
+  }
+  void removeCoupon() {
+    appliedCoupon.value = null;
+    discountAmount.value = 0.0;
+    cartController.orderDiscount.value = 0.0;
+    cartController.calculateOrderAmount();
   }
 }
