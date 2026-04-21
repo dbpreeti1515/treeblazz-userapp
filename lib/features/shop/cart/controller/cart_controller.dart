@@ -40,7 +40,7 @@ class CartController extends GetxController {
   RxDouble orderTotal = 0.0.obs;
   RxBool isPromoCodeApplied = false.obs;
   RxBool isPromoCodeLoading = false.obs;
-  final promoController = TextEditingController();
+  final couponTextController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final storeRepository = Get.put(StoreRepositories());
   final userController = Get.put(UserController());
@@ -332,7 +332,7 @@ class CartController extends GetxController {
   void clearCart() {
     productQuantityInCart.value = 0;
     cartItems.clear();
-    promoController.clear();
+    couponTextController.clear();
     isPromoCodeApplied.value = false;
     updateCart();
   }
@@ -606,7 +606,7 @@ class CartController extends GetxController {
   // Apply promo code to the order
   void applyPromoCode() async {
     try {
-      if (promoController.text.isEmpty) {
+      if (couponTextController.text.isEmpty) {
         MySnackBar.showWarning(
           title: "Empty Promo Code",
           message: "Please enter a promo code.",
@@ -620,7 +620,7 @@ class CartController extends GetxController {
       await Future.delayed(const Duration(seconds: 2));
       /// Ignore the case of the promo code DISCOUNT10
 
-      if (promoController.text.toLowerCase() == "DISCOUNT10".toLowerCase()) {
+      if (couponTextController.text.toLowerCase() == "DISCOUNT10".toLowerCase()) {
         isPromoCodeApplied.value = true;
         orderDiscount.value = totalCartAmount.value * 0.1;
         // orderTax.value = totalCartAmount.value * 0.05;
@@ -650,7 +650,7 @@ class CartController extends GetxController {
 
   // Remove promo code from the order
   void removePromoCode() {
-    promoController.clear();
+    couponTextController.clear();
     isPromoCodeApplied.value = false;
     orderDiscount.value = 0.0;
     orderTotal.value = totalCartAmount.value +

@@ -58,43 +58,158 @@
 //     isActive: json['isActive'],
 //   );
 // }
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class CouponModel {
   final String id;
+
   final String code;
+  final String title;
   final String description;
 
-  final DateTime validFrom;
-  final DateTime validTo;
+  final String discountType; // percentage / fixed
+  final double discountValue;
 
-  final double discountPercentage;
-  final double maxDiscountAmount;
   final double minOrderAmount;
+  final double maxDiscountAmount;
 
-  final List<String> applicableStoreIds;
-
-  final bool isActive;
+  final DateTime startDate;
+  final DateTime endDate;
 
   final int usageLimit;
   final int usagePerUser;
   final int usedCount;
-  final String createdBy; // admin / partner
+
+  final String applicableType; // global / vendor / product
+  final String? vendorId;
+  final List<String> productIds;
+
+  final bool isActive;
+
+  final String createdBy;
   final String createdById;
+
+  final DateTime createdAt;
 
   CouponModel({
     required this.id,
     required this.code,
+    required this.title,
     required this.description,
-    required this.validFrom,
-    required this.validTo,
-    required this.discountPercentage,
-    required this.maxDiscountAmount,
+    required this.discountType,
+    required this.discountValue,
     required this.minOrderAmount,
-    required this.applicableStoreIds,
-    required this.isActive,
+    required this.maxDiscountAmount,
+    required this.startDate,
+    required this.endDate,
     required this.usageLimit,
     required this.usagePerUser,
     required this.usedCount,
+    required this.applicableType,
+    this.vendorId,
+    required this.productIds,
+    required this.isActive,
     required this.createdBy,
     required this.createdById,
+    required this.createdAt,
   });
+
+  factory CouponModel.fromFirestore(
+      DocumentSnapshot<Map<String, dynamic>> doc) {
+    final json = doc.data()!;
+
+    return CouponModel(
+      id: doc.id,
+      code: json['code'] ?? '',
+      title: json['title'] ?? '',
+      description: json['description'] ?? '',
+
+      discountType: json['discountType'] ?? 'percentage',
+      discountValue: (json['discountValue'] ?? 0).toDouble(),
+
+      minOrderAmount: (json['minOrderAmount'] ?? 0).toDouble(),
+      maxDiscountAmount: (json['maxDiscountAmount'] ?? 0).toDouble(),
+
+      startDate: (json['startDate'] as Timestamp).toDate(),
+      endDate: (json['endDate'] as Timestamp).toDate(),
+
+      usageLimit: json['usageLimit'] ?? 0,
+      usagePerUser: json['usagePerUser'] ?? 1,
+      usedCount: json['usedCount'] ?? 0,
+
+      applicableType: json['applicableType'] ?? 'global',
+      vendorId: json['vendorId'],
+      productIds: List<String>.from(json['productIds'] ?? []),
+
+      isActive: json['isActive'] ?? false,
+
+      createdBy: json['createdBy'] ?? '',
+      createdById: json['createdById'] ?? '',
+
+      createdAt: (json['createdAt'] as Timestamp).toDate(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'code': code,
+      'title': title,
+      'description': description,
+      'discountType': discountType,
+      'discountValue': discountValue,
+      'minOrderAmount': minOrderAmount,
+      'maxDiscountAmount': maxDiscountAmount,
+      'startDate': Timestamp.fromDate(startDate),
+      'endDate': Timestamp.fromDate(endDate),
+      'usageLimit': usageLimit,
+      'usagePerUser': usagePerUser,
+      'usedCount': usedCount,
+      'applicableType': applicableType,
+      'vendorId': vendorId,
+      'productIds': productIds,
+      'isActive': isActive,
+      'createdBy': createdBy,
+      'createdById': createdById,
+      'createdAt': Timestamp.fromDate(createdAt),
+    };
+  }
+
+  /// Validation
+  bool isValid(DateTime now, double orderAmount) {
+    return isActive &&
+        now.isAfter(startDate) &&
+        now.isBefore(endDate) &&
+        orderAmount >= minOrderAmount &&
+        usedCount < usageLimit;
+  }
+
+  /// Discount calculation
+  double calculateDiscount(double orderAmount) {
+    if (discountType == "percentage") {
+      final discount = orderAmount * (discountValue / 100);
+      return discount > maxDiscountAmount
+          ? maxDiscountAmount
+          : discount;
+    } else {
+      return discountValue;
+    }
+  }
+  bool isApplicable({
+    required String storeId,
+    required List<String> cartProductIds,
+  }) {
+    if (applicableType == "global") return true;
+
+    if (applicableType == "vendor") {
+      return vendorId == storeId;
+    }
+
+    if (applicableType == "product") {
+      return cartProductIds.any((id) => productIds.contains(id));
+    }
+
+    return false;
+  }
 }

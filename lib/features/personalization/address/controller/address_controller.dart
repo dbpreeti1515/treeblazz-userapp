@@ -87,9 +87,11 @@ class AddressController extends GetxController {
     );
 
     // Filter only US addresses from the list
-    _addressList.value = _addressList.value.where((address) {
+    final filteredAddresses = (_addressList as List)
+        .where((address) {
       return isAddressFromUS(address['description']);
     }).toList();
+    _addressList.assignAll(filteredAddresses);
     _addressList.toString().log("Address List");
   }
 
@@ -110,6 +112,29 @@ class AddressController extends GetxController {
     if (isAddressFromUS(address)) {
       _selectedAddress.value = address;
       addressController.text = address;
+      
+      // Extract address components and create AddressModel
+      final fullAddress = Utils.extractAddressComponents(address);
+      final newAddress = AddressModel(
+        addressId: '', // Will be generated on submission
+        userName: userNameController.text.trim().isNotEmpty 
+            ? userNameController.text.trim() 
+            : (userController.user.value.userName),
+        phoneNumber: phoneNumberController.text.trim().isNotEmpty
+            ? phoneNumberController.text.trim()
+            : (userController.user.value.phone ?? ''),
+        address: address,
+        city: fullAddress.city,
+        state: fullAddress.state,
+        country: fullAddress.country,
+        latitude: 0.0,
+        longitude: 0.0,
+        addressType: AddressType.home,
+        isDefault: false,
+      );
+      
+      // Update the selected address model
+      _selectedAddressModel.value = newAddress;
     } else {
       MySnackBar.showWarning(
         title: "Invalid Address",
