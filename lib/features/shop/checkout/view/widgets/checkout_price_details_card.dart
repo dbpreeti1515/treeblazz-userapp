@@ -34,7 +34,7 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
         cartController.fetchAndApplyTax(address.state);
       }
     });
-    addressController.selectedAddress.listen((address) {
+    addressController.selectedAddressModel.listen((address) {
       if (address.isDefault) {
         // Fetch and apply tax when the address changes
         cartController.fetchAndApplyTax(address.state);
@@ -57,12 +57,11 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
           ),
           SizedBox(height: height * 0.02),
           // Enter Coupon
-          Obx(
-            () {
-              if (cartController.isPromoCodeApplied.value) {
-                final address =
-                    cartController.fetchAndApplyTax(userState.value.state);
-                return Container(
+           Obx(
+             () {
+               if (cartController.isPromoCodeApplied.value) {
+                 cartController.fetchAndApplyTax(userState.value.state);
+                 return Container(
                   decoration: BoxDecoration(
                     color: AppColor.green,
                     borderRadius: BorderRadius.circular(width * 0.1),

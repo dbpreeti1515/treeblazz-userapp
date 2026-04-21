@@ -19,6 +19,7 @@ import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 import 'data/datasources/local/storage_utility.dart';
 import 'utils/routing/router.dart';
 import 'package:uuid/uuid.dart';
+import 'package:tree_blazz_01/utils/debugging/category_image_debugger.dart';
 
 // void main() async {
 //
@@ -225,6 +226,13 @@ void main() async {
     statusBarBrightness: Brightness.light,
   ));
 
+
+  // Migrate category images
+  try {
+    await CategoryImageDebugger.startImageMigration();
+  } catch (e) {
+    debugPrint('Migration error main: $e');
+  }
 
   // Finally run the app
   runApp(const MyApp());
