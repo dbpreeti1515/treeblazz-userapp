@@ -38,7 +38,10 @@ class BannerController extends GetxController {
       final bannerRepo = Get.put(BannerReposistory());
       final banners = await bannerRepo.fetchBanners();
 
-      print("Fetched Banners : $banners");
+      // Print fetched data in json format
+      banners.forEach((banner) {
+        print("Fetched Banner : ${banner.toJson()}");
+      });
 
       // Log fetched data
       // banners.toString().log("Fetched Banners : Banner Controller");

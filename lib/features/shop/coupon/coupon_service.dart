@@ -1,3 +1,7 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+import '../../../data/models/couponModel.dart';
+
 class CouponService {
   final _db = FirebaseFirestore.instance;
 
@@ -10,8 +14,8 @@ class CouponService {
         .get();
 
     return res.docs
-        .map((e) => CouponModel.fromJson(e.data()))
-        .where((c) => c.validTo.isAfter(now))
+        .map((e) => CouponModel.fromFirestore(e))
+        .where((c) => c.startDate.isBefore(now) && c.endDate.isAfter(now))
         .toList();
   }
 
@@ -24,6 +28,6 @@ class CouponService {
 
     if (res.docs.isEmpty) return null;
 
-    return CouponModel.fromJson(res.docs.first.data());
+    return CouponModel.fromFirestore(res.docs.first); // ✅ FIX
   }
 }

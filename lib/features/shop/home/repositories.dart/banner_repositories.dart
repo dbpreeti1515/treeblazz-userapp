@@ -12,14 +12,26 @@ class BannerReposistory extends GetxController {
   // Variables
   final _db = FirebaseFirestore.instance;
 
-  // Fetch Banners
+  // Fetch all Banners and add today's date/time to each model
   Future<List<BannerModel>> fetchBanners() async {
     try {
-      final result = await _db
-          .collection("Banners")
-          .where("active", isEqualTo: true)
-          .get();
-      return result.docs.map((e) => BannerModel.fromFirestore(e)).toList();
+      final result = await _db.collection("Banners").get();
+      final now = DateTime.now();
+      return result.docs.map((e) {
+        final model = BannerModel.fromFirestore(e);
+        // Add today's date/time if not present
+        return model.createdAt == null
+            ? BannerModel(
+                id: model.id,
+                isActive: model.isActive,
+                imageUrl: model.imageUrl,
+                targetScreen: model.targetScreen,
+                targetValue: model.targetValue,
+                priority: model.priority,
+                createdAt: now,
+              )
+            : model;
+      }).toList();
     } on FirebaseException catch (e) {
       throw AppFirebaseException(e.code).message;
     } on FormatException catch (_) {

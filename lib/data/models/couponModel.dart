@@ -60,7 +60,6 @@
 // }
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-import 'package:cloud_firestore/cloud_firestore.dart';
 
 class CouponModel {
   final String id;
@@ -176,13 +175,52 @@ class CouponModel {
     };
   }
 
-  /// Validation
+  /// Validation with detailed logging
   bool isValid(DateTime now, double orderAmount) {
-    return isActive &&
-        now.isAfter(startDate) &&
-        now.isBefore(endDate) &&
-        orderAmount >= minOrderAmount &&
-        usedCount < usageLimit;
+    print('\n📋 === COUPON VALIDATION DETAILS ===');
+    print('   Code: $code');
+    print('   Current Time: $now');
+    print('   Is Active: $isActive');
+    
+    // Check if active
+    if (!isActive) {
+      print('   ❌ FAILED: Coupon is inactive');
+      return false;
+    }
+    
+    // Check start date
+    final afterStart = now.isAfter(startDate);
+    print('   Start Date: $startDate (is after current time: $afterStart)');
+    if (!afterStart) {
+      print('   ❌ FAILED: Coupon has not started yet');
+      return false;
+    }
+    
+    // Check end date
+    final beforeEnd = now.isBefore(endDate);
+    print('   End Date: $endDate (is before current time: $beforeEnd)');
+    if (!beforeEnd) {
+      print('   ❌ FAILED: Coupon has expired');
+      return false;
+    }
+    
+    // Check minimum order amount
+    print('   Order Amount: $orderAmount (minimum: $minOrderAmount)');
+    if (orderAmount < minOrderAmount) {
+      print('   ❌ FAILED: Order amount is less than minimum');
+      return false;
+    }
+    
+    // Check usage limit
+    print('   Usage: $usedCount / $usageLimit');
+    if (usedCount >= usageLimit) {
+      print('   ❌ FAILED: Usage limit exceeded');
+      return false;
+    }
+    
+    print('   ✅ VALIDATION PASSED');
+    print('=================================\n');
+    return true;
   }
 
   /// Discount calculation

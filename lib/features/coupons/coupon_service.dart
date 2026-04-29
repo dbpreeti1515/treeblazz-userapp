@@ -5,30 +5,53 @@ import '../../data/models/couponModel.dart';
 class CouponService {
   final _db = FirebaseFirestore.instance;
 
+  /// Fetch all active coupons that are valid (not expired)
   Future<List<CouponModel>> getActiveCoupons() async {
     final now = DateTime.now();
 
     final res = await _db
-        .collection('coupons')
+        .collection('coupons') // Lowercase to match database
         .where('isActive', isEqualTo: true)
         .get();
 
     return res.docs
         .map((doc) => CouponModel.fromFirestore(doc))
-        .where((c) => c.endDate.isAfter(now))
+        .where((c) => c.startDate.isBefore(now) && c.endDate.isAfter(now))
         .toList();
   }
 
+  /// Get a specific coupon by code with detailed logging
   Future<CouponModel?> getCouponByCode(String code) async {
-    final res = await _db
-        .collection('Coupons')
-        .where('code', isEqualTo: code)
-        .limit(1)
-        .get();
+    try {
+      print('🔎 Searching for coupon code: $code');
+      
+      final res = await _db
+          .collection('coupons') // ✅ Lowercase to match database
+          .where('code', isEqualTo: code)
+          .limit(1)
+          .get();
 
-    if (res.docs.isEmpty) return null;
+      if (res.docs.isEmpty) {
+        print('❌ Coupon not found in database: $code');
+        return null;
+      }
 
-    return CouponModel.fromFirestore(res.docs.first);
+      final coupon = CouponModel.fromFirestore(res.docs.first);
+      
+      // Log coupon details for debugging
+      print('✅ Coupon found: $code');
+      print('   Active: ${coupon.isActive}');
+      print('   Start Date: ${coupon.startDate}');
+      print('   End Date: ${coupon.endDate}');
+      print('   Min Order: ${coupon.minOrderAmount}');
+      print('   Discount: ${coupon.discountValue}${coupon.discountType == 'percentage' ? '%' : '₹'}');
+      print('   Used: ${coupon.usedCount}/${coupon.usageLimit}');
+
+      return coupon;
+    } catch (e) {
+      print('🚨 Error fetching coupon: $e');
+      return null;
+    }
   }
 }
 

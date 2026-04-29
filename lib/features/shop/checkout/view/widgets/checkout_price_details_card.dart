@@ -3,13 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:tree_blazz_01/features/shop/cart/controller/cart_controller.dart';
+import 'package:tree_blazz_01/utils/comman/app_snackbar.dart';
 import 'package:tree_blazz_01/utils/comman/my_text.dart';
 import 'package:tree_blazz_01/utils/constant/app_colors.dart';
 
 import '../../../../../controllers/user_controller.dart';
 import '../../../../../data/models/address_model.dart';
-import '../../../../../utils/comman/my_button.dart';
-import '../../../../coupons/coupon_controller.dart';
 import '../../../../personalization/address/controller/address_controller.dart';
 import '../../controller/checkout_controller.dart';
 
@@ -104,7 +103,7 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
                     ],
                   ),
                 );
-              } else {
+               } else {
                 return DottedBorder(
                   borderType: BorderType.RRect,
                   radius: Radius.circular(width * 0.02),
@@ -112,9 +111,10 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
                   dashPattern: const [4, 4],
                   strokeWidth: 2,
                   child: Container(
-                    margin: EdgeInsets.symmetric(horizontal: width * 0.02),
+                    padding: EdgeInsets.symmetric(horizontal: width * 0.02),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisSize: MainAxisSize.max,
                       children: [
                         Expanded(
                           child: TextFormField(
@@ -133,6 +133,7 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
                             ),
                           ),
                         ),
+                        SizedBox(width: width * 0.02),
                         if (cartController.isPromoCodeLoading.value)
                           SizedBox(
                             width: width * 0.06,
@@ -142,23 +143,65 @@ class CheckoutPriceDetailsCard extends StatelessWidget {
                             ),
                           )
                         else
-                          CustomButton(
-                            text: "Apply",
-                           // onTap: () => cartController.applyPromoCode(),
-                            onTap: () {
-                              CheckoutController.instance.applyCoupon(
-                                code: cartController.couponTextController.text,
-                                cartAmount: cartController.totalCartAmount.value,
-                                storeId: cartController.cartItems.first.product.storeId,
-                                productIds: cartController.cartItems
-                                    .map((e) => e.product.id)
-                                    .toList(),
-                              );
+                          InkWell(
+                            onTap: () async {
+                              print("🎯 Apply coupon button tapped");
+                              
+                              if (cartController.couponTextController.text.isEmpty) {
+                                print("⚠️ Coupon code is empty");
+                                MySnackBar.showWarning(
+                                  title: "Empty Code",
+                                  message: "Please enter a coupon code",
+                                );
+                                return;
+                              }
+
+                              try {
+                                print("🚀 Applying coupon: ${cartController.couponTextController.text}");
+                                cartController.isPromoCodeLoading.value = true;
+                                
+                                await CheckoutController.instance.applyCoupon(
+                                  code: cartController.couponTextController.text,
+                                  cartAmount: cartController.totalCartAmount.value,
+                                  storeId: cartController.cartItems.first.product.storeId,
+                                  productIds: cartController.cartItems
+                                      .map((e) => e.product.id)
+                                      .toList(),
+                                );
+                                
+                                print("✅ Coupon applied: ${CheckoutController.instance.couponMessage.value}");
+                                MySnackBar.customToast(
+                                  message: CheckoutController.instance.couponMessage.value,
+                                );
+                              } catch (e) {
+                                print("❌ Error applying coupon: $e");
+                                MySnackBar.showError(
+                                  title: "Error",
+                                  message: "Failed to apply coupon: ${e.toString()}",
+                                );
+                              } finally {
+                                cartController.isPromoCodeLoading.value = false;
+                              }
                             },
-                            fontSize: width * 0.038,
-                            hspacing: width * 0.06,
-                            vspacing: height * 0.01,
-                            borderRadiuss: width * 0.02,
+                            borderRadius: BorderRadius.circular(width * 0.02),
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: height * 0.01,
+                                horizontal: width * 0.06,
+                              ),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(width * 0.02),
+                                color: AppColor.redColor,
+                              ),
+                              child: Center(
+                                child: MyTextSansPro(
+                                  text: "Apply",
+                                  fontSize: width * 0.038,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
                           )
                       ],
                     ),

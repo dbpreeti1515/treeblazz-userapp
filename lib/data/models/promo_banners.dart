@@ -1,62 +1,83 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class BannerModel {
+  final String id;
   final bool isActive;
   final String imageUrl;
   final String targetScreen;
   final String targetValue;
+  final int priority;
+  final DateTime? createdAt;
 
   BannerModel({
+    required this.id,
     required this.isActive,
     required this.imageUrl,
     required this.targetScreen,
     required this.targetValue,
+    required this.priority,
+    this.createdAt,
   });
 
-  // to convert json data to BannerModel
-  factory BannerModel.fromJson(Map<String, dynamic> json) {
+  /// From JSON
+  factory BannerModel.fromJson(Map<String, dynamic> json, String id) {
     return BannerModel(
-      isActive: json['active'],
-      imageUrl: json['imageUrl'],
-      targetScreen: json['targetScreen'],
-      targetValue: json['targetValue'],
+      id: id,
+      isActive: json['active'] ?? false,
+      imageUrl: json['imageUrl'] ?? '',
+      targetScreen: json['targetScreen'] ?? '',
+      targetValue: json['targetValue'] ?? '',
+      priority: json['priority'] ?? 0,
+      createdAt: json['createdAt'] != null
+          ? (json['createdAt'] as Timestamp).toDate()
+          : null,
     );
   }
 
-  // to convert BannerModel to json data
+  /// To JSON
   Map<String, dynamic> toJson() {
     return {
       'active': isActive,
       'imageUrl': imageUrl,
       'targetScreen': targetScreen,
       'targetValue': targetValue,
+      'priority': priority,
+      'createdAt': FieldValue.serverTimestamp(),
     };
   }
 
-  // Empty BannerModel
-  static BannerModel empty() {
+  /// Empty model
+  factory BannerModel.empty() {
     return BannerModel(
+      id: '',
       isActive: false,
       imageUrl: '',
       targetScreen: '',
       targetValue: '',
+      priority: 0,
+      createdAt: null,
     );
   }
 
-  // to convert Firestore data to BannerModel
+  /// From Firestore
   factory BannerModel.fromFirestore(DocumentSnapshot doc) {
-    Map<String, dynamic> data = doc.data() as Map<String, dynamic>;
+    final data = doc.data() as Map<String, dynamic>? ?? {};
+
     return BannerModel(
+      id: doc.id,
       isActive: data['active'] ?? false,
       imageUrl: data['imageUrl'] ?? '',
       targetScreen: data['targetScreen'] ?? '',
       targetValue: data['targetValue'] ?? '',
+      priority: data['priority'] ?? 0,
+      createdAt: data['createdAt'] != null
+          ? (data['createdAt'] as Timestamp).toDate()
+          : null,
     );
   }
 
-  // toString method
   @override
   String toString() {
-    return 'BannerModel{isActive: $isActive, imageUrl: $imageUrl, targetScreen: $targetScreen, targetValue: $targetValue}';
+    return 'BannerModel(id: $id, active: $isActive, priority: $priority)';
   }
 }

@@ -15,6 +15,7 @@ class CheckoutController extends GetxController {
   Rxn<CouponModel> appliedCoupon = Rxn<CouponModel>();
   RxDouble discountAmount = 0.0.obs;
   RxString couponMessage = ''.obs;
+  RxBool isApplyingCoupon = false.obs;
 
   @override
   void onInit() {
@@ -127,52 +128,86 @@ class CheckoutController extends GetxController {
     });
   }
 
-  Future<void> applyCoupon({
+   Future<void> applyCoupon({
     required String code,
     required double cartAmount,
     required String storeId,
     required List<String> productIds,
   }) async {
     try {
+      print('\n🎯 === COUPON APPLICATION STARTED ===');
+      print('Code: $code');
+      print('Cart Amount: $cartAmount');
+      print('Store ID: $storeId');
+      print('Product IDs: $productIds');
+      isApplyingCoupon.value = true;
       final service = CouponService();
 
+      // Step 1: Fetch coupon from Firestore
+      print('\n📦 STEP 1: Fetching coupon from Firestore...');
       final coupon = await service.getCouponByCode(code);
 
       if (coupon == null) {
-        couponMessage.value = "Invalid coupon";
+        couponMessage.value = "❌ Coupon code not found in our system";
+        print('❌ Coupon lookup failed: $code not found\n');
         return;
       }
+
+      print('✅ Coupon found successfully\n');
 
       final now = DateTime.now();
 
-      /// 1. Validate
+      // Step 2: Validate coupon
+      print('🔍 STEP 2: Validating coupon...');
       if (!coupon.isValid(now, cartAmount)) {
-        couponMessage.value = "Coupon expired or invalid";
+        couponMessage.value = "❌ Coupon has expired or is invalid";
+        print('❌ Coupon validation failed\n');
         return;
       }
+      print('✅ Coupon validation passed\n');
 
-      /// 2. Applicability
+      // Step 3: Check applicability
+      print('📍 STEP 3: Checking store/product applicability...');
       if (!coupon.isApplicable(
         storeId: storeId,
         cartProductIds: productIds,
       )) {
-        couponMessage.value = "Not applicable for this cart";
+        couponMessage.value = "❌ This coupon is not applicable for your cart";
+        print('❌ Coupon not applicable for store: $storeId\n');
         return;
       }
+      print('✅ Coupon is applicable\n');
 
-      /// 3. Calculate discount
+      // Step 4: Calculate discount
+      print('💰 STEP 4: Calculating discount...');
       final discount = coupon.calculateDiscount(cartAmount);
+      print('Discount Type: ${coupon.discountType}');
+      print('Discount Value: ${coupon.discountValue}');
+      print('Calculated Discount: $discount');
+      print('Max Discount: ${coupon.maxDiscountAmount}');
+      print('Final Discount: $discount\n');
 
+      // Step 5: Update UI state
+      print('✨ STEP 5: Updating UI state...');
       appliedCoupon.value = coupon;
       discountAmount.value = discount;
-      couponMessage.value = "Coupon applied successfully";
+      couponMessage.value = "✅ Coupon applied successfully! Save ₹${discount.toStringAsFixed(2)}";
+      print('Message: ${couponMessage.value}\n');
 
-      /// 4. Update cart totals
+      // Step 6: Update cart totals
+      print('🛒 STEP 6: Updating cart totals...');
       cartController.orderDiscount.value = discount;
+      cartController.isPromoCodeApplied.value = true;
       cartController.calculateOrderAmount();
+      print('✅ Cart updated with discount\n');
+
+      print('🎉 === COUPON APPLICATION COMPLETE ===\n');
 
     } catch (e) {
-      couponMessage.value = "Something went wrong";
+      couponMessage.value = "❌ Something went wrong: $e";
+      print('🚨 Exception in applyCoupon: $e\n');
+    } finally {
+      isApplyingCoupon.value = false;
     }
   }
   void removeCoupon() {
